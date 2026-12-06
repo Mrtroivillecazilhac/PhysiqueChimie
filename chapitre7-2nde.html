@@ -19,6 +19,10 @@
     color:var(--teal); border:1px solid var(--teal); border-radius:999px;
     padding:6px 14px; transition:background 0.2s ease, color 0.2s ease;
   }
+  /* ---------- Écriture conventionnelle du noyau (A au-dessus de Z) ---------- */
+  .nuc{ display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; }
+  .nuc .az{ display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+
   .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
 </style>
 <script src="animations-common.js"></script>
@@ -92,7 +96,7 @@
     <div class="objectifs-box">
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
-        <li>Connaître la constitution d'un atome et savoir écrire un noyau ᴬZX</li>
+        <li>Connaître la constitution d'un atome et savoir écrire un noyau <span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span></li>
         <li>Savoir comment se forme un ion monoatomique (cation, anion)</li>
         <li>Comprendre la notion d'élément chimique et distinguer entité et espèce chimique</li>
       </ul>
@@ -106,7 +110,7 @@
       Un <strong>atome</strong> est constitué d'un <strong>noyau</strong> chargé positivement et d'<strong>électrons</strong> chargés négativement en mouvement désordonné autour de ce noyau. Le noyau contient les <strong>nucléons</strong> : les <strong>protons</strong> (chargés +e) et les <strong>neutrons</strong> (électriquement neutres).
     </div>
     <p class="course-text">
-      La charge électrique e, de valeur e = 1,60×10⁻¹⁹ C, est appelée <strong>charge élémentaire</strong>. Les charges électriques du proton (+e) et de l'électron (−e) sont opposées.
+      La charge e = 1,60×10⁻¹⁹ C est appelée <strong>charge élémentaire</strong>. Les charges électriques du proton (+e) et de l'électron (−e) sont opposées.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
@@ -129,7 +133,7 @@
   <section>
     <h2>1b. Dimension d'un atome</h2>
     <p class="course-text">
-      L'ordre de grandeur du <strong>rayon d'un atome</strong> est de 10⁻¹⁰ m. L'ordre de grandeur du rayon du noyau est d'environ 10⁻¹⁵ m. Le rayon d'un atome est donc environ 10⁵ fois plus grand que celui de son noyau.
+      L'ordre de grandeur du <strong>rayon d'un atome</strong> est de 10⁻¹⁰ m. L'ordre de grandeur du rayon du noyau est de 10⁻¹⁵ m. Le rayon d'un atome est donc environ 10⁵ fois plus grand que celui de son noyau.
     </p>
     <div class="formula">
       <span class="frac"><span class="num">r<sub>atome</sub></span><span class="den">r<sub>noyau</sub></span></span> = <span class="frac"><span class="num">10⁻¹⁰</span><span class="den">10⁻¹⁵</span></span> = 10⁵
@@ -157,13 +161,13 @@
     <h2>1c. Noyau d'un atome</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      L'écriture conventionnelle du noyau d'un atome de symbole X est <strong>ᴬZX</strong>, où <em>A</em> est le nombre de nucléons (protons + neutrons), ou <strong>nombre de masse</strong>, et <em>Z</em> est le nombre de protons, ou <strong>numéro atomique</strong>.
+      L'écriture conventionnelle du noyau d'un atome de symbole X est <strong><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span></strong>, où <em>A</em> est le nombre de nucléons (protons + neutrons), ou <strong>nombre de masse</strong>, et <em>Z</em> est le nombre de protons, ou <strong>numéro atomique</strong>.
     </div>
     <p class="course-text">
       Le nombre de neutrons est donc égal à <strong>A − Z</strong>.
     </p>
     <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">
-      Exemple : le noyau de cuivre ⁶³₂₉Cu possède 29 protons et 63 − 29 = 34 neutrons.
+      Exemple : le noyau de cuivre <span class="nuc"><span class="az"><span>63</span><span>29</span></span>Cu</span> possède 29 protons et 63 − 29 = 34 neutrons.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
@@ -282,7 +286,7 @@
         Un atome est constitué d'un <input class="blank" data-answer="noyau" size="12"> chargé positivement et d'<input class="blank" data-answer="électrons|electrons" size="14"> chargés négativement en mouvement désordonné autour de ce noyau. Le noyau contient les <input class="blank" data-answer="nucléons|nucleons" size="14"> : les <input class="blank" data-answer="protons" size="12"> (chargés +e) et les <input class="blank" data-answer="neutrons" size="12"> (électriquement neutres).
       </p>
       <p>
-        La charge électrique e est appelée charge <input class="blank" data-answer="élémentaire|elementaire" size="16">, et vaut 1,60×10⁻¹⁹ C.
+        La charge électrique e est appelée charge <input class="blank" data-answer="élémentaire|elementaire" size="16"> et vaut 1,60×10⁻¹⁹ C.
       </p>
       <p>
         Un atome est électriquement <input class="blank" data-answer="neutre" size="12"> car il possède autant de protons que d'électrons.
@@ -290,7 +294,7 @@
 
       <h3>1b. Dimension d'un atome</h3>
       <p>
-        L'ordre de grandeur du rayon d'un atome est de <input class="blank" data-answer="10⁻¹⁰|10-10" size="10"> m. Le rayon d'un atome est environ <input class="blank" data-answer="10⁵|100000|10^5" size="10"> fois plus grand que celui de son noyau.
+        L'ordre de grandeur du rayon d'un atome est de <input class="blank" data-answer="10⁻¹⁰|10-10|10^-10|10^(-10)|1e-10" size="10"> m. Le rayon d'un atome est environ <input class="blank" data-answer="10⁵|100000|100 000|10^5|1e5" size="10"> fois plus grand que celui de son noyau.
       </p>
       <p>
         L'espace entre les électrons et le noyau est vide : on dit que l'atome a une structure <input class="blank" data-answer="lacunaire" size="16">.
@@ -298,10 +302,10 @@
 
       <h3>1c. Noyau d'un atome</h3>
       <p>
-        L'écriture conventionnelle du noyau d'un atome de symbole X est ᴬZX, où A est le nombre de <input class="blank" data-answer="nucléons|nucleons" size="14"> (ou nombre de masse), et Z est le nombre de <input class="blank" data-answer="protons" size="12"> (ou numéro atomique).
+        L'écriture conventionnelle du noyau d'un atome de symbole X est <span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span>, où A est le nombre de <input class="blank" data-answer="nucléons|nucleons" size="14"> (ou nombre de masse), et Z est le nombre de <input class="blank" data-answer="protons" size="12"> (ou numéro atomique).
       </p>
       <p>
-        Le nombre de neutrons est donc égal à <input class="blank" data-answer="A − Z|A-Z|A - Z" size="10">.
+        Le nombre de neutrons est donc égal à <input class="blank" data-answer="A − Z|A-Z|A - Z|A−Z" size="10">.
       </p>
       <p>
         La masse d'un électron est <input class="blank" data-answer="négligeable|negligeable" size="16"> devant celle d'un nucléon. La masse d'un atome est donc proche de celle de son noyau : m<sub>atome</sub> ≈ A × m<sub>nucléon</sub>.
@@ -328,7 +332,7 @@
         Une <input class="blank" data-answer="entité chimique|entite chimique" size="18"> peut désigner un atome, une molécule, un ion qui constitue la matière à l'échelle microscopique. Une espèce chimique est une collection d'un nombre très grand d'entités chimiques <input class="blank" data-answer="identiques" size="14">.
       </p>
       <p>
-        La matière est électriquement <input class="blank" data-answer="neutre" size="12">. Les espèces chimiques ioniques sont donc constituées d'au minimum <input class="blank" data-answer="deux" size="8"> types d'entités.
+        La matière est électriquement <input class="blank" data-answer="neutre" size="12">. Les espèces chimiques ioniques sont donc constituées d'au minimum <input class="blank" data-answer="deux|2" size="8"> types d'entités.
       </p>
 
     </div>
@@ -448,10 +452,10 @@
         </thead>
         <tbody>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Atome</td><td style="padding:10px 8px;">noyau (protons+neutrons) + électrons</td><td style="padding:10px 8px; color:var(--chalk-dim);">électriquement neutre</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Écriture du noyau</td><td style="padding:10px 8px;">ᴬZX</td><td style="padding:10px 8px; color:var(--chalk-dim);">A = nucléons, Z = protons, N = A−Z</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Écriture du noyau</td><td style="padding:10px 8px;"><span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span></td><td style="padding:10px 8px; color:var(--chalk-dim);">A = nucléons, Z = protons, N = A−Z</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Ion monoatomique</td><td style="padding:10px 8px;">cation (perd e⁻) / anion (gagne e⁻)</td><td style="padding:10px 8px; color:var(--chalk-dim);">le noyau ne change jamais</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Élément chimique</td><td style="padding:10px 8px;">caractérisé par Z</td><td style="padding:10px 8px; color:var(--chalk-dim);">même Z = même élément</td></tr>
-          <tr><td style="padding:10px 8px;">Entité / espèce chimique</td><td style="padding:10px 8px;">atomique, moléculaire, ou ionique</td><td style="padding:10px 8px; color:var(--chalk-dim);">un solide ionique est électriquement neutre</td></tr>
+          <tr><td style="padding:10px 8px;">Entité / espèce chimique</td><td style="padding:10px 8px;">atomique, moléculaire ou ionique</td><td style="padding:10px 8px; color:var(--chalk-dim);">un solide ionique est électriquement neutre</td></tr>
         </tbody>
       </table>
     </div>
@@ -530,7 +534,7 @@ initQCM({
 
 initEstimation({
   containerId: "actNucleusCalc", chapterId: "ch7-2nde", activityId: "est-nucleus-calc",
-  prompt: "Le noyau de cuivre ⁶³₂₉Cu (A = 63, Z = 29) possède combien de neutrons ?",
+  prompt: "Le noyau de cuivre <span class='nuc'><span class='az'><span>63</span><span>29</span></span>Cu</span> (A = 63, Z = 29) possède combien de neutrons ?",
   answer: 34, tolerance: 0, unit: "neutrons",
   explanation: "N = A − Z = 63 − 29 = 34."
 });
