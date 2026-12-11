@@ -94,6 +94,16 @@ function c19colorName(nm) {
   if (nm <= 800) return "rouge";
   return "infrarouge";
 }
+function c19colorFem(nm) {
+  const n = c19colorName(nm);
+  return { violet: "violette", bleu: "bleue", vert: "verte", "orangé": "orangée" }[n] || n;
+}
+/* même teinte éclaircie, lisible en texte sur le fond sombre du tableau */
+function c19rgbText(nm) {
+  const m = c19rgb(nm).match(/\d+/g).map(Number);
+  return "rgb(" + m.map((v) => Math.round(v + (242 - v) * 0.35)).join(",") + ")";
+}
+function c19visible(svg) { return svg.isConnected && svg.getClientRects().length > 0; }
 function c19gradStops(n0, n1) {
   let s = "";
   for (let i = 0; i <= 20; i++) { const nm = n0 + (n1 - n0) * i / 20; s += '<stop offset="' + (i * 5) + '%" stop-color="' + c19rgb(nm) + '"/>'; }
@@ -142,8 +152,10 @@ function initCh19Spectrum(cfg) {
       prev = Math.log10(d.max);
     });
     s += c19rect(X0, BY, XW, BH, { stroke: "rgba(242,237,225,0.35)", w: 2 });
-    const xv = (xl(Math.log10(4e-7)) + xl(Math.log10(8e-7))) / 2;
-    s += c19t(xv, BY - 14, "visible", { size: 22, fill: C19.chalk, anchor: "middle" });
+    const xv = (xl(Math.log10(4e-7)) + xl(Math.log10(8e-7))) / 2, xcur = xl(lg);
+    // l'étiquette « visible » s'écarte du curseur quand celui-ci passe dessus
+    if (Math.abs(xcur - xv) < 48) s += c19t(xcur <= xv ? xcur + 22 : xcur - 22, BY - 12, "visible", { size: 22, fill: C19.chalk, anchor: xcur <= xv ? "start" : "end" });
+    else s += c19t(xv, BY - 14, "visible", { size: 22, fill: C19.chalk, anchor: "middle" });
     // axe des longueurs d'onde
     s += c19line(X0, BY + BH + 20, X0 + XW, BY + BH + 20, C19.dim, 2);
     for (let n = LMIN; n <= LMAX; n++) { const x = xl(n); s += c19line(x, BY + BH + 12, x, BY + BH + 28, C19.dim, 2); s += c19t(x, BY + BH + 56, "10" + c19sup(n), { size: 21, anchor: "middle" }); }
@@ -161,7 +173,7 @@ function initCh19Spectrum(cfg) {
     // panneau
     s += c19panel();
     s += c19t(1165, 80, "domaine", { size: 26 });
-    s += c19t(1165, 140, D.name, { size: 52, fill: D.k === "vis" ? c19rgb(Math.max(420, Math.min(700, nm))) : C19.t });
+    s += c19t(1165, 140, D.name, { size: 52, fill: D.k === "vis" ? c19rgbText(Math.max(420, Math.min(700, nm))) : C19.t });
     s += c19t(1165, 215, C19_IT("λ") + " = " + c19sci(lam, 2) + " m", { size: 40, fill: C19.chalk });
     if (lam > 1e-9 && lam < 1e-5) s += c19t(1165, 260, "soit " + c19int(nm) + " nm", { size: 30, fill: C19.dim });
     s += c19line(1165, 295, 1725, 295, "rgba(242,237,225,0.16)", 2);
@@ -180,7 +192,7 @@ function initCh19Spectrum(cfg) {
     for (let x = 0; x <= XW; x += 4) d += (x ? "L" : "M") + c19f(X0 + x) + "," + c19f(WY - 70 * Math.sin(2 * Math.PI * (x - ph) / wpx));
     wave.setAttribute("d", d);
   }
-  function loop(now) { requestAnimationFrame(loop); if (drawn && !c19active(svg)) return; drawn = true; paint(now); }
+  function loop(now) { requestAnimationFrame(loop); if (drawn && (!c19active(svg) || !c19visible(svg))) return; drawn = true; paint(now); }
   lIn.addEventListener("input", () => { lam = Math.pow(10, +lIn.value); render(); });
   btns.forEach((b) => b.addEventListener("click", () => { lam = CH19_PRESET[b.getAttribute("data-dom")]; lIn.value = Math.log10(lam); render(); b.blur(); }));
   lIn.value = Math.log10(lam);
@@ -197,13 +209,15 @@ function initCh19Photon(cfg) {
   const btns = box ? Array.prototype.slice.call(box.querySelectorAll("[data-nm]")) : [];
   const BX0 = 200, BX1 = 1080, BY = 220, EX0 = 60, EW = 1000, EMAX = 6.5, EY = 450;
   const xe = (e) => EX0 + Math.min(e, EMAX) / EMAX * EW;
-  let packs = [], col = C19.dim, per = 50, drawn = false;
-  const t0 = performance.now(), SP = 260, GAP = 330;
+  let packs = [], col = C19.dim, per = 50, len = 160, gap = 330, nP = 4, drawn = false;
+  const t0 = performance.now(), SP = 260;
   function render() {
     const nm = +lIn.value, lam = nm * 1e-9, nu = C19_C / lam, EJ = C19_H * nu, Ee = EJ / C19_EV;
     if (lV) lV.textContent = nm + " nm";
     btns.forEach((b) => c19setBtn(b, +b.getAttribute("data-nm") === nm));
     col = nm >= 380 && nm <= 800 ? c19rgb(nm) : C19.dim; per = nm / 9;
+    // longueur d'un paquet et espacement : les paquets ne se chevauchent jamais
+    len = per * 3.2; gap = Math.max(330, len * 1.3); nP = Math.ceil((BX1 - BX0 + len) / gap);
     let s = '<defs><linearGradient id="' + cfg.svgId + 'G" x1="0" x2="1" y1="0" y2="0">' + c19gradStops(800, 400) + '</linearGradient></defs>';
     // source
     s += c19rect(60, BY - 70, 110, 140, { rx: 16, fill: "rgba(232,196,104,0.08)", stroke: C19.y, w: 3 });
@@ -230,30 +244,32 @@ function initCh19Photon(cfg) {
     s += c19line(1165, 335, 1725, 335, "rgba(242,237,225,0.16)", 2);
     s += c19t(1165, 395, "1 eV = 1,60 × 10⁻¹⁹ J", { size: 30 });
     s += c19t(1165, 470, C19_IT("E") + C19_SUB("photon") + " = " + c19dec(Ee, 2) + " eV", { size: 50, fill: C19.t });
-    s += c19t(1165, 540, "rayonnement : " + c19colorName(nm), { size: 30, fill: nm >= 380 && nm <= 800 ? col : C19.dim });
+    s += c19t(1165, 540, "rayonnement : " + c19colorName(nm), { size: 30, fill: nm >= 380 && nm <= 800 ? c19rgbText(nm) : C19.dim });
     svg.innerHTML = s;
     const g = svg.querySelector("[data-packs]");
     let pk = "";
-    for (let i = 0; i < 4; i++) pk += '<path d="" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+    for (let i = 0; i < nP; i++) pk += '<path d="" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
     g.innerHTML = pk;
     packs = Array.prototype.slice.call(g.querySelectorAll("path"));
-    if (ro) ro.innerHTML = c19readout("Photon " + (nm >= 400 && nm <= 800 ? "de lumière " + c19colorName(nm) : "du domaine " + c19colorName(nm)) + " : " + c19dec(Ee, 2) + " eV", "Chaque photon transporte un quantum d'énergie <em>E</em><sub>photon</sub> = <em>h</em> × <em>c</em> / <em>λ</em>. Un photon violet (400 nm) transporte deux fois plus d'énergie qu'un photon rouge (800 nm).");
+    if (ro) ro.innerHTML = c19readout("Photon " + (nm >= 400 && nm <= 800 ? "de lumière " + c19colorFem(nm) : "du domaine " + c19colorName(nm)) + " : " + c19dec(Ee, 2) + " eV", "Chaque photon transporte un quantum d'énergie <em>E</em><sub>photon</sub> = <em>h</em> × <em>c</em> / <em>λ</em>. Un photon violet (400 nm) transporte deux fois plus d'énergie qu'un photon rouge (800 nm).");
     paint(performance.now());
   }
   function paint(now) {
-    const d = ((now - t0) / 1000) * SP, L = BX1 - BX0, len = per * 3.2;
+    const d = ((now - t0) / 1000) * SP, cyc = gap * nP, FADE = 50;
     packs.forEach((p, i) => {
-      const c = BX0 + ((d + i * GAP) % (GAP * 4)) - len / 2;
+      const c = BX0 - len / 2 + ((d + i * gap) % cyc);
       let path = "";
       for (let x = -len / 2; x <= len / 2; x += 3) {
         const xx = c + x; if (xx < BX0 || xx > BX1) continue;
-        const env = Math.exp(-Math.pow(x / (len / 3.2), 2));
+        // fondu près de la source et du bord droit (pas de coupure nette)
+        const edge = Math.min(1, (xx - BX0) / FADE, (BX1 - xx) / FADE);
+        const env = Math.exp(-Math.pow(x / (len / 3.2), 2)) * edge;
         path += (path ? "L" : "M") + c19f(xx) + "," + c19f(BY - 55 * env * Math.sin(2 * Math.PI * x / per));
       }
       p.setAttribute("d", path);
     });
   }
-  function loop(now) { requestAnimationFrame(loop); if (drawn && !c19active(svg)) return; drawn = true; paint(now); }
+  function loop(now) { requestAnimationFrame(loop); if (drawn && (!c19active(svg) || !c19visible(svg))) return; drawn = true; paint(now); }
   lIn.addEventListener("input", render);
   btns.forEach((b) => b.addEventListener("click", () => { lIn.value = b.getAttribute("data-nm"); render(); b.blur(); }));
   render();
@@ -305,9 +321,9 @@ function initCh19Atom(cfg) {
       ey = y0 + (y1 - y0) * c19ease(ke);
       if (ke > 0) s += c19arrow(EXc, y0, EXc, ey, I.em ? C19.c : C19.t, 4);
       const ym = (y0 + y1) / 2;
-      if (I.em && kp > 0) { const xb = 360 + 260 * kp; s += sq(Math.max(360, xb - 140), xb, ym, colr, true); }
-      if (!I.em && kp < 1) { const xa = 620 - 260 * kp; s += sq(xa, Math.min(640, xa + 140), ym, colr, false); }
-      if (k >= 1) s += c19t(500, ym - 22, "photon", { size: 22, fill: C19.chalk, anchor: "middle" });
+      // le photon émis part vers la droite ; le photon absorbé arrive de la droite et disparaît
+      if (I.em && kp > 0) { const xb = 360 + 260 * kp, xa = Math.max(360, xb - 140); s += sq(xa, xb, ym, colr, true) + c19t((xa + xb) / 2, ym + 38, "photon", { size: 22, fill: C19.chalk, anchor: "middle" }); }
+      if (!I.em && kp < 1) { const xa = 360 + 260 * (1 - kp), xb = Math.min(640, xa + 140); s += sq(xa, xb, ym, colr, false) + c19t((xa + xb) / 2, ym + 38, "photon", { size: 22, fill: C19.chalk, anchor: "middle" }); }
     }
     s += c19circ(EXc, ey, 13, { fill: C19.y, stroke: C19.board, w: 3 });
     // zone cliquable
@@ -335,7 +351,7 @@ function initCh19Atom(cfg) {
       s += c19line(1165, 295, 1725, 295, "rgba(242,237,225,0.16)", 2);
       s += c19t(1165, 355, C19_IT("λ") + " = " + C19_IT("h") + " × " + C19_IT("c") + " / Δ" + C19_IT("E"), { size: 34, fill: C19.chalk });
       s += c19t(1165, 440, C19_IT("λ") + " = " + c19int(I.nm) + " nm", { size: 56, fill: C19.y });
-      s += c19t(1165, 520, vis ? "visible : raie " + c19colorName(I.nm) : (I.nm < 380 ? "ultraviolet : hors du visible" : "infrarouge : hors du visible"), { size: 30, fill: vis ? c19rgb(I.nm) : C19.dim });
+      s += c19t(1165, 520, vis ? "visible : raie " + c19colorFem(I.nm) : (I.nm < 380 ? "ultraviolet : hors du visible" : "infrarouge : hors du visible"), { size: 30, fill: vis ? c19rgbText(I.nm) : C19.dim });
     } else {
       s += c19t(1165, 90, "atome d'hydrogène", { size: 40, fill: C19.t });
       s += c19t(1165, 160, "état actuel : " + C19_IT("E") + C19_SUB(String(cur + 1)) + " = " + c19dec(CH19_LV[cur], 2) + " eV", { size: 32, fill: C19.chalk });

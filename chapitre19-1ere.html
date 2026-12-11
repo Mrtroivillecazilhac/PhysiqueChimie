@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <script src="animations-common.js"></script>
-<script src="animations-ch19.js"></script>
+<script src="animations-ch19.js?v=2"></script>
 <script src="modules-common.js"></script>
 <style>
   .slides-link{
@@ -276,7 +276,7 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
   function svg(id) { return '<svg id="' + id + '" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>'; }
   function rng(lab, id, min, max, step, val, w, ml, mw) { return '<label style="display:flex;align-items:center;gap:16px;font-family:Kalam,cursive;font-size:28px;color:#c9c2b0;margin-left:' + ml + 'px;"><span>' + lab + '</span><input id="' + id + '" class="c19r" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" style="width:' + w + 'px;color:#e8c468;"><span id="' + id + 'V" style="color:#e8c468;min-width:' + mw + 'px;">–</span></label>'; }
   function grp(id, attr, list) { return '<div id="' + id + '" style="display:flex;gap:10px;flex-wrap:wrap;">' + list.map(function (c) { return '<button ' + attr + '="' + c[0] + '" style="' + BTN + '">' + c[1] + '</button>'; }).join("") + '</div>'; }
-  function ro(id) { return '</div><div id="' + id + '" style="margin-top:14px;"></div>'; }
+  function ro(id) { return '</div><div id="' + id + '" style="margin-top:14px;min-height:150px;"></div>'; }
   var DOMS = [["g", "γ"], ["x", "X"], ["uv", "UV"], ["vis", "visible"], ["ir", "IR"], ["mo", "micro-ondes"], ["radio", "radio"]];
   var NMS = [["300", "UV"], ["400", "violet"], ["530", "vert"], ["700", "rouge"], ["1000", "IR"]];
   document.querySelectorAll("[data-stage]").forEach(function (el) {
