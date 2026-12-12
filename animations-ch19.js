@@ -287,7 +287,12 @@ function initCh19Atom(cfg) {
   const ly = (i) => i < 0 ? 100 : i === 0 ? 540 : 100 + (-CH19_LV[i]) / 3.6 * 330;
   const xs = (nm) => SX0 + (nm - NM0) / (NM1 - NM0) * SW;
   const st = {};
-  let cur = 0, tr = null, k = 1, emis = {}, abso = {}, busy = false;
+  let cur = 0, tr = null, k = 1, emis = {}, abso = {}, out = { em: {}, ab: {} }, busy = false, pending = -1;
+  // bandes cliquables : chaque niveau occupe la zone jusqu'à mi-chemin de ses voisins
+  const band = (i) => {
+    const y = ly(i), up = i < CH19_LV.length - 1 ? (y + ly(i + 1)) / 2 : 118, dn = i > 0 ? (y + ly(i - 1)) / 2 : 572;
+    return { top: up, h: dn - up };
+  };
   function sq(xa, xb, y, colr, headRight) {
     let d = "";
     for (let x = xa; x <= xb; x += 3) d += (d ? "L" : "M") + c19f(x) + "," + c19f(y - 10 * Math.sin((x - xa) / 26 * 2 * Math.PI));
@@ -326,19 +331,31 @@ function initCh19Atom(cfg) {
       if (!I.em && kp < 1) { const xa = 360 + 260 * (1 - kp), xb = Math.min(640, xa + 140); s += sq(xa, xb, ym, colr, false) + c19t((xa + xb) / 2, ym + 38, "photon", { size: 22, fill: C19.chalk, anchor: "middle" }); }
     }
     s += c19circ(EXc, ey, 13, { fill: C19.y, stroke: C19.board, w: 3 });
-    // zone cliquable
-    s += c19rect(L0 - 10, 80, L1 - L0 + 140, 490, { fill: "rgba(0,0,0,0)", extra: ' data-hit="1" style="cursor:pointer"' });
+    // zones cliquables, une par niveau (role="button" : le lecteur de diapos ne prend pas le tap)
+    s += '<style>#' + cfg.svgId + ' [data-level]{fill:rgba(232,196,104,0);cursor:pointer;outline:none;}#' + cfg.svgId + ' [data-level]:hover,#' + cfg.svgId + ' [data-level]:focus-visible{fill:rgba(232,196,104,0.10);}</style>';
+    CH19_LV.forEach((E, i) => {
+      const b = band(i);
+      s += '<rect data-level="' + i + '" role="button" tabindex="0" aria-label="Niveau E' + (i + 1) + '" x="' + (L0 - 30) + '" y="' + c19f(b.top) + '" width="' + (L1 - L0 + 150) + '" height="' + c19f(b.h) + '" rx="8"/>';
+    });
     // spectres
-    const strip = (y, title, cont, lines, lineCol) => {
+    const strip = (y, title, cont, lines, lineCol, outs) => {
       let o = c19t(SX0, y - 18, title, { size: 28, fill: C19.chalk });
+      const uv = Object.keys(outs).map(Number).filter((n) => n < NM0).sort((a, b) => a - b), ir = Object.keys(outs).map(Number).filter((n) => n > NM1).sort((a, b) => a - b);
+      // raies hors du visible, signalées à côté du titre
+      const tag = [];
+      if (uv.length) tag.push("+ " + uv.length + " UV");
+      if (ir.length) tag.push("+ " + ir.length + " IR");
+      if (tag.length) o += c19t(SX0 + SW, y - 18, tag.join(" · "), { size: 22, fill: C19.y, anchor: "end" });
+      if (uv.length) o += '<polygon points="' + (SX0 - 26) + ',' + (y + 35) + ' ' + (SX0 - 8) + ',' + (y + 24) + ' ' + (SX0 - 8) + ',' + (y + 46) + '" fill="' + C19.y + '"/>';
+      if (ir.length) o += '<polygon points="' + (SX0 + SW + 26) + ',' + (y + 35) + ' ' + (SX0 + SW + 8) + ',' + (y + 24) + ' ' + (SX0 + SW + 8) + ',' + (y + 46) + '" fill="' + C19.y + '"/>';
       o += c19rect(SX0, y, SW, 70, { fill: cont ? "url(#" + cfg.svgId + "G)" : "#050807", stroke: "rgba(242,237,225,0.3)", w: 2 });
       Object.keys(lines).forEach((key) => { const nm = +key; if (nm >= NM0 && nm <= NM1) o += c19line(xs(nm), y + 2, xs(nm), y + 68, lineCol ? lineCol(nm) : "#050807", 5); });
       for (let n = 400; n <= 700; n += 100) o += c19line(xs(n), y + 72, xs(n), y + 84, C19.dim, 2) + c19t(xs(n), y + 108, String(n), { size: 22, anchor: "middle" });
       return o;
     };
     s += '<defs><linearGradient id="' + cfg.svgId + 'G" x1="0" x2="1" y1="0" y2="0">' + c19gradStops(NM0, NM1) + '</linearGradient></defs>';
-    s += strip(140, "spectre d'émission", false, emis, c19rgb);
-    s += strip(340, "spectre d'absorption", true, abso, null);
+    s += strip(140, "spectre d'émission", false, emis, c19rgb, out.em);
+    s += strip(340, "spectre d'absorption", true, abso, null, out.ab);
     s += c19t(SX0 + SW, 560, C19_IT("λ") + " (nm)", { size: 24, anchor: "end" });
     // panneau
     s += c19panel();
@@ -363,32 +380,29 @@ function initCh19Atom(cfg) {
   }
   function msg() {
     if (!ro) return;
-    if (!tr) { ro.innerHTML = c19readout("L'atome est dans son état fondamental", "Clique sur un niveau plus haut pour lui faire absorber un photon, puis sur un niveau plus bas pour qu'il en émette un. Chaque raie visible s'ajoute au spectre correspondant.", "#6bbfab"); return; }
+    if (!tr) { ro.innerHTML = c19readout("L'atome est dans son état fondamental", "Clique sur un niveau plus haut pour lui faire absorber un photon, puis sur un niveau plus bas pour qu'il en émette un. Depuis le fondamental <em>E</em><sub>1</sub>, les photons échangés sont dans l'ultraviolet : pour obtenir des raies visibles, monte d'abord en <em>E</em><sub>2</sub>, puis fais des allers-retours entre <em>E</em><sub>2</sub> et les niveaux supérieurs.", "#6bbfab"); return; }
     const I = info(tr), vis = I.nm >= 380 && I.nm <= 800;
     ro.innerHTML = I.em
-      ? c19readout("Émission : l'atome perd " + c19dec(I.dE, 2) + " eV", "Il émet un photon de longueur d'onde " + c19int(I.nm) + " nm. " + (vis ? "Elle appartient au visible : une raie colorée apparaît dans le spectre d'émission." : "Elle n'appartient pas au visible : aucune raie n'apparaît sur le spectre affiché."), "#d97a63")
-      : c19readout("Absorption : l'atome gagne " + c19dec(I.dE, 2) + " eV", "Il absorbe un photon de longueur d'onde " + c19int(I.nm) + " nm. " + (vis ? "Elle appartient au visible : une raie noire apparaît dans le spectre de la lumière blanche, à la même position que la raie d'émission." : "Elle n'appartient pas au visible : aucune raie n'apparaît sur le spectre affiché."), "#6bbfab");
+      ? c19readout("Émission : l'atome perd " + c19dec(I.dE, 2) + " eV", "Il émet un photon de longueur d'onde " + c19int(I.nm) + " nm. " + (vis ? "Elle appartient au visible : une raie colorée apparaît dans le spectre d'émission." : "Elle n'appartient pas au visible : la raie est hors du spectre affiché (" + (I.nm < 380 ? "UV, à gauche" : "IR, à droite") + ")." + (tr.to === 0 ? " Pour une raie visible, redescends plutôt vers <em>E</em><sub>2</sub>." : "")), "#d97a63")
+      : c19readout("Absorption : l'atome gagne " + c19dec(I.dE, 2) + " eV", "Il absorbe un photon de longueur d'onde " + c19int(I.nm) + " nm. " + (vis ? "Elle appartient au visible : une raie noire apparaît dans le spectre de la lumière blanche, à la même position que la raie d'émission." : "Elle n'appartient pas au visible : la raie est hors du spectre affiché (" + (I.nm < 380 ? "UV, à gauche" : "IR, à droite") + ")." + (tr.from === 0 ? " Pour une raie visible, pars de <em>E</em><sub>2</sub>." : "")), "#6bbfab");
   }
   function go(to) {
-    if (busy || to === cur) return;
+    if (busy) { pending = to; return; }
+    if (to === cur) return;
     tr = { from: cur, to: to }; busy = true; k = 0;
     c19tween(st, 1300, (x) => { k = x; render(); }, () => {
       const I = info(tr), key = Math.round(I.nm);
-      if (I.em) emis[key] = 1; else abso[key] = 1;
+      const vis = key >= NM0 && key <= NM1;
+      if (vis) { if (I.em) emis[key] = 1; else abso[key] = 1; }
+      else (I.em ? out.em : out.ab)[key] = 1;
       cur = to; busy = false; k = 1; render(); msg();
+      if (pending >= 0) { const n = pending; pending = -1; go(n); }
     });
   }
-  svg.addEventListener("click", (e) => {
-    const hit = e.target && e.target.getAttribute && e.target.getAttribute("data-hit");
-    if (!hit) return;
-    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-    const m = svg.getScreenCTM(); if (!m) return;
-    const p = pt.matrixTransform(m.inverse());
-    let best = -1, bd = 1e9;
-    CH19_LV.forEach((E, i) => { const d = Math.abs(ly(i) - p.y); if (d < bd) { bd = d; best = i; } });
-    if (best >= 0 && bd < 40) go(best);
-  });
-  if (rst) rst.addEventListener("click", () => { rst.blur(); if (busy) return; emis = {}; abso = {}; tr = null; cur = 0; render(); msg(); });
+  const levelOf = (e) => { const t = e.target && e.target.closest ? e.target.closest("[data-level]") : null; return t ? +t.getAttribute("data-level") : -1; };
+  svg.addEventListener("click", (e) => { const i = levelOf(e); if (i < 0) return; e.preventDefault(); e.stopPropagation(); go(i); });
+  svg.addEventListener("keydown", (e) => { if (e.key !== "Enter" && e.key !== " ") return; const i = levelOf(e); if (i < 0) return; e.preventDefault(); e.stopPropagation(); go(i); });
+  if (rst) rst.addEventListener("click", () => { rst.blur(); if (busy) return; emis = {}; abso = {}; out = { em: {}, ab: {} }; pending = -1; tr = null; cur = 0; render(); msg(); });
   render(); msg();
 }
 
