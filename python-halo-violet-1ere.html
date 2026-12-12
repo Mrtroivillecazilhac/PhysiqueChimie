@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquête Python : le halo violet (1ère spé)</title>
+
+<!--
+  =====================================================================
+  ACTIVITÉ PYTHON : « Le halo violet » (1ère spé PC, chapitres 7 et 8)
+  =====================================================================
+  Page autonome : HTML, CSS et JavaScript dans ce seul fichier.
+  Python tourne DANS le navigateur grâce à Pyodide (chargé depuis le CDN
+  jsdelivr). Rien n'est installé sur l'ordinateur, rien n'est envoyé.
+
+  Pour modifier le code de départ d'une manche : chercher les balises
+  <script type="text/x-python" id="code-..."> plus bas dans le fichier.
+  Pour modifier les réponses attendues : attributs data-reponse et
+  data-tolerance des champs .reponse.
+  =====================================================================
+-->
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --board: #16261f;
+  --board-2: #1d3229;
+  --chalk: #f2ede1;
+  --chalk-dim: #c9c2b0;
+  --yellow: #e8c468;
+  --teal: #6bbfab;
+  --coral: #d97a63;
+  --line: rgba(242,237,225,0.14);
+  --font-display: 'Kalam', 'Segoe Print', cursive;
+  --font-body: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-code: 'JetBrains Mono', 'Consolas', monospace;
+  --rayon: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  background: var(--board);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    radial-gradient(ellipse at top left, rgba(255,255,255,0.05), transparent 60%);
+  background-size: 42px 42px, 42px 42px, 100% 100%;
+  color: var(--chalk);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+a { color: var(--teal); }
+
+/* ---------- En-tête ---------- */
+header.tete {
+  max-width: 1000px; margin: 0 auto; padding: 22px 18px 8px;
+}
+header.tete .retour { font-size: 14px; color: var(--chalk-dim); text-decoration: none; }
+header.tete .retour:hover { color: var(--yellow); }
+header.tete h1 {
+  font-family: var(--font-display); font-size: 38px; margin: 6px 0 2px;
+  text-shadow: 0 0 18px rgba(232,196,104,0.15);
+}
+header.tete .sous { color: var(--chalk-dim); margin: 0; }
+.statut {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+  border: 1.5px dashed var(--chalk-dim); border-radius: 999px; padding: 6px 14px;
+  font-size: 14px; color: var(--chalk-dim);
+}
+.statut .pastille { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); animation: pulse 1s infinite alternate; }
+.statut.pret { border-color: var(--teal); color: var(--teal); border-style: solid; }
+.statut.pret .pastille { background: var(--teal); animation: none; }
+.statut.erreur { border-color: var(--coral); color: var(--coral); }
+.statut.erreur .pastille { background: var(--coral); animation: none; }
+@keyframes pulse { from { opacity: .3; } to { opacity: 1; } }
+
+/* ---------- Barre des étapes (collante) ---------- */
+nav.etapes {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(22,38,31,0.94); backdrop-filter: blur(4px);
+  border-bottom: 1px solid var(--line);
+}
+nav.etapes .inner { max-width: 1000px; margin: 0 auto; padding: 8px 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+nav.etapes a {
+  font-weight: 600; font-size: 14px; color: var(--chalk-dim); text-decoration: none;
+  border: 1.5px dashed var(--line); border-radius: 999px; padding: 5px 13px;
+}
+nav.etapes a:hover { border-color: var(--yellow); color: var(--chalk); }
+nav.etapes a.faite::after { content: " ✓"; color: var(--teal); }
+nav.etapes a.expert { border-color: rgba(217,122,99,0.5); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 10px 18px 40px; }
+
+/* ---------- Cartes de manche ---------- */
+section.carte {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.08));
+  border: 1px solid var(--line); border-radius: var(--rayon);
+  padding: 20px 22px; margin: 22px 0; scroll-margin-top: 60px;
+}
+section.carte h2 { font-family: var(--font-display); font-size: 28px; margin: 0 0 4px; color: var(--yellow); }
+section.carte h2 .num { color: var(--teal); }
+section.carte h3 { font-size: 17px; margin: 18px 0 6px; color: var(--teal); }
+section.carte p { margin: 8px 0; }
+section.expert { border-color: rgba(217,122,99,0.55); }
+section.expert h2 { color: var(--coral); }
+.duree { font-size: 13px; color: var(--chalk-dim); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; margin-left: 6px; font-family: var(--font-body); vertical-align: middle; }
+
+.mission {
+  border-left: 4px solid var(--yellow); background: rgba(232,196,104,0.07);
+  border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 10px 0;
+}
+.a-faire { border-left: 4px solid var(--teal); background: rgba(107,191,171,0.07); border-radius: 0 10px 10px 0; padding: 10px 16px; margin: 12px 0; }
+.a-faire ol, .a-faire ul { margin: 6px 0; padding-left: 22px; }
+.a-faire li { margin: 4px 0; }
+.copie { border-left: 4px solid var(--chalk-dim); background: rgba(242,237,225,0.05); border-radius: 0 10px 10px 0; padding: 10px 16px; margin: 12px 0; }
+.copie strong.lab, .a-faire strong.lab { display: block; font-family: var(--font-display); font-size: 19px; }
+.rebond {
+  border: 2px solid var(--coral); background: rgba(217,122,99,0.10);
+  border-radius: 12px; padding: 12px 16px; margin: 14px 0;
+}
+.rebond strong.lab { font-family: var(--font-display); font-size: 21px; color: var(--coral); display: block; }
+code.in { font-family: var(--font-code); font-size: 0.9em; background: rgba(0,0,0,0.3); padding: 1px 6px; border-radius: 5px; color: var(--yellow); }
+sub { font-size: 0.75em; }
+
+/* ---------- Cellule de code ---------- */
+.cellule { margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0f1b16; }
+.cellule .barre {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 10px; background: rgba(255,255,255,0.04); border-bottom: 1px solid var(--line);
+}
+.cellule .barre .nom { font-family: var(--font-code); font-size: 13px; color: var(--chalk-dim); margin-right: auto; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 14px;
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  border-radius: 10px; border: 2px solid var(--yellow); background: var(--yellow); color: var(--board);
+  cursor: pointer; transition: all .15s ease;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .35; cursor: not-allowed; filter: none; }
+.btn.secondaire {
+  background: transparent; color: var(--chalk); border: 1.5px dashed var(--chalk-dim);
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+}
+.btn.secondaire:hover { border-color: var(--yellow); border-style: solid; filter: none; }
+.editeur { display: flex; font-family: var(--font-code); font-size: 14.5px; line-height: 1.55; }
+.editeur .gouttiere {
+  padding: 10px 8px 10px 10px; text-align: right; color: rgba(201,194,176,0.4);
+  user-select: none; background: rgba(0,0,0,0.18); min-width: 42px; white-space: pre;
+}
+.editeur textarea {
+  flex: 1; border: none; outline: none; resize: none; overflow-x: auto; overflow-y: hidden;
+  background: transparent; color: #e9e4d6; padding: 10px 12px; margin: 0;
+  font: inherit; line-height: inherit; white-space: pre; tab-size: 4;
+}
+.editeur textarea:focus { background: rgba(232,196,104,0.03); }
+.sortie { border-top: 1px solid var(--line); padding: 10px 12px; display: none; }
+.sortie.visible { display: block; }
+.sortie pre { margin: 0; font-family: var(--font-code); font-size: 14px; white-space: pre-wrap; color: var(--chalk); }
+.sortie .err {
+  margin-top: 6px; border-left: 3px solid var(--coral); background: rgba(217,122,99,0.12);
+  padding: 8px 12px; border-radius: 0 8px 8px 0; color: #f0a08c;
+}
+.sortie .err .detail { font-family: var(--font-code); font-size: 12.5px; color: var(--chalk-dim); margin-top: 4px; white-space: pre-wrap; }
+.sortie img { display: block; max-width: 100%; margin: 8px auto; background: #fff; border-radius: 8px; }
+.sortie .vide { color: var(--chalk-dim); font-style: italic; }
+.raccourci { font-size: 12.5px; color: var(--chalk-dim); }
+
+/* ---------- Aides repliables ---------- */
+details.aide { margin: 10px 0; border: 1px dashed var(--line); border-radius: 10px; padding: 6px 12px; }
+details.aide summary { cursor: pointer; font-weight: 600; color: var(--chalk-dim); }
+details.aide summary:hover { color: var(--yellow); }
+details.aide[open] summary { color: var(--yellow); margin-bottom: 6px; }
+details.aide table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+details.aide td { border-top: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+details.aide td:first-child { font-family: var(--font-code); color: var(--yellow); white-space: nowrap; width: 1%; }
+
+/* ---------- Questions auto-vérifiées ---------- */
+.question { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; padding: 8px 12px; border-radius: 10px; background: rgba(0,0,0,0.15); }
+.question .enonce { flex: 1 1 320px; }
+.question input, .question select {
+  font-size: 16px; font-family: var(--font-body); padding: 6px 10px; background: var(--board-2);
+  color: var(--chalk); border: 1.5px solid var(--line); border-radius: 8px; width: 110px;
+}
+.question select { width: auto; }
+.question input:focus, .question select:focus { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.question .unite { color: var(--chalk-dim); }
+.question .verdict { min-width: 26px; font-size: 20px; }
+.question.ok { background: rgba(107,191,171,0.12); }
+.question.ko { background: rgba(217,122,99,0.12); }
+
+footer { text-align: center; color: var(--chalk-dim); font-size: 14px; padding: 20px; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { header.tete h1 { font-size: 30px; } section.carte { padding: 16px 14px; } }
+</style>
+</head>
+<body>
+
+<header class="tete">
+  <a class="retour" href="chapitre8-1ere.html">← Chapitre 8 : Couleurs</a>
+  <h1>🐍 Enquête Python : le halo violet</h1>
+  <p class="sous">1ère spé PC · Chapitres 7 (lentilles minces convergentes) et 8 (couleurs) · en binôme, environ 1 h</p>
+  <div class="statut" id="statut"><span class="pastille"></span><span id="statutTexte">Python se charge… (20 à 30 s la première fois) : lis la mission en attendant.</span></div>
+</header>
+
+<nav class="etapes"><div class="inner">
+  <a href="#mission">Mission</a>
+  <a href="#m1" id="nav-m1">Manche 1</a>
+  <a href="#m2" id="nav-m2">Manche 2</a>
+  <a href="#m3" id="nav-m3">Manche 3</a>
+  <a href="#m4" id="nav-m4">Manche 4</a>
+  <a href="#verdict">Verdict</a>
+  <a href="#expert" id="nav-expert" class="expert">Défi expert</a>
+</div></nav>
+
+<main>
+
+<!-- ============================ MISSION ============================ -->
+<section class="carte" id="mission">
+  <h2>La mission</h2>
+  <div class="mission">
+    <p>Le club photo du lycée a acheté un objectif premier prix pour faire des photos en gros plan. Problème : sur les photos prises à contre-jour, <strong>les contours des objets sont entourés d'un halo violet</strong>.</p>
+    <p>Le vendeur est formel : « L'objectif est parfait, c'est le capteur de votre appareil qui est défectueux. »</p>
+    <p>Votre mission : <strong>trouver la vraie cause du halo violet</strong> à l'aide de vos cours sur les lentilles et sur les couleurs… et de Python.</p>
+  </div>
+  <p>On modélise l'objectif par une <strong>lentille mince convergente</strong> de distance focale f' = 10,0 cm. Le sujet photographié est un point lumineux A situé sur l'axe optique, d'abscisse x<sub>A</sub> = −30,0 cm.</p>
+  <div class="a-faire">
+    <strong class="lab">Comment ça marche</strong>
+    <ul>
+      <li>Chaque manche contient du code Python <strong>déjà écrit</strong>. Clique sur <strong>▶ Exécuter</strong> pour le lancer, modifie-le, relance-le.</li>
+      <li>Si tu casses tout, <strong>↺ Code de départ</strong> remet le code d'origine.</li>
+      <li>Les cases réponse se vérifient toutes seules. Les questions <em>« Sur ta copie »</em> sont à rédiger sur votre copie de binôme.</li>
+      <li>Ton code est gardé dans ce navigateur : si tu recharges la page, il est toujours là.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ MANCHE 1 ============================ -->
+<section class="carte" id="m1" data-manche="m1">
+  <h2><span class="num">Manche 1</span> · Python calcule à ta place <span class="duree">≈ 10 min</span></h2>
+  <p>Le programme ci-dessous applique la relation de conjugaison pour trouver l'abscisse x<sub>A'</sub> de l'image, puis le grandissement γ.</p>
+  <div class="a-faire">
+    <strong class="lab">À faire</strong>
+    <ol>
+      <li>Exécute le programme. Vérifie à la main (calculatrice) que le résultat est correct.</li>
+      <li>Modifie <strong>une seule ligne</strong> pour placer l'objet à x<sub>A</sub> = −20,0 cm, puis relance.</li>
+      <li>Essaie enfin x<sub>A</sub> = −10,0 cm.</li>
+    </ol>
+  </div>
+
+  <div class="cellule" data-code="code-m1"></div>
+
+  <details class="aide"><summary>💡 Que fait chaque ligne ?</summary>
+    <table>
+      <tr><td>#</td><td>Tout ce qui suit un # est un commentaire : Python l'ignore, il est là pour les humains.</td></tr>
+      <tr><td>f = 10.0</td><td>Crée une variable nommée <code class="in">f</code> et y range la valeur 10,0. En Python, la virgule décimale s'écrit avec un <strong>point</strong>.</td></tr>
+      <tr><td>xAp = 1 / (1/f + 1/xA)</td><td>La relation de conjugaison 1/x<sub>A'</sub> − 1/x<sub>A</sub> = 1/f' réarrangée pour isoler x<sub>A'</sub>. On ne peut pas écrire <code class="in">xA'</code> en Python (l'apostrophe est interdite dans un nom), d'où <code class="in">xAp</code> (« p » pour prime).</td></tr>
+      <tr><td>round(xAp, 2)</td><td>Arrondit la valeur à 2 chiffres après la virgule.</td></tr>
+      <tr><td>print(...)</td><td>Affiche à l'écran le texte entre guillemets et les valeurs des variables, séparés par des virgules.</td></tr>
+    </table>
+  </details>
+
+  <div class="question" data-id="m1q1">
+    <span class="enonce">Pour x<sub>A</sub> = −20,0 cm, l'image se forme en x<sub>A'</sub> =</span>
+    <input class="reponse" data-reponse="20" data-tolerance="0.05" inputmode="decimal"> <span class="unite">cm</span><span class="verdict"></span>
+  </div>
+  <div class="question" data-id="m1q2">
+    <span class="enonce">Pour x<sub>A</sub> = −20,0 cm, le grandissement vaut γ =</span>
+    <input class="reponse" data-reponse="-1" data-tolerance="0.01" inputmode="decimal"><span class="verdict"></span>
+  </div>
+  <div class="copie">
+    <strong class="lab">✍️ Sur ta copie</strong>
+    1. Montre, à partir de la relation de conjugaison, que x<sub>A'</sub> = 1 / (1/f' + 1/x<sub>A</sub>).<br>
+    2. Pour x<sub>A</sub> = −10,0 cm, Python affiche une erreur. Laquelle ? Où se trouve alors l'objet par rapport à la lentille, et où se forme son image ?
+  </div>
+</section>
+
+<!-- ============================ MANCHE 2 ============================ -->
+<section class="carte" id="m2" data-manche="m2">
+  <h2><span class="num">Manche 2</span> · Une lentille, trois couleurs <span class="duree">≈ 15 min</span></h2>
+  <p>Le fabricant donne f' = 10,0 cm… mais c'est la valeur pour la lumière <strong>verte</strong>. L'indice du verre dépend de la longueur d'onde (c'est la dispersion, comme dans un prisme), donc la distance focale aussi :</p>
+  <p style="text-align:center; font-size:17px;">
+    <span style="color:#f0907a">rouge : f'<sub>R</sub> = 10,08 cm</span> &nbsp;·&nbsp;
+    <span style="color:#8fd18a">vert : f'<sub>V</sub> = 10,00 cm</span> &nbsp;·&nbsp;
+    <span style="color:#8fb6f0">bleu : f'<sub>B</sub> = 9,93 cm</span>
+  </p>
+  <div class="a-faire">
+    <strong class="lab">À faire</strong>
+    <ol>
+      <li>Une ligne du programme contient <code class="in">???</code> : remplace-les par le bon calcul (regarde la manche 1).</li>
+      <li>Exécute : le programme doit afficher trois positions d'image.</li>
+    </ol>
+  </div>
+
+  <div class="cellule" data-code="code-m2"></div>
+
+  <details class="aide"><summary>💡 Listes et boucle : comment ça marche ?</summary>
+    <table>
+      <tr><td>focales = [10.08, ...]</td><td>Une <strong>liste</strong> : plusieurs valeurs rangées dans l'ordre, entre crochets. <code class="in">focales[0]</code> est la première (10.08), <code class="in">focales[1]</code> la deuxième, <code class="in">focales[2]</code> la troisième. Attention : on commence à compter à 0.</td></tr>
+      <tr><td>for i in range(3):</td><td>Une <strong>boucle</strong> : les lignes décalées en dessous sont répétées 3 fois, avec i = 0, puis i = 1, puis i = 2.</td></tr>
+      <tr><td>(le décalage)</td><td>Le décalage de 4 espaces (l'indentation) indique à Python quelles lignes sont « dans » la boucle. Il est obligatoire.</td></tr>
+      <tr><td>f = focales[i]</td><td>À chaque tour, <code class="in">f</code> prend la distance focale de la couleur numéro i.</td></tr>
+    </table>
+  </details>
+  <details class="aide"><summary>🆘 Je suis bloqué sur la ligne ???</summary>
+    <p>C'est exactement le même calcul que dans la manche 1 : <code class="in">xAp = 1 / (1/f + 1/xA)</code>. Comme <code class="in">f</code> change à chaque tour de boucle, on obtient une image différente pour chaque couleur.</p>
+  </details>
+
+  <div class="question" data-id="m2q1">
+    <span class="enonce">Abscisse de l'image <strong>rouge</strong> : x<sub>A'R</sub> =</span>
+    <input class="reponse" data-reponse="15.18" data-tolerance="0.01" inputmode="decimal"> <span class="unite">cm</span><span class="verdict"></span>
+  </div>
+  <div class="question" data-id="m2q2">
+    <span class="enonce">Abscisse de l'image <strong>bleue</strong> : x<sub>A'B</sub> =</span>
+    <input class="reponse" data-reponse="14.84" data-tolerance="0.01" inputmode="decimal"> <span class="unite">cm</span><span class="verdict"></span>
+  </div>
+  <div class="question" data-id="m2q3">
+    <span class="enonce">Distance entre l'image rouge et l'image bleue :</span>
+    <input class="reponse" data-reponse="3.4" data-tolerance="0.1" inputmode="decimal"> <span class="unite">mm</span><span class="verdict"></span>
+  </div>
+  <div class="copie">
+    <strong class="lab">✍️ Sur ta copie</strong>
+    3. Quelle couleur forme son image le plus près de la lentille ? Pourquoi un objet blanc n'a-t-il pas <em>une</em> image, mais plusieurs ?
+  </div>
+</section>
+
+<!-- ============================ MANCHE 3 ============================ -->
+<section class="carte" id="m3" data-manche="m3">
+  <h2><span class="num">Manche 3</span> · Le schéma des rayons <span class="duree">≈ 15 min</span></h2>
+  <p>Python peut aussi <strong>tracer</strong>. Ce programme dessine, pour chaque couleur, quatre rayons issus de A qui traversent la lentille et convergent vers l'image.</p>
+  <div class="a-faire">
+    <strong class="lab">À faire</strong>
+    <ol>
+      <li>Exécute le programme. À cette échelle, les trois images semblent confondues…</li>
+      <li><strong>Zoome</strong> : enlève le <code class="in">#</code> au début des deux lignes <code class="in">plt.xlim</code> et <code class="in">plt.ylim</code>, puis relance.</li>
+      <li>Ajuste les valeurs de <code class="in">plt.xlim(…)</code> pour bien voir les trois points de convergence.</li>
+    </ol>
+  </div>
+
+  <div class="cellule" data-code="code-m3"></div>
+
+  <details class="aide"><summary>💡 Comment Python trace-t-il ?</summary>
+    <table>
+      <tr><td>import matplotlib.pyplot as plt</td><td>Charge la bibliothèque de tracé <em>matplotlib</em>, qu'on appellera <code class="in">plt</code> pour aller plus vite.</td></tr>
+      <tr><td>plt.plot(X, Y, color=...)</td><td>Relie par des segments les points dont les abscisses sont dans la liste X et les ordonnées dans la liste Y. Ici, chaque rayon passe par 3 points : A, le point où il frappe la lentille, puis un point après l'image.</td></tr>
+      <tr><td>y_fin = h * (1 - x_fin/xAp)</td><td>Hauteur du rayon en x_fin : le rayon est une droite qui passe par (0, h) sur la lentille et par (x<sub>A'</sub>, 0) sur l'axe.</td></tr>
+      <tr><td>plt.axvline(0)</td><td>Trace une droite verticale en x = 0 : c'est la lentille.</td></tr>
+      <tr><td>plt.xlim(a, b)</td><td>N'affiche que les abscisses entre a et b : c'est un zoom. <code class="in">plt.ylim</code> fait pareil verticalement.</td></tr>
+      <tr><td>plt.show()</td><td>Affiche la figure.</td></tr>
+    </table>
+  </details>
+
+  <div class="question" data-id="m3q1">
+    <span class="enonce">Après la lentille, en partant de la lentille, dans quel ordre les rayons se croisent-ils sur l'axe ?</span>
+    <select class="reponse" data-reponse="bvr">
+      <option value="">choisir…</option>
+      <option value="rvb">rouge, puis vert, puis bleu</option>
+      <option value="bvr">bleu, puis vert, puis rouge</option>
+      <option value="vrb">vert, puis rouge, puis bleu</option>
+      <option value="meme">tous au même endroit</option>
+    </select><span class="verdict"></span>
+  </div>
+  <div class="copie">
+    <strong class="lab">✍️ Sur ta copie</strong>
+    4. Reproduis à main levée l'allure du schéma zoomé, en indiquant les positions x<sub>A'R</sub>, x<sub>A'V</sub> et x<sub>A'B</sub>.
+  </div>
+</section>
+
+<!-- ============================ MANCHE 4 ============================ -->
+<section class="carte" id="m4" data-manche="m4">
+  <h2><span class="num">Manche 4</span> · Ce que voit le capteur <span class="duree">≈ 15 min</span></h2>
+  <p>Dans l'appareil photo, le capteur est un écran placé derrière la lentille. L'autofocus le place là où l'image est nette… mais nette pour quelle couleur ?</p>
+  <p>Si le capteur n'est pas exactement à la position d'une image, les rayons de cette couleur n'y arrivent pas en un point mais forment une <strong>tache</strong>. Ce programme calcule la taille de la tache de chaque couleur et dessine ce que reçoit le capteur (un carré de 0,6 mm de côté), en superposant le rouge, le vert et le bleu.</p>
+  <div class="a-faire">
+    <strong class="lab">À faire</strong>
+    <ol>
+      <li>Exécute le programme : le capteur est placé à l'image du <strong>vert</strong> (x<sub>écran</sub> = 15,00 cm).</li>
+      <li>Ne modifie que les lignes de la zone « Paramètres ».</li>
+    </ol>
+  </div>
+
+  <div class="cellule" data-code="code-m4"></div>
+
+  <details class="aide"><summary>💡 Comment l'image est-elle fabriquée ?</summary>
+    <table>
+      <tr><td>r = R * abs(x_ecran - xAp) / xAp</td><td>Rayon de la tache sur l'écran, par Thalès : les rayons partent du bord de la lentille (hauteur R) et convergent en x<sub>A'</sub>. <code class="in">abs</code> donne la valeur absolue.</td></tr>
+      <tr><td>rayons.append(r)</td><td>Ajoute la valeur r à la fin de la liste <code class="in">rayons</code>.</td></tr>
+      <tr><td>image = np.zeros((N, N, 3))</td><td>Une image numérique est un tableau de pixels. Chaque pixel a <strong>3 valeurs</strong> : rouge, vert, bleu (comme les sous-pixels d'un écran). Au départ tout vaut 0 : l'image est noire.</td></tr>
+      <tr><td>image[:, :, canal] = ...</td><td>Allume la composante rouge (canal 0), verte (canal 1) ou bleue (canal 2) dans tous les pixels situés à l'intérieur de la tache de cette couleur.</td></tr>
+      <tr><td>plt.imshow(image)</td><td>Affiche le tableau de pixels comme une image : l'ordinateur fait la <strong>synthèse additive</strong> pour toi.</td></tr>
+    </table>
+  </details>
+
+  <div class="question" data-id="m4q1">
+    <span class="enonce">Capteur réglé sur le vert : couleur du halo qui entoure le point central ?</span>
+    <select class="reponse" data-reponse="magenta">
+      <option value="">choisir…</option>
+      <option value="blanc">blanc</option>
+      <option value="jaune">jaune</option>
+      <option value="cyan">cyan</option>
+      <option value="magenta">magenta</option>
+      <option value="vert">vert</option>
+    </select><span class="verdict"></span>
+  </div>
+
+  <div class="rebond">
+    <strong class="lab">⚡ Rebondissement</strong>
+    Le vendeur propose une solution : « Réglez l'autofocus sur le rouge, le halo disparaîtra. » Teste sa proposition : modifie <code class="in">x_ecran</code> pour placer le capteur à l'image rouge (valeur trouvée à la manche 2), puis relance.
+  </div>
+  <div class="question" data-id="m4q2">
+    <span class="enonce">Capteur réglé sur le rouge : couleur du halo ?</span>
+    <select class="reponse" data-reponse="cyan">
+      <option value="">choisir…</option>
+      <option value="blanc">blanc</option>
+      <option value="jaune">jaune</option>
+      <option value="cyan">cyan</option>
+      <option value="magenta">magenta</option>
+      <option value="rouge">rouge</option>
+    </select><span class="verdict"></span>
+  </div>
+  <div class="copie">
+    <strong class="lab">✍️ Sur ta copie</strong>
+    5. Explique avec la synthèse additive pourquoi le centre de la tache est blanc et pourquoi le halo est magenta quand le capteur est réglé sur le vert.<br>
+    6. La proposition du vendeur règle-t-elle le problème ? Justifie.<br>
+    7. Change <code class="in">R</code> (le rayon de la lentille, c'est-à-dire l'ouverture de l'objectif). Comment évolue le halo ? Quel conseil donner au club photo ?
+  </div>
+</section>
+
+<!-- ============================ VERDICT ============================ -->
+<section class="carte" id="verdict">
+  <h2>Le verdict de l'équipe</h2>
+  <div class="copie">
+    <strong class="lab">✍️ Sur ta copie, en 5 à 8 lignes</strong>
+    Rédigez votre réponse au vendeur. Le défaut vient-il du capteur ou de l'objectif ? Votre argumentation doit utiliser :
+    <ul>
+      <li>la relation de conjugaison et vos résultats numériques des manches 2 et 3 ;</li>
+      <li>la synthèse additive (manche 4) ;</li>
+      <li>au moins une proposition pour réduire le défaut.</li>
+    </ul>
+    Ce défaut porte un nom : l'<strong>aberration chromatique</strong>.
+  </div>
+  <p style="color:var(--chalk-dim)">Vous avez fini en avance ? Passez au défi expert ci-dessous.</p>
+</section>
+
+<!-- ============================ DÉFI EXPERT ============================ -->
+<section class="carte expert" id="expert" data-manche="expert">
+  <h2>🔥 Défi expert (NSI et volontaires)</h2>
+  <p>Ici, plus de code tout fait : c'est à vous d'écrire les fonctions et les boucles.</p>
+
+  <h3>Étape A · Le spectre complet</h3>
+  <p>Une lumière blanche ne contient pas trois couleurs mais toutes les longueurs d'onde de 400 nm à 700 nm. L'indice n du verre suit la <strong>loi de Cauchy</strong> n(λ) = A + B/λ², avec A = 1,505 et B = 4200 nm². On admet que la distance focale vaut f'(λ) = 10,0 × (n(550) − 1) / (n(λ) − 1), en cm.</p>
+  <div class="a-faire">
+    <strong class="lab">À faire</strong>
+    <ol>
+      <li>Complète la fonction <code class="in">position_image(xA, f)</code> pour qu'elle <em>renvoie</em> (<code class="in">return</code>) l'abscisse de l'image.</li>
+      <li>Écris la boucle qui remplit les listes <code class="in">longueurs</code> et <code class="in">positions</code> pour λ allant de 400 à 700 nm, de 10 en 10 (indice : <code class="in">range(400, 701, 10)</code>).</li>
+      <li>Trace x<sub>A'</sub> en fonction de λ.</li>
+    </ol>
+  </div>
+  <div class="cellule" data-code="code-exA"></div>
+  <div class="question" data-id="exq1">
+    <span class="enonce">Pour λ = 400 nm (violet) et x<sub>A</sub> = −30,0 cm : x<sub>A'</sub> =</span>
+    <input class="reponse" data-reponse="14.48" data-tolerance="0.01" inputmode="decimal"> <span class="unite">cm</span><span class="verdict"></span>
+  </div>
+  <div class="copie">
+    <strong class="lab">✍️ Sur ta copie</strong>
+    E1. Le violet et le bleu sont plus éloignés de l'image verte que le rouge. Pourquoi le halo paraît-il donc plutôt <em>violet</em> que magenta sur les vraies photos ?
+  </div>
+
+  <h3>Étape B · Concevoir un objectif corrigé</h3>
+  <p>Les fabricants accolent à la lentille en verre ordinaire (« crown ») une lentille <strong>divergente</strong> (distance focale négative) dans un verre plus dispersif (« flint »), pour lequel A = 1,590 et B = 9800 nm². L'ensemble des deux lentilles accolées se comporte comme une seule lentille de distance focale f' telle que :</p>
+  <p style="text-align:center; font-size:17px;">1/f' = 1/f'<sub>1</sub> + 1/f'<sub>2</sub></p>
+  <p>La focale de la lentille en flint varie avec λ selon la même formule que plus haut, en remplaçant 10,0 par sa valeur f'<sub>2</sub>(550) et en utilisant les coefficients du flint.</p>
+  <div class="a-faire">
+    <strong class="lab">À faire</strong>
+    <p style="margin:4px 0">Trouvez, par une boucle, la valeur de f'<sub>2</sub>(550) comprise entre −40,00 cm et −10,00 cm (au centième près) pour laquelle l'objectif complet a <strong>la même distance focale pour le bleu (486 nm) et pour le rouge (656 nm)</strong>. C'est un problème de recherche du minimum : à vous de construire l'algorithme.</p>
+  </div>
+  <div class="cellule" data-code="code-exB"></div>
+  <div class="question" data-id="exq2">
+    <span class="enonce">Valeur trouvée : f'<sub>2</sub>(550) =</span>
+    <input class="reponse" data-reponse="-19.45" data-tolerance="0.06" inputmode="decimal"> <span class="unite">cm</span><span class="verdict"></span>
+  </div>
+  <div class="question" data-id="exq3">
+    <span class="enonce">Distance focale de l'objectif corrigé (pour 550 nm) : f' =</span>
+    <input class="reponse" data-reponse="20.6" data-tolerance="0.1" inputmode="decimal"> <span class="unite">cm</span><span class="verdict"></span>
+  </div>
+  <div class="copie">
+    <strong class="lab">✍️ Sur ta copie</strong>
+    E2. Cet assemblage s'appelle un <strong>doublet achromatique</strong>. Quel est son inconvénient par rapport à la lentille seule ? Le vendeur peut-il encore dire que son objectif premier prix est « parfait » ?
+  </div>
+</section>
+
+</main>
+
+<footer>M. Troiville, professeur de physique-chimie</footer>
+
+<!-- =====================================================================
+     CODES DE DÉPART DES CELLULES (modifiables ici)
+     ===================================================================== -->
+<script type="text/x-python" id="code-m1">
+# Relation de conjugaison : 1/xA' - 1/xA = 1/f'
+f = 10.0      # distance focale f' de la lentille (en cm)
+xA = -30.0    # abscisse de l'objet A (en cm)
+
+xAp = 1 / (1/f + 1/xA)    # abscisse de l'image A'
+gamma = xAp / xA          # grandissement
+
+print("Abscisse de l'image : xA' =", round(xAp, 2), "cm")
+print("Grandissement : gamma =", round(gamma, 2))
+</script>
+
+<script type="text/x-python" id="code-m2">
+couleurs = ["rouge", "verte", "bleue"]
+focales = [10.08, 10.00, 9.93]    # distances focales (en cm)
+xA = -30.0                        # abscisse de l'objet (en cm)
+
+for i in range(3):
+    f = focales[i]
+    xAp = ???                     # À COMPLÉTER
+    print("Image", couleurs[i], ": xA' =", round(xAp, 2), "cm")
+</script>
+
+<script type="text/x-python" id="code-m3">
+import matplotlib.pyplot as plt
+
+xA = -30.0                          # abscisse de l'objet (en cm)
+focales = [10.08, 10.00, 9.93]      # rouge, vert, bleu (en cm)
+couleurs = ["red", "green", "blue"]
+hauteurs = [-2, -1, 1, 2]           # où les rayons frappent la lentille (en cm)
+x_fin = 17                          # on arrête les rayons en x = 17 cm
+
+for i in range(3):
+    xAp = 1 / (1/focales[i] + 1/xA)
+    for h in hauteurs:
+        y_fin = h * (1 - x_fin/xAp)
+        plt.plot([xA, 0, x_fin], [0, h, y_fin], color=couleurs[i], linewidth=1)
+
+plt.axvline(0, color="black", linewidth=3)   # la lentille
+plt.axhline(0, color="gray", linewidth=0.5)  # l'axe optique
+plt.xlabel("x (cm)")
+plt.ylabel("y (cm)")
+#plt.xlim(14, 16)
+#plt.ylim(-0.3, 0.3)
+plt.show()
+</script>
+
+<script type="text/x-python" id="code-m4">
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ======== Paramètres (tu peux les modifier) ========
+xA = -30.0          # abscisse de l'objet (en cm)
+x_ecran = 15.00     # position du capteur (en cm)
+R = 1.0             # rayon de la lentille (en cm)
+# ===================================================
+
+focales = [10.08, 10.00, 9.93]    # rouge, vert, bleu (en cm)
+noms = ["rouge", "verte", "bleue"]
+
+# 1. Rayon de la tache de chaque couleur sur le capteur
+rayons = []
+for i in range(3):
+    xAp = 1 / (1/focales[i] + 1/xA)
+    r = R * abs(x_ecran - xAp) / xAp
+    rayons.append(r)
+    print("Tache", noms[i], ": rayon =", round(r * 10, 3), "mm")
+
+# 2. Image du capteur : N x N pixels, carré de 0,6 mm de côté
+N = 301
+cote = 0.06                                  # en cm
+x = np.linspace(-cote/2, cote/2, N)
+X, Y = np.meshgrid(x, x)
+distance = np.sqrt(X**2 + Y**2)              # distance de chaque pixel au centre
+
+image = np.zeros((N, N, 3))                  # image noire
+for canal in range(3):
+    r = max(rayons[canal], 0.001)            # une tache fait au moins un petit point
+    image[:, :, canal] = distance <= r       # on allume la couleur dans la tache
+
+plt.imshow(image, extent=[-3, 3, -3, 3])
+plt.title("Capteur placé en x = " + str(x_ecran) + " cm")
+plt.xlabel("x (dixièmes de mm)")
+plt.show()
+</script>
+
+<script type="text/x-python" id="code-exA">
+import matplotlib.pyplot as plt
+
+def indice(lam):
+    """Indice du verre (crown) pour la longueur d'onde lam en nm."""
+    A = 1.505
+    B = 4200
+    return A + B / lam**2
+
+def focale(lam):
+    """Distance focale (en cm) de la lentille pour la longueur d'onde lam."""
+    return 10.0 * (indice(550) - 1) / (indice(lam) - 1)
+
+def position_image(xA, f):
+    """Renvoie l'abscisse de l'image d'un objet d'abscisse xA."""
+    pass    # À REMPLACER par ton calcul (avec return)
+
+xA = -30.0
+longueurs = []
+positions = []
+# À ÉCRIRE : la boucle sur les longueurs d'onde
+
+# À ÉCRIRE : le tracé de positions en fonction de longueurs
+</script>
+
+<script type="text/x-python" id="code-exB">
+# Les fonctions indice, focale et position_image de l'étape A
+# sont encore connues ici (exécutez d'abord l'étape A).
+
+def indice_flint(lam):
+    """Indice du verre flint pour la longueur d'onde lam en nm."""
+    return 1.590 + 9800 / lam**2
+
+# À ÉCRIRE : la focale du flint, la focale de l'objectif complet,
+# puis la recherche de la meilleure valeur de f'2(550).
+</script>
+
+<!-- =====================================================================
+     MOTEUR DE LA PAGE
+     ===================================================================== -->
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+/* ------------------------------------------------------------------
+   1. Stockage local (protégé : certains navigateurs le refusent)
+   ------------------------------------------------------------------ */
+const CLE = "pc1ere-halo-violet-v1";
+function lireStock() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
+function ecrireStock(obj) { try { localStorage.setItem(CLE, JSON.stringify(obj)); } catch (e) {} }
+const stock = lireStock();
+stock.codes = stock.codes || {};
+stock.reponses = stock.reponses || {};
+
+/* ------------------------------------------------------------------
+   2. Construction des cellules de code
+   ------------------------------------------------------------------ */
+const cellules = [];
+document.querySelectorAll(".cellule").forEach(div => {
+  const idCode = div.dataset.code;
+  const codeDepart = document.getElementById(idCode).textContent.replace(/^\n/, "").replace(/\s+$/, "") + "\n";
+  div.innerHTML = `
+    <div class="barre">
+      <span class="nom">${idCode.replace("code-", "cellule ")}.py</span>
+      <span class="raccourci">Ctrl + Entrée</span>
+      <button class="btn secondaire reset" type="button">↺ Code de départ</button>
+      <button class="btn run" type="button" disabled>▶ Exécuter</button>
+    </div>
+    <div class="editeur"><div class="gouttiere"></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+    <div class="sortie"></div>`;
+  const ta = div.querySelector("textarea");
+  const gout = div.querySelector(".gouttiere");
+  const sortie = div.querySelector(".sortie");
+  ta.value = stock.codes[idCode] ?? codeDepart;
+
+  function ajuster() {
+    const n = ta.value.split("\n").length;
+    gout.textContent = Array.from({length: n}, (_, i) => i + 1).join("\n");
+    ta.rows = n;
+    ta.style.height = "auto";
+    ta.style.height = ta.scrollHeight + "px";
+  }
+  ta.addEventListener("input", () => { ajuster(); stock.codes[idCode] = ta.value; ecrireStock(stock); });
+  ta.addEventListener("keydown", e => {
+    if (e.key === "Tab") {                       // Tab insère 4 espaces
+      e.preventDefault();
+      const d = ta.selectionStart, f = ta.selectionEnd;
+      ta.value = ta.value.slice(0, d) + "    " + ta.value.slice(f);
+      ta.selectionStart = ta.selectionEnd = d + 4;
+      ta.dispatchEvent(new Event("input"));
+    } else if (e.key === "Enter" && !e.ctrlKey && !e.shiftKey) {   // garde l'indentation
+      e.preventDefault();
+      const d = ta.selectionStart;
+      const debutLigne = ta.value.lastIndexOf("\n", d - 1) + 1;
+      const ligne = ta.value.slice(debutLigne, d);
+      let indent = ligne.match(/^ */)[0];
+      if (/:\s*$/.test(ligne)) indent += "    ";
+      ta.value = ta.value.slice(0, d) + "\n" + indent + ta.value.slice(ta.selectionEnd);
+      ta.selectionStart = ta.selectionEnd = d + 1 + indent.length;
+      ta.dispatchEvent(new Event("input"));
+    } else if (e.key === "Enter" && (e.ctrlKey || e.shiftKey)) {
+      e.preventDefault();
+      executer(cellule);
+    }
+  });
+  div.querySelector(".reset").addEventListener("click", () => {
+    if (!confirmerReset()) return;
+    ta.value = codeDepart; ajuster();
+    delete stock.codes[idCode]; ecrireStock(stock);
+    sortie.classList.remove("visible"); sortie.innerHTML = "";
+  });
+  const cellule = { div, ta, sortie, idCode, btn: div.querySelector(".run"), ajuster };
+  div.querySelector(".run").addEventListener("click", () => executer(cellule));
+  cellules.push(cellule);
+  requestAnimationFrame(ajuster);
+});
+// Pas de fenêtre confirm() (bloquante) : un double clic sert de confirmation
+let dernierReset = 0;
+function confirmerReset() {
+  const t = Date.now();
+  if (t - dernierReset < 2500) { dernierReset = 0; return true; }
+  dernierReset = t;
+  afficherStatut("info", "Clique une deuxième fois sur ↺ pour confirmer : ton code sera remplacé par le code de départ.");
+  return false;
+}
+
+/* ------------------------------------------------------------------
+   3. Chargement de Python (Pyodide) + numpy + matplotlib
+   ------------------------------------------------------------------ */
+let pyodide = null;
+let tampon = "";
+const statut = document.getElementById("statut");
+const statutTexte = document.getElementById("statutTexte");
+let statutMinuteur = null;
+function afficherStatut(type, texte, provisoire = true) {
+  const ancienType = statut.className, ancienTexte = statutTexte.textContent;
+  statut.className = "statut " + (type === "pret" ? "pret" : type === "erreur" ? "erreur" : "");
+  statutTexte.textContent = texte;
+  if (provisoire && pyodide) {
+    clearTimeout(statutMinuteur);
+    statutMinuteur = setTimeout(() => afficherStatut("pret", "Python est prêt ✓", false), 3000);
+  }
+}
+
+const PREPARATION = `
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import io, base64
+_figures = []
+def _montrer(*args, **kwargs):
+    for num in plt.get_fignums():
+        fig = plt.figure(num)
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=110, bbox_inches="tight")
+        _figures.append(base64.b64encode(buf.getvalue()).decode())
+    plt.close("all")
+plt.show = _montrer
+`;
+
+async function demarrer() {
+  try {
+    pyodide = await loadPyodide();
+    pyodide.setStdout({ batched: s => { tampon += s + "\n"; } });
+    pyodide.setStderr({ batched: s => { tampon += s + "\n"; } });
+    statutTexte.textContent = "Chargement des bibliothèques numpy et matplotlib…";
+    await pyodide.loadPackage(["numpy", "matplotlib"]);
+    await pyodide.runPythonAsync(PREPARATION);
+    cellules.forEach(c => c.btn.disabled = false);
+    afficherStatut("pret", "Python est prêt ✓", false);
+  } catch (e) {
+    console.error(e);
+    afficherStatut("erreur", "Python n'a pas pu se charger. Vérifie la connexion Internet, puis recharge la page.", false);
+  }
+}
+if (typeof loadPyodide === "function") demarrer();
+else afficherStatut("erreur", "Python n'a pas pu se charger. Vérifie la connexion Internet, puis recharge la page.", false);
+
+/* ------------------------------------------------------------------
+   4. Exécution d'une cellule et traduction des erreurs
+   ------------------------------------------------------------------ */
+const ERREURS = {
+  SyntaxError: "Erreur de syntaxe : Python ne comprend pas l'écriture de cette ligne (parenthèse oubliée, deux-points manquant, virgule au lieu d'un point…).",
+  IndentationError: "Erreur d'indentation : le décalage en début de ligne n'est pas correct. Dans une boucle ou une fonction, les lignes doivent être décalées de 4 espaces.",
+  NameError: "Nom inconnu : tu utilises une variable ou une fonction qui n'existe pas (faute de frappe ? majuscule ? cellule précédente pas exécutée ?).",
+  ZeroDivisionError: "Division par zéro : Python ne sait pas calculer 1/0. Que signifie ce résultat en physique ?",
+  TypeError: "Erreur de type : tu mélanges des choses incompatibles (par exemple un texte et un nombre), ou une fonction ne renvoie rien (return oublié ?).",
+  IndexError: "Erreur d'indice : tu demandes un élément de liste qui n'existe pas (on compte à partir de 0 !).",
+  ValueError: "Valeur incorrecte : une fonction a reçu une valeur qu'elle ne sait pas traiter (par exemple deux listes de longueurs différentes dans plt.plot)."
+};
+
+async function executer(c) {
+  if (!pyodide || c.btn.disabled) return;
+  const code = c.ta.value;
+  c.sortie.classList.add("visible");
+  if (code.includes("???")) {
+    c.sortie.innerHTML = `<div class="err">Il reste des <b>???</b> dans le code : remplace-les par le bon calcul avant d'exécuter.</div>`;
+    return;
+  }
+  cellules.forEach(x => x.btn.disabled = true);
+  c.sortie.innerHTML = `<div class="vide">Exécution…</div>`;
+  tampon = "";
+  let html = "";
+  try {
+    await pyodide.runPythonAsync(code);
+    await pyodide.runPythonAsync("_montrer()");
+  } catch (e) {
+    const msg = String(e.message || e);
+    const lignes = msg.trim().split("\n");
+    const derniere = lignes[lignes.length - 1];
+    const type = (derniere.match(/^(\w+Error)/) || [])[1];
+    let numLigne = null;
+    const m = [...msg.matchAll(/File "<exec>", line (\d+)/g)];
+    if (m.length) numLigne = m[m.length - 1][1];
+    const explication = ERREURS[type] || "Python a rencontré une erreur.";
+    html += `<div class="err">${numLigne ? "<b>Ligne " + numLigne + "</b> · " : ""}${explication}<div class="detail">${echapper(derniere)}</div></div>`;
+    try { await pyodide.runPythonAsync("import matplotlib.pyplot as plt; plt.close('all')"); } catch (_) {}
+  }
+  const figures = pyodide.globals.get("_figures");
+  const liste = figures.toJs();
+  figures.clear();
+  figures.destroy();
+  const texte = tampon.trimEnd();
+  let rendu = texte ? `<pre>${echapper(texte)}</pre>` : "";
+  liste.forEach(b64 => { rendu += `<img alt="Figure tracée par Python" src="data:image/png;base64,${b64}">`; });
+  if (!rendu && !html) rendu = `<div class="vide">Le programme s'est exécuté, mais n'a rien affiché.</div>`;
+  c.sortie.innerHTML = rendu + html;
+  cellules.forEach(x => x.btn.disabled = false);
+}
+function echapper(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+/* ------------------------------------------------------------------
+   5. Questions vérifiées automatiquement
+   ------------------------------------------------------------------ */
+function verifier(q) {
+  const champ = q.querySelector(".reponse");
+  const v = champ.value.trim();
+  const verdict = q.querySelector(".verdict");
+  q.classList.remove("ok", "ko");
+  verdict.textContent = "";
+  if (!v) return false;
+  let juste;
+  if (champ.tagName === "SELECT") {
+    juste = v === champ.dataset.reponse;
+  } else {
+    const x = parseFloat(v.replace(",", ".").replace("−", "-").replace(/\s/g, ""));
+    juste = !isNaN(x) && Math.abs(x - parseFloat(champ.dataset.reponse)) <= parseFloat(champ.dataset.tolerance) + 1e-9;
+  }
+  q.classList.add(juste ? "ok" : "ko");
+  verdict.textContent = juste ? "✓" : "✗";
+  return juste;
+}
+function majNavigation() {
+  document.querySelectorAll("section[data-manche]").forEach(s => {
+    const qs = [...s.querySelectorAll(".question")];
+    const toutes = qs.length > 0 && qs.every(q => q.classList.contains("ok"));
+    const lien = document.getElementById("nav-" + s.dataset.manche);
+    if (lien) lien.classList.toggle("faite", toutes);
+  });
+}
+document.querySelectorAll(".question").forEach(q => {
+  const champ = q.querySelector(".reponse");
+  const id = q.dataset.id;
+  if (stock.reponses[id] !== undefined) { champ.value = stock.reponses[id]; verifier(q); }
+  const evt = champ.tagName === "SELECT" ? "change" : "change";
+  champ.addEventListener(evt, () => {
+    stock.reponses[id] = champ.value; ecrireStock(stock);
+    verifier(q); majNavigation();
+  });
+  if (champ.tagName === "INPUT") champ.addEventListener("keydown", e => { if (e.key === "Enter") champ.blur(); });
+});
+majNavigation();
+</script>
+</body>
+</html>
