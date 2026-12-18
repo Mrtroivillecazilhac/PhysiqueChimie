@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expédition au Pôle Nord : révisions de Noël | 2nde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d1b31; --night2:#14284a; --ice:#bfe3f2; --ice2:#8fc9e3; --snow:#f5fbff;
+  --dim:#a9c0d6; --gold:#e8c468; --red:#d94a4a; --green:#6bbfab; --coral:#e0826b;
+  --font-display:'Kalam','Segoe Print',cursive; --font-body:'Space Grotesk','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{margin:0;background:#0d1b31}body{margin:0}
+body{min-height:100vh;color:var(--snow);font-family:var(--font-body);
+  background:linear-gradient(180deg,#081428 0%,#0f2240 25%,#1a3560 65%,#2a5288 100%);overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.aurora{position:fixed;top:-120px;left:-10%;width:120%;height:360px;pointer-events:none;z-index:0;opacity:.35;filter:blur(40px);
+  background:radial-gradient(ellipse at 30% 60%,#3fd6a8 0%,transparent 55%),radial-gradient(ellipse at 70% 40%,#7b6be0 0%,transparent 50%);animation:aur 14s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translateX(6%) scaleY(1.2)}}
+a{color:var(--ice)}
+.vec{position:relative;display:inline-block;padding-top:.42em}
+.vec::before{content:"";position:absolute;top:.06em;left:0;right:3px;border-top:1.3px solid currentColor}
+.vec::after{content:"";position:absolute;top:-.09em;right:-1px;width:0;height:0;border-style:solid;border-width:2.6px 0 2.6px 4.2px;border-color:transparent transparent transparent currentColor}
+.nuc{display:inline-flex;align-items:center;gap:1px;white-space:nowrap}
+.nuc .az{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.05;text-align:right}
+
+/* barre du haut */
+.hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;background:rgba(8,20,40,.82);backdrop-filter:blur(6px);border-bottom:1px solid rgba(191,227,242,.15)}
+.hud a.back{font-size:.85rem;text-decoration:none;color:var(--dim);border:1.5px dashed rgba(191,227,242,.3);border-radius:999px;padding:6px 12px}
+.hud a.back:hover{color:var(--snow);border-color:var(--gold)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(191,227,242,.18)}
+.pill small{font-weight:500;color:var(--dim);font-size:.75rem}
+.goal{position:relative;width:26px;height:26px}
+.goal svg{transform:rotate(-90deg)}
+
+header.intro{position:relative;z-index:1;text-align:center;padding:34px 20px 6px;max-width:760px;margin:0 auto}
+header.intro .eyebrow{font-family:var(--font-display);color:var(--gold);font-size:1.15rem}
+header.intro h1{font-family:var(--font-display);font-size:clamp(2.1rem,6vw,3.3rem);margin:2px 0 8px;text-shadow:0 0 24px rgba(191,227,242,.35)}
+header.intro p{color:var(--dim);line-height:1.55;margin:0 auto;max-width:600px}
+.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+.btn{font-family:var(--font-body);font-weight:700;font-size:1rem;border:none;cursor:pointer;border-radius:14px;padding:12px 20px;
+  background:var(--ice);color:var(--night);box-shadow:0 4px 0 #6fa6c0;transition:transform .1s, box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6fa6c0}
+.btn.ghost{background:transparent;color:var(--ice);border:2px solid rgba(191,227,242,.4);box-shadow:none}
+.btn.gold{background:var(--gold);box-shadow:0 4px 0 #a88a3a}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #3f8a78}
+.btn.red{background:var(--coral);box-shadow:0 4px 0 #a2523f}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+
+/* carte */
+#map{position:relative;z-index:1;max-width:560px;margin:10px auto 0;padding:10px 0 40px}
+.track{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.chap{position:relative;z-index:1;margin:46px 16px 18px;padding:14px 16px 14px 126px;min-height:112px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(191,227,242,.12),rgba(191,227,242,.04));border:1.5px solid rgba(191,227,242,.22)}
+.chap svg.igloo{position:absolute;left:10px;bottom:6px;width:108px;height:auto}
+.chap .num{font-family:var(--font-display);color:var(--gold);font-size:1rem}
+.chap h2{font-family:var(--font-display);margin:0;font-size:1.45rem;line-height:1.15}
+.chap .sub{color:var(--dim);font-size:.85rem;margin-top:4px}
+.chap .sub a{color:var(--ice)}
+.chap.locked{opacity:.55}
+.node-row{position:relative;z-index:1;height:104px;display:flex;justify-content:center}
+.node{position:relative;width:80px;height:80px;border-radius:50%;border:none;cursor:pointer;font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--night);
+  background:radial-gradient(circle at 35% 30%,#ffffff 0%,#d8f0fa 45%,#9fd2ea 100%);box-shadow:0 7px 0 #5d97b3,0 0 0 6px rgba(191,227,242,.15);transition:transform .12s}
+.node:hover{transform:translateY(-2px)}
+.node:active{transform:translateY(4px);box-shadow:0 3px 0 #5d97b3}
+.node.locked{background:radial-gradient(circle at 35% 30%,#7d8ea3,#56667a);box-shadow:0 7px 0 #3a4757;color:#c4ced9;cursor:pointer;font-size:1.4rem}
+.node.current{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 7px 0 #5d97b3,0 0 0 6px rgba(232,196,104,.25)}50%{box-shadow:0 7px 0 #5d97b3,0 0 0 16px rgba(232,196,104,.05)}}
+.node.yeti{width:92px;height:92px;font-size:2.4rem;background:radial-gradient(circle at 35% 30%,#ffffff,#e6e1f7 50%,#b6a9e6);box-shadow:0 7px 0 #7a69b8}
+.node.yeti.locked{background:radial-gradient(circle at 35% 30%,#7d8ea3,#56667a);box-shadow:0 7px 0 #3a4757}
+.node .stars{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:.95rem;letter-spacing:1px;white-space:nowrap;font-family:var(--font-body)}
+.node .lbl{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--font-body);font-size:.8rem;font-weight:600;color:var(--dim);pointer-events:none}
+.node .lbl.r{left:96px}.node .lbl.l{right:96px;text-align:right}
+.start-tip{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--night);font-family:var(--font-body);font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:10px;white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
+.start-tip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:var(--gold)}
+@keyframes bob{50%{transform:translate(-50%,-4px)}}
+.tree{position:absolute;z-index:0;opacity:.85}
+.northpole{position:relative;z-index:1;margin:40px 16px 0;text-align:center;padding:20px 16px 24px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(217,74,74,.18),rgba(232,196,104,.08));border:1.5px solid rgba(232,196,104,.35)}
+.northpole h2{font-family:var(--font-display);font-size:1.8rem;margin:6px 0 2px}
+.northpole p{color:var(--dim);margin:0 0 12px;line-height:1.5}
+.northpole svg{width:min(320px,90%);height:auto;cursor:pointer}
+.northpole.locked svg{filter:grayscale(.85) brightness(.7)}
+.foot{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:.8rem;padding:30px 16px 50px}
+.foot button{background:none;border:none;color:var(--dim);text-decoration:underline;cursor:pointer;font:inherit}
+
+/* écran de leçon */
+.overlay{position:fixed;inset:0;z-index:50;display:none;background:linear-gradient(180deg,#0b1a30,#152c50);overflow-y:auto}
+.overlay.open{display:block}
+.lesson{max-width:680px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 16px 0}
+.ltop{display:flex;align-items:center;gap:12px}
+.xbtn{background:none;border:none;color:var(--dim);font-size:1.6rem;cursor:pointer;padding:4px 8px}
+.bar{flex:1;height:16px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--green),#9fe3cf);transition:width .35s}
+.hearts{font-size:1.2rem;white-space:nowrap}
+.hearts .lost{filter:grayscale(1);opacity:.35}
+.ltitle{font-family:var(--font-display);color:var(--gold);font-size:1rem;margin:14px 0 2px}
+.qtext{font-size:1.15rem;line-height:1.55;margin:4px 0 14px}
+.qtext b{color:var(--ice)}
+.data{background:rgba(0,0,0,.2);border:1px solid rgba(191,227,242,.18);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.95rem;line-height:1.55}
+.fig{display:flex;justify-content:center;margin:6px 0 14px}
+.fig svg{max-width:100%;height:auto;background:rgba(255,255,255,.04);border-radius:12px}
+.choices{display:grid;gap:10px}
+.choice{font-family:var(--font-body);font-size:1.02rem;text-align:left;line-height:1.4;padding:13px 16px;border-radius:14px;cursor:pointer;color:var(--snow);
+  background:rgba(255,255,255,.06);border:2px solid rgba(191,227,242,.25);box-shadow:0 3px 0 rgba(191,227,242,.15)}
+.choice:hover{border-color:rgba(191,227,242,.55)}
+.choice.sel{border-color:var(--ice);background:rgba(191,227,242,.16)}
+.choice.good{border-color:var(--green);background:rgba(107,191,171,.2)}
+.choice.bad{border-color:var(--coral);background:rgba(224,130,107,.18)}
+.tf{grid-template-columns:1fr 1fr}
+.tf .choice{text-align:center;font-weight:700;font-size:1.15rem}
+.numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.numrow input{font-family:var(--font-body);font-size:1.3rem;width:170px;padding:10px 14px;border-radius:12px;border:2px solid rgba(191,227,242,.35);background:rgba(0,0,0,.25);color:var(--snow)}
+.numrow input:focus{outline:none;border-color:var(--gold)}
+.numrow .unit{font-size:1.15rem;color:var(--ice)}
+.hint{font-size:.8rem;color:var(--dim);margin-top:8px}
+.sortitem{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:8px 0;border-radius:12px;background:rgba(255,255,255,.05);border:2px solid transparent}
+.sortitem .it{flex:1 1 200px;line-height:1.4}
+.sortitem .bins{display:flex;gap:6px;flex-wrap:wrap}
+.binbtn{font-family:var(--font-body);font-size:.85rem;font-weight:600;padding:7px 11px;border-radius:999px;cursor:pointer;color:var(--ice);background:transparent;border:1.5px solid rgba(191,227,242,.35)}
+.binbtn.on{background:var(--ice);color:var(--night);border-color:var(--ice)}
+.sortitem.good{border-color:var(--green)}.sortitem.bad{border-color:var(--coral)}
+.sortitem .fix{font-size:.8rem;color:var(--coral);width:100%}
+.orderzone{min-height:58px;border:2px dashed rgba(191,227,242,.3);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.orderzone:empty::before{content:"Clique les étapes dans le bon ordre";color:var(--dim);font-size:.9rem;padding:8px}
+.ostep{font-family:var(--font-body);font-size:.95rem;text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--snow);background:rgba(255,255,255,.07);border:1.5px solid rgba(191,227,242,.3)}
+.ostep .k{display:inline-block;min-width:24px;font-weight:700;color:var(--gold)}
+.pool{display:flex;flex-direction:column;gap:6px}
+.lfoot{position:sticky;bottom:0;margin:auto -16px 0;padding:16px;background:rgba(11,26,48,.95);border-top:1px solid rgba(191,227,242,.15)}
+.lfoot.good{background:#173d3a;border-top-color:var(--green)}
+.lfoot.bad{background:#3d2424;border-top-color:var(--coral)}
+.lfoot .fbt{font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.lfoot.good .fbt{color:#9fe3cf}.lfoot.bad .fbt{color:#f2a894}
+.lfoot .fbx{font-size:.95rem;line-height:1.5;margin-bottom:10px;color:var(--snow)}
+.lfoot .fbx a{color:var(--gold)}
+.lfoot .row{display:flex;justify-content:flex-end}
+.lfoot .btn{min-width:160px}
+.endscreen{text-align:center;padding:40px 10px}
+.endscreen .big{font-size:4rem;line-height:1}
+.endscreen h2{font-family:var(--font-display);font-size:2rem;margin:12px 0 4px}
+.endscreen p{color:var(--dim);line-height:1.55}
+.endstars{font-size:2.6rem;letter-spacing:6px;margin:10px 0}
+.endstars .off{filter:grayscale(1);opacity:.3}
+.endgrid{display:flex;justify-content:center;gap:12px;margin:16px 0 26px;flex-wrap:wrap}
+.endgrid div{padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:700}
+.endgrid small{display:block;color:var(--dim);font-weight:500;font-size:.75rem}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,10,22,.7);padding:16px}
+.modal.open{display:flex}
+.mbox{max-width:520px;width:100%;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#16305a,#0f2240);border:1.5px solid rgba(191,227,242,.3);border-radius:22px;padding:22px 22px 20px}
+.mbox h2{font-family:var(--font-display);margin:0 0 8px;font-size:1.7rem;color:var(--gold)}
+.mbox p,.mbox li{line-height:1.55;color:var(--snow)}
+.mbox ul{padding-left:20px}
+.mbox input[type=text]{width:100%;font-family:var(--font-body);font-size:1.1rem;padding:10px 12px;border-radius:12px;border:2px solid rgba(191,227,242,.35);background:rgba(0,0,0,.25);color:var(--snow);margin:6px 0 12px}
+.mbox canvas{width:100%;height:auto;border-radius:12px;margin:10px 0}
+.mrow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);z-index:70;background:var(--snow);color:var(--night);font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .3s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (max-width:520px){.hud{padding:8px 10px}.pill{padding:5px 9px;font-size:.85rem}.pill small{display:none}.hud a.back{padding:5px 9px;font-size:.78rem}.chap{padding-left:100px}.chap svg.igloo{width:84px}.chap h2{font-size:1.25rem}.node .lbl{display:none}.qtext{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="aurora"></div>
+
+<div class="hud">
+  <a class="back" href="2nde.html">← Page 2nde</a>
+  <div class="stats">
+    <div class="pill" title="Série : nombre de jours d'affilée avec au moins un niveau réussi">🔥 <span id="hStreak">0</span> <small>jour(s)</small></div>
+    <div class="pill" title="Flocons gagnés">❄️ <span id="hXp">0</span></div>
+    <div class="pill" title="Étoiles">⭐ <span id="hStars">0</span><small id="hStarsMax">/0</small></div>
+    <div class="pill" title="Objectif du jour : 50 flocons"><span class="goal"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle id="goalArc" cx="13" cy="13" r="10" fill="none" stroke="#e8c468" stroke-width="4" stroke-linecap="round" stroke-dasharray="62.8" stroke-dashoffset="62.8"/></svg></span><span id="hGoal">0/50</span></div>
+  </div>
+</div>
+
+<header class="intro">
+  <div class="eyebrow">Vacances de Noël · 2nde · chapitres 1 à 7</div>
+  <h1>Expédition au Pôle Nord</h1>
+  <p>Traverse les 7 igloos, bats le yéti de chaque igloo et rejoins le père Noël au bout de la piste. Quelques minutes par jour suffisent : garde ta série de jours allumée !</p>
+  <div class="toolbar">
+    <button class="btn gold" id="goBtn">▶ Continuer l'expédition</button>
+    <button class="btn ghost" id="errBtn">🔮 Boule à neige des erreurs</button>
+    <button class="btn ghost" id="rulesBtn">❓ Règles</button>
+  </div>
+</header>
+
+<div id="map"></div>
+<div class="foot">Ta progression est enregistrée sur cet appareil, dans ce navigateur. <button id="resetBtn">Recommencer depuis le début</button></div>
+
+<div class="overlay" id="ov"><div class="lesson" id="lesson"></div></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== Outils ===================== */
+const RND = {
+  int:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  shuffle:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;},
+  sample:(a,n)=>RND.shuffle(a).slice(0,n)
+};
+const {int,pick,shuffle,sample}=RND;
+const fr=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
+function sigRound(x,cs){if(x===0)return 0;const p=Math.floor(Math.log10(Math.abs(x)));const f=Math.pow(10,cs-1-p);return Math.round(x*f)/f;}
+function fp(x,cs){ /* nombre à cs chiffres significatifs, écriture décimale */
+  if(x===0)return '0';const r=sigRound(x,cs);const p=Math.floor(Math.log10(Math.abs(r)));const d=Math.max(0,cs-1-p);
+  let s=r.toFixed(d);const [ip,dp]=s.split('.');const ip2=ip.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');return (dp?ip2+','+dp:ip2).replace('-','−');}
+function sci(x,cs){const p=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,p);let mr=sigRound(m,cs);let pp=p;if(Math.abs(mr)>=10){mr/=10;pp++;}
+  return fr(mr,cs-1)+' × 10<sup>'+String(pp).replace('-','−')+'</sup>';}
+const V=(l,sub)=>'<span class="vw"><span class="vec">'+l+'</span>'+(sub?'<sub>'+sub+'</sub>':'')+'</span>';
+const NUC=(A,Z,X)=>'<span class="nuc"><span class="az"><span>'+A+'</span><span>'+Z+'</span></span>'+X+'</span>';
+const CH_TITLES=['','La précision en physique-chimie','Corps purs et mélanges','Solutions aqueuses','Description des mouvements','Modéliser une action mécanique','Principe d\'inertie','De l\'atome à l\'élément chimique'];
+const IGLOO_NAMES=['','l\'igloo des Mesures','l\'igloo des Mélanges','l\'igloo des Solutions','l\'igloo des Mouvements','l\'igloo des Forces','l\'igloo de l\'Inertie','l\'igloo des Atomes'];
+
+/* ===================== Figures SVG ===================== */
+const SV=(w,h,inner)=>'<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif">'+inner+'</svg>';
+const ARROWDEF=c=>'<defs><marker id="ah'+c.replace('#','')+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+c+'"/></marker></defs>';
+function chrono(kind){
+  let pts=[];const n=7;
+  if(kind==='uni')for(let i=0;i<n;i++)pts.push([30+i*42,60]);
+  if(kind==='acc')for(let i=0;i<n;i++)pts.push([30+i*4+i*i*6.3,60]);
+  if(kind==='dec')for(let i=0;i<n;i++){const k=n-1-i;pts.push([300-(k*4+k*k*6.3),60]);}
+  if(kind==='circ')for(let i=0;i<n;i++){const a=Math.PI*(1.05-i*0.16);pts.push([170+105*Math.cos(a),118-105*Math.sin(a)*0.95]);}
+  if(kind==='curv')for(let i=0;i<n;i++){const x=30+i*44;pts.push([x,95-55*Math.sin(i*0.9)*Math.exp(-i*0.08)]);}
+  let s='';pts.forEach((p,i)=>{s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="#bfe3f2"/>';s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+(kind==='circ'?-11:20)).toFixed(1)+'" font-size="10" fill="#a9c0d6" text-anchor="middle">M'+i+'</text>';});
+  return SV(340,kind==='circ'||kind==='curv'?130:100,s);
+}
+function coolCurve(pure){
+  let d;
+  if(pure)d='M40,20 L110,70 L230,70 L300,110';else d='M40,20 L110,62 C150,72 200,82 240,92 L300,112';
+  return SV(330,150,ARROWDEF('#a9c0d6')+'<line x1="30" y1="130" x2="320" y2="130" stroke="#a9c0d6" marker-end="url(#aha9c0d6)"/><line x1="30" y1="130" x2="30" y2="8" stroke="#a9c0d6" marker-end="url(#aha9c0d6)"/><text x="316" y="146" font-size="11" fill="#a9c0d6" text-anchor="end">temps</text><text x="36" y="14" font-size="11" fill="#a9c0d6">θ (°C)</text><path d="'+d+'" fill="none" stroke="#e8c468" stroke-width="3"/>');
+}
+function chromato(heights,mix){ /* heights: {A:..,B:..,C:..} fractions ; mix: tableau de lettres */
+  const cols=['A','B','C','M'];let s='<line x1="20" y1="160" x2="300" y2="160" stroke="#a9c0d6" stroke-dasharray="4 3"/><line x1="20" y1="30" x2="300" y2="30" stroke="#6bbfab" stroke-dasharray="4 3"/><text x="304" y="34" font-size="10" fill="#6bbfab">front</text><text x="304" y="164" font-size="10" fill="#a9c0d6">dépôt</text>';
+  const col={A:'#e8c468',B:'#e0826b',C:'#8fc9e3'};
+  cols.forEach((c,i)=>{const x=60+i*68;s+='<circle cx="'+x+'" cy="160" r="3" fill="#a9c0d6"/><text x="'+x+'" y="182" font-size="13" fill="#f5fbff" text-anchor="middle" font-weight="700">'+c+'</text>';
+    const list=c==='M'?mix:[c];list.forEach(l=>{const y=160-heights[l]*130;s+='<ellipse cx="'+x+'" cy="'+y.toFixed(1)+'" rx="9" ry="6" fill="'+col[l]+'"/>';});});
+  return SV(330,190,s);
+}
+function teintes(k,frac){ /* étalons 1..5 g/L, S entre k et k+1 */
+  const c=t=>{const a=0.12+0.17*t;return 'rgba(60,120,230,'+a.toFixed(2)+')';};let s='';
+  for(let i=1;i<=5;i++){const x=20+(i-1)*52;s+='<rect x="'+x+'" y="20" width="30" height="80" rx="12" fill="'+c(i)+'" stroke="#bfe3f2"/><text x="'+(x+15)+'" y="120" font-size="11" fill="#f5fbff" text-anchor="middle">'+i+' g/L</text>';}
+  s+='<rect x="292" y="20" width="30" height="80" rx="12" fill="'+c(k+frac)+'" stroke="#e8c468" stroke-width="2"/><text x="307" y="120" font-size="12" fill="#e8c468" text-anchor="middle" font-weight="700">S</text>';
+  return SV(340,130,s);
+}
+function forcesFig(kind){
+  const cx=170,cy=80;let a1=[cx,cy,cx+90,cy],a2;
+  if(kind==='ok')a2=[cx,cy,cx-90,cy];if(kind==='len')a2=[cx,cy,cx-50,cy];if(kind==='ang')a2=[cx,cy,cx-70,cy-55];if(kind==='same')a2=[cx,cy,cx+60,cy+0.1];
+  const L=(a,c)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+a[2]+'" y2="'+a[3]+'" stroke="'+c+'" stroke-width="4" marker-end="url(#ah'+c.replace('#','')+')"/>';
+  let s='<defs><marker id="ahe8c468" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8c468"/></marker><marker id="ah8fc9e3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fc9e3"/></marker></defs>';
+  if(kind==='same'){s+=L(a1,'#e8c468');s+='<line x1="'+cx+'" y1="'+(cy+14)+'" x2="'+(cx+60)+'" y2="'+(cy+14)+'" stroke="#8fc9e3" stroke-width="4" marker-end="url(#ah8fc9e3)"/>';}
+  else{s+=L(a1,'#e8c468')+L(a2,'#8fc9e3');}
+  const VL=(x0,y0,t,c)=>'<text x="'+x0+'" y="'+y0+'" font-size="14" fill="'+c+'" font-style="italic">'+t+'</text><line x1="'+(x0)+'" y1="'+(y0-15)+'" x2="'+(x0+15)+'" y2="'+(y0-15)+'" stroke="'+c+'" stroke-width="1.3"/><path d="M'+(x0+15)+','+(y0-18)+' L'+(x0+19)+','+(y0-15)+' L'+(x0+15)+','+(y0-12)+' Z" fill="'+c+'"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#f5fbff"/>'+VL(cx+74,cy-14,'F₁','#e8c468')+VL(kind==='same'?cx+64:cx-84,kind==='ang'?cy-60:(kind==='same'?cy+36:cy-14),'F₂','#8fc9e3');
+  return SV(340,150,s);
+}
+function tangentFig(){
+  const cx=140,cy=100,r=70,px=cx+r,py=cy;
+  const mk='<defs><marker id="ahy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8c468"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6bbfab"/></marker></defs>';
+  const ar=(x2,y2,lab,lx,ly)=>'<line x1="'+px+'" y1="'+py+'" x2="'+x2+'" y2="'+y2+'" stroke="#e8c468" stroke-width="3" marker-end="url(#ahy)"/><text x="'+lx+'" y="'+ly+'" font-size="15" font-weight="700" fill="#e8c468" text-anchor="middle">'+lab+'</text>';
+  const a1=Math.PI*0.62,a2=Math.PI*0.38,R=r+16;
+  let s=mk+'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#a9c0d6" stroke-dasharray="5 4"/>';
+  s+='<path d="M'+(cx+R*Math.cos(a2)).toFixed(1)+','+(cy-R*Math.sin(a2)).toFixed(1)+' A'+R+','+R+' 0 0 0 '+(cx+R*Math.cos(a1)).toFixed(1)+','+(cy-R*Math.sin(a1)).toFixed(1)+'" fill="none" stroke="#6bbfab" stroke-width="2.5" marker-end="url(#ahg)"/>';
+  s+=ar(px,py-62,'A',px+14,py-52)+ar(px,py+62,'B',px+14,py+60)+ar(px+62,py,'C',px+60,py-10);
+  s+='<circle cx="'+px+'" cy="'+py+'" r="5" fill="#f5fbff"/><text x="'+(px-16)+'" y="'+(py+5)+'" font-size="13" fill="#f5fbff">M</text>';
+  return SV(320,200,s);
+}
+/* ===================== Banque de questions ===================== */
+const BANK=[];
+function Q(ch,lvl,id,fn){BANK.push({ch,lvl,id,fn});}
+
+/* ---------- Chapitre 1 ---------- */
+Q(1,1,'c1a',()=>({t:'mcq',q:'Dans la vie de tous les jours, l\'incertitude d\'une mesure est en général…',c:['implicite : on ne l\'énonce jamais','explicite : on l\'écrit toujours','nulle : une mesure est exacte','toujours égale à 1 %'],ex:'Au quotidien l\'incertitude reste implicite. En sciences, on doit la rendre explicite pour que d\'autres puissent vérifier et comparer.'}));
+Q(1,1,'c1b',()=>({t:'sort',q:'Classe chaque source d\'erreur.',bins:['Aléatoire','Systématique'],items:sample([['La lecture varie un peu d\'une mesure à l\'autre',0],['Une balance mal tarée ajoute toujours 2 g',1],['Le chronomètre est déclenché plus ou moins vite selon les réflexes',0],['Un thermomètre mal réglé affiche toujours 1 °C de trop',1],['Le début de la règle est usé : toutes les longueurs sont trop grandes',1],['L\'objet mesuré n\'est pas tout à fait identique d\'un essai à l\'autre',0]],4),ex:'Les erreurs aléatoires varient de façon imprévisible. Les erreurs systématiques biaisent toujours dans le même sens, souvent à cause de l\'appareil.'}));
+const CSLIST=[['0,0450',3],['3,20',3],['205',3],['0,007',1],['12,00',4],['1,050',4],['0,30',2],['4,8',2],['6,02',3],['0,0012',2],['100,5',4],['7,040',4],['0,10',2],['2,000',4],['30,07',4],['0,506',3],['9',1],['0,08',1]];
+Q(1,1,'c1c',()=>{const [s,n]=pick(CSLIST);return {t:'mcq',q:'Combien de chiffres significatifs compte le nombre <b>'+s+'</b> ?',c:[String(n),...[1,2,3,4,5].filter(k=>k!==n).map(String).slice(0,3)],ex:'Les chiffres non nuls, les zéros encadrés et les zéros finaux après la virgule sont significatifs. Les zéros de tête ne le sont jamais. Ici : '+n+' chiffre(s) significatif(s).'};});
+Q(1,1,'c1d',()=>({t:'mcq',q:'Quels zéros ne sont <b>jamais</b> significatifs ?',c:['Les zéros de tête, avant le premier chiffre non nul','Les zéros encadrés par deux chiffres non nuls','Les zéros situés à la fin d\'un nombre, après la virgule','Tous les zéros'],ex:'Dans 0,0450, les trois premiers zéros sont des zéros de tête : ils ne comptent pas. Le dernier zéro compte.'}));
+Q(1,1,'c1e',()=>({t:'mcq',q:'Malak écrit « 20,0 °C » et Nouria écrit « 20 °C » pour la même température. Que peut-on dire ?',c:['L\'écriture 20,0 °C indique une mesure plus précise','Les deux écritures sont exactement équivalentes','L\'écriture 20 °C est plus précise','On ne peut jamais écrire de zéro après la virgule'],ex:'Le nombre de chiffres écrits indique déjà la précision : 20,0 a 3 chiffres significatifs, 20 en a 2.'}));
+Q(1,1,'c1f',()=>({t:'mcq',q:'L\'écriture scientifique a × 10<sup>n</sup> impose pour a :',c:['1 ≤ a < 10','0 < a < 1','1 ≤ a ≤ 100','a entier'],ex:'Par exemple 4,5 × 10<sup>4</sup> : la mantisse 4,5 est comprise entre 1 (inclus) et 10 (exclu).'}));
+Q(1,2,'c1g',()=>{const a=int(11,99)/10;const n=pick([-5,-4,-3,-2,2,3,4,5]);const dig=String(Math.round(a*10));let dec;
+  if(n<0)dec='0,'+'0'.repeat(-n-1)+dig;else{let s=dig+'0'.repeat(n-1);dec=s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');}
+  const A=fr(a,1);return {t:'mcq',q:'Écris <b>'+dec+'</b> en écriture scientifique, avec 2 chiffres significatifs.',c:[A+' × 10<sup>'+String(n).replace('-','−')+'</sup>',A+' × 10<sup>'+String(-n).replace('-','−')+'</sup>',A+' × 10<sup>'+String(n>0?n-1:n+1).replace('-','−')+'</sup>',dig+' × 10<sup>'+String(n-1).replace('-','−')+'</sup>'],ex:'On place la virgule après le premier chiffre non nul et on compte de combien de rangs on l\'a déplacée : '+dec+' = '+A+' × 10<sup>'+String(n).replace('-','−')+'</sup>.'};});
+Q(1,2,'c1h',()=>{const a10=int(101,399),b100=int(101,999);const s100=a10*10+b100;const cor=Math.round(s100/10);
+  const opts=[fr(cor/10,1),fr(s100/100,2),String(Math.round(s100/100)),fr(Math.floor(s100/10)/10,1),fr(cor/10+0.1,1)];const uniq=[...new Set(opts)].slice(0,4);
+  return {t:'mcq',q:'Kenza pèse deux échantillons : <b>'+fr(a10/10,1)+' g</b> et <b>'+fr(b100/100,2)+' g</b>. Quelle est la masse totale, écrite correctement ?',c:uniq.map(s=>s+' g'),ex:'Pour une somme, le résultat ne peut pas avoir plus de décimales que la donnée la moins précise (ici 1 décimale) : '+fr(s100/100,2)+' g s\'arrondit à '+fr(cor/10,1)+' g.'};});
+Q(1,2,'c1i',()=>{const d=int(100,999)/10,t=int(11,99)/10;const v=d/t;
+  return {t:'mcq',q:'Un chariot parcourt <b>d = '+fr(d,1)+' m</b> en <b>Δt = '+fr(t,1)+' s</b>. Quelle valeur de la vitesse v = d / Δt est écrite correctement ?',c:[fp(v,2)+' m/s',fp(v,3)+' m/s',fp(v,4)+' m/s',fp(v,6)+' m/s'],ex:'Pour un quotient, le résultat garde le nombre de chiffres significatifs de la donnée la moins précise : Δt en a 2, donc v ≈ '+fp(v,2)+' m/s.'};});
+const INSTR=[['une règle graduée en millimètres',1,'mm'],['une éprouvette graduée tous les 2 mL',2,'mL'],['une éprouvette graduée tous les 0,5 mL',0.5,'mL'],['un thermomètre gradué tous les 1 °C',1,'°C'],['un thermomètre gradué tous les 0,2 °C',0.2,'°C'],['une burette graduée tous les 0,1 mL',0.1,'mL'],['un chronomètre à aiguille gradué tous les 0,2 s',0.2,'s']];
+Q(1,2,'c1j',()=>{const [n,g,u]=pick(INSTR);return {t:'num',q:'On mesure avec '+n+'. On prend l\'incertitude U égale à la moitié de la plus petite graduation. Que vaut U ?',a:g/2,u,tol:0.01,ex:'U = '+String(g).replace('.',',')+' / 2 = '+String(g/2).replace('.',',')+' '+u+'.'};});
+Q(1,2,'c1k',()=>{const x=int(50,300)/10;const U=pick([0.1,0.2,0.5]);const D=U===0.5||U===0.2||U===0.1?1:2;
+  const b=(lo,hi,dd)=>'entre '+fr(lo,dd)+' cm et '+fr(hi,dd)+' cm';
+  return {t:'mcq',q:'Numa mesure une longueur : <b>L = '+fr(x,1)+' ± '+fr(U,1)+' cm</b>. Entre quelles valeurs la valeur vraie a-t-elle de bonnes chances de se trouver ?',c:[b(x-U,x+U,D),b(x-2*U,x+2*U,1),b(x,x+U,1),b(x-U/2,x+U/2,2)],ex:'x = x<sub>mesuré</sub> ± U(x) : la valeur vraie est probablement entre x − U et x + U, soit '+b(x-U,x+U,D)+'.'};});
+Q(1,1,'c1p',()=>({t:'tf',q:'Avec le meilleur appareil du monde, on peut obtenir une mesure parfaitement exacte, sans aucune incertitude.',a:false,ex:'Faux : une incertitude plus petite rend la mesure plus précise, mais jamais certaine. Il reste toujours des sources d\'erreur.'}));
+Q(1,3,'c1l',()=>{const [x,U,u]=pick([[25.0,0.5,'mL'],[20.0,0.5,'mL'],[50.0,0.5,'mL'],[12.5,0.25,'cm'],[40.0,1,'°C'],[10.0,0.1,'s'],[80.0,2,'mL']]);const r=U/x*100;
+  return {t:'num',q:'Une mesure donne x = '+fr(x,1)+' '+u+' avec U(x) = '+String(U).replace('.',',')+' '+u+'. Calcule l\'incertitude relative U(x)/x, en pourcentage.',a:r,u:'%',tol:0.03,ex:'U(x)/x = '+String(U).replace('.',',')+' / '+fr(x,1)+' = '+fp(r/100,2)+', soit '+fp(r,2)+' %.'};});
+Q(1,3,'c1m',()=>({t:'mcq',q:'Dans un calcul qui enchaîne plusieurs opérations, quand arrondit-on ?',c:['Seulement à la toute fin du calcul','Après chaque étape intermédiaire','Jamais : on garde tous les chiffres de la calculatrice','Au début, en arrondissant les données'],ex:'Arrondir un résultat intermédiaire fait perdre de la précision pour la suite. On n\'arrondit qu\'à la fin.'}));
+Q(1,3,'c1n',()=>{const d1=int(40,90)/10,v1=int(10,30)/10,d2=int(40,90)/10,v2=int(10,30)/10;const t=d1/v1+d2/v2;
+  return {t:'num',q:'Un cycliste parcourt d₁ = '+fr(d1,1)+' m à v₁ = '+fr(v1,1)+' m/s, puis d₂ = '+fr(d2,1)+' m à v₂ = '+fr(v2,1)+' m/s. Calcule la durée totale t = d₁/v₁ + d₂/v₂.',a:t,u:'s',tol:0.03,ex:'t₁ = '+fp(d1/v1,4)+' s et t₂ = '+fp(d2/v2,4)+' s (on garde les chiffres), puis t ≈ '+fp(t,2)+' s.'};});
+Q(1,3,'c1o',()=>({t:'mcq',q:'Deux élèves mesurent la même longueur : A trouve 15,3 ± 0,5 cm, B trouve 15,30 ± 0,05 cm. Quelle mesure est la plus précise ?',c:['Celle de B, car son incertitude est plus petite','Celle de A, car son incertitude est plus grande','Les deux, puisqu\'elles donnent 15,3','On ne peut pas comparer'],ex:'Plus U est petite, plus les deux valeurs limites sont proches : la mesure de B est plus précise.'}));
+Q(1,3,'c1q',()=>{const g=pick([0.1,0.2,0.5,1]);const x=pick([12.4,8.6,15.2,21.8,6.4]);const U=g/2;
+  return {t:'mcq',q:'Un thermomètre est gradué tous les '+String(g).replace('.',',')+' °C. On lit θ = '+fr(x,1)+' °C. On prend U égale à la moitié de la plus petite graduation. Quelle écriture du résultat convient ?',c:['θ = '+fr(x,1)+' ± '+String(U).replace('.',',')+' °C','θ = '+fr(x,1)+' ± '+String(g).replace('.',',')+' °C','θ = '+fr(x,1)+' °C exactement','θ = '+fr(x,1)+' ± '+String(2*g).replace('.',',')+' °C'],ex:'U = '+String(g).replace('.',',')+' / 2 = '+String(U).replace('.',',')+' °C, d\'où θ = '+fr(x,1)+' ± '+String(U).replace('.',',')+' °C.'};});
+
+/* ---------- Chapitre 2 ---------- */
+Q(2,1,'c2a',()=>({t:'mcq',q:'Un corps pur est constitué…',c:['d\'une seule espèce chimique','de plusieurs espèces chimiques','uniquement d\'atomes isolés','d\'un mélange qu\'on ne distingue pas à l\'œil nu'],ex:'Un corps pur contient une seule espèce chimique. Un mélange en contient plusieurs.'}));
+Q(2,1,'c2b',()=>({t:'sort',q:'Corps pur ou mélange ?',bins:['Corps pur','Mélange'],items:sample([['Eau distillée',0],['Air',1],['Dioxygène',0],['Eau sucrée',1],['Fer',0],['Eau minérale',1],['Diazote',0],['Jus d\'orange',1],['Sucre (saccharose)',0],['Eau salée',1]],5),ex:'L\'air contient du diazote, du dioxygène et d\'autres gaz : c\'est un mélange. Le dioxygène seul est un corps pur.'}));
+Q(2,1,'c2c',()=>({t:'sort',q:'Mélange homogène ou hétérogène ?',bins:['Homogène','Hétérogène'],items:sample([['Eau sucrée',0],['Eau + sable',1],['Eau + huile',1],['Air',0],['Vinaigrette',1],['Sirop dilué dans l\'eau',0],['Jus d\'orange avec pulpe',1],['Eau salée',0]],5),ex:'Homogène : aucun constituant visible à l\'œil nu, même après agitation. Hétérogène : on voit au moins deux constituants.'}));
+Q(2,1,'c2d',()=>({t:'mcq',q:'Deux liquides sont dits non miscibles lorsque…',c:['leur mélange est hétérogène','leur mélange est homogène','ils ont la même densité','ils sont tous les deux des corps purs'],ex:'Miscibles : mélange homogène (eau et éthanol). Non miscibles : mélange hétérogène (eau et huile).'}));
+const TESTS=[['Le sulfate de cuivre anhydre (blanc) bleuit.','l\'eau'],['L\'eau de chaux se trouble.','le dioxyde de carbone'],['Une allumette incandescente se ravive.','le dioxygène'],['On entend une petite détonation au contact d\'une flamme.','le dihydrogène']];
+Q(2,1,'c2e',()=>{const k=int(0,3);const sp=TESTS.map(t=>t[1]);return {t:'mcq',q:'Test chimique : <b>'+TESTS[k][0]+'</b> Quelle espèce est mise en évidence ?',c:[sp[k],...sp.filter((_,i)=>i!==k)],ex:'Sulfate de cuivre anhydre : eau. Eau de chaux : dioxyde de carbone. Allumette incandescente : dioxygène. Détonation : dihydrogène.'};});
+Q(2,1,'c2f',()=>({t:'mcq',q:'En chromatographie, comment s\'appelle la phase mobile qui monte par capillarité ?',c:['L\'éluant','Le chromatogramme','Le dépôt','La phase fixe'],ex:'L\'éluant entraîne les espèces le long de la phase fixe (papier ou silice). La figure obtenue est le chromatogramme.'}));
+Q(2,1,'c2g',()=>({t:'mcq',q:'En volume, l\'air contient environ…',c:['78 % de diazote et 21 % de dioxygène','21 % de diazote et 78 % de dioxygène','50 % de diazote et 50 % de dioxygène','100 % de dioxygène'],ex:'L\'air : environ 78 % de diazote, 21 % de dioxygène et 1 % d\'autres gaz, en volume.'}));
+Q(2,2,'c2h',()=>{const mE=int(10,90),mt=int(mE+30,400);const p=mE/mt*100;const ctx=pick([['un sirop','sucre'],['une solution de sel','sel'],['un alliage','cuivre'],['une pâte à crêpes','farine']]);
+  return {t:'num',q:'Un échantillon de '+ctx[0]+' a une masse totale de <b>'+mt+' g</b> et contient <b>'+mE+' g</b> de '+ctx[1]+'. Calcule le pourcentage massique de '+ctx[1]+'.',a:p,u:'%',tol:0.03,ex:'p = m(E) / m<sub>tot</sub> = '+mE+' / '+mt+' = '+fp(p/100,2)+', soit environ '+fp(p,2)+' %.'};});
+Q(2,2,'c2i',()=>{const Va=int(5,60);const v=0.78*Va;return {t:'num',q:'L\'air contient 78 % de diazote en volume. Quel volume de diazote y a-t-il dans <b>'+Va+' L</b> d\'air ?',a:v,u:'L',tol:0.03,ex:'V(N₂) = 0,78 × '+Va+' = '+fp(v,3)+' L.'};});
+Q(2,2,'c2j',()=>{const Vm=pick([20.0,25.0,50.0,100.0]);const rho0=int(700,1300);const m=Math.round(rho0*Vm/100)/10;const rho=m/(Vm/1000);
+  return {t:'num',q:'Un liquide de volume <b>V = '+fr(Vm,1)+' mL</b> a une masse <b>m = '+fr(m,1)+' g</b>. Calcule sa masse volumique ρ en g/L.',a:rho,u:'g/L',tol:0.03,ex:'V = '+fr(Vm,1)+' mL = '+fp(Vm/1000,3)+' L, donc ρ = m / V = '+fr(m,1)+' / '+fp(Vm/1000,3)+' ≈ '+fp(rho,3)+' g/L.'};});
+Q(2,2,'c2k',()=>{const rho=int(70,140)*10;const d=rho/1000;return {t:'num',q:'Un liquide a une masse volumique ρ = <b>'+rho+' g/L</b>. On donne ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> g/L. Calcule sa densité d.',a:d,u:'(sans unité)',tol:0.02,ex:'d = ρ / ρ<sub>eau</sub> = '+rho+' / 1000 = '+fp(d,2)+'. La densité n\'a pas d\'unité.'};});
+Q(2,2,'c2l',()=>{const pure=Math.random()<0.5;return {t:'mcq',q:'Voici la courbe de refroidissement d\'un échantillon liquide qui se solidifie. Cet échantillon est…',fig:coolCurve(pure),c:pure?['un corps pur, car on observe un palier de température','un mélange, car la température varie']:['un mélange, car il n\'y a pas de palier de température','un corps pur, car la température diminue'],ex:'Un corps pur change d\'état à température constante : la courbe présente un palier. Pas de palier : c\'est un mélange.'};});
+Q(2,2,'c2m',()=>{const hs=shuffle([0.25,0.5,0.78]);const H={A:hs[0],B:hs[1],C:hs[2]};const combos=[['A'],['B'],['C'],['A','B'],['A','C'],['B','C'],['A','B','C']];
+  const mix=pick(combos.slice(3));const lab=c=>c.length===3?'A, B et C':c.join(' et ');const wrong=sample(combos.filter(c=>lab(c)!==lab(mix)),3);
+  return {t:'mcq',q:'On a déposé trois espèces pures A, B, C et un mélange M. Quelles espèces le mélange M contient-il ?',fig:chromato(H,mix),c:[lab(mix),...wrong.map(lab)],ex:'Deux taches à la même hauteur correspondent à la même espèce chimique. M contient '+lab(mix)+'.'};});
+Q(2,2,'c2n',()=>{const L=pick([['de l\'huile',0.92],['du cyclohexane',0.78],['du dichlorométhane',1.33],['de l\'éther',0.71],['du chloroforme',1.48]]);const up=L[1]<1;
+  return {t:'mcq',q:'On verse '+L[0]+' (d = '+fr(L[1],2)+', non miscible à l\'eau) dans un tube contenant de l\'eau. Que se passe-t-il ?',c:[up?'Le liquide reste au-dessus de l\'eau':'Le liquide coule sous l\'eau',up?'Le liquide coule sous l\'eau':'Le liquide reste au-dessus de l\'eau','Les deux liquides se mélangent','On ne peut pas savoir sans la masse'],ex:'La densité de l\'eau vaut 1. Le moins dense des deux liquides surnage : ici '+(up?'le liquide (d < 1) reste au-dessus':'l\'eau reste au-dessus, le liquide (d > 1) coule')+'.'};});
+Q(2,3,'c2o',()=>({t:'mcq',q:'On mélange 50,0 mL d\'eau et 50,0 mL d\'éthanol (liquides miscibles). Le volume obtenu est…',c:['légèrement inférieur à 100,0 mL','exactement 100,0 mL','légèrement supérieur à 100,0 mL','égal à 50,0 mL'],ex:'Les molécules d\'eau et d\'éthanol s\'interpénètrent : les volumes ne s\'additionnent pas exactement. Les masses, elles, s\'additionnent toujours.'}));
+Q(2,3,'c2p',()=>({t:'mcq',q:'Pourquoi utilise-t-on la densité plutôt que la masse volumique pour identifier une espèce ?',c:['Car ρ dépend de la température, alors que d varie beaucoup moins','Car la densité s\'exprime en g/L','Car la masse volumique est sans unité','Car la densité ne dépend que de la masse'],ex:'La densité compare ρ à celle d\'une référence mesurée dans les mêmes conditions : l\'effet de la température est compensé.'}));
+Q(2,3,'c2q',()=>{const T=[['éthanol',0.79],['huile de tournesol',0.92],['eau',1.00],['glycérol',1.26]];const k=int(0,3);const Vv=20.0;const m=Math.round(T[k][1]*Vv*10*(1+(Math.random()-0.5)*0.01))/10;
+  return {t:'mcq',q:'On mesure V = 20,0 mL d\'un liquide inconnu et m = <b>'+fr(m,1)+' g</b>. À l\'aide des densités, identifie ce liquide.',data:'Densités : éthanol 0,79 ; huile de tournesol 0,92 ; eau 1,00 ; glycérol 1,26. On donne ρ<sub>eau</sub> = 1,00 g/mL.',c:[T[k][0],...T.filter((_,i)=>i!==k).map(t=>t[0])],ex:'ρ = '+fr(m,1)+' / 20,0 = '+fp(m/20,2)+' g/mL, donc d ≈ '+fp(m/20,2)+' : on reconnaît '+T[k][0]+' (d = '+fr(T[k][1],2)+').'};});
+Q(2,3,'c2r',()=>{const mt=int(15,60)*10,p=int(5,40);const mE=mt*p/100;return {t:'num',q:'Un gâteau de <b>'+mt+' g</b> contient <b>'+p+' %</b> de sucre en masse. Quelle masse de sucre contient-il ?',a:mE,u:'g',tol:0.02,ex:'m(sucre) = '+p+' / 100 × '+mt+' = '+fp(mE,3)+' g.'};});
+Q(2,3,'c2s',()=>({t:'tf',q:'Un mélange homogène est forcément un corps pur.',a:false,ex:'Faux : l\'eau sucrée est homogène, mais elle contient deux espèces (eau et sucre). C\'est un mélange.'}));
+Q(2,3,'c2t',()=>{const G=pick([['le dioxyde de carbone',1.8],['l\'hélium',0.17],['le butane',2.5],['le dihydrogène',0.09]]);const d=G[1]/1.3;const heavy=d>1;
+  return {t:'mcq',q:'La masse volumique de '+G[0]+' vaut '+String(G[1]).replace('.',',')+' g/L. On donne ρ<sub>air</sub> = 1,3 g/L. Ce gaz est…',c:[heavy?'plus dense que l\'air : il s\'accumule vers le bas':'moins dense que l\'air : il monte',heavy?'moins dense que l\'air : il monte':'plus dense que l\'air : il s\'accumule vers le bas','aussi dense que l\'air','impossible à comparer à l\'air'],ex:'d = ρ / ρ<sub>air</sub> = '+String(G[1]).replace('.',',')+' / 1,3 ≈ '+fp(d,2)+(heavy?' > 1.':' < 1.')};});
+
+/* ---------- Chapitre 3 ---------- */
+Q(3,1,'c3a',()=>{const s=pick([['l\'eau sucrée','le sucre','l\'eau'],['l\'eau salée','le sel','l\'eau'],['un sirop de menthe dilué','le sirop','l\'eau']]);return {t:'mcq',q:'Dans '+s[0]+', le soluté est…',c:[s[1],s[2],'la solution entière','l\'air dissous'],ex:'Le soluté est l\'espèce dissoute ; le solvant est le liquide qui dissout ('+s[2]+').'};});
+Q(3,1,'c3b',()=>({t:'mcq',q:'Que signifie l\'indice (aq) dans Na⁺(aq) ?',c:['L\'espèce est dissoute dans l\'eau','L\'espèce est à l\'état solide','L\'espèce est un gaz','L\'espèce est un acide'],ex:'(aq) se lit « aqueux » : l\'espèce est en solution aqueuse.'}));
+Q(3,1,'c3c',()=>({t:'sort',q:'Soluté ionique ou moléculaire ?',bins:['Ionique','Moléculaire'],items:sample([['Na⁺(aq) + Cl⁻(aq)',0],['Glucose C₆H₁₂O₆(aq)',1],['Saccharose C₁₂H₂₂O₁₁(aq)',1],['Cu²⁺(aq) + SO₄²⁻(aq)',0],['K⁺(aq) + MnO₄⁻(aq)',0],['Diiode I₂(aq)',1]],4),ex:'Un soluté ionique est formé d\'ions (porteurs de charges). Un soluté moléculaire est formé de molécules.'}));
+Q(3,1,'c3d',()=>({t:'mcq',q:'La concentration en masse t d\'un soluté se calcule par…',c:['t = m<sub>soluté</sub> / V<sub>solution</sub>','t = m<sub>solution</sub> / V<sub>solution</sub>','t = m<sub>soluté</sub> × V<sub>solution</sub>','t = V<sub>solution</sub> / m<sub>soluté</sub>'],ex:'t = m<sub>soluté</sub> / V<sub>solution</sub>, en g/L. Attention : m<sub>solution</sub> / V<sub>solution</sub> est la masse volumique de la solution.'}));
+Q(3,1,'c3e',()=>({t:'mcq',q:'Une solution est saturée lorsque…',c:['le soluté en excès ne se dissout plus et forme un dépôt','elle contient beaucoup d\'eau','sa couleur est très foncée','sa concentration vaut 1 g/L'],ex:'Au-delà de la solubilité, le soluté en excès reste solide au fond du récipient.'}));
+Q(3,1,'c3f',()=>({t:'mcq',q:'Le facteur de dilution F est toujours…',c:['supérieur à 1','inférieur à 1','égal à 1','négatif'],ex:'La solution fille est moins concentrée que la mère : F = t<sub>m</sub> / t<sub>f</sub> > 1.'}));
+Q(3,1,'c3g',()=>({t:'mcq',q:'Quelle verrerie utilise-t-on pour prélever précisément la solution mère lors d\'une dilution ?',c:['Une pipette jaugée','Un bécher','Une éprouvette graduée','Un erlenmeyer'],ex:'Le prélèvement précis se fait à la pipette jaugée, la solution fille se prépare dans une fiole jaugée.'}));
+Q(3,2,'c3h',()=>{const m=int(50,500)/100,Vv=pick([50.0,100.0,200.0,250.0,500.0]);const t=m/(Vv/1000);
+  return {t:'num',q:'On dissout <b>'+fr(m,2)+' g</b> de glucose pour obtenir <b>'+fr(Vv,1)+' mL</b> de solution. Calcule sa concentration en masse t.',a:t,u:'g/L',tol:0.03,ex:'V = '+fp(Vv/1000,4)+' L ; t = '+fr(m,2)+' / '+fp(Vv/1000,4)+' = '+fp(t,3)+' g/L.'};});
+Q(3,2,'c3i',()=>{const t=int(5,60),Vv=pick([50.0,100.0,200.0,250.0]);const m=t*Vv/1000;
+  return {t:'num',q:'On veut préparer <b>'+fr(Vv,1)+' mL</b> de solution de sulfate de cuivre à <b>t = '+t+',0 g/L</b>. Quelle masse faut-il peser ?',a:m,u:'g',tol:0.03,ex:'m = t × V = '+t+',0 × '+fp(Vv/1000,4)+' = '+fp(m,3)+' g.'};});
+Q(3,2,'c3j',()=>{let Vm,Vf;do{Vm=pick([5,10,20,25]);Vf=pick([50,100,200,250]);}while(Vf%Vm!==0||Vf/Vm<2);const F=Vf/Vm;
+  return {t:'num',q:'On prélève <b>V<sub>m</sub> = '+Vm+',0 mL</b> de solution mère et on complète à <b>V<sub>f</sub> = '+Vf+',0 mL</b> dans une fiole jaugée. Calcule le facteur de dilution F.',a:F,u:'',tol:0.01,ex:'F = V<sub>f</sub> / V<sub>m</sub> = '+Vf+' / '+Vm+' = '+F+'.'};});
+Q(3,2,'c3k',()=>{const tm=int(10,100),F=pick([2,4,5,10,20]);const tf=tm/F;
+  return {t:'num',q:'Une solution mère à <b>t<sub>m</sub> = '+tm+',0 g/L</b> est diluée <b>'+F+' fois</b>. Quelle est la concentration t<sub>f</sub> de la solution fille ?',a:tf,u:'g/L',tol:0.03,ex:'t<sub>f</sub> = t<sub>m</sub> / F = '+tm+',0 / '+F+' = '+fp(tf,3)+' g/L.'};});
+Q(3,2,'c3l',()=>({t:'order',q:'Remets dans l\'ordre les étapes d\'une <b>dissolution</b>.',steps:['Peser le solide dans une coupelle sur la balance tarée','Verser le solide dans la fiole jaugée avec un entonnoir, puis rincer','Remplir aux trois quarts d\'eau distillée et agiter jusqu\'à dissolution','Compléter jusqu\'au trait de jauge, boucher et homogénéiser'],ex:'Peser, transférer, dissoudre, puis compléter jusqu\'au trait de jauge.'}));
+Q(3,2,'c3m',()=>({t:'order',q:'Remets dans l\'ordre les étapes d\'une <b>dilution</b>.',steps:['Verser un peu de solution mère dans un bécher','Prélever la solution mère à la pipette jaugée munie d\'une propipette','Vider la pipette dans la fiole jaugée','Compléter à l\'eau distillée jusqu\'au trait de jauge, boucher et homogénéiser'],ex:'On ne pipette jamais directement dans le flacon de solution mère : on passe par un bécher.'}));
+Q(3,3,'c3n',()=>{const Vm=pick([5,10,20,25]),Vf=pick([50,100,200,250]);if(Vf<=Vm*2)return BANK.find(b=>b.id==='c3k').fn();const tm=int(20,120);const tf=tm*Vm/Vf;
+  return {t:'num',q:'Solution mère : t<sub>m</sub> = '+tm+',0 g/L. On veut <b>V<sub>f</sub> = '+Vf+',0 mL</b> de solution fille à <b>t<sub>f</sub> = '+fp(tf,3)+' g/L</b>. Quel volume V<sub>m</sub> faut-il prélever ?',a:Vm,u:'mL',tol:0.03,ex:'Conservation de la masse de soluté : t<sub>m</sub> × V<sub>m</sub> = t<sub>f</sub> × V<sub>f</sub>, donc V<sub>m</sub> = t<sub>f</sub> × V<sub>f</sub> / t<sub>m</sub> = '+Vm+',0 mL.'};});
+Q(3,3,'c3o',()=>{const sat=Math.random()<0.5;const Vv=pick([50,100,200]);const tt=sat?int(450,600):int(150,280);const m=Math.round(tt*Vv/1000);const tr=m/(Vv/1000);
+  return {t:'mcq',q:'La solubilité du sel dans l\'eau vaut s = 360 g/L. On met <b>'+m+' g</b> de sel dans de l\'eau pour obtenir <b>'+Vv+' mL</b> de mélange. Qu\'observe-t-on ?',c:sat?['La solution est saturée : il reste du sel solide au fond','Tout le sel se dissout']:['Tout le sel se dissout','La solution est saturée : il reste du sel solide au fond'],ex:'m / V = '+m+' / '+fp(Vv/1000,2)+' = '+Math.round(tr)+' g/L, '+(sat?'supérieur':'inférieur')+' à la solubilité (360 g/L).'};});
+Q(3,3,'c3p',()=>({t:'mcq',q:'La masse volumique ρ d\'une solution et la concentration en masse t d\'un soluté…',c:['s\'expriment dans la même unité mais sont deux grandeurs différentes','sont la même grandeur','n\'ont pas la même unité','sont toujours égales'],ex:'ρ = m<sub>solution</sub> / V<sub>solution</sub> alors que t = m<sub>soluté</sub> / V<sub>solution</sub>. Même unité (g/L), sens différent.'}));
+Q(3,3,'c3q',()=>{const k=int(1,4);const lab=i=>'entre '+i+' g/L et '+(i+1)+' g/L';
+  return {t:'mcq',q:'On compare la teinte d\'une solution S de sulfate de cuivre avec une échelle de teintes. Que peut-on conclure ?',fig:teintes(k,0.5),c:[lab(k),...[1,2,3,4].filter(i=>i!==k).slice(0,2).map(lab),'exactement '+k+' g/L'],ex:'La teinte de S est entre celles des étalons à '+k+' et '+(k+1)+' g/L : l\'échelle de teintes donne un encadrement, pas une valeur exacte.'};});
+Q(3,3,'c3r',()=>{let Vm,Vf;do{Vm=pick([5,10,20,25]);Vf=pick([50,100,200,250]);}while(Vf%Vm!==0||Vf/Vm<2);const F=Vf/Vm;
+  return {t:'mcq',q:'On veut diluer une solution <b>'+F+' fois</b> en utilisant une fiole jaugée de <b>'+Vf+' mL</b>. Quelle pipette jaugée faut-il utiliser ?',c:['Pipette jaugée de '+Vm+' mL',...[5,10,20,25,50].filter(x=>x!==Vm).slice(0,3).map(x=>'Pipette jaugée de '+x+' mL')],ex:'V<sub>m</sub> = V<sub>f</sub> / F = '+Vf+' / '+F+' = '+Vm+' mL.'};});
+
+/* ---------- Chapitre 4 ---------- */
+Q(4,1,'c4a',()=>({t:'mcq',q:'Un référentiel est l\'association…',c:['d\'un repère d\'espace et d\'une horloge','d\'un système et d\'une trajectoire','d\'une vitesse et d\'une durée','d\'une force et d\'un vecteur'],ex:'Le repère donne les positions, l\'horloge mesure le temps : ensemble, ils forment le référentiel.'}));
+Q(4,1,'c4b',()=>({t:'mcq',q:'La trajectoire d\'un système est…',c:['l\'ensemble de ses positions successives au cours du temps','la distance la plus courte entre deux points','la valeur de sa vitesse','le référentiel choisi'],ex:'Dans un référentiel donné, la trajectoire est l\'ensemble des positions successives du système.'}));
+Q(4,1,'c4c',()=>{const k=pick(['uni','circ','curv']);const ans={uni:'Rectiligne',circ:'Circulaire',curv:'Curviligne'}[k];
+  return {t:'mcq',q:'Voici les positions successives d\'un système. Quelle est la nature de sa trajectoire ?',fig:chrono(k),c:[ans,...['Rectiligne','Circulaire','Curviligne'].filter(x=>x!==ans)],ex:'Rectiligne : portion de droite. Circulaire : portion de cercle. Curviligne : les autres cas.'};});
+Q(4,1,'c4d',()=>({t:'mcq',q:'En un point de la trajectoire, la direction du vecteur vitesse est…',c:['la tangente à la trajectoire','perpendiculaire à la trajectoire','toujours verticale','toujours horizontale'],ex:'Le vecteur vitesse a pour direction la tangente à la trajectoire et pour sens celui du mouvement.'}));
+Q(4,1,'c4e',()=>({t:'mcq',q:'Laquelle de ces grandeurs n\'est <b>pas</b> une caractéristique d\'un vecteur ?',c:['La masse','La direction','Le sens','La valeur'],ex:'Un vecteur a un point d\'application, une direction, un sens et une valeur (sa longueur à l\'échelle).'}));
+Q(4,1,'c4f',()=>{const r=pick(['quai','train']);return {t:'mcq',q:'Un passager est assis dans un train qui roule. Dans le référentiel du '+r+', le passager est…',c:r==='quai'?['en mouvement','immobile']:['immobile','en mouvement'],ex:'Le mouvement est relatif : immobile par rapport au train, le passager bouge par rapport au quai.'};});
+Q(4,2,'c4g',()=>{const k=pick(['uni','acc','dec']);const ans={uni:'Rectiligne uniforme',acc:'Rectiligne accéléré',dec:'Rectiligne décéléré'}[k];
+  return {t:'mcq',q:'Chronophotographie d\'un palet qui se déplace de M0 vers M6, avec une durée constante entre deux images. Quelle est la nature du mouvement ?',fig:chrono(k),c:[ans,...['Rectiligne uniforme','Rectiligne accéléré','Rectiligne décéléré'].filter(x=>x!==ans),'Circulaire uniforme'],ex:'Les écarts entre positions sont '+{uni:'constants : la valeur de la vitesse ne change pas.',acc:'de plus en plus grands : la vitesse augmente.',dec:'de plus en plus petits : la vitesse diminue.'}[k]};});
+Q(4,2,'c4h',()=>{const c=pick([['Numa court',100,int(125,165)/10],['Un cycliste parcourt',1500,int(170,260)],['Une nageuse parcourt',50,int(280,420)/10],['Un train parcourt',4200,int(140,220)]]);const v=c[1]/c[2];
+  return {t:'num',q:c[0]+' <b>'+c[1]+' m</b> en <b>'+String(c[2]).replace('.',',')+' s</b>. Calcule sa vitesse moyenne.',a:v,u:'m/s',tol:0.03,ex:'v = d / Δt = '+c[1]+' / '+String(c[2]).replace('.',',')+' ≈ '+fp(v,3)+' m/s.'};});
+Q(4,2,'c4i',()=>{const d=int(20,90)/10,tau=pick([20,40,50,100]);const v=(d/100)/(tau/1000);
+  return {t:'num',q:'Sur une chronophotographie, deux positions successives sont séparées de <b>'+fr(d,1)+' cm</b> (distance réelle). La durée entre deux images vaut <b>'+tau+' ms</b>. Calcule la vitesse.',a:v,u:'m/s',tol:0.03,ex:'v = '+fp(d/100,2)+' m / '+fp(tau/1000,2)+' s ≈ '+fp(v,2)+' m/s. Attention aux conversions : cm en m, ms en s.'};});
+Q(4,2,'c4j',()=>({t:'mcq',q:'Le vecteur vitesse moyenne entre M et M\'…',c:['est colinéaire au vecteur déplacement '+V('MM\'')+' et de même sens','dépend du chemin suivi entre M et M\'','est toujours tangent à la trajectoire','est toujours nul'],ex:V('v','moy')+' = '+V('MM\'')+' / Δt : il ne dépend pas de la trajectoire suivie entre M et M\'.'}));
+Q(4,2,'c4k',()=>({t:'mcq',q:'Une plaque tectonique avance d\'environ 2 cm par an. Quelles unités choisir pour décrire son mouvement ?',c:['L\'année et le centimètre','La seconde et le mètre','La milliseconde et le millimètre','L\'heure et le kilomètre'],ex:'Les échelles de temps et d\'espace doivent être adaptées au mouvement étudié.'}));
+Q(4,2,'c4l',()=>({t:'mcq',q:'On modélise la Terre par un point pour étudier son mouvement autour du Soleil. Quelle information perd-on ?',c:['Sa rotation sur elle-même','Sa trajectoire autour du Soleil','Sa vitesse autour du Soleil','La durée d\'une année'],ex:'Le modèle du point suffit pour l\'orbite (rayon terrestre petit devant celui de l\'orbite), mais pas pour la rotation propre.'}));
+Q(4,2,'c4m',()=>{const k=pick([1,2,5,10]);const L=int(15,60)/10;const v=k*L;
+  return {t:'num',q:'Échelle : <b>1 cm ↔ '+k+' m/s</b>. Quelle longueur doit avoir la flèche du vecteur vitesse si v = <b>'+fp(v,3)+' m/s</b> ?',a:L,u:'cm',tol:0.02,ex:'Longueur = '+fp(v,3)+' / '+k+' = '+fr(L,1)+' cm.'};});
+Q(4,3,'c4n',()=>({t:'mcq',q:'Un mouvement est rectiligne uniforme lorsque le vecteur vitesse garde…',c:['la même direction et la même valeur','la même valeur mais change de direction','la même direction mais change de valeur','une valeur nulle'],ex:'Direction constante : rectiligne. Valeur constante : uniforme.'}));
+Q(4,3,'c4o',()=>({t:'mcq',q:'Un manège tourne à vitesse constante. Le mouvement d\'un enfant assis sur le manège est…',c:['circulaire uniforme','rectiligne uniforme','circulaire accéléré','immobile'],ex:'Trajectoire en cercle, valeur de la vitesse constante : circulaire uniforme. La direction du vecteur vitesse change à chaque instant.'}));
+Q(4,3,'c4p',()=>({t:'mcq',q:'Kenza fait un tour complet de piste de 400 m en 80 s et revient à son point de départ. Quelle est la valeur de son vecteur vitesse moyenne sur ce tour ?',c:['0 m/s','5 m/s','400 m/s','80 m/s'],ex:'Elle revient au point de départ : le vecteur déplacement est nul, donc '+V('v','moy')+' = '+V('0')+'. La vitesse moyenne « sur la distance parcourue » vaudrait 5 m/s, mais ce n\'est pas le vecteur vitesse moyenne.'}));
+Q(4,3,'c4r',()=>({t:'mcq',q:'Un point M tourne sur le cercle dans le sens de la flèche verte. Quelle flèche représente correctement son vecteur vitesse ?',fig:tangentFig(),c:['A','B','C'],ex:'Le vecteur vitesse est tangent à la trajectoire et orienté dans le sens du mouvement : c\'est A. B est tangent mais dans le mauvais sens, C est dirigé selon le rayon.'}));
+Q(4,3,'c4s',()=>{const r=pick([['accéléré','augmente'],['décéléré','diminue'],['uniforme','reste la même']]);return {t:'mcq',q:'Dans un mouvement rectiligne <b>'+r[0]+'</b>, la valeur du vecteur vitesse…',c:[r[1],...['augmente','diminue','reste la même'].filter(x=>x!==r[1])],ex:'Accéléré : la valeur augmente. Décéléré : elle diminue. Uniforme : elle reste la même.'};});
+
+/* ---------- Chapitre 5 ---------- */
+Q(5,1,'c5a',()=>({t:'mcq',q:'Une action mécanique est modélisée par…',c:['une force, représentée par un vecteur et exprimée en newton (N)','une masse, exprimée en kilogramme','une vitesse, exprimée en m/s','une énergie, exprimée en joule'],ex:'Toute action mécanique se modélise par une force : direction, sens, valeur en newton.'}));
+Q(5,1,'c5b',()=>({t:'sort',q:'Action de contact ou action à distance ?',bins:['Contact','À distance'],items:sample([['Un aimant attire un trombone sans le toucher',1],['La Terre attire une pomme',1],['Une main pousse un chariot',0],['La table soutient un livre',0],['L\'air freine un parachutiste',0],['Un fil retient un lustre',0],['Le Soleil attire la Terre',1]],5),ex:'Contact : le système et l\'objet extérieur se touchent. À distance : pas besoin de contact (gravitation, aimant).'}));
+Q(5,1,'c5c',()=>({t:'mcq',q:'Dans un diagramme objets-interactions, une interaction à distance est représentée par…',c:['un trait en pointillés','un trait plein','une flèche rouge','un cercle'],ex:'Trait plein : contact. Pointillés : à distance.'}));
+Q(5,1,'c5d',()=>({t:'mcq',q:'Un astronaute passe de la Terre à la Lune. Que se passe-t-il ?',c:['Sa masse reste la même, son poids diminue','Sa masse et son poids diminuent','Sa masse diminue, son poids reste le même','Rien ne change'],ex:'La masse ne dépend pas du lieu. Le poids P = m × g dépend de g, plus faible sur la Lune (1,6 N/kg).'}));
+Q(5,1,'c5e',()=>({t:'mcq',q:'Quelle est l\'unité de l\'intensité de la pesanteur g ?',c:['N/kg','kg/N','N','m/s'],ex:'g = P / m s\'exprime en N/kg. Sur Terre, g = 9,8 N/kg.'}));
+Q(5,1,'c5f',()=>({t:'mcq',q:'La Terre attire une pomme avec une force de 2 N. Avec quelle force la pomme attire-t-elle la Terre ?',c:['2 N, dans le sens opposé','0 N, la pomme est trop petite','Une force bien plus petite que 2 N','Une force bien plus grande que 2 N'],ex:'Principe des actions réciproques : '+V('F','Terre/pomme')+' = −'+V('F','pomme/Terre')+'. Même droite d\'action, même valeur, sens contraires.'}));
+const ASTRES=[['la Terre',9.8],['Mars',3.7],['la Lune',1.6]];
+Q(5,2,'c5g',()=>{const [a,g]=pick(ASTRES);const m=int(2,120);const P=m*g;return {t:'num',q:'Calcule le poids d\'un objet de masse <b>'+m+' kg</b> posé sur '+a+'.',data:'g<sub>Terre</sub> = 9,8 N/kg ; g<sub>Mars</sub> = 3,7 N/kg ; g<sub>Lune</sub> = 1,6 N/kg',a:P,u:'N',tol:0.03,ex:'P = m × g = '+m+' × '+String(g).replace('.',',')+' = '+fp(P,2)+' N.'};});
+Q(5,2,'c5h',()=>{const m=int(2,90);const P=Math.round(m*9.8);return {t:'num',q:'Sur Terre (g = 9,8 N/kg), un sac a un poids de <b>'+P+' N</b>. Quelle est sa masse ?',a:P/9.8,u:'kg',tol:0.03,ex:'m = P / g = '+P+' / 9,8 ≈ '+fp(P/9.8,2)+' kg.'};});
+const GRAV=[['la Terre et la Lune','m<sub>Terre</sub> = 5,97 × 10<sup>24</sup> kg ; m<sub>Lune</sub> = 7,35 × 10<sup>22</sup> kg ; d = 3,84 × 10<sup>8</sup> m',5.97e24,7.35e22,3.84e8],['le Soleil et la Terre','m<sub>Soleil</sub> = 1,99 × 10<sup>30</sup> kg ; m<sub>Terre</sub> = 5,97 × 10<sup>24</sup> kg ; d = 1,50 × 10<sup>11</sup> m',1.99e30,5.97e24,1.50e11],['la Terre et un satellite','m<sub>Terre</sub> = 5,97 × 10<sup>24</sup> kg ; m<sub>satellite</sub> = 1,20 × 10<sup>3</sup> kg ; d = 7,00 × 10<sup>6</sup> m',5.97e24,1.20e3,7.00e6],['deux élèves','m₁ = 60,0 kg ; m₂ = 55,0 kg ; d = 1,00 m',60,55,1]];
+Q(5,2,'c5i',()=>{const [n,dat,mA,mB,d]=pick(GRAV);const G=6.67e-11;const F=G*mA*mB/(d*d);const F2=d!==1?G*mA*mB/d:G*(mA+mB)/(d*d);
+  return {t:'mcq',q:'Calcule la valeur de la force d\'interaction gravitationnelle entre '+n+'.',data:dat+' ; G = 6,67 × 10<sup>−11</sup> N·m²·kg<sup>−2</sup>',c:[sci(F,3)+' N',sci(F2,3)+' N',sci(F*100,3)+' N',sci(F/1000,3)+' N'],ex:'F = G × m<sub>A</sub> × m<sub>B</sub> / d² ≈ '+sci(F,3)+' N. Ne pas oublier le carré sur la distance !'};});
+Q(5,2,'c5j',()=>({t:'mcq',q:'Un lustre est suspendu à un fil. La force exercée par le fil sur le lustre est…',c:['dirigée le long du fil, du lustre vers le fil (vers le haut)','dirigée vers le bas, comme le poids','horizontale','nulle, car le lustre est immobile'],ex:'La force d\'un fil est dirigée le long du fil, du système vers le fil.'}));
+Q(5,2,'c5k',()=>({t:'mcq',q:'Un livre est posé, immobile, sur une table horizontale. Il ne subit que son poids et l\'action de la table. La force exercée par la table est…',c:['verticale, vers le haut, de même valeur que le poids','verticale, vers le bas','horizontale','plus grande que le poids'],ex:V('F','table/livre')+' = −'+V('P')+' : même droite d\'action, même valeur, sens opposé.'}));
+Q(5,2,'c5q',()=>({t:'mcq',q:'Un skieur descend une piste. On étudie le système {skieur}. Combien d\'interactions sont à distance dans son diagramme objets-interactions (Terre, neige, air) ?',c:['Une seule : avec la Terre','Deux : avec la Terre et l\'air','Trois','Aucune'],ex:'La Terre agit à distance (poids). La neige et l\'air agissent par contact.'}));
+Q(5,3,'c5l',()=>({t:'mcq',q:'Si on double la distance entre deux objets, la force d\'interaction gravitationnelle est…',c:['divisée par 4','divisée par 2','multipliée par 2','inchangée'],ex:'F est proportionnelle à 1 / d² : avec 2d, on a 1 / (2d)² = 1 / (4d²). La force est divisée par 4.'}));
+Q(5,3,'c5m',()=>({t:'mcq',q:'Pour l\'interaction gravitationnelle entre A et B, où s\'applique la force '+V('F','A/B')+' ?',c:['Au centre de B','Au centre de A','Au milieu de A et B','Elle ne s\'applique nulle part'],ex:V('F','A/B')+' est la force exercée par A sur B : elle s\'applique en B.'}));
+Q(5,3,'c5n',()=>{const m=int(20,120);const PT=Math.round(m*9.8);const PM=PT/9.8*3.7;
+  return {t:'num',q:'Sur Terre, le poids d\'un robot vaut <b>'+PT+' N</b>. Quel sera son poids sur Mars ?',data:'g<sub>Terre</sub> = 9,8 N/kg ; g<sub>Mars</sub> = 3,7 N/kg',a:PM,u:'N',tol:0.03,ex:'m = '+PT+' / 9,8 ≈ '+fp(PT/9.8,3)+' kg (la masse ne change pas), puis P<sub>Mars</sub> = m × 3,7 ≈ '+fp(PM,2)+' N.'};});
+const ASTRE2=[['Mars','6,42 × 10<sup>23</sup>','3,39 × 10<sup>6</sup>',6.42e23,3.39e6],['la Lune','7,35 × 10<sup>22</sup>','1,74 × 10<sup>6</sup>',7.35e22,1.74e6],['la Terre','5,97 × 10<sup>24</sup>','6,37 × 10<sup>6</sup>',5.97e24,6.37e6],['Jupiter','1,90 × 10<sup>27</sup>','6,99 × 10<sup>7</sup>',1.90e27,6.99e7]];
+Q(5,3,'c5o',()=>{const [n,ms,rs,m,R]=pick(ASTRE2);const g=6.67e-11*m/(R*R);
+  return {t:'num',q:'Calcule l\'intensité de la pesanteur à la surface de '+n+' avec g = G × m / R².',data:'m = '+ms+' kg ; R = '+rs+' m ; G = 6,67 × 10<sup>−11</sup> N·m²·kg<sup>−2</sup>',a:g,u:'N/kg',tol:0.03,ex:'g = 6,67 × 10<sup>−11</sup> × '+ms+' / ('+rs+')² ≈ '+fp(g,3)+' N/kg.'};});
+Q(5,3,'c5p',()=>({t:'tf',q:'Une caisse est immobile sur un plan incliné grâce aux frottements. La force exercée par le support est perpendiculaire à sa surface.',a:false,ex:'Faux : sans frottement, la force du support est perpendiculaire à la surface. Avec des frottements, ce n\'est en général plus le cas.'}));
+
+/* ---------- Chapitre 6 ---------- */
+Q(6,1,'c6a',()=>({t:'mcq',q:'Deux forces se compensent si elles ont…',c:['la même droite d\'action, des sens opposés et la même valeur','la même droite d\'action et le même sens','des valeurs différentes et des sens opposés','le même point d\'application seulement'],ex:'Alors '+V('F','1')+' + '+V('F','2')+' = '+V('0')+'.'}));
+Q(6,1,'c6b',()=>({t:'mcq',q:'Principe d\'inertie : lorsque les forces qui s\'exercent sur un système se compensent, alors…',c:['le vecteur vitesse ne varie pas : immobile ou mouvement rectiligne uniforme','le système est forcément immobile','le système accélère','le système tourne en rond'],ex:'Forces qui se compensent ⟹ '+V('v')+' constant : le système reste immobile ou en mouvement rectiligne uniforme.'}));
+Q(6,1,'c6c',()=>({t:'mcq',q:'Un système est en chute libre lorsque…',c:['il n\'est soumis qu\'à son poids','il tombe vers le bas','sa vitesse est constante','il n\'est soumis à aucune force'],ex:'Chute libre : seul le poids agit. Dans l\'air, on néglige alors les actions de l\'air devant le poids.'}));
+Q(6,1,'c6d',()=>({t:'mcq',q:'Une force qui s\'exerce sur un système peut modifier…',c:['la valeur et/ou la direction de son vecteur vitesse','uniquement sa masse','uniquement la valeur de sa vitesse','uniquement sa couleur'],ex:'Exemple : la raquette modifie la valeur et la direction du mouvement de la balle de tennis.'}));
+Q(6,1,'c6e',()=>({t:'tf',q:'Un objet immobile n\'est soumis à aucune force.',a:false,ex:'Faux : un livre posé sur une table subit son poids et l\'action de la table. Ces forces se compensent.'}));
+Q(6,2,'c6f',()=>({t:'sort',q:'Les forces se compensent-elles ?',bins:['Se compensent','Ne se compensent pas'],items:sample([['Voiture en ligne droite à vitesse constante',0],['Voiture qui freine',1],['Skieur dans un virage à vitesse constante',1],['Livre posé sur une table',0],['Parachutiste qui descend à vitesse constante en ligne droite',0],['Balle lancée vers le haut',1],['Bus qui démarre',1],['Palet qui glisse sans frottement en ligne droite à vitesse constante',0]],5),ex:'Si le vecteur vitesse ne varie pas (ni direction, ni valeur), les forces se compensent. Dans un virage, la direction change : elles ne se compensent pas.'}));
+Q(6,2,'c6g',()=>{const k=pick(['ok','len','ang','same']);const ok=k==='ok';const why={ok:'même droite d\'action, sens opposés, même valeur.',len:'les valeurs sont différentes (flèches de longueurs différentes).',ang:'les deux forces n\'ont pas la même droite d\'action.',same:'les deux forces ont le même sens.'}[k];
+  return {t:'mcq',q:'Ces deux forces '+V('F','1')+' et '+V('F','2')+', appliquées au même point, se compensent-elles ?',fig:forcesFig(k),c:ok?['Oui','Non']:['Non','Oui'],ex:(ok?'Oui : ':'Non : ')+why};});
+Q(6,2,'c6h',()=>({t:'mcq',q:'Quelle est la contraposée du principe d\'inertie ?',c:['Si le vecteur vitesse varie, alors les forces ne se compensent pas','Si les forces se compensent, alors le système est immobile','Si le système bouge, alors il n\'y a pas de force','Si le vecteur vitesse varie, alors les forces se compensent'],ex:'Principe : forces compensées ⟹ '+V('v')+' constant. Contraposée : '+V('v')+' varie ⟹ forces non compensées.'}));
+Q(6,2,'c6i',()=>{const m=pick(['montée','descente']);return {t:'mcq',q:'Malak jongle avec une balle (chute libre verticale). Pendant la <b>'+m+'</b>, le vecteur vitesse de la balle est…',c:m==='montée'?['vertical vers le haut et sa valeur diminue','vertical vers le haut et sa valeur augmente','vertical vers le bas et sa valeur augmente','constant']:['vertical vers le bas et sa valeur augmente','vertical vers le bas et sa valeur diminue','vertical vers le haut et sa valeur diminue','constant'],ex:'Montée : vers le haut, la valeur diminue. Descente : vers le bas, la valeur augmente.'};});
+Q(6,2,'c6j',()=>({t:'mcq',q:'Dans un tube de Newton où l\'on a fait le vide, on lâche en même temps une bille et une plume. Que se passe-t-il ?',c:['Elles tombent ensemble et arrivent en même temps','La bille arrive bien avant la plume','La plume flotte sans tomber','La plume arrive avant la bille'],ex:'Dans le vide, les deux objets sont en chute libre : seul leur poids agit, ils ont le même mouvement.'}));
+Q(6,2,'c6o',()=>{const k=pick(['uni','acc','dec']);return {t:'mcq',q:'Chronophotographie d\'une bille qui roule de M0 vers M6 (durée constante entre deux images). Les forces qui s\'exercent sur la bille se compensent-elles ?',fig:chrono(k),c:k==='uni'?['Oui, le mouvement est rectiligne uniforme','Non, la vitesse varie']:['Non, la valeur de la vitesse varie','Oui, le mouvement est rectiligne uniforme'],ex:k==='uni'?'Écarts constants, trajectoire droite : '+V('v')+' ne varie pas, les forces se compensent (réciproque du principe d\'inertie).':'Les écarts changent : '+V('v')+' varie, donc les forces ne se compensent pas (contraposée).'};});
+Q(6,3,'c6k',()=>({t:'mcq',q:'Le mouvement d\'un système en chute libre verticale est…',c:['jamais rectiligne uniforme','toujours rectiligne uniforme','toujours immobile','circulaire'],ex:'Seul le poids agit, rien ne le compense : le vecteur vitesse varie forcément.'}));
+Q(6,3,'c6l',()=>({t:'mcq',q:'Nouria observe une boule de bowling qui roule en ligne droite à vitesse constante. Elle peut en déduire que…',c:['les forces qui s\'exercent sur la boule se compensent','aucune force ne s\'exerce sur la boule','seul le poids s\'exerce sur la boule','les forces ne se compensent pas'],ex:'Réciproque du principe d\'inertie : '+V('v')+' ne varie pas ⟹ les forces se compensent (poids et action de la piste).'}));
+Q(6,3,'c6m',()=>{const m=int(70,115);const F=m*9.8;return {t:'num',q:'Un parachutiste et son équipement (m = <b>'+m+' kg</b>) descendent verticalement à vitesse constante. Il subit son poids et l\'action de l\'air. Quelle est la valeur de la force exercée par l\'air ? (g = 9,8 N/kg)',a:F,u:'N',tol:0.03,ex:'Vitesse constante en ligne droite ⟹ les forces se compensent : F<sub>air</sub> = P = m × g = '+m+' × 9,8 ≈ '+fp(F,3)+' N.'};});
+Q(6,3,'c6n',()=>({t:'mcq',q:'Une feuille de papier tombe en virevoltant dans l\'air. Est-elle en chute libre ?',c:['Non, l\'action de l\'air n\'est pas négligeable devant son poids','Oui, car elle tombe','Oui, car seul son poids agit','On ne peut pas savoir'],ex:'Pour une feuille, l\'action de l\'air est importante : ce n\'est pas une chute libre.'}));
+Q(6,3,'c6p',()=>({t:'mcq',q:'Une voiture prend un virage à vitesse constante (valeur constante). Que peut-on dire des forces qui s\'exercent sur elle ?',c:['Elles ne se compensent pas, car la direction du vecteur vitesse change','Elles se compensent, car la valeur de la vitesse est constante','Il n\'y a aucune force','Seul le poids agit'],ex:'Le vecteur vitesse change de direction : il varie, donc les forces ne se compensent pas.'}));
+
+/* ---------- Chapitre 7 ---------- */
+const NUCS=[[12,6,'C'],[14,7,'N'],[16,8,'O'],[23,11,'Na'],[24,12,'Mg'],[27,13,'Al'],[32,16,'S'],[35,17,'Cl'],[40,20,'Ca'],[56,26,'Fe'],[63,29,'Cu'],[19,9,'F'],[7,3,'Li'],[39,19,'K'],[64,30,'Zn']];
+const SYM=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga'];
+const IONS=[['Na⁺',11,1],['Cl⁻',17,-1],['Mg²⁺',12,2],['O²⁻',8,-2],['Al³⁺',13,3],['Ca²⁺',20,2],['F⁻',9,-1],['S²⁻',16,-2],['Fe³⁺',26,3],['Cu²⁺',29,2],['K⁺',19,1],['Li⁺',3,1]];
+Q(7,1,'c7a',()=>({t:'mcq',q:'Le noyau d\'un atome contient…',c:['des protons et des neutrons','des protons et des électrons','uniquement des électrons','des neutrons et des électrons'],ex:'Le noyau contient les nucléons (protons et neutrons). Les électrons sont en mouvement autour du noyau.'}));
+Q(7,1,'c7b',()=>({t:'mcq',q:'Un atome est électriquement neutre car…',c:['il possède autant de protons que d\'électrons','il possède autant de protons que de neutrons','les neutrons annulent la charge des protons','il n\'a pas d\'électrons'],ex:'Charge du proton +e, charge de l\'électron −e : autant de protons que d\'électrons, la charge totale est nulle.'}));
+Q(7,1,'c7c',()=>({t:'mcq',q:'Dans l\'écriture '+NUC('A','Z','X')+', que représente A ?',c:['Le nombre de nucléons (protons + neutrons)','Le nombre de protons','Le nombre de neutrons','Le nombre d\'électrons'],ex:'A est le nombre de masse (nucléons), Z le numéro atomique (protons). Neutrons : A − Z.'}));
+Q(7,1,'c7d',()=>{const k=pick(['cation','anion']);return {t:'mcq',q:'Un <b>'+k+'</b> se forme lorsqu\'un atome…',c:k==='cation'?['perd un ou plusieurs électrons','gagne un ou plusieurs électrons','perd un proton','gagne un neutron']:['gagne un ou plusieurs électrons','perd un ou plusieurs électrons','gagne un proton','perd un neutron'],ex:'Cation : perte d\'électrons, charge positive. Anion : gain d\'électrons, charge négative. Le noyau ne change pas.'};});
+Q(7,1,'c7e',()=>({t:'mcq',q:'Quel est l\'ordre de grandeur du rayon d\'un atome ?',c:['10<sup>−10</sup> m','10<sup>−15</sup> m','10<sup>−3</sup> m','10<sup>−19</sup> m'],ex:'Atome : 10<sup>−10</sup> m. Noyau : 10<sup>−15</sup> m.'}));
+Q(7,1,'c7f',()=>({t:'mcq',q:'On dit que l\'atome a une structure lacunaire car…',c:['il est essentiellement constitué de vide','il lui manque des électrons','son noyau est vide','il est très lourd'],ex:'Si le noyau avait la taille d\'une tête d\'épingle (1 mm), l\'atome aurait la taille d\'un terrain de football (100 m).'}));
+Q(7,2,'c7g',()=>{const [A,Z,X]=pick(NUCS);return {t:'num',q:'Combien de neutrons contient le noyau '+NUC(A,Z,X)+' ?',a:A-Z,u:'neutrons',tol:0,ex:'N = A − Z = '+A+' − '+Z+' = '+(A-Z)+'.'};});
+Q(7,2,'c7h',()=>{const [s,Z,q]=pick(IONS);return {t:'num',q:'Combien d\'électrons possède l\'ion <b>'+s+'</b> ? (numéro atomique Z = '+Z+')',a:Z-q,u:'électrons',tol:0,ex:'L\'atome a '+Z+' électrons. '+(q>0?'Il en perd '+q:'Il en gagne '+(-q))+', d\'où '+(Z-q)+' électrons. Le noyau garde ses '+Z+' protons.'};});
+Q(7,2,'c7i',()=>{const [A,Z,X]=pick(NUCS.filter(n=>n[1]>3));const ion=IONS.find(i=>i[1]===Z);const good=ion?'L\'ion '+ion[0]:NUC(A+2,Z,X);
+  const w1=NUC(A,Z+1,SYM[Z+1]),w2=NUC(A,Z-1,SYM[Z-1]),w3=NUC(A+1,Z+1,SYM[Z+1]);
+  return {t:'mcq',q:'Quelle entité appartient au même élément chimique que '+NUC(A,Z,X)+' ?',c:[good,w1,w2,w3],ex:'Même élément = même nombre de protons Z. Ici Z = '+Z+' : '+good+' convient. Le nombre de masse A ne compte pas.'};});
+Q(7,2,'c7j',()=>({t:'sort',q:'Cation ou anion ?',bins:['Cation','Anion'],items:sample(IONS.map(i=>[i[0],i[2]>0?0:1]),5),ex:'Charge positive : cation (électrons perdus). Charge négative : anion (électrons gagnés).'}));
+Q(7,2,'c7k',()=>({t:'tf',q:'Lorsqu\'un atome se transforme en ion, le nombre de protons de son noyau change.',a:false,ex:'Faux : le noyau reste inchangé. Seul le nombre d\'électrons varie.'}));
+Q(7,2,'c7l',()=>{const [A,Z,X]=pick(NUCS);return {t:'num',q:'Combien de protons contient le noyau '+NUC(A,Z,X)+' ?',a:Z,u:'protons',tol:0,ex:'Le nombre de protons est le numéro atomique Z = '+Z+'.'};});
+Q(7,3,'c7m',()=>{const [A,Z,X]=pick(NUCS.filter(n=>n[0]>=6&&n[0]<=59));const m=A*1.67e-27;
+  return {t:'num',q:'Estime la masse d\'un atome '+NUC(A,Z,X)+'. On donne m<sub>nucléon</sub> = 1,67 × 10<sup>−27</sup> kg. Écris le nombre qui précède « × 10<sup>−26</sup> kg ».',a:m/1e-26,u:'× 10<sup>−26</sup> kg',tol:0.03,ex:'m<sub>atome</sub> ≈ A × m<sub>nucléon</sub> = '+A+' × 1,67 × 10<sup>−27</sup> ≈ '+sci(m,3)+' kg = '+fp(m/1e-26,3)+' × 10<sup>−26</sup> kg. La masse des électrons est négligeable.'};});
+Q(7,3,'c7n',()=>{const [A,Z,X]=pick(NUCS.filter(n=>n[1]>=7));const Qc=Z*1.6e-19;
+  return {t:'num',q:'Calcule la charge électrique du noyau '+NUC(A,Z,X)+'. On donne e = 1,60 × 10<sup>−19</sup> C. Écris le nombre qui précède « × 10<sup>−18</sup> C ».',a:Qc/1e-18,u:'× 10<sup>−18</sup> C',tol:0.03,ex:'Q = Z × e = '+Z+' × 1,60 × 10<sup>−19</sup> = '+sci(Qc,3)+' C = '+fp(Qc/1e-18,3)+' × 10<sup>−18</sup> C. Les neutrons ne sont pas chargés.'};});
+Q(7,3,'c7o',()=>({t:'mcq',q:'Le rayon d\'un atome est d\'environ 10<sup>−10</sup> m et celui de son noyau d\'environ 10<sup>−15</sup> m. L\'atome est donc environ…',c:['10<sup>5</sup> fois plus grand que son noyau','10<sup>−5</sup> fois plus grand que son noyau','5 fois plus grand que son noyau','10<sup>25</sup> fois plus grand que son noyau'],ex:'10<sup>−10</sup> / 10<sup>−15</sup> = 10<sup>5</sup>.'}));
+Q(7,3,'c7p',()=>{const s=pick([['Mg²⁺','Cl⁻','MgCl₂',['MgCl','Mg₂Cl','Mg₂Cl₃']],['Ca²⁺','Cl⁻','CaCl₂',['CaCl','Ca₂Cl','CaCl₃']],['Na⁺','O²⁻','Na₂O',['NaO','NaO₂','Na₃O']],['Al³⁺','Cl⁻','AlCl₃',['AlCl','AlCl₂','Al₃Cl']]]);
+  return {t:'mcq',q:'Un solide ionique est formé d\'ions '+s[0]+' et '+s[1]+'. Quelle est sa formule ?',c:[s[2],...s[3]],ex:'La matière est électriquement neutre : il faut autant de charges + que de charges −. D\'où '+s[2]+'.'};});
+Q(7,3,'c7q',()=>{const k=Math.random()<0.5;return {t:'mcq',q:k?'Une molécule d\'eau H₂O, c\'est…':'L\'eau contenue dans une bouteille, c\'est…',c:k?['une entité chimique','une espèce chimique','un élément chimique','un mélange']:['une espèce chimique','une entité chimique','un élément chimique','un ion'],ex:'Entité : échelle microscopique (un atome, une molécule, un ion). Espèce : un très grand nombre d\'entités identiques.'};});
+Q(7,3,'c7r',()=>{const T=[['H',1],['He',2],['Li',3],['C',6],['N',7],['O',8],['F',9],['Ne',10],['Na',11],['Mg',12],['Al',13],['S',16],['Cl',17],['K',19]];
+  const [s,Z,q]=pick(IONS.filter(i=>i[1]<=19&&i[1]>3));const ne=Z-q;const sym=T.find(t=>t[1]===Z)[0];const others=T.filter(t=>t[0]!==sym).sort((a,b)=>Math.abs(a[1]-Z)-Math.abs(b[1]-Z)).slice(0,3).map(t=>t[0]);
+  return {t:'mcq',q:'Un ion porte la charge <b>'+(q>0?q+'+':(-q)+'−').replace(/^1/,'')+'</b> et possède <b>'+ne+' électrons</b>. De quel élément s\'agit-il ?',data:'H (1) ; He (2) ; Li (3) ; C (6) ; N (7) ; O (8) ; F (9) ; Ne (10) ; Na (11) ; Mg (12) ; Al (13) ; S (16) ; Cl (17) ; K (19)',c:[sym,...others],ex:'Nombre de protons Z = '+ne+(q>0?' + ':' − ')+Math.abs(q)+' = '+Z+' : c\'est l\'élément '+sym+' (ion '+s+').'};});
+
+/* ===================== Parcours ===================== */
+const NODES=[];
+for(let ch=1;ch<=7;ch++){
+  NODES.push({id:'c'+ch+'-1',ch,kind:1,title:'Les bases'});
+  NODES.push({id:'c'+ch+'-2',ch,kind:2,title:'Applications'});
+  NODES.push({id:'c'+ch+'-3',ch,kind:3,title:'Réflexion'});
+  NODES.push({id:'c'+ch+'-y',ch,kind:'y',title:'Le yéti de '+IGLOO_NAMES[ch]});
+}
+NODES.push({id:'final',ch:0,kind:'f',title:'Le traîneau du père Noël'});
+const LEN=8,FINAL_LEN=14;
+function poolOf(ch,lvl){return BANK.filter(b=>b.ch===ch&&(lvl==null||b.lvl===lvl));}
+function buildLesson(node){
+  let picks=[];
+  if(node.kind===1||node.kind===2||node.kind===3){
+    const main=shuffle(poolOf(node.ch,node.kind));const fill=node.kind===1?2:(node.kind===2?1:2);
+    picks=main.slice(0,LEN);if(picks.length<LEN)picks=picks.concat(shuffle(poolOf(node.ch,fill)).slice(0,LEN-picks.length));
+  } else if(node.kind==='y'){
+    const own=shuffle(poolOf(node.ch).filter(b=>b.lvl>=2));const prev=node.ch>1?shuffle(BANK.filter(b=>b.ch<node.ch&&b.lvl>=2)):[];
+    picks=node.ch>1?own.slice(0,5).concat(prev.slice(0,3)):own.slice(0,LEN);
+  } else {
+    for(let ch=1;ch<=7;ch++)picks=picks.concat(shuffle(poolOf(ch).filter(b=>b.lvl>=2)).slice(0,2));
+  }
+  return shuffle(picks);
+}
+
+/* ===================== Sauvegarde ===================== */
+const KEY='noel2nde-v1';
+let S={done:{},xp:0,days:{},err:{},name:'',seenRules:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const PROF=/[?&]prof\b/.test(location.search);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+function dayAdd(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function streak(){let t=today();if(!S.days[t]||!S.days[t].lv){t=dayAdd(t,-1);}let n=0;while(S.days[t]&&S.days[t].lv){n++;t=dayAdd(t,-1);}return n;}
+function addXp(n){S.xp+=n;const t=today();S.days[t]=S.days[t]||{xp:0,lv:0};S.days[t].xp+=n;}
+function unlockedIndex(){let i=0;while(i<NODES.length&&S.done[NODES[i].id]!=null)i++;return i;}
+function isOpen(idx){return PROF||idx<=unlockedIndex();}
+function totalStars(){return Object.values(S.done).reduce((a,b)=>a+b,0);}
+
+/* ===================== HUD ===================== */
+function hud(){
+  document.getElementById('hStreak').textContent=streak();
+  document.getElementById('hXp').textContent=S.xp;
+  document.getElementById('hStars').textContent=totalStars();
+  document.getElementById('hStarsMax').textContent='/'+NODES.length*3;
+  const g=(S.days[today()]||{xp:0}).xp;document.getElementById('hGoal').textContent=Math.min(g,50)+'/50';
+  document.getElementById('goalArc').setAttribute('stroke-dashoffset',(62.8*(1-Math.min(g,50)/50)).toFixed(1));
+  const ne=Object.keys(S.err).length;const eb=document.getElementById('errBtn');eb.textContent='🔮 Boule à neige des erreurs'+(ne?' ('+ne+')':'');eb.disabled=!ne;
+}
+
+/* ===================== Carte ===================== */
+function iglooSVG(lit,flag){
+  return '<svg class="igloo" viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="58" ry="7" fill="#e9f6fc"/>'+
+  '<path d="M10,80 A50,50 0 0 1 110,80 Z" fill="#f5fbff" stroke="#a7d3e8" stroke-width="2"/>'+
+  '<path d="M14,64 H106 M22,48 H98 M36,35 H84 M30,64 V80 M60,64 V80 M90,64 V80 M45,48 V64 M75,48 V64 M50,35 V48 M70,35 V48" stroke="#a7d3e8" stroke-width="1.6" fill="none"/>'+
+  '<path d="M44,80 V68 A16,16 0 0 1 76,68 V80 Z" fill="'+(lit?'#f6c35b':'#1b3253')+'" stroke="#a7d3e8" stroke-width="2"/>'+
+  (lit?'<ellipse cx="60" cy="80" rx="26" ry="5" fill="#f6c35b" opacity=".45"/>':'')+
+  '<line x1="60" y1="31" x2="60" y2="8" stroke="#6b5640" stroke-width="2.5"/><path d="M60,9 L80,14 L60,20 Z" fill="'+flag+'"/></svg>';
+}
+const FLAGS=['','#e8c468','#6bbfab','#8fc9e3','#e0826b','#b6a9e6','#d94a4a','#7fd38f'];
+function santaSVG(){
+  return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">'+
+  '<ellipse cx="160" cy="188" rx="150" ry="10" fill="#e9f6fc"/>'+
+  /* traîneau */
+  '<path d="M150,150 H290 Q300,150 300,140 V118 H150 Z" fill="#b8342f"/><path d="M150,118 H300" stroke="#e8c468" stroke-width="4"/>'+
+  '<path d="M140,170 H292 Q312,170 312,150" fill="none" stroke="#e8c468" stroke-width="5" stroke-linecap="round"/><line x1="170" y1="150" x2="170" y2="170" stroke="#e8c468" stroke-width="4"/><line x1="270" y1="150" x2="270" y2="170" stroke="#e8c468" stroke-width="4"/>'+
+  /* cadeaux */
+  '<rect x="236" y="84" width="34" height="34" fill="#6bbfab"/><rect x="250" y="84" width="6" height="34" fill="#f5fbff"/><rect x="236" y="98" width="34" height="6" fill="#f5fbff"/>'+
+  '<rect x="268" y="96" width="26" height="22" fill="#8fc9e3"/><rect x="278" y="96" width="5" height="22" fill="#e8c468"/>'+
+  /* père Noël */
+  '<path d="M60,184 Q56,120 100,108 Q144,120 140,184 Z" fill="#d94a4a"/><rect x="62" y="150" width="76" height="10" fill="#2b2b2b"/><rect x="94" y="148" width="14" height="14" fill="none" stroke="#e8c468" stroke-width="3"/>'+
+  '<path d="M60,184 H140" stroke="#f5fbff" stroke-width="8" stroke-linecap="round"/>'+
+  '<circle cx="100" cy="82" r="24" fill="#f6d2b8"/>'+
+  '<path d="M74,86 Q76,128 100,134 Q124,128 126,86 Q114,98 100,96 Q86,98 74,86 Z" fill="#f5fbff"/>'+
+  '<path d="M86,94 Q100,86 114,94" fill="#f5fbff" stroke="#e6eef3" stroke-width="2"/>'+
+  '<circle cx="91" cy="78" r="2.6" fill="#2b2b2b"/><circle cx="109" cy="78" r="2.6" fill="#2b2b2b"/><circle cx="100" cy="86" r="4" fill="#e89a8a"/>'+
+  '<path d="M74,70 Q78,40 108,38 Q132,40 138,64 L128,66 Q118,50 100,54 Q84,56 78,72 Z" fill="#d94a4a"/>'+
+  '<path d="M72,72 Q100,58 128,70" stroke="#f5fbff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="140" cy="66" r="8" fill="#f5fbff"/>'+
+  /* bras qui salue */
+  '<path d="M134,128 Q156,112 160,86" stroke="#d94a4a" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="161" cy="80" r="9" fill="#f5fbff"/>'+
+  '<path d="M66,130 Q52,146 58,162" stroke="#d94a4a" stroke-width="14" stroke-linecap="round" fill="none"/>'+
+  '</svg>';
+}
+function treeSVG(s){return '<svg width="'+s+'" height="'+(s*1.3)+'" viewBox="0 0 40 52"><path d="M20,2 L34,22 H27 L37,36 H3 L13,22 H6 Z" fill="#1f5a4b"/><path d="M20,2 L28,13 L12,13 Z M10,30 Q20,26 30,30" fill="#f5fbff" opacity=".85"/><rect x="17" y="36" width="6" height="10" fill="#5a4030"/></svg>';}
+function renderMap(){
+  const map=document.getElementById('map');const ui=unlockedIndex();let h='';let i=0;let row=0;
+  for(let ch=1;ch<=7;ch++){
+    const chNodes=NODES.filter(n=>n.ch===ch);const lit=chNodes.every(n=>S.done[n.id]!=null);const firstIdx=NODES.indexOf(chNodes[0]);
+    h+='<div class="chap'+(isOpen(firstIdx)?'':' locked')+'">'+iglooSVG(lit,FLAGS[ch])+'<div class="num">Igloo '+ch+(lit?' · terminé ✨':'')+'</div><h2>'+CH_TITLES[ch]+'</h2><div class="sub"><a href="chapitre'+ch+'-2nde.html" target="_blank" rel="noopener">📖 Revoir le cours</a></div></div>';
+    chNodes.forEach(n=>{const idx=NODES.indexOf(n);const off=Math.round(Math.sin(row*1.1)*80);row++;
+      const st=S.done[n.id];const open=isOpen(idx);const cur=idx===ui&&!PROF;
+      const icon=!open?'🔒':(n.kind==='y'?'👣':(st!=null?'✓':n.kind));
+      const stars=st!=null?'<span class="stars">'+'⭐'.repeat(st)+'<span style="opacity:.25">'+'⭐'.repeat(3-st)+'</span></span>':'';
+      const side=off>=0?'l':'r';
+      h+='<div class="node-row"><button class="node'+(n.kind==='y'?' yeti':'')+(open?'':' locked')+(cur?' current':'')+'" style="transform:translateX('+off+'px)" data-i="'+idx+'">'+(cur?'<span class="start-tip">'+(idx===0?'Départ !':'C\'est ici !')+'</span>':'')+icon+stars+'<span class="lbl '+side+'">'+n.title+'</span></button></div>';
+    });
+  }
+  const fi=NODES.length-1;const fopen=isOpen(fi);const fdone=S.done.final!=null;
+  h+='<div class="northpole'+(fopen?'':' locked')+'"><div class="num" style="font-family:var(--font-display);color:var(--gold)">Pôle Nord</div><h2>'+(fdone?'Tu as rejoint le père Noël ! 🎉':'Le traîneau du père Noël')+'</h2><p>'+(fdone?'Bravo, l\'expédition est réussie. Tu peux encore améliorer tes étoiles ou récupérer ton diplôme.':(fopen?'Dernière épreuve : 14 questions sur les 7 chapitres. Le père Noël t\'attend !':'Termine les 7 igloos pour débloquer la dernière épreuve.'))+'</p><div data-i="'+fi+'" id="santa">'+santaSVG()+'</div>'+
+    (fopen&&!fdone?'<button class="btn gold" data-i="'+fi+'">🎅 Monter dans le traîneau</button>':'')+(fdone?'<div class="toolbar"><button class="btn gold" id="diplBtn">📜 Mon diplôme</button><button class="btn ghost" data-i="'+fi+'">Rejouer</button></div>':'')+'</div>';
+  map.innerHTML=h;
+  /* sapins décoratifs */
+  for(let k=0;k<14;k++){const t=document.createElement('div');t.className='tree';t.style.top=(220+k*260+int(-40,40))+'px';t.style[k%2?'left':'right']=int(-6,10)+'px';t.innerHTML=treeSVG(int(26,44));map.appendChild(t);}
+  map.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>openNode(+b.dataset.i)));
+  const db=document.getElementById('diplBtn');if(db)db.onclick=diploma;
+  hud();
+}
+function openNode(idx){
+  if(!isOpen(idx)){toast('🔒 Termine d\'abord le niveau précédent');return;}
+  startLesson(NODES[idx]);
+}
+
+/* ===================== Leçon ===================== */
+let L=null;
+const PRAISE=['Bravo !','Excellent !','Parfait !','Bien vu !','Exact !','Super !','C\'est ça !'];
+function startLesson(node,review){
+  let queue;
+  if(review){const ids=shuffle(Object.keys(S.err)).slice(0,LEN);queue=ids.map(id=>BANK.find(b=>b.id===id)).filter(Boolean);}
+  else queue=node.kind==='f'?buildLesson(node).slice(0,FINAL_LEN):buildLesson(node);
+  L={node,review:!!review,queue,total:queue.length,okCount:0,errors:0,hearts:review?Infinity:3,xp:0,cur:null,state:null};
+  document.getElementById('ov').classList.add('open');document.body.style.overflow='hidden';
+  nextQ();
+}
+function closeLesson(){document.getElementById('ov').classList.remove('open');document.body.style.overflow='';L=null;renderMap();}
+function topBar(){
+  const pct=(L.okCount/L.total*100).toFixed(0);
+  const hearts=L.review?'':'<span class="hearts">'+[0,1,2].map(i=>'<span class="'+(i<L.hearts?'':'lost')+'">❤️</span>').join('')+'</span>';
+  return '<div class="ltop"><button class="xbtn" id="xq" title="Quitter">✕</button><div class="bar"><i style="width:'+pct+'%"></i></div>'+hearts+'</div>';
+}
+function nextQ(){
+  if(!L.queue.length)return finish(true);
+  const item=L.queue.shift();let q;try{q=item.fn();}catch(e){console.error(item.id,e);return nextQ();}
+  L.cur={item,q};L.state={sel:null,sort:{},order:[]};
+  if(q.t==='mcq')L.state.opts=shuffle(q.c.map((c,i)=>({c,ok:i===0})));
+  if(q.t==='order')L.state.pool=shuffle(q.steps.map((s,i)=>({s,i})));
+  if(q.t==='sort')L.state.items=shuffle(q.items);
+  const ttl=L.review?'🔮 Boule à neige des erreurs':(L.node.kind==='f'?'🎅 Le traîneau du père Noël':(L.node.kind==='y'?'👣 '+L.node.title:'Igloo '+L.node.ch+' · '+L.node.title));
+  let h=topBar()+'<div class="ltitle">'+ttl+' · chapitre '+item.ch+'</div><div class="qtext">'+q.q+'</div>';
+  if(q.data)h+='<div class="data">'+q.data+'</div>';
+  if(q.fig)h+='<div class="fig">'+q.fig+'</div>';
+  h+='<div id="ans"></div><div class="lfoot" id="lfoot"><div class="row"><button class="btn green" id="chk" disabled>Vérifier</button></div></div>';
+  const el=document.getElementById('lesson');el.innerHTML=h;document.getElementById('ov').scrollTop=0;
+  document.getElementById('xq').onclick=()=>{if(L.review||confirm('Quitter ce niveau ? Ta progression dans ce niveau sera perdue.'))closeLesson();};
+  renderAnswer();document.getElementById('chk').onclick=check;
+}
+function setReady(v){document.getElementById('chk').disabled=!v;}
+function renderAnswer(locked){
+  const q=L.cur.q,st=L.state,A=document.getElementById('ans');let h='';
+  if(q.t==='mcq'){h='<div class="choices">'+st.opts.map((o,i)=>'<button class="choice'+(st.sel===i?' sel':'')+'" data-k="'+i+'">'+o.c+'</button>').join('')+'</div>';}
+  if(q.t==='tf'){h='<div class="choices tf">'+['Vrai','Faux'].map((o,i)=>'<button class="choice'+(st.sel===i?' sel':'')+'" data-k="'+i+'">'+o+'</button>').join('')+'</div>';}
+  if(q.t==='num'){h='<div class="numrow"><input id="numin" inputmode="decimal" autocomplete="off" placeholder="ta réponse"><span class="unit">'+q.u+'</span></div><div class="hint">Virgule ou point acceptés. Un arrondi raisonnable est accepté.</div>';}
+  if(q.t==='sort'){h=st.items.map((it,i)=>'<div class="sortitem" id="si'+i+'"><span class="it">'+it[0]+'</span><span class="bins">'+q.bins.map((b,j)=>'<button class="binbtn'+(st.sort[i]===j?' on':'')+'" data-i="'+i+'" data-j="'+j+'">'+b+'</button>').join('')+'</span></div>').join('');}
+  if(q.t==='order'){h='<div class="orderzone" id="oz">'+st.order.map((p,k)=>'<button class="ostep" data-o="'+k+'"><span class="k">'+(k+1)+'.</span>'+st.pool[p].s+'</button>').join('')+'</div><div class="pool">'+st.pool.map((p,k)=>st.order.includes(k)?'':'<button class="ostep" data-p="'+k+'">'+p.s+'</button>').join('')+'</div>';}
+  A.innerHTML=h;if(locked)return;
+  A.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{st.sel=+b.dataset.k;renderAnswer();setReady(true);});
+  A.querySelectorAll('.binbtn').forEach(b=>b.onclick=()=>{st.sort[+b.dataset.i]=+b.dataset.j;renderAnswer();setReady(Object.keys(st.sort).length===st.items.length);});
+  A.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{st.order.push(+b.dataset.p);renderAnswer();setReady(st.order.length===st.pool.length);});
+  A.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{st.order.splice(+b.dataset.o,1);renderAnswer();setReady(false);});
+  const ni=document.getElementById('numin');if(ni){ni.oninput=()=>setReady(ni.value.trim()!=='');ni.onkeydown=e=>{if(e.key==='Enter'&&ni.value.trim())check();};setTimeout(()=>ni.focus(),50);}
+}
+function parseNum(s){s=s.trim().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-');
+  const m=s.match(/^([+-]?\d*\.?\d+)(?:(?:[eE])([+-]?\d+)|(?:[x×*]10\^?([+-]?\d+)))?$/);if(!m)return NaN;let v=parseFloat(m[1]);const e=m[2]||m[3];if(e)v*=Math.pow(10,parseInt(e));return v;}
+function fmtAns(q){if(q.tol===0)return String(q.a);const a=q.a;const cs=Math.abs(a)>=100?3:3;return fp(a,cs);}
+function check(){
+  const q=L.cur.q,st=L.state;let ok=false,shown='';
+  if(q.t==='mcq'){ok=st.opts[st.sel].ok;shown=st.opts.find(o=>o.ok).c;}
+  if(q.t==='tf'){ok=(st.sel===0)===q.a;shown=q.a?'Vrai':'Faux';}
+  if(q.t==='num'){const v=parseNum(document.getElementById('numin').value);ok=q.tol===0?v===q.a:Math.abs(v-q.a)<=Math.abs(q.a)*q.tol+1e-12;shown=fmtAns(q)+' '+q.u;}
+  if(q.t==='sort'){ok=st.items.every((it,i)=>st.sort[i]===it[1]);}
+  if(q.t==='order'){ok=st.order.every((p,k)=>st.pool[p].i===k);shown=q.steps.map((s,i)=>(i+1)+'. '+s).join('<br>');}
+  /* affichage verrouillé */
+  renderAnswer(true);
+  if(q.t==='mcq')document.querySelectorAll('.choice').forEach((b,i)=>{if(st.opts[i].ok)b.classList.add('good');else if(i===st.sel)b.classList.add('bad');});
+  if(q.t==='tf')document.querySelectorAll('.choice').forEach((b,i)=>{if((i===0)===q.a)b.classList.add('good');else if(i===st.sel)b.classList.add('bad');});
+  if(q.t==='num'){const ni=document.getElementById('numin');ni.value=document.getElementById('numin').value;}
+  if(q.t==='sort')st.items.forEach((it,i)=>{const r=document.getElementById('si'+i);const g=st.sort[i]===it[1];r.classList.add(g?'good':'bad');if(!g)r.insertAdjacentHTML('beforeend','<span class="fix">→ '+q.bins[it[1]]+'</span>');});
+  const id=L.cur.item.id;
+  if(ok){L.okCount++;L.xp+=10;if(L.review){S.err[id]=(S.err[id]||1)-1;if(S.err[id]<=0)delete S.err[id];}}
+  else{L.errors++;S.err[id]=(S.err[id]||0)+1;if(!L.review){L.hearts--;}L.queue.push(L.cur.item);if(L.review)L.queue.pop();}
+  save();
+  const f=document.getElementById('lfoot');f.className='lfoot '+(ok?'good':'bad');
+  const link='<a href="chapitre'+L.cur.item.ch+'-2nde.html" target="_blank" rel="noopener">📖 Revoir le cours du chapitre '+L.cur.item.ch+'</a>';
+  f.innerHTML='<div class="fbt">'+(ok?'✓ '+pick(PRAISE):'✗ Pas tout à fait')+'</div><div class="fbx">'+(!ok&&shown&&q.t!=='sort'?'<b>Réponse :</b> '+shown+'<br>':'')+q.ex+(ok?'':'<br>'+link)+(!ok&&!L.review?'<br><i>Cette question reviendra plus loin.</i>':'')+'</div><div class="row"><button class="btn '+(ok?'green':'red')+'" id="cont">Continuer</button></div>';
+  document.querySelector('.bar i').style.width=(L.okCount/L.total*100)+'%';
+  const hs=document.querySelectorAll('.hearts span');hs.forEach((s,i)=>s.className=i<L.hearts?'':'lost');
+  const c=document.getElementById('cont');c.focus();c.onclick=()=>{if(L.hearts<=0)return finish(false);nextQ();};
+  f.scrollIntoView({block:'end'});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&L){const c=document.getElementById('cont');if(c&&document.activeElement!==c){c.click();e.preventDefault();return;}const k=document.getElementById('chk');if(k&&!k.disabled&&document.activeElement.id!=='numin'){k.click();e.preventDefault();}}});
+function finish(success){
+  const el=document.getElementById('lesson');const n=L.node;
+  if(L.review){addXp(L.xp);save();el.innerHTML='<div class="endscreen"><div class="big">🔮</div><h2>Boule à neige secouée !</h2><p>'+L.okCount+' question(s) réussie(s). Les erreurs corrigées disparaissent de ta boule à neige.</p><div class="endgrid"><div>❄️ +'+L.xp+'<small>flocons</small></div><div>🔮 '+Object.keys(S.err).length+'<small>erreurs restantes</small></div></div><button class="btn gold" id="back">Retour à la carte</button></div>';
+    document.getElementById('back').onclick=closeLesson;return;}
+  if(!success){addXp(L.xp);save();
+    el.innerHTML='<div class="endscreen"><div class="big">🌨️</div><h2>Le blizzard t\'a rattrapé…</h2><p>Plus de cœurs ! Relis le cours si besoin, puis retente : les questions changent à chaque essai.</p><div class="endgrid"><div>❄️ +'+L.xp+'<small>flocons quand même</small></div></div><div class="toolbar"><button class="btn gold" id="retry">Réessayer</button><button class="btn ghost" id="back">Retour à la carte</button></div>'+(n.ch?'<p><a href="chapitre'+n.ch+'-2nde.html" target="_blank" rel="noopener">📖 Revoir le cours du chapitre '+n.ch+'</a></p>':'')+'</div>';
+    document.getElementById('retry').onclick=()=>startLesson(n);document.getElementById('back').onclick=closeLesson;return;}
+  const stars=L.errors===0?3:(L.errors===1?2:1);const first=S.done[n.id]==null;
+  let bonus=stars===3?20:0;if(n.kind==='y'||n.kind==='f')bonus+=30;
+  addXp(L.xp+bonus);S.done[n.id]=Math.max(S.done[n.id]||0,stars);S.days[today()].lv=(S.days[today()].lv||0)+1;save();
+  const big=n.kind==='f'?'🎅':(n.kind==='y'?'👣':'⛄');
+  const msg=n.kind==='f'?'Tu as rejoint le père Noël au Pôle Nord ! Toute l\'année de 2nde (chapitres 1 à 7) est révisée.':(n.kind==='y'?'Le yéti s\'incline : '+IGLOO_NAMES[n.ch]+' est à toi !':'Niveau réussi, la piste continue.');
+  el.innerHTML='<div class="endscreen"><div class="big">'+big+'</div><h2>'+(n.kind==='f'?'Joyeux Noël !':'Bravo !')+'</h2><div class="endstars">'+[0,1,2].map(i=>'<span class="'+(i<stars?'':'off')+'">⭐</span>').join('')+'</div><p>'+msg+'</p><div class="endgrid"><div>❄️ +'+(L.xp+bonus)+'<small>flocons</small></div><div>❤️ '+L.errors+'<small>erreur(s)</small></div><div>🔥 '+streak()+'<small>jour(s) de série</small></div></div>'+
+    (n.kind==='f'?'<div class="toolbar"><button class="btn gold" id="dipl">📜 Récupérer mon diplôme</button><button class="btn ghost" id="back">Retour à la carte</button></div>':'<button class="btn gold" id="back">Continuer</button>')+'</div>';
+  document.getElementById('back').onclick=()=>{closeLesson();if(first){const nx=document.querySelector('.node.current');if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'});}};
+  const d=document.getElementById('dipl');if(d)d.onclick=()=>{closeLesson();diploma();};
+  if(n.kind==='f'||n.kind==='y')burst();
+}
+
+/* ===================== Diplôme ===================== */
+function rank(){const r=totalStars()/(NODES.length*3);if(r>=0.95)return 'Grand Sage du Pôle Nord';if(r>=0.8)return 'Renne savant';if(r>=0.6)return 'Elfe de laboratoire';return 'Lutin explorateur';}
+function diploma(){
+  modal('<h2>📜 Ton diplôme</h2><p>Pour le fun, rien d\'obligatoire ! Écris ton prénom, puis télécharge ton diplôme.</p><input type="text" id="dname" maxlength="24" placeholder="Ton prénom" value="'+(S.name||'').replace(/"/g,'')+'"><canvas id="dcv" width="1200" height="850"></canvas><div class="mrow"><button class="btn ghost" id="mclose">Fermer</button><button class="btn gold" id="ddl">⬇ Télécharger</button></div>');
+  const inp=document.getElementById('dname');const draw=()=>{S.name=inp.value.trim();save();drawDiploma(document.getElementById('dcv'),S.name);};
+  inp.oninput=draw;draw();
+  document.getElementById('mclose').onclick=closeModal;
+  document.getElementById('ddl').onclick=()=>{const a=document.createElement('a');a.download='diplome-pole-nord.png';a.href=document.getElementById('dcv').toDataURL('image/png');a.click();};
+}
+function drawDiploma(c,name){
+  const x=c.getContext('2d');const W=c.width,H=c.height;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d1b31');g.addColorStop(1,'#24477a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#e8c468';x.lineWidth=10;x.strokeRect(30,30,W-60,H-60);x.lineWidth=2;x.strokeRect(50,50,W-100,H-100);
+  const flake=(cx,cy,r)=>{x.save();x.translate(cx,cy);x.strokeStyle='rgba(191,227,242,.6)';x.lineWidth=2;for(let k=0;k<6;k++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,r);x.moveTo(0,r*.55);x.lineTo(r*.25,r*.75);x.moveTo(0,r*.55);x.lineTo(-r*.25,r*.75);x.stroke();}x.restore();};
+  let seed=7;const rr=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};for(let k=0;k<26;k++)flake(80+rr()*(W-160),80+rr()*(H-160),8+rr()*16);
+  x.textAlign='center';x.fillStyle='#e8c468';x.font='700 30px "Space Grotesk",sans-serif';x.fillText('EXPÉDITION AU PÔLE NORD · 2nde',W/2,130);
+  x.fillStyle='#f5fbff';x.font='700 86px Kalam,cursive';x.fillText('Diplôme du Pôle Nord',W/2,240);
+  x.font='32px "Space Grotesk",sans-serif';x.fillStyle='#a9c0d6';x.fillText('décerné à',W/2,320);
+  x.font='700 76px Kalam,cursive';x.fillStyle='#e8c468';x.fillText(name||'…',W/2,410);
+  x.font='30px "Space Grotesk",sans-serif';x.fillStyle='#f5fbff';x.fillText('pour avoir traversé les 7 igloos de la physique-chimie',W/2,480);x.fillText('et rejoint le père Noël pendant les vacances',W/2,522);
+  x.font='700 44px Kalam,cursive';x.fillStyle='#6bbfab';x.fillText('Titre obtenu : '+rank(),W/2,610);
+  x.font='600 30px "Space Grotesk",sans-serif';x.fillStyle='#f5fbff';x.fillText('⭐ '+totalStars()+' / '+NODES.length*3+' étoiles     ❄ '+S.xp+' flocons     🔥 '+streak()+' jour(s) de série',W/2,690);
+  x.font='24px "Space Grotesk",sans-serif';x.fillStyle='#a9c0d6';const d=new Date();x.fillText('Le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),W/2,760);
+}
+
+/* ===================== Divers ===================== */
+function modal(h){document.getElementById('mbox').innerHTML=h;document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1900);}
+function rules(){modal('<h2>❄️ Les règles de l\'expédition</h2><ul><li><b>7 igloos</b>, un par chapitre, avec 3 niveaux chacun : les bases, les applications, la réflexion.</li><li>À la sortie de chaque igloo, <b>le yéti</b> 👣 mélange le chapitre avec les précédents.</li><li>Tu as <b>3 cœurs</b> par niveau. Une erreur coûte un cœur, et la question revient plus loin.</li><li>0 erreur : ⭐⭐⭐ · 1 erreur : ⭐⭐ · 2 erreurs : ⭐</li><li>Chaque bonne réponse rapporte des <b>flocons</b> ❄️. Objectif du jour : 50 flocons.</li><li>Réussis au moins un niveau par jour pour garder ta <b>série</b> 🔥 allumée.</li><li>Tes erreurs vont dans la <b>boule à neige</b> 🔮 : secoue-la pour les retravailler.</li><li>Au bout de la piste : le <b>père Noël</b> 🎅 et un diplôme pour le fun.</li></ul><p>Aide-toi du cours si tu bloques, c\'est fait pour ça ! Une calculatrice est utile.</p><div class="mrow"><button class="btn gold" id="mclose">C\'est parti !</button></div>');document.getElementById('mclose').onclick=()=>{closeModal();S.seenRules=true;save();};}
+document.getElementById('rulesBtn').onclick=rules;
+document.getElementById('goBtn').onclick=()=>{const i=Math.min(unlockedIndex(),NODES.length-1);openNode(i);};
+document.getElementById('errBtn').onclick=()=>{if(Object.keys(S.err).length)startLesson({kind:'r',ch:0},true);};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Effacer toute ta progression (étoiles, flocons, série) ?')){S={done:{},xp:0,days:{},err:{},name:'',seenRules:true};save();renderMap();}};
+function burst(){const c=document.getElementById('snow');burst.until=Date.now()+2500;}
+/* neige */
+(function(){const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,F=[];
+  const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};rs();addEventListener('resize',rs);
+  for(let i=0;i<90;i++)F.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function tick(){x.clearRect(0,0,W,H);const fast=burst.until&&Date.now()<burst.until;
+    F.forEach(f=>{f.y+=f.s*(fast?4:1);f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W;}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fillStyle=fast?'rgba(232,196,104,.9)':'rgba(255,255,255,.8)';x.fill();});
+    if(!reduce)requestAnimationFrame(tick);})();})();
+
+renderMap();
+if(!S.seenRules)rules();
+setTimeout(()=>{const n=document.querySelector('.node.current');if(n&&unlockedIndex()>0)n.scrollIntoView({block:'center'});},200);
+window.__TEST__={BANK,NODES,buildLesson,parseNum};
+</script>
+</body>
+</html>
