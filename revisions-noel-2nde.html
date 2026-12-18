@@ -160,6 +160,46 @@ header.intro p{color:var(--dim);line-height:1.55;margin:0 auto;max-width:600px}
 .mrow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);z-index:70;background:var(--snow);color:var(--night);font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .3s}
 .toast.show{transform:translateX(-50%) translateY(0)}
+/* interactions */
+.animbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn.small{font-size:.9rem;padding:8px 14px;border-radius:12px}
+.ctl{margin:10px 0}.ctl-l{font-size:.9rem;color:var(--dim);margin-bottom:6px}.ctl-l b{color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cnt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.05);font-weight:700;font-size:.9rem}
+.cnt div{display:flex;align-items:center;gap:4px}
+.cnt input{width:44px;text-align:center;font-family:var(--font-body);font-size:1.05rem;padding:6px 2px;border-radius:8px;border:1.5px solid rgba(191,227,242,.35);background:rgba(0,0,0,.25);color:var(--snow)}
+.cnt .binbtn{min-width:30px;font-size:1rem;padding:5px 7px}
+.orb{transform-origin:150px 110px;transform-box:view-box;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* animations */
+.choice.good,.sortitem.good{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.shake{animation:shake .45s ease}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.hearts span{display:inline-block}
+.hearts .broke{animation:heartbreak .7s ease}
+@keyframes heartbreak{0%{filter:none;opacity:1;transform:scale(1)}30%{filter:none;opacity:1;transform:scale(1.5)}60%{transform:scale(.6) rotate(-20deg)}100%{transform:scale(1)}}
+.lfoot.slide{animation:slideup .28s ease}
+@keyframes slideup{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+.endstars span{display:inline-block}
+.endstars .on{animation:starpop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes starpop{0%{transform:scale(0) rotate(-90deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.endscreen .big{animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+.spark{position:fixed;z-index:80;pointer-events:none;font-size:1.1rem;color:#fff;animation:spark .95s ease-out forwards}
+@keyframes spark{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
+.arm{transform-origin:134px 128px;transform-box:view-box;animation:wave 1.1s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+.northpole.locked .arm{animation:none}
+.sleigh{animation:bob2 2.4s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(-3px)}}
+.glow{animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.85}}
+.node-row{animation:fadein .5s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
 @media (max-width:520px){.hud{padding:8px 10px}.pill{padding:5px 9px;font-size:.85rem}.pill small{display:none}.hud a.back{padding:5px 9px;font-size:.78rem}.chap{padding-left:100px}.chap svg.igloo{width:84px}.chap h2{font-size:1.25rem}.node .lbl{display:none}.qtext{font-size:1.05rem}}
 </style>
 </head>
@@ -317,8 +357,8 @@ const TESTS=[['Le sulfate de cuivre anhydre (blanc) bleuit.','l\'eau'],['L\'eau 
 Q(2,1,'c2e',()=>{const k=int(0,3);const sp=TESTS.map(t=>t[1]);return {t:'mcq',q:'Test chimique : <b>'+TESTS[k][0]+'</b> Quelle espèce est mise en évidence ?',c:[sp[k],...sp.filter((_,i)=>i!==k)],ex:'Sulfate de cuivre anhydre : eau. Eau de chaux : dioxyde de carbone. Allumette incandescente : dioxygène. Détonation : dihydrogène.'};});
 Q(2,1,'c2f',()=>({t:'mcq',q:'En chromatographie, comment s\'appelle la phase mobile qui monte par capillarité ?',c:['L\'éluant','Le chromatogramme','Le dépôt','La phase fixe'],ex:'L\'éluant entraîne les espèces le long de la phase fixe (papier ou silice). La figure obtenue est le chromatogramme.'}));
 Q(2,1,'c2g',()=>({t:'mcq',q:'En volume, l\'air contient environ…',c:['78 % de diazote et 21 % de dioxygène','21 % de diazote et 78 % de dioxygène','50 % de diazote et 50 % de dioxygène','100 % de dioxygène'],ex:'L\'air : environ 78 % de diazote, 21 % de dioxygène et 1 % d\'autres gaz, en volume.'}));
-Q(2,2,'c2h',()=>{const mE=int(10,90),mt=int(mE+30,400);const p=mE/mt*100;const ctx=pick([['un sirop','sucre'],['une solution de sel','sel'],['un alliage','cuivre'],['une pâte à crêpes','farine']]);
-  return {t:'num',q:'Un échantillon de '+ctx[0]+' a une masse totale de <b>'+mt+' g</b> et contient <b>'+mE+' g</b> de '+ctx[1]+'. Calcule le pourcentage massique de '+ctx[1]+'.',a:p,u:'%',tol:0.03,ex:'p = m(E) / m<sub>tot</sub> = '+mE+' / '+mt+' = '+fp(p/100,2)+', soit environ '+fp(p,2)+' %.'};});
+Q(2,2,'c2h',()=>{const mE=int(10,90),mt=int(mE+30,400);const p=mE/mt*100;const ctx=pick([['Un sirop','sucre'],['Une eau salée','sel'],['Un alliage','cuivre'],['Une pâte à crêpes','farine']]);
+  return {t:'num',q:ctx[0]+' a une masse totale de <b>'+mt+' g</b> et contient <b>'+mE+' g</b> de '+ctx[1]+'. Calcule le pourcentage massique de '+ctx[1]+'.',a:p,u:'%',tol:0.03,ex:'p = m(E) / m<sub>tot</sub> = '+mE+' / '+mt+' = '+fp(p/100,2)+', soit environ '+fp(p,2)+' %.'};});
 Q(2,2,'c2i',()=>{const Va=int(5,60);const v=0.78*Va;return {t:'num',q:'L\'air contient 78 % de diazote en volume. Quel volume de diazote y a-t-il dans <b>'+Va+' L</b> d\'air ?',a:v,u:'L',tol:0.03,ex:'V(N₂) = 0,78 × '+Va+' = '+fp(v,3)+' L.'};});
 Q(2,2,'c2j',()=>{const Vm=pick([20.0,25.0,50.0,100.0]);const rho0=int(700,1300);const m=Math.round(rho0*Vm/100)/10;const rho=m/(Vm/1000);
   return {t:'num',q:'Un liquide de volume <b>V = '+fr(Vm,1)+' mL</b> a une masse <b>m = '+fr(m,1)+' g</b>. Calcule sa masse volumique ρ en g/L.',a:rho,u:'g/L',tol:0.03,ex:'V = '+fr(Vm,1)+' mL = '+fp(Vm/1000,3)+' L, donc ρ = m / V = '+fr(m,1)+' / '+fp(Vm/1000,3)+' ≈ '+fp(rho,3)+' g/L.'};});
@@ -332,11 +372,11 @@ Q(2,2,'c2n',()=>{const L=pick([['de l\'huile',0.92],['du cyclohexane',0.78],['du
 Q(2,3,'c2o',()=>({t:'mcq',q:'On mélange 50,0 mL d\'eau et 50,0 mL d\'éthanol (liquides miscibles). Le volume obtenu est…',c:['légèrement inférieur à 100,0 mL','exactement 100,0 mL','légèrement supérieur à 100,0 mL','égal à 50,0 mL'],ex:'Les molécules d\'eau et d\'éthanol s\'interpénètrent : les volumes ne s\'additionnent pas exactement. Les masses, elles, s\'additionnent toujours.'}));
 Q(2,3,'c2p',()=>({t:'mcq',q:'Pourquoi utilise-t-on la densité plutôt que la masse volumique pour identifier une espèce ?',c:['Car ρ dépend de la température, alors que d varie beaucoup moins','Car la densité s\'exprime en g/L','Car la masse volumique est sans unité','Car la densité ne dépend que de la masse'],ex:'La densité compare ρ à celle d\'une référence mesurée dans les mêmes conditions : l\'effet de la température est compensé.'}));
 Q(2,3,'c2q',()=>{const T=[['éthanol',0.79],['huile de tournesol',0.92],['eau',1.00],['glycérol',1.26]];const k=int(0,3);const Vv=20.0;const m=Math.round(T[k][1]*Vv*10*(1+(Math.random()-0.5)*0.01))/10;
-  return {t:'mcq',q:'On mesure V = 20,0 mL d\'un liquide inconnu et m = <b>'+fr(m,1)+' g</b>. À l\'aide des densités, identifie ce liquide.',data:'Densités : éthanol 0,79 ; huile de tournesol 0,92 ; eau 1,00 ; glycérol 1,26. On donne ρ<sub>eau</sub> = 1,00 g/mL.',c:[T[k][0],...T.filter((_,i)=>i!==k).map(t=>t[0])],ex:'ρ = '+fr(m,1)+' / 20,0 = '+fp(m/20,2)+' g/mL, donc d ≈ '+fp(m/20,2)+' : on reconnaît '+T[k][0]+' (d = '+fr(T[k][1],2)+').'};});
+  return {t:'mcq',q:'On mesure V = 20,0 mL d\'un liquide inconnu et m = <b>'+fr(m,1)+' g</b>. À l\'aide des densités, identifie ce liquide.',data:'Densités : éthanol 0,79 ; huile de tournesol 0,92 ; eau 1,00 ; glycérol 1,26. On donne ρ<sub>eau</sub> = 1,00 g/mL.',c:[T[k][0],...T.filter((_,i)=>i!==k).map(t=>t[0])],ex:'ρ = '+fr(m,1)+' / 20,0 = '+fp(m/20,2)+' g/mL, donc d ≈ '+fp(m/20,2)+' : c\'est '+(T[k][0]==='eau'?'l\'eau':T[k][0]==='éthanol'?'l\'éthanol':T[k][0]==='glycérol'?'le glycérol':'l\'huile de tournesol')+' (d = '+fr(T[k][1],2)+').'};});
 Q(2,3,'c2r',()=>{const mt=int(15,60)*10,p=int(5,40);const mE=mt*p/100;return {t:'num',q:'Un gâteau de <b>'+mt+' g</b> contient <b>'+p+' %</b> de sucre en masse. Quelle masse de sucre contient-il ?',a:mE,u:'g',tol:0.02,ex:'m(sucre) = '+p+' / 100 × '+mt+' = '+fp(mE,3)+' g.'};});
 Q(2,3,'c2s',()=>({t:'tf',q:'Un mélange homogène est forcément un corps pur.',a:false,ex:'Faux : l\'eau sucrée est homogène, mais elle contient deux espèces (eau et sucre). C\'est un mélange.'}));
-Q(2,3,'c2t',()=>{const G=pick([['le dioxyde de carbone',1.8],['l\'hélium',0.17],['le butane',2.5],['le dihydrogène',0.09]]);const d=G[1]/1.3;const heavy=d>1;
-  return {t:'mcq',q:'La masse volumique de '+G[0]+' vaut '+String(G[1]).replace('.',',')+' g/L. On donne ρ<sub>air</sub> = 1,3 g/L. Ce gaz est…',c:[heavy?'plus dense que l\'air : il s\'accumule vers le bas':'moins dense que l\'air : il monte',heavy?'moins dense que l\'air : il monte':'plus dense que l\'air : il s\'accumule vers le bas','aussi dense que l\'air','impossible à comparer à l\'air'],ex:'d = ρ / ρ<sub>air</sub> = '+String(G[1]).replace('.',',')+' / 1,3 ≈ '+fp(d,2)+(heavy?' > 1.':' < 1.')};});
+Q(2,3,'c2t',()=>{const G=pick([['du dioxyde de carbone',1.8],['de l\'hélium',0.17],['du butane',2.5],['du dihydrogène',0.09]]);const d=G[1]/1.3;const heavy=d>1;
+  return {t:'mcq',q:'La masse volumique '+G[0]+' vaut '+String(G[1]).replace('.',',')+' g/L. On donne ρ<sub>air</sub> = 1,3 g/L. Ce gaz est…',c:[heavy?'plus dense que l\'air : il s\'accumule vers le bas':'moins dense que l\'air : il monte',heavy?'moins dense que l\'air : il monte':'plus dense que l\'air : il s\'accumule vers le bas','aussi dense que l\'air','impossible à comparer à l\'air'],ex:'d = ρ / ρ<sub>air</sub> = '+String(G[1]).replace('.',',')+' / 1,3 ≈ '+fp(d,2)+(heavy?' > 1.':' < 1.')};});
 
 /* ---------- Chapitre 3 ---------- */
 Q(3,1,'c3a',()=>{const s=pick([['l\'eau sucrée','le sucre','l\'eau'],['l\'eau salée','le sel','l\'eau'],['un sirop de menthe dilué','le sirop','l\'eau']]);return {t:'mcq',q:'Dans '+s[0]+', le soluté est…',c:[s[1],s[2],'la solution entière','l\'air dissous'],ex:'Le soluté est l\'espèce dissoute ; le solvant est le liquide qui dissout ('+s[2]+').'};});
@@ -399,7 +439,7 @@ Q(5,1,'c5d',()=>({t:'mcq',q:'Un astronaute passe de la Terre à la Lune. Que se 
 Q(5,1,'c5e',()=>({t:'mcq',q:'Quelle est l\'unité de l\'intensité de la pesanteur g ?',c:['N/kg','kg/N','N','m/s'],ex:'g = P / m s\'exprime en N/kg. Sur Terre, g = 9,8 N/kg.'}));
 Q(5,1,'c5f',()=>({t:'mcq',q:'La Terre attire une pomme avec une force de 2 N. Avec quelle force la pomme attire-t-elle la Terre ?',c:['2 N, dans le sens opposé','0 N, la pomme est trop petite','Une force bien plus petite que 2 N','Une force bien plus grande que 2 N'],ex:'Principe des actions réciproques : '+V('F','Terre/pomme')+' = −'+V('F','pomme/Terre')+'. Même droite d\'action, même valeur, sens contraires.'}));
 const ASTRES=[['la Terre',9.8],['Mars',3.7],['la Lune',1.6]];
-Q(5,2,'c5g',()=>{const [a,g]=pick(ASTRES);const m=int(2,120);const P=m*g;return {t:'num',q:'Calcule le poids d\'un objet de masse <b>'+m+' kg</b> posé sur '+a+'.',data:'g<sub>Terre</sub> = 9,8 N/kg ; g<sub>Mars</sub> = 3,7 N/kg ; g<sub>Lune</sub> = 1,6 N/kg',a:P,u:'N',tol:0.03,ex:'P = m × g = '+m+' × '+String(g).replace('.',',')+' = '+fp(P,2)+' N.'};});
+Q(5,2,'c5g',()=>{const [a,g]=pick(ASTRES);const m=int(2,120);const P=m*g;return {t:'num',q:'Calcule le poids d\'un objet de masse <b>'+m+' kg</b> posé sur '+a+'.',data:'g<sub>Terre</sub> = 9,8 N/kg ; g<sub>Mars</sub> = 3,7 N/kg ; g<sub>Lune</sub> = 1,6 N/kg',a:P,u:'N',tol:0.03,ex:'P = m × g = '+m+' × '+String(g).replace('.',',')+' ≈ '+fp(P,3)+' N.'};});
 Q(5,2,'c5h',()=>{const m=int(2,90);const P=Math.round(m*9.8);return {t:'num',q:'Sur Terre (g = 9,8 N/kg), un sac a un poids de <b>'+P+' N</b>. Quelle est sa masse ?',a:P/9.8,u:'kg',tol:0.03,ex:'m = P / g = '+P+' / 9,8 ≈ '+fp(P/9.8,2)+' kg.'};});
 const GRAV=[['la Terre et la Lune','m<sub>Terre</sub> = 5,97 × 10<sup>24</sup> kg ; m<sub>Lune</sub> = 7,35 × 10<sup>22</sup> kg ; d = 3,84 × 10<sup>8</sup> m',5.97e24,7.35e22,3.84e8],['le Soleil et la Terre','m<sub>Soleil</sub> = 1,99 × 10<sup>30</sup> kg ; m<sub>Terre</sub> = 5,97 × 10<sup>24</sup> kg ; d = 1,50 × 10<sup>11</sup> m',1.99e30,5.97e24,1.50e11],['la Terre et un satellite','m<sub>Terre</sub> = 5,97 × 10<sup>24</sup> kg ; m<sub>satellite</sub> = 1,20 × 10<sup>3</sup> kg ; d = 7,00 × 10<sup>6</sup> m',5.97e24,1.20e3,7.00e6],['deux élèves','m₁ = 60,0 kg ; m₂ = 55,0 kg ; d = 1,00 m',60,55,1]];
 Q(5,2,'c5i',()=>{const [n,dat,mA,mB,d]=pick(GRAV);const G=6.67e-11;const F=G*mA*mB/(d*d);const F2=d!==1?G*mA*mB/d:G*(mA+mB)/(d*d);
@@ -410,7 +450,7 @@ Q(5,2,'c5q',()=>({t:'mcq',q:'Un skieur descend une piste. On étudie le système
 Q(5,3,'c5l',()=>({t:'mcq',q:'Si on double la distance entre deux objets, la force d\'interaction gravitationnelle est…',c:['divisée par 4','divisée par 2','multipliée par 2','inchangée'],ex:'F est proportionnelle à 1 / d² : avec 2d, on a 1 / (2d)² = 1 / (4d²). La force est divisée par 4.'}));
 Q(5,3,'c5m',()=>({t:'mcq',q:'Pour l\'interaction gravitationnelle entre A et B, où s\'applique la force '+V('F','A/B')+' ?',c:['Au centre de B','Au centre de A','Au milieu de A et B','Elle ne s\'applique nulle part'],ex:V('F','A/B')+' est la force exercée par A sur B : elle s\'applique en B.'}));
 Q(5,3,'c5n',()=>{const m=int(20,120);const PT=Math.round(m*9.8);const PM=PT/9.8*3.7;
-  return {t:'num',q:'Sur Terre, le poids d\'un robot vaut <b>'+PT+' N</b>. Quel sera son poids sur Mars ?',data:'g<sub>Terre</sub> = 9,8 N/kg ; g<sub>Mars</sub> = 3,7 N/kg',a:PM,u:'N',tol:0.03,ex:'m = '+PT+' / 9,8 ≈ '+fp(PT/9.8,3)+' kg (la masse ne change pas), puis P<sub>Mars</sub> = m × 3,7 ≈ '+fp(PM,2)+' N.'};});
+  return {t:'num',q:'Sur Terre, le poids d\'un robot vaut <b>'+PT+' N</b>. Quel sera son poids sur Mars ?',data:'g<sub>Terre</sub> = 9,8 N/kg ; g<sub>Mars</sub> = 3,7 N/kg',a:PM,u:'N',tol:0.03,ex:'m = '+PT+' / 9,8 ≈ '+fp(PT/9.8,3)+' kg (la masse ne change pas), puis P<sub>Mars</sub> = m × 3,7 ≈ '+fp(PM,3)+' N.'};});
 const ASTRE2=[['Mars','6,42 × 10<sup>23</sup>','3,39 × 10<sup>6</sup>',6.42e23,3.39e6],['la Lune','7,35 × 10<sup>22</sup>','1,74 × 10<sup>6</sup>',7.35e22,1.74e6],['la Terre','5,97 × 10<sup>24</sup>','6,37 × 10<sup>6</sup>',5.97e24,6.37e6],['Jupiter','1,90 × 10<sup>27</sup>','6,99 × 10<sup>7</sup>',1.90e27,6.99e7]];
 Q(5,3,'c5o',()=>{const [n,ms,rs,m,R]=pick(ASTRE2);const g=6.67e-11*m/(R*R);
   return {t:'num',q:'Calcule l\'intensité de la pesanteur à la surface de '+n+' avec g = G × m / R².',data:'m = '+ms+' kg ; R = '+rs+' m ; G = 6,67 × 10<sup>−11</sup> N·m²·kg<sup>−2</sup>',a:g,u:'N/kg',tol:0.03,ex:'g = 6,67 × 10<sup>−11</sup> × '+ms+' / ('+rs+')² ≈ '+fp(g,3)+' N/kg.'};});
@@ -450,13 +490,13 @@ Q(7,2,'c7h',()=>{const [s,Z,q]=pick(IONS);return {t:'num',q:'Combien d\'électro
 Q(7,2,'c7i',()=>{const [A,Z,X]=pick(NUCS.filter(n=>n[1]>3));const ion=IONS.find(i=>i[1]===Z);const good=ion?'L\'ion '+ion[0]:NUC(A+2,Z,X);
   const w1=NUC(A,Z+1,SYM[Z+1]),w2=NUC(A,Z-1,SYM[Z-1]),w3=NUC(A+1,Z+1,SYM[Z+1]);
   return {t:'mcq',q:'Quelle entité appartient au même élément chimique que '+NUC(A,Z,X)+' ?',c:[good,w1,w2,w3],ex:'Même élément = même nombre de protons Z. Ici Z = '+Z+' : '+good+' convient. Le nombre de masse A ne compte pas.'};});
-Q(7,2,'c7j',()=>({t:'sort',q:'Cation ou anion ?',bins:['Cation','Anion'],items:sample(IONS.map(i=>[i[0],i[2]>0?0:1]),5),ex:'Charge positive : cation (électrons perdus). Charge négative : anion (électrons gagnés).'}));
+Q(7,2,'c7j',()=>({t:'sort',q:'Cation ou anion ?',bins:['Cation','Anion'],items:sample(IONS.filter(i=>i[2]>0),3).concat(sample(IONS.filter(i=>i[2]<0),2)).map(i=>[i[0],i[2]>0?0:1]),ex:'Charge positive : cation (électrons perdus). Charge négative : anion (électrons gagnés).'}));
 Q(7,2,'c7k',()=>({t:'tf',q:'Lorsqu\'un atome se transforme en ion, le nombre de protons de son noyau change.',a:false,ex:'Faux : le noyau reste inchangé. Seul le nombre d\'électrons varie.'}));
 Q(7,2,'c7l',()=>{const [A,Z,X]=pick(NUCS);return {t:'num',q:'Combien de protons contient le noyau '+NUC(A,Z,X)+' ?',a:Z,u:'protons',tol:0,ex:'Le nombre de protons est le numéro atomique Z = '+Z+'.'};});
 Q(7,3,'c7m',()=>{const [A,Z,X]=pick(NUCS.filter(n=>n[0]>=6&&n[0]<=59));const m=A*1.67e-27;
-  return {t:'num',q:'Estime la masse d\'un atome '+NUC(A,Z,X)+'. On donne m<sub>nucléon</sub> = 1,67 × 10<sup>−27</sup> kg. Écris le nombre qui précède « × 10<sup>−26</sup> kg ».',a:m/1e-26,u:'× 10<sup>−26</sup> kg',tol:0.03,ex:'m<sub>atome</sub> ≈ A × m<sub>nucléon</sub> = '+A+' × 1,67 × 10<sup>−27</sup> ≈ '+sci(m,3)+' kg = '+fp(m/1e-26,3)+' × 10<sup>−26</sup> kg. La masse des électrons est négligeable.'};});
+  return {t:'num',q:'Estime la masse d\'un atome '+NUC(A,Z,X)+'. On donne m<sub>nucléon</sub> = 1,67 × 10<sup>−27</sup> kg. Écris le nombre qui précède « × 10<sup>−26</sup> kg ».',a:m/1e-26,u:'× 10<sup>−26</sup> kg',tol:0.03,ex:'m<sub>atome</sub> ≈ A × m<sub>nucléon</sub> = '+A+' × 1,67 × 10<sup>−27</sup> ≈ '+sci(m,3)+' kg. On écrit donc '+fp(m/1e-26,3)+'. La masse des électrons est négligeable.'};});
 Q(7,3,'c7n',()=>{const [A,Z,X]=pick(NUCS.filter(n=>n[1]>=7));const Qc=Z*1.6e-19;
-  return {t:'num',q:'Calcule la charge électrique du noyau '+NUC(A,Z,X)+'. On donne e = 1,60 × 10<sup>−19</sup> C. Écris le nombre qui précède « × 10<sup>−18</sup> C ».',a:Qc/1e-18,u:'× 10<sup>−18</sup> C',tol:0.03,ex:'Q = Z × e = '+Z+' × 1,60 × 10<sup>−19</sup> = '+sci(Qc,3)+' C = '+fp(Qc/1e-18,3)+' × 10<sup>−18</sup> C. Les neutrons ne sont pas chargés.'};});
+  return {t:'num',q:'Calcule la charge électrique du noyau '+NUC(A,Z,X)+'. On donne e = 1,60 × 10<sup>−19</sup> C. Écris le nombre qui précède « × 10<sup>−18</sup> C ».',a:Qc/1e-18,u:'× 10<sup>−18</sup> C',tol:0.03,ex:'Q = Z × e = '+Z+' × 1,60 × 10<sup>−19</sup> = '+sci(Qc,3)+' C. On écrit donc '+fp(Qc/1e-18,3)+'. Les neutrons ne sont pas chargés.'};});
 Q(7,3,'c7o',()=>({t:'mcq',q:'Le rayon d\'un atome est d\'environ 10<sup>−10</sup> m et celui de son noyau d\'environ 10<sup>−15</sup> m. L\'atome est donc environ…',c:['10<sup>5</sup> fois plus grand que son noyau','10<sup>−5</sup> fois plus grand que son noyau','5 fois plus grand que son noyau','10<sup>25</sup> fois plus grand que son noyau'],ex:'10<sup>−10</sup> / 10<sup>−15</sup> = 10<sup>5</sup>.'}));
 Q(7,3,'c7p',()=>{const s=pick([['Mg²⁺','Cl⁻','MgCl₂',['MgCl','Mg₂Cl','Mg₂Cl₃']],['Ca²⁺','Cl⁻','CaCl₂',['CaCl','Ca₂Cl','CaCl₃']],['Na⁺','O²⁻','Na₂O',['NaO','NaO₂','Na₃O']],['Al³⁺','Cl⁻','AlCl₃',['AlCl','AlCl₂','Al₃Cl']]]);
   return {t:'mcq',q:'Un solide ionique est formé d\'ions '+s[0]+' et '+s[1]+'. Quelle est sa formule ?',c:[s[2],...s[3]],ex:'La matière est électriquement neutre : il faut autant de charges + que de charges −. D\'où '+s[2]+'.'};});
@@ -464,6 +504,101 @@ Q(7,3,'c7q',()=>{const k=Math.random()<0.5;return {t:'mcq',q:k?'Une molécule d\
 Q(7,3,'c7r',()=>{const T=[['H',1],['He',2],['Li',3],['C',6],['N',7],['O',8],['F',9],['Ne',10],['Na',11],['Mg',12],['Al',13],['S',16],['Cl',17],['K',19]];
   const [s,Z,q]=pick(IONS.filter(i=>i[1]<=19&&i[1]>3));const ne=Z-q;const sym=T.find(t=>t[1]===Z)[0];const others=T.filter(t=>t[0]!==sym).sort((a,b)=>Math.abs(a[1]-Z)-Math.abs(b[1]-Z)).slice(0,3).map(t=>t[0]);
   return {t:'mcq',q:'Un ion porte la charge <b>'+(q>0?q+'+':(-q)+'−').replace(/^1/,'')+'</b> et possède <b>'+ne+' électrons</b>. De quel élément s\'agit-il ?',data:'H (1) ; He (2) ; Li (3) ; C (6) ; N (7) ; O (8) ; F (9) ; Ne (10) ; Na (11) ; Mg (12) ; Al (13) ; S (16) ; Cl (17) ; K (19)',c:[sym,...others],ex:'Nombre de protons Z = '+ne+(q>0?' + ':' − ')+Math.abs(q)+' = '+Z+' : c\'est l\'élément '+sym+' (ion '+s+').'};});
+
+/* ===================== Questions interactives ===================== */
+function arw(x1,y1,x2,y2,c,w){w=w||4;const a=Math.atan2(y2-y1,x2-x1),h=11;const bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a);
+  return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/><polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+6*Math.sin(a)).toFixed(1)+','+(by-6*Math.cos(a)).toFixed(1)+' '+(bx-6*Math.sin(a)).toFixed(1)+','+(by+6*Math.cos(a)).toFixed(1)+'" fill="'+c+'"/>';}
+function vlab(x,y,t,c){return '<text x="'+x+'" y="'+y+'" font-size="15" fill="'+c+'" font-style="italic" font-weight="700">'+t+'</text><line x1="'+x+'" y1="'+(y-16)+'" x2="'+(x+13)+'" y2="'+(y-16)+'" stroke="'+c+'" stroke-width="1.4"/><polygon points="'+(x+17)+','+(y-16)+' '+(x+12)+','+(y-19)+' '+(x+12)+','+(y-13)+'" fill="'+c+'"/>';}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(dur,step,done){const t0=performance.now();(function f(now){const t=Math.min(1,(now-t0)/dur);step(t);if(t<1)requestAnimationFrame(f);else if(done)done();})(t0);}
+
+/* Ch1 : lire une règle graduée */
+Q(1,2,'c1lect',()=>{const mm=int(31,96);const v=mm/10;const c0=Math.floor(v)-1;const px=100;let s='';
+  s+='<rect x="0" y="30" width="'+((v-c0)*px).toFixed(1)+'" height="34" rx="4" fill="#e0826b"/><text x="16" y="52" font-size="12" fill="#2b1d16" font-weight="700">gomme →</text>';
+  s+='<rect x="0" y="66" width="340" height="56" fill="#f2e6c9"/>';
+  for(let k=0;k<=34;k++){const x=k*10;const mmv=c0*10+k;const len=mmv%10===0?26:(mmv%5===0?18:11);s+='<line x1="'+x+'" y1="66" x2="'+x+'" y2="'+(66+len)+'" stroke="#2b2b2b" stroke-width="'+(mmv%10===0?1.6:1)+'"/>';if(mmv%10===0)s+='<text x="'+x+'" y="112" font-size="13" fill="#2b2b2b" text-anchor="middle" font-weight="700">'+(mmv/10)+'</text>';}
+  s+='<text x="334" y="112" font-size="11" fill="#2b2b2b" text-anchor="end">cm</text>';
+  return {t:'num',q:'Le bord gauche de la gomme est placé sur le 0 de la règle (hors de l\'image). Voici un zoom sur son bord droit. Quelle est la longueur de la gomme ?',fig:SV(340,126,s),a:v,u:'cm',atol:0.051,ex:'La règle est graduée en millimètres : on lit '+fr(v,1)+' cm. Avec U = 0,05 cm (moitié d\'une graduation), on écrirait L = '+fr(v,1)+' ± 0,05 cm.'};});
+
+/* Ch2 : chromatographie animée */
+Q(2,2,'c2elu',()=>{const hs=shuffle([0.25,0.5,0.78]);const H={A:hs[0],B:hs[1],C:hs[2]};const combos=[['A'],['B'],['C'],['A','B'],['A','C'],['B','C'],['A','B','C']];
+  const mix=pick(combos.slice(3));const lab=c=>c.length===3?'A, B et C':c.join(' et ');const wrong=sample(combos.filter(c=>lab(c)!==lab(mix)),3);
+  const col={A:'#e8c468',B:'#e0826b',C:'#8fc9e3'};let sp='';['A','B','C','M'].forEach((c,i)=>{const x=60+i*68;(c==='M'?mix:[c]).forEach(l=>{sp+='<ellipse class="spot" data-h="'+H[l]+'" cx="'+x+'" cy="160" rx="9" ry="6" fill="'+col[l]+'"/>';});sp+='<circle cx="'+x+'" cy="160" r="3" fill="#a9c0d6"/><text x="'+x+'" y="182" font-size="13" fill="#f5fbff" text-anchor="middle" font-weight="700">'+c+'</text>';});
+  const svg='<svg viewBox="0 0 330 190" width="330"><rect id="eluant" x="20" y="160" width="270" height="0" fill="rgba(143,201,227,.18)"/><line x1="20" y1="160" x2="290" y2="160" stroke="#a9c0d6" stroke-dasharray="4 3"/><line id="front" x1="20" y1="160" x2="290" y2="160" stroke="#6bbfab" stroke-width="2"/>'+sp+'</svg>';
+  return {t:'mcq',q:'Clique sur « Éluer » pour faire monter le solvant, puis réponds : quelles espèces le mélange M contient-il ?',fig:'<div class="animbox">'+svg+'<button class="btn small" data-play>💧 Éluer !</button></div>',
+    figInit(el){const b=el.querySelector('[data-play]');b.onclick=()=>{b.disabled=true;const fr=el.querySelector('#front'),el2=el.querySelector('#eluant'),spots=el.querySelectorAll('.spot');
+      animate(RM?1:2600,t=>{const y=160-130*t;fr.setAttribute('y1',y);fr.setAttribute('y2',y);el2.setAttribute('y',y);el2.setAttribute('height',160-y);spots.forEach(s=>s.setAttribute('cy',(160-(+s.dataset.h)*130*t).toFixed(1)));},()=>{b.disabled=false;b.textContent='↺ Recommencer';});};},
+    c:[lab(mix),...wrong.map(lab)],ex:'Deux taches à la même hauteur correspondent à la même espèce chimique. M contient '+lab(mix)+'.'};});
+
+/* Ch3 : préparer une dilution avec la verrerie */
+Q(3,3,'c3dil',()=>{const F=pick([2,4,5,10,20]);const tm=20;const tf=tm/F;const P=[5,10,20,25],Fi=[50,100,200,250];
+  const valid=[];P.forEach(a=>Fi.forEach(b=>{if(b/a===F)valid.push(a+' mL et '+b+' mL');}));
+  let st={p:null,f:null};
+  return {t:'inter',q:'Solution mère de sulfate de cuivre à t<sub>m</sub> = 20,0 g/L. Tu dois préparer une solution fille à <b>t<sub>f</sub> = '+fp(tf,3)+' g/L</b>. Choisis la pipette jaugée et la fiole jaugée.',
+    mount(A,ready){A.innerHTML='<div class="ctl"><div class="ctl-l">Pipette jaugée</div><div class="chips" data-g="p">'+P.map(v=>'<button class="binbtn" data-v="'+v+'">'+v+' mL</button>').join('')+'</div></div><div class="ctl"><div class="ctl-l">Fiole jaugée</div><div class="chips" data-g="f">'+Fi.map(v=>'<button class="binbtn" data-v="'+v+'">'+v+' mL</button>').join('')+'</div></div><div class="fig"><svg viewBox="0 0 300 170" width="300" id="dilsvg"></svg></div>';
+      const draw=()=>{const sv=A.querySelector('#dilsvg');const t=st.p&&st.f?tm*st.p/st.f:null;const a=t==null?0:Math.min(0.85,0.06+t/22);
+        let s='<path d="M120,20 h20 v55 L185,140 Q190,160 170,160 h-80 Q70,160 75,140 L120,75 Z" fill="none" stroke="#bfe3f2" stroke-width="2.5"/><line x1="118" y1="38" x2="142" y2="38" stroke="#e8c468" stroke-width="2"/>';
+        s+='<path d="M121,38 h18 v38 L183,140 Q187,157 170,157 h-80 Q73,157 77,140 L121,76 Z" fill="rgba(60,120,230,'+a.toFixed(2)+')"/>';
+        s+='<rect x="210" y="40" width="70" height="90" rx="10" fill="rgba(60,120,230,0.85)" stroke="#bfe3f2"/><text x="245" y="148" font-size="11" fill="#a9c0d6" text-anchor="middle">mère</text>';
+        s+='<text x="130" y="185" font-size="12" fill="#f5fbff" text-anchor="middle"></text>';
+        sv.innerHTML=s+(t!=null?'<text x="10" y="20" font-size="13" fill="#e8c468">F obtenu = '+fp(st.f/st.p,3)+'</text><text x="10" y="38" font-size="13" fill="#e8c468">t<tspan font-size="9" dy="3">f</tspan><tspan dy="-3"> = '+fp(t,3)+' g/L</tspan></text>':'<text x="10" y="20" font-size="12" fill="#a9c0d6">Choisis la verrerie…</text>');};
+      A.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(A.dataset.locked)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[g.dataset.g]=+b.dataset.v;draw();ready(st.p&&st.f);}));draw();},
+    ok:()=>st.f/st.p===F,solve(){const v=valid[0].match(/\d+/g);st.p=+v[0];st.f=+v[1];},shown:'F = '+F+' : par exemple '+valid.join(' ; '),ex:'Il faut F = t<sub>m</sub> / t<sub>f</sub> = 20,0 / '+fp(tf,3)+' = '+F+', donc V<sub>f</sub> / V<sub>m</sub> = '+F+'. Combinaisons possibles : '+valid.join(' ; ')+'.'};});
+
+/* Ch4 : vidéo d'un mouvement */
+Q(4,2,'c4vid',()=>{const k=pick(['uni','acc','dec','circ']);const ans={uni:'Rectiligne uniforme',acc:'Rectiligne accéléré',dec:'Rectiligne décéléré',circ:'Circulaire uniforme'}[k];
+  const pos=t=>{if(k==='uni')return [30+280*t,55];if(k==='acc')return [30+280*t*t,55];if(k==='dec')return [30+280*(1-(1-t)*(1-t)),55];const a=Math.PI*2*t*0.85+Math.PI/2;return [170+48*Math.cos(a),58-48*Math.sin(a)];};
+  return {t:'mcq',q:'Lance la vidéo du palet vu de dessus. Une image fantôme est gardée toutes les 0,5 s. Quelle est la nature du mouvement ?',
+    fig:'<div class="animbox"><svg viewBox="0 0 340 115" width="340"><g class="gh"></g><circle class="pk" cx="'+pos(0)[0]+'" cy="'+pos(0)[1]+'" r="10" fill="#e8c468" stroke="#fff" stroke-width="2"/></svg><button class="btn small" data-play>▶ Lancer la vidéo</button></div>',
+    figInit(el){const b=el.querySelector('[data-play]'),pk=el.querySelector('.pk'),gh=el.querySelector('.gh');b.onclick=()=>{b.disabled=true;gh.innerHTML='';let n=0;
+      animate(RM?1:3000,t=>{const [x,y]=pos(t);pk.setAttribute('cx',x.toFixed(1));pk.setAttribute('cy',y.toFixed(1));while(n<=Math.floor(t*6+1e-9)){const [gx,gy]=pos(n/6);gh.insertAdjacentHTML('beforeend','<circle cx="'+gx.toFixed(1)+'" cy="'+gy.toFixed(1)+'" r="5" fill="#bfe3f2" opacity=".7"/><text x="'+gx.toFixed(1)+'" y="'+(gy+(k==='circ'?-10:22)).toFixed(1)+'" font-size="9" fill="#a9c0d6" text-anchor="middle">M'+n+'</text>');n++;}},()=>{b.disabled=false;b.textContent='↺ Revoir';});};},
+    c:[ans,...['Rectiligne uniforme','Rectiligne accéléré','Rectiligne décéléré','Circulaire uniforme'].filter(x=>x!==ans)],ex:{uni:'Trajectoire droite et écarts constants entre images : rectiligne uniforme.',acc:'Trajectoire droite, écarts de plus en plus grands : la vitesse augmente, rectiligne accéléré.',dec:'Trajectoire droite, écarts de plus en plus petits : la vitesse diminue, rectiligne décéléré.',circ:'Trajectoire en cercle et écarts constants : circulaire uniforme.'}[k]};});
+
+/* Ch5 : tracer le vecteur poids */
+Q(5,3,'c5vec',()=>{const [an,g]=pick([['sur Terre',9.8],['sur Mars',3.7],['sur la Lune',1.6]]);let m,k,L;
+  do{k=pick([5,10,20,50,100,200]);const L0=int(20,70)/10;m=Math.max(1,Math.round(L0*k/g));L=m*g/k;}while(L<1.5||L>7.5);const P=m*g;
+  let st={dir:null,len:3.0};const S=14,cx=150,cy=125;
+  return {t:'inter',q:'Une caisse de masse <b>m = '+m+' kg</b> est posée '+an+' (g = '+String(g).replace('.',',')+' N/kg). Trace son poids '+V('P')+' à l\'échelle <b>1 cm ↔ '+k+' N</b> : choisis le sens et règle la longueur.',
+    mount(A,ready){A.innerHTML='<div class="fig"><svg viewBox="0 0 300 250" width="300" id="vsv"></svg></div><div class="ctl"><div class="ctl-l">Sens</div><div class="chips">'+[['up','↑ haut'],['down','↓ bas'],['left','← gauche'],['right','→ droite']].map(d=>'<button class="binbtn" data-d="'+d[0]+'">'+d[1]+'</button>').join('')+'</div></div><div class="ctl"><div class="ctl-l">Longueur : <b id="lv">3,0 cm</b></div><input type="range" min="0.5" max="8" step="0.1" value="3" id="lr"></div>';
+      const draw=()=>{let s='<rect x="'+(cx-26)+'" y="'+(cy-22)+'" width="52" height="44" rx="8" fill="#6b5640"/><path d="M'+(cx-14)+','+(cy-22)+' q14,-16 28,0" fill="none" stroke="#6b5640" stroke-width="4"/><circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#fff"/><text x="'+(cx+8)+'" y="'+(cy-6)+'" font-size="11" fill="#fff">G</text>';
+        s+='<line x1="20" y1="236" x2="'+(20+S)+'" y2="236" stroke="#a9c0d6" stroke-width="3"/><text x="40" y="240" font-size="11" fill="#a9c0d6">1 cm ↔ '+k+' N</text>';
+        if(st.dir){const d={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[st.dir];const x2=cx+d[0]*st.len*S,y2=cy+d[1]*st.len*S;s+=arw(cx,cy,x2,y2,'#e8c468',4)+vlab(x2+(d[0]?0:10),y2+(d[1]>0?2:(d[1]<0?14:-10)),'P','#e8c468');}
+        A.querySelector('#vsv').innerHTML=s;A.querySelector('#lv').textContent=fr(st.len,1)+' cm';};
+      A.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(A.dataset.locked)return;A.querySelectorAll('[data-d]').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.dir=b.dataset.d;draw();ready(true);});
+      A.querySelector('#lr').oninput=e=>{st.len=+e.target.value;draw();};draw();},
+    lock(A){A.querySelector('#lr').disabled=true;},
+    ok:()=>st.dir==='down'&&Math.abs(st.len-L)<=0.15,solve(){st.dir='down';st.len=L;},shown:'vertical vers le bas, longueur '+fr(L,1)+' cm',ex:'P = m × g = '+m+' × '+String(g).replace('.',',')+' ≈ '+fp(P,3)+' N, donc la flèche mesure '+fp(P,3)+' / '+k+' ≈ '+fr(L,1)+' cm. Le poids est vertical et orienté vers le bas.'};});
+
+/* Ch6 : compenser une force */
+Q(6,2,'c6comp',()=>{const V1=int(2,6);let st={v:int(1,8),a:pick([45,90,135,270])};if(st.v===V1)st.v=V1+1;const S=15,cx=160,cy=135;
+  return {t:'inter',q:'Le palet subit '+V('F','1')+' de valeur '+V1+' N (échelle : 1 carreau ↔ 1 N). Règle la valeur et l\'orientation de '+V('F','2')+' pour que les deux forces <b>se compensent</b>.',
+    mount(A,ready){A.innerHTML='<div class="fig"><svg viewBox="0 0 320 270" width="320" id="csv"></svg></div><div class="ctl"><div class="ctl-l">Valeur de F₂ : <b id="cv"></b></div><input type="range" min="0" max="8" step="1" id="cr1"></div><div class="ctl"><div class="ctl-l">Orientation de F₂ : <b id="ca"></b></div><input type="range" min="0" max="345" step="15" id="cr2"></div>';
+      A.querySelector('#cr1').value=st.v;A.querySelector('#cr2').value=st.a;
+      const draw=()=>{let s='';for(let x=10;x<320;x+=S)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="270" stroke="rgba(191,227,242,.08)"/>';for(let y=0;y<270;y+=S)s+='<line x1="0" y1="'+y+'" x2="320" y2="'+y+'" stroke="rgba(191,227,242,.08)"/>';
+        s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="20" ry="12" fill="#2b4a73" stroke="#bfe3f2"/>';s+=arw(cx,cy,cx+V1*S,cy,'#e8c468',4)+vlab(cx+V1*S-18,cy-10,'F₁','#e8c468');
+        const ang=(180+st.a)*Math.PI/180;if(st.v>0){const x2=cx+st.v*S*Math.cos(ang),y2=cy-st.v*S*Math.sin(ang);s+=arw(cx,cy,x2,y2,'#8fc9e3',4)+vlab(x2+(Math.cos(ang)>0?6:-26),y2+(Math.sin(ang)>0?-6:20),'F₂','#8fc9e3');}
+        s+='<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#fff"/>';A.querySelector('#csv').innerHTML=s;A.querySelector('#cv').textContent=st.v+' N';A.querySelector('#ca').textContent=st.a===0?'opposée à F₁':'tournée de '+st.a+'°';};
+      A.querySelector('#cr1').oninput=e=>{st.v=+e.target.value;draw();};A.querySelector('#cr2').oninput=e=>{st.a=+e.target.value;draw();};draw();ready(true);},
+    lock(A){A.querySelectorAll('input').forEach(i=>i.disabled=true);},
+    ok:()=>st.v===V1&&st.a===0,solve(){st.v=V1;st.a=0;},shown:V('F','2')+' : '+V1+' N, même droite d\'action que '+V('F','1')+', sens opposé',ex:'Deux forces se compensent si elles ont la même droite d\'action, des sens opposés et la même valeur : '+V('F','1')+' + '+V('F','2')+' = '+V('0')+'.'};});
+
+/* Ch7 : construire un atome ou un ion */
+const AMASS={3:7,8:16,9:19,11:23,12:24,13:27,16:32,17:35,19:39,20:40,26:56,29:63};
+Q(7,2,'c7build',()=>{let A0,Z,X,q,label;if(Math.random()<0.5){[A0,Z,X]=pick(NUCS.filter(n=>n[1]<=20));q=0;label='l\'atome '+NUC(A0,Z,X);}else{const io=pick(IONS.filter(i=>i[1]<=20));Z=io[1];q=io[2];A0=AMASS[Z];X=SYM[Z];label='l\'ion '+NUC(A0,Z,io[0]);}
+  const st={p:0,n:0,e:0};
+  return {t:'inter',q:'Construis '+label+' : règle le nombre de protons, de neutrons et d\'électrons.',
+    mount(A,ready){A.innerHTML='<div class="fig"><svg viewBox="0 0 300 220" width="300" id="atsv"></svg></div><div class="counters">'+[['p','Protons','#e0826b'],['n','Neutrons','#a9c0d6'],['e','Électrons','#8fc9e3']].map(c=>'<div class="cnt"><span style="color:'+c[2]+'">'+c[1]+'</span><div><button class="binbtn" data-k="'+c[0]+'" data-s="-1">−</button><input type="number" min="0" max="40" value="0" data-in="'+c[0]+'"><button class="binbtn" data-k="'+c[0]+'" data-s="1">+</button></div></div>').join('')+'</div><div class="hint" id="chg"></div>';
+      const draw=()=>{let s='<g class="orb"><circle cx="150" cy="110" r="62" fill="none" stroke="rgba(143,201,227,.25)"/><circle cx="150" cy="110" r="92" fill="none" stroke="rgba(143,201,227,.18)"/>';
+        for(let i=0;i<st.e;i++){const r=i<2?62:92,nn=i<2?Math.min(st.e,2):st.e-2,ii=i<2?i:i-2;const a=2*Math.PI*ii/nn+(i<2?0:0.3);s+='<circle cx="'+(150+r*Math.cos(a)).toFixed(1)+'" cy="'+(110+r*Math.sin(a)).toFixed(1)+'" r="5" fill="#8fc9e3"/>';}
+        s+='</g>';const tot=st.p+st.n;const parts=[];for(let i=0;i<st.p;i++)parts.push('#e0826b');for(let i=0;i<st.n;i++)parts.push('#a9c0d6');
+        const order=parts.map((c,i)=>({c,k:(i*7919)%parts.length})).sort((a,b)=>a.k-b.k);order.forEach((o,i)=>{const r=4.2*Math.sqrt(i),a=i*2.4;s+='<circle cx="'+(150+r*Math.cos(a)).toFixed(1)+'" cy="'+(110+r*Math.sin(a)).toFixed(1)+'" r="5.2" fill="'+o.c+'" stroke="rgba(0,0,0,.25)"/>';});
+        A.querySelector('#atsv').innerHTML=s;const ch=st.p-st.e;A.querySelector('#chg').textContent='Charge de ton entité : '+(ch===0?'0 (neutre)':(ch>0?'+'+ch:'−'+(-ch))+' e')+' · A = '+tot;};
+      const upd=()=>{A.querySelectorAll('[data-in]').forEach(i=>i.value=st[i.dataset.in]);draw();ready(st.p+st.n+st.e>0);};
+      A.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(A.dataset.locked)return;const k=b.dataset.k;st[k]=Math.max(0,Math.min(40,st[k]+(+b.dataset.s)));upd();});
+      A.querySelectorAll('[data-in]').forEach(i=>i.oninput=()=>{st[i.dataset.in]=Math.max(0,Math.min(40,parseInt(i.value)||0));draw();ready(true);});upd();},
+    lock(A){A.querySelectorAll('input').forEach(i=>i.disabled=true);},
+    ok:()=>st.p===Z&&st.n===A0-Z&&st.e===Z-q,solve(){st.p=Z;st.n=A0-Z;st.e=Z-q;},shown:Z+' protons, '+(A0-Z)+' neutrons, '+(Z-q)+' électrons',
+    ex:'Z = '+Z+' protons ; N = A − Z = '+A0+' − '+Z+' = '+(A0-Z)+' neutrons ; '+(q===0?'atome neutre : autant d\'électrons que de protons, '+Z+'.':(q>0?'l\'ion a perdu '+q:'l\'ion a gagné '+(-q))+' électron(s) : '+(Z-q)+' électrons.')};});
 
 /* ===================== Parcours ===================== */
 const NODES=[];
@@ -521,7 +656,7 @@ function iglooSVG(lit,flag){
   '<path d="M10,80 A50,50 0 0 1 110,80 Z" fill="#f5fbff" stroke="#a7d3e8" stroke-width="2"/>'+
   '<path d="M14,64 H106 M22,48 H98 M36,35 H84 M30,64 V80 M60,64 V80 M90,64 V80 M45,48 V64 M75,48 V64 M50,35 V48 M70,35 V48" stroke="#a7d3e8" stroke-width="1.6" fill="none"/>'+
   '<path d="M44,80 V68 A16,16 0 0 1 76,68 V80 Z" fill="'+(lit?'#f6c35b':'#1b3253')+'" stroke="#a7d3e8" stroke-width="2"/>'+
-  (lit?'<ellipse cx="60" cy="80" rx="26" ry="5" fill="#f6c35b" opacity=".45"/>':'')+
+  (lit?'<ellipse class="glow" cx="60" cy="80" rx="26" ry="5" fill="#f6c35b" opacity=".45"/>':'')+
   '<line x1="60" y1="31" x2="60" y2="8" stroke="#6b5640" stroke-width="2.5"/><path d="M60,9 L80,14 L60,20 Z" fill="'+flag+'"/></svg>';
 }
 const FLAGS=['','#e8c468','#6bbfab','#8fc9e3','#e0826b','#b6a9e6','#d94a4a','#7fd38f'];
@@ -529,11 +664,11 @@ function santaSVG(){
   return '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">'+
   '<ellipse cx="160" cy="188" rx="150" ry="10" fill="#e9f6fc"/>'+
   /* traîneau */
-  '<path d="M150,150 H290 Q300,150 300,140 V118 H150 Z" fill="#b8342f"/><path d="M150,118 H300" stroke="#e8c468" stroke-width="4"/>'+
+  '<g class="sleigh"><path d="M150,150 H290 Q300,150 300,140 V118 H150 Z" fill="#b8342f"/><path d="M150,118 H300" stroke="#e8c468" stroke-width="4"/>'+
   '<path d="M140,170 H292 Q312,170 312,150" fill="none" stroke="#e8c468" stroke-width="5" stroke-linecap="round"/><line x1="170" y1="150" x2="170" y2="170" stroke="#e8c468" stroke-width="4"/><line x1="270" y1="150" x2="270" y2="170" stroke="#e8c468" stroke-width="4"/>'+
   /* cadeaux */
   '<rect x="236" y="84" width="34" height="34" fill="#6bbfab"/><rect x="250" y="84" width="6" height="34" fill="#f5fbff"/><rect x="236" y="98" width="34" height="6" fill="#f5fbff"/>'+
-  '<rect x="268" y="96" width="26" height="22" fill="#8fc9e3"/><rect x="278" y="96" width="5" height="22" fill="#e8c468"/>'+
+  '<rect x="268" y="96" width="26" height="22" fill="#8fc9e3"/><rect x="278" y="96" width="5" height="22" fill="#e8c468"/></g>'+
   /* père Noël */
   '<path d="M60,184 Q56,120 100,108 Q144,120 140,184 Z" fill="#d94a4a"/><rect x="62" y="150" width="76" height="10" fill="#2b2b2b"/><rect x="94" y="148" width="14" height="14" fill="none" stroke="#e8c468" stroke-width="3"/>'+
   '<path d="M60,184 H140" stroke="#f5fbff" stroke-width="8" stroke-linecap="round"/>'+
@@ -544,7 +679,7 @@ function santaSVG(){
   '<path d="M74,70 Q78,40 108,38 Q132,40 138,64 L128,66 Q118,50 100,54 Q84,56 78,72 Z" fill="#d94a4a"/>'+
   '<path d="M72,72 Q100,58 128,70" stroke="#f5fbff" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="140" cy="66" r="8" fill="#f5fbff"/>'+
   /* bras qui salue */
-  '<path d="M134,128 Q156,112 160,86" stroke="#d94a4a" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="161" cy="80" r="9" fill="#f5fbff"/>'+
+  '<g class="arm"><path d="M134,128 Q156,112 160,86" stroke="#d94a4a" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="161" cy="80" r="9" fill="#f5fbff"/></g>'+
   '<path d="M66,130 Q52,146 58,162" stroke="#d94a4a" stroke-width="14" stroke-linecap="round" fill="none"/>'+
   '</svg>';
 }
@@ -608,11 +743,13 @@ function nextQ(){
   h+='<div id="ans"></div><div class="lfoot" id="lfoot"><div class="row"><button class="btn green" id="chk" disabled>Vérifier</button></div></div>';
   const el=document.getElementById('lesson');el.innerHTML=h;document.getElementById('ov').scrollTop=0;
   document.getElementById('xq').onclick=()=>{if(L.review||confirm('Quitter ce niveau ? Ta progression dans ce niveau sera perdue.'))closeLesson();};
+  if(q.figInit){const fe=el.querySelector('.fig');if(fe)q.figInit(fe);}
   renderAnswer();document.getElementById('chk').onclick=check;
 }
 function setReady(v){document.getElementById('chk').disabled=!v;}
 function renderAnswer(locked){
   const q=L.cur.q,st=L.state,A=document.getElementById('ans');let h='';
+  if(q.t==='inter'){if(locked){A.dataset.locked='1';A.querySelectorAll('button').forEach(b=>b.disabled=true);if(q.lock)q.lock(A);}else{q.mount(A,v=>setReady(!!v));}return;}
   if(q.t==='mcq'){h='<div class="choices">'+st.opts.map((o,i)=>'<button class="choice'+(st.sel===i?' sel':'')+'" data-k="'+i+'">'+o.c+'</button>').join('')+'</div>';}
   if(q.t==='tf'){h='<div class="choices tf">'+['Vrai','Faux'].map((o,i)=>'<button class="choice'+(st.sel===i?' sel':'')+'" data-k="'+i+'">'+o+'</button>').join('')+'</div>';}
   if(q.t==='num'){h='<div class="numrow"><input id="numin" inputmode="decimal" autocomplete="off" placeholder="ta réponse"><span class="unit">'+q.u+'</span></div><div class="hint">Virgule ou point acceptés. Un arrondi raisonnable est accepté.</div>';}
@@ -627,13 +764,14 @@ function renderAnswer(locked){
 }
 function parseNum(s){s=s.trim().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-');
   const m=s.match(/^([+-]?\d*\.?\d+)(?:(?:[eE])([+-]?\d+)|(?:[x×*]10\^?([+-]?\d+)))?$/);if(!m)return NaN;let v=parseFloat(m[1]);const e=m[2]||m[3];if(e)v*=Math.pow(10,parseInt(e));return v;}
-function fmtAns(q){if(q.tol===0)return String(q.a);const a=q.a;const cs=Math.abs(a)>=100?3:3;return fp(a,cs);}
+function fmtAns(q){if(q.atol!=null)return fr(q.a,1);if(q.tol===0)return String(q.a);const a=q.a;const cs=Math.abs(a)>=100?3:3;return fp(a,cs);}
 function check(){
   const q=L.cur.q,st=L.state;let ok=false,shown='';
   if(q.t==='mcq'){ok=st.opts[st.sel].ok;shown=st.opts.find(o=>o.ok).c;}
   if(q.t==='tf'){ok=(st.sel===0)===q.a;shown=q.a?'Vrai':'Faux';}
-  if(q.t==='num'){const v=parseNum(document.getElementById('numin').value);ok=q.tol===0?v===q.a:Math.abs(v-q.a)<=Math.abs(q.a)*q.tol+1e-12;shown=fmtAns(q)+' '+q.u;}
+  if(q.t==='num'){const v=parseNum(document.getElementById('numin').value);ok=q.atol!=null?Math.abs(v-q.a)<=q.atol:(q.tol===0?v===q.a:Math.abs(v-q.a)<=Math.abs(q.a)*q.tol+1e-12);shown=fmtAns(q)+' '+q.u;}
   if(q.t==='sort'){ok=st.items.every((it,i)=>st.sort[i]===it[1]);}
+  if(q.t==='inter'){ok=!!q.ok();shown=q.shown;}
   if(q.t==='order'){ok=st.order.every((p,k)=>st.pool[p].i===k);shown=q.steps.map((s,i)=>(i+1)+'. '+s).join('<br>');}
   /* affichage verrouillé */
   renderAnswer(true);
@@ -645,11 +783,12 @@ function check(){
   if(ok){L.okCount++;L.xp+=10;if(L.review){S.err[id]=(S.err[id]||1)-1;if(S.err[id]<=0)delete S.err[id];}}
   else{L.errors++;S.err[id]=(S.err[id]||0)+1;if(!L.review){L.hearts--;}L.queue.push(L.cur.item);if(L.review)L.queue.pop();}
   save();
-  const f=document.getElementById('lfoot');f.className='lfoot '+(ok?'good':'bad');
+  const f=document.getElementById('lfoot');f.className='lfoot slide '+(ok?'good':'bad');
+  const ansEl=document.getElementById('ans');if(ok){sparkle(ansEl);}else{ansEl.classList.remove('shake');void ansEl.offsetWidth;ansEl.classList.add('shake');}
   const link='<a href="chapitre'+L.cur.item.ch+'-2nde.html" target="_blank" rel="noopener">📖 Revoir le cours du chapitre '+L.cur.item.ch+'</a>';
   f.innerHTML='<div class="fbt">'+(ok?'✓ '+pick(PRAISE):'✗ Pas tout à fait')+'</div><div class="fbx">'+(!ok&&shown&&q.t!=='sort'?'<b>Réponse :</b> '+shown+'<br>':'')+q.ex+(ok?'':'<br>'+link)+(!ok&&!L.review?'<br><i>Cette question reviendra plus loin.</i>':'')+'</div><div class="row"><button class="btn '+(ok?'green':'red')+'" id="cont">Continuer</button></div>';
   document.querySelector('.bar i').style.width=(L.okCount/L.total*100)+'%';
-  const hs=document.querySelectorAll('.hearts span');hs.forEach((s,i)=>s.className=i<L.hearts?'':'lost');
+  const hs=document.querySelectorAll('.hearts span');hs.forEach((s,i)=>s.className=i<L.hearts?'':(i===L.hearts&&!ok?'lost broke':'lost'));
   const c=document.getElementById('cont');c.focus();c.onclick=()=>{if(L.hearts<=0)return finish(false);nextQ();};
   f.scrollIntoView({block:'end'});
 }
@@ -666,7 +805,7 @@ function finish(success){
   addXp(L.xp+bonus);S.done[n.id]=Math.max(S.done[n.id]||0,stars);S.days[today()].lv=(S.days[today()].lv||0)+1;save();
   const big=n.kind==='f'?'🎅':(n.kind==='y'?'👣':'⛄');
   const msg=n.kind==='f'?'Tu as rejoint le père Noël au Pôle Nord ! Toute l\'année de 2nde (chapitres 1 à 7) est révisée.':(n.kind==='y'?'Le yéti s\'incline : '+IGLOO_NAMES[n.ch]+' est à toi !':'Niveau réussi, la piste continue.');
-  el.innerHTML='<div class="endscreen"><div class="big">'+big+'</div><h2>'+(n.kind==='f'?'Joyeux Noël !':'Bravo !')+'</h2><div class="endstars">'+[0,1,2].map(i=>'<span class="'+(i<stars?'':'off')+'">⭐</span>').join('')+'</div><p>'+msg+'</p><div class="endgrid"><div>❄️ +'+(L.xp+bonus)+'<small>flocons</small></div><div>❤️ '+L.errors+'<small>erreur(s)</small></div><div>🔥 '+streak()+'<small>jour(s) de série</small></div></div>'+
+  el.innerHTML='<div class="endscreen"><div class="big">'+big+'</div><h2>'+(n.kind==='f'?'Joyeux Noël !':'Bravo !')+'</h2><div class="endstars">'+[0,1,2].map(i=>'<span class="'+(i<stars?'on':'off')+'" style="animation-delay:'+(0.25+i*0.3)+'s">⭐</span>').join('')+'</div><p>'+msg+'</p><div class="endgrid"><div>❄️ +'+(L.xp+bonus)+'<small>flocons</small></div><div>❤️ '+L.errors+'<small>erreur(s)</small></div><div>🔥 '+streak()+'<small>jour(s) de série</small></div></div>'+
     (n.kind==='f'?'<div class="toolbar"><button class="btn gold" id="dipl">📜 Récupérer mon diplôme</button><button class="btn ghost" id="back">Retour à la carte</button></div>':'<button class="btn gold" id="back">Continuer</button>')+'</div>';
   document.getElementById('back').onclick=()=>{closeLesson();if(first){const nx=document.querySelector('.node.current');if(nx)nx.scrollIntoView({behavior:'smooth',block:'center'});}};
   const d=document.getElementById('dipl');if(d)d.onclick=()=>{closeLesson();diploma();};
@@ -708,6 +847,7 @@ document.getElementById('rulesBtn').onclick=rules;
 document.getElementById('goBtn').onclick=()=>{const i=Math.min(unlockedIndex(),NODES.length-1);openNode(i);};
 document.getElementById('errBtn').onclick=()=>{if(Object.keys(S.err).length)startLesson({kind:'r',ch:0},true);};
 document.getElementById('resetBtn').onclick=()=>{if(confirm('Effacer toute ta progression (étoiles, flocons, série) ?')){S={done:{},xp:0,days:{},err:{},name:'',seenRules:true};save();renderMap();}};
+function sparkle(anchor){if(RM||!anchor)return;const r=anchor.getBoundingClientRect();for(let i=0;i<12;i++){const f=document.createElement('span');f.className='spark';f.textContent=pick(['❄','✦','❄','⭐']);const ang=Math.random()*Math.PI*2,d=50+Math.random()*70;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+Math.min(r.height,200)/2)+'px';f.style.setProperty('--dx',(Math.cos(ang)*d).toFixed(0)+'px');f.style.setProperty('--dy',(Math.sin(ang)*d-30).toFixed(0)+'px');document.body.appendChild(f);setTimeout(()=>f.remove(),950);}}
 function burst(){const c=document.getElementById('snow');burst.until=Date.now()+2500;}
 /* neige */
 (function(){const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,F=[];
