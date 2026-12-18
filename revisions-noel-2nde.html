@@ -204,8 +204,8 @@ const RND = {
   sample:(a,n)=>RND.shuffle(a).slice(0,n)
 };
 const {int,pick,shuffle,sample}=RND;
-/* Prénoms des élèves, tirés au hasard à chaque question (uniquement pour des personnages qui ont raison) */
-const PRENOMS=['Malak','Nouria','Kenza','Numa'];
+/* Prénoms tirés au hasard à chaque question */
+const PRENOMS=['Mathieu','Mehdi','Pierre','Emile','Eloïse','Myriam','Cécile'];
 const nom=()=>pick(PRENOMS);
 const deuxNoms=()=>sample(PRENOMS,2);
 const fr=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
