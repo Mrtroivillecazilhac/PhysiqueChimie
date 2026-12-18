@@ -674,7 +674,7 @@ function finish(success){
 }
 
 /* ===================== Diplôme ===================== */
-function rank(){const r=totalStars()/(NODES.length*3);if(r>=0.95)return 'Grand Sage du Pôle Nord';if(r>=0.8)return 'Renne savant';if(r>=0.6)return 'Elfe de laboratoire';return 'Lutin explorateur';}
+function rank(){const r=totalStars()/(NODES.length*3);if(r>=0.95)return 'Futur prix Nobel';if(r>=0.8)return 'Plus fort que M. Troiville';if(r>=0.6)return 'Skieur de fond';return 'Amateur de fondue';}
 function diploma(){
   modal('<h2>📜 Ton diplôme</h2><p>Pour le fun, rien d\'obligatoire ! Écris ton prénom, puis télécharge ton diplôme.</p><input type="text" id="dname" maxlength="24" placeholder="Ton prénom" value="'+(S.name||'').replace(/"/g,'')+'"><canvas id="dcv" width="1200" height="850"></canvas><div class="mrow"><button class="btn ghost" id="mclose">Fermer</button><button class="btn gold" id="ddl">⬇ Télécharger</button></div>');
   const inp=document.getElementById('dname');const draw=()=>{S.name=inp.value.trim();save();drawDiploma(document.getElementById('dcv'),S.name);};
