@@ -185,7 +185,7 @@ function ch8sPosition(Z) {
 function initPeriodicPosition(cfg) {
   var svg = ch8sEl(cfg.svgId);
   if (!svg) return;
-  ch8sView(svg, "0 0 240 142");
+  ch8sView(svg, "0 0 252 142");
   var zR = ch8sEl(cfg.zRangeId), readout = ch8sEl(cfg.readoutId), zOut = ch8sEl(cfg.zOutId);
   ch8sRange(zR, 1, 18, 1);
   var getZ = function () { return zR ? Number(zR.value) : 15; };
@@ -203,7 +203,7 @@ function initPeriodicPosition(cfg) {
     var ci0 = COLS.indexOf(P.colonne), glow = 0.5 + 0.5 * Math.sin(t * 3);
     var s = ch8sText(cx(0) + 25, 9, "bloc s", CH8S.dim, 7.5, "middle", true);
     s += ch8sText((cx(2) + cx(7) + W) / 2, 9, "bloc p", CH8S.dim, 7.5, "middle", true);
-    s += '<rect x="2" y="' + (ry(P.periode) - 2) + '" width="236" height="' + (H + 4) + '" rx="4" fill="rgba(107,191,171,0.1)"/>';
+    s += '<rect x="2" y="' + (ry(P.periode) - 2) + '" width="248" height="' + (H + 4) + '" rx="4" fill="rgba(107,191,171,0.1)"/>';
     s += '<rect x="' + (cx(ci0) - 2) + '" y="12" width="' + (W + 4) + '" height="' + (ry(3) + H - 10) + '" rx="4" fill="rgba(107,191,171,0.1)"/>';
     COLS.forEach(function (c, ci) { s += ch8sText(cx(ci) + W / 2, 21, c, c === P.colonne ? CH8S.teal : CH8S.dim, 7, "middle", false, 600); });
     s += ch8sText(cx(1) + W + 7, ry(2) + 15, "…", CH8S.dim, 10, "middle");
