@@ -4596,29 +4596,98 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre14-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 14 — Couleurs",
+  "titre": "Chapitre 14 — Étude énergétique",
   "questions": [
    {
-    "prompt": "Sur le simulateur, quelle couleur obtient-on en superposant les 3 lumières (rouge, vert, bleu) à intensité maximale ?",
-    "explanation": "C'est le principe de la trichromie : superposer les trois lumières colorées primaires à pleine intensité donne du blanc.",
+    "prompt": "La vitesse d'un véhicule est multipliée par 3. Son énergie cinétique est multipliée par…",
+    "explanation": "L'énergie cinétique est proportionnelle au carré de la vitesse : 3² = 9.",
     "options": [
      {
-      "text": "Blanc",
+      "text": "9",
       "correct": true
      },
      {
-      "text": "Noir",
+      "text": "3",
       "correct": false
      },
      {
-      "text": "Gris",
+      "text": "6",
       "correct": false
      }
     ]
    },
    {
-    "prompt": "La synthèse soustractive de deux lumières colorées complémentaires donne du blanc.",
-    "explanation": "Faux : en synthèse soustractive (absorption), deux couleurs complémentaires superposées absorbent toutes les composantes de la lumière incidente, donnant du noir.",
+    "prompt": "Une valise à roulettes avance à l'horizontale. Quel est le travail de son poids ?",
+    "explanation": "Le poids est vertical et le déplacement horizontal : α = 90°, cos α = 0, donc le travail est nul.",
+    "options": [
+     {
+      "text": "Moteur",
+      "correct": false
+     },
+     {
+      "text": "Nul",
+      "correct": true
+     },
+     {
+      "text": "Résistant",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "On monte un sac de 10 kg de 2,0 m (g = 9,81 N·kg⁻¹). Le travail du poids vaut environ…",
+    "explanation": "W = m × g × (zA − zB) = 10 × 9,81 × (−2,0) = −196 J : le système monte, le travail du poids est résistant.",
+    "options": [
+     {
+      "text": "0 J",
+      "correct": false
+     },
+     {
+      "text": "+196 J",
+      "correct": false
+     },
+     {
+      "text": "−196 J",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "prompt": "Si la somme des travaux des forces appliquées à un système est négative, sa vitesse diminue.",
+    "explanation": "Vrai : la variation d'énergie cinétique est alors négative, donc la valeur de la vitesse diminue.",
+    "vf": true,
+    "options": [
+     {
+      "text": "Vrai",
+      "correct": true
+     },
+     {
+      "text": "Faux",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Pourquoi le poids est-il une force conservative ?",
+    "explanation": "Le travail du poids, m × g × (zA − zB), ne dépend que des altitudes de A et de B, pas du trajet suivi.",
+    "options": [
+     {
+      "text": "Son travail est toujours nul",
+      "correct": false
+     },
+     {
+      "text": "Son travail ne dépend que des positions de départ et d'arrivée",
+      "correct": true
+     },
+     {
+      "text": "Sa valeur est toujours égale à la masse",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Changer l'origine des altitudes modifie la variation d'énergie potentielle de pesanteur entre A et B.",
+    "explanation": "Faux : la valeur de Ep change en chaque point, mais la différence Ep(B) − Ep(A) reste la même.",
     "vf": true,
     "options": [
      {
@@ -4632,20 +4701,53 @@ const QUIZ_BANQUES = [
     ]
    },
    {
-    "prompt": "Un objet qui ne diffuse que le rouge est éclairé par une lumière bleue pure. Quelle couleur perçoit-on ?",
-    "explanation": "L'objet ne peut diffuser que le rouge, mais la lumière incidente (bleue pure) ne contient aucune composante rouge à diffuser : l'objet apparaît noir.",
+    "prompt": "Un ballon passe au point le plus haut d'un tir vertical : sa vitesse est nulle. Son énergie mécanique est alors…",
+    "explanation": "Em = Ec + Ep. Si v = 0, Ec = 0 et toute l'énergie mécanique est potentielle.",
     "options": [
      {
-      "text": "Noir",
+      "text": "égale à son énergie potentielle",
       "correct": true
      },
      {
-      "text": "Rouge",
+      "text": "nulle",
       "correct": false
      },
      {
-      "text": "Bleu",
+      "text": "égale à son énergie cinétique",
       "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Pendant une chute libre, l'énergie mécanique du système…",
+    "explanation": "Seul le poids agit, et c'est une force conservative : l'énergie potentielle perdue est convertie en énergie cinétique.",
+    "options": [
+     {
+      "text": "augmente",
+      "correct": false
+     },
+     {
+      "text": "reste constante",
+      "correct": true
+     },
+     {
+      "text": "diminue",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Une force non conservative fait toujours diminuer l'énergie mécanique.",
+    "explanation": "Faux : les frottements la font diminuer, mais la poussée d'une fusée la fait augmenter.",
+    "vf": true,
+    "options": [
+     {
+      "text": "Vrai",
+      "correct": false
+     },
+     {
+      "text": "Faux",
+      "correct": true
      }
     ]
    }
