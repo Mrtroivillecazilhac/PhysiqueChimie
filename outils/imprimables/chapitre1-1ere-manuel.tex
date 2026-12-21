@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{polyglossia}\setdefaultlanguage{french}
+\usepackage{fontspec}\setmainfont{Latin Modern Roman}
+\usepackage{unicode-math}\setmathfont{Latin Modern Math}
+\usepackage[margin=1.6cm,top=1.3cm,bottom=1.6cm]{geometry}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}\sisetup{locale=FR,separate-uncertainty}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace,twemojis,enumitem,tabularx,fancyhdr,titlesec,xcolor,booktabs}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Chapitre 1 · Composition d'un système chimique}
+\fancyfoot[R]{\footnotesize\itshape M. Troiville, professeur de physique-chimie \quad \upshape\thepage}
+
+% Couleurs pastel (lisibles aussi en noir et blanc)
+\definecolor{bleu}{HTML}{3E6FA8}  \definecolor{bleuF}{HTML}{EAF1FA}
+\definecolor{jaune}{HTML}{C08A10} \definecolor{jauneF}{HTML}{FDF5DC}
+\definecolor{corail}{HTML}{C4573F}\definecolor{corailF}{HTML}{FBEAE5}
+\definecolor{vert}{HTML}{3D8B6E}  \definecolor{vertF}{HTML}{E6F4EE}
+\definecolor{violet}{HTML}{7A5BA6}\definecolor{violetF}{HTML}{F1ECF8}
+\definecolor{orange}{HTML}{E07B22}\definecolor{orangeF}{HTML}{FFF3E8}
+
+% Titres de parties : lettre dans une pastille orange + filet
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-8pt}{\color{orange}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{9pt}{1pt}
+\newcommand{\partie}[2]{\Needspace{8\baselineskip}\section*{\colorbox{orange}{\color{white}\,#1\,}\; #2}}
+
+% Encadrés : étiquette avec emoji, fond pastel, trait de couleur à gauche
+\newcommand{\boite}[5]{\newtcolorbox{#1}[1][]{enhanced,breakable,colback=#3,colframe=#2,
+  boxrule=0pt,leftrule=3pt,arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=5pt,after skip=5pt,
+  title={\twemoji{#4}\; #5},fonttitle=\bfseries\color{#2},coltitle=#2,colbacktitle=#3,
+  attach title to upper,after title={\par\smallskip},##1}}
+\boite{objectifs}{vert}{vertF}{1f3af}{Objectifs du chapitre}
+\boite{definition}{bleu}{bleuF}{1f4d8}{Définition}
+\boite{retenir}{jaune}{jauneF}{1f4cc}{À retenir}
+\boite{attention}{corail}{corailF}{26a0}{Attention}
+\boite{exemple}{violet}{violetF}{270f}{Exemple}
+\boite{essentiel}{orange}{orangeF}{1f5c2}{L'essentiel du chapitre}
+\boite{methode}{vert}{vertF}{1f9ea}{Les 6 étapes de la dilution}
+
+% Formule encadrée
+\newcommand{\formule}[1]{\begin{center}\tcbox[colback=orangeF,colframe=orange,boxrule=0.8pt,arc=3pt,
+  left=12pt,right=12pt,top=3pt,bottom=3pt]{\large$\displaystyle #1$}\end{center}\vspace{-4pt}}
+
+\begin{document}
+% ---------- En-tête ----------
+\noindent
+\begin{minipage}[t]{0.68\linewidth}\vspace{0pt}
+\textbf{\large Physique-Chimie, Première spécialité}\\
+Thème : Constitution et transformations de la matière\\
+{\small\itshape Cours à garder dans le classeur, à relire avec la page du site.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}\vspace{0pt}\raggedleft
+\tcbox[colback=orangeF,colframe=orange,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt]{\twemoji{2697}\; \textbf{Chimie · Chapitre 1}}
+\end{minipage}\par
+\vspace{3pt}{\color{orange}\rule{\linewidth}{0.6pt}}
+
+\begin{center}\LARGE\bfseries Détermination de la composition\\ d'un système chimique\end{center}
+
+\begin{objectifs}
+\begin{itemize}[leftmargin=1.4em,itemsep=0pt,topsep=0pt]
+\item Manipuler la quantité de matière $n$ et la relier au nombre d'entités, à la masse et au volume (gaz).
+\item Calculer une concentration en quantité de matière.
+\item Comprendre le principe d'une dilution et calculer un facteur de dilution.
+\end{itemize}
+\end{objectifs}
+
+% ---------- a ----------
+\partie{a}{La quantité de matière et la mole}
+\begin{definition}
+La \textbf{quantité de matière} est la grandeur qui permet de compter des entités chimiques (atomes, molécules, ions…). Elle se note $n$ et s'exprime en \textbf{moles (mol)}.
+\end{definition}
+Compter des atomes un par un serait absurde : une seule goutte d'eau contient déjà environ $10^{21}$ molécules. Les chimistes utilisent donc une unité « de paquet », un peu comme « une douzaine » pour les œufs, qui veut toujours dire 12, quel que soit ce qu'on compte.
+
+Cette unité, c'est la \textbf{mole} : une mole contient toujours le même nombre d'entités, la \textbf{constante d'Avogadro} $N_\mathrm{A}$. Depuis 2019, elle est fixée à $N_\mathrm{A}=\num{6,02e23}~\si{mol^{-1}}$, que l'on compte des atomes, des molécules, des ions ou même des grains de sable.
+\formule{n=\frac{N}{N_\mathrm{A}}}
+\begin{retenir}
+1 mole $=\num{6,02e23}$ entités : toujours le même nombre, quelle que soit la nature de l'entité comptée.
+\end{retenir}
+\begin{attention}
+Ne pas confondre \textbf{quantité de matière} ($n$, en mol : un nombre d'entités) et \textbf{masse} ($m$, en g : combien ça pèse). La relation entre les deux arrive en partie d.
+\end{attention}
+\begin{exemple}
+Un échantillon contient $N=\num{1,2e24}$ molécules d'eau : $n=\dfrac{N}{N_\mathrm{A}}=\dfrac{\num{1,2e24}}{\num{6,02e23}}=\num{2,0}~\si{mol}$.
+\end{exemple}
+
+% ---------- b ----------
+\partie{b}{La masse molaire atomique}
+\begin{definition}
+La \textbf{masse molaire atomique} d'un élément, notée $M$, est la masse d'une mole d'atomes de cet élément. Elle s'exprime en \textbf{g/mol} (ou \si{g.mol^{-1}}).
+\end{definition}
+Chaque élément a sa propre masse molaire atomique, qui dépend de la masse de ses atomes. Ces valeurs sont rassemblées dans le tableau périodique, \textbf{sous le symbole} de l'élément : pour l'oxygène, $M(\ce{O})=\num{16,0}~\si{g/mol}$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l*{7}{c}}
+\toprule
+Élément & \ce{H} & \ce{C} & \ce{N} & \ce{O} & \ce{Na} & \ce{Al} & \ce{Cl}\\ \midrule
+$M$ (g/mol) & 1,0 & 12,0 & 14,0 & 16,0 & 23,0 & 27,0 & 35,5\\ \bottomrule
+\end{tabular}
+\end{center}
+
+% ---------- c ----------
+\partie{c}{La masse molaire moléculaire}
+\begin{definition}
+La \textbf{masse molaire moléculaire} d'une molécule est égale à la \textbf{somme} des masses molaires atomiques de tous les atomes qui la composent.
+\end{definition}
+\begin{exemple}
+$M(\ce{CO2})=M(\ce{C})+2\,M(\ce{O})=\num{12,0}+2\times\num{16,0}=\num{44,0}~\si{g/mol}$\\[2pt]
+$M(\ce{CH4})=M(\ce{C})+4\,M(\ce{H})=\num{12,0}+4\times\num{1,0}=\num{16,0}~\si{g/mol}$
+\end{exemple}
+
+% ---------- d ----------
+\partie{d}{Relier masse et quantité de matière}
+La quantité de matière $n$ d'une espèce de masse $m$ et de masse molaire $M$ est donnée par :
+\formule{n=\frac{m}{M}}
+C'est la relation la plus utilisée du chapitre : elle permet de passer d'une grandeur facile à mesurer au laboratoire (la masse, avec une balance) à celle qu'on utilise dans tous les calculs de chimie (la quantité de matière).
+\begin{exemple}
+Quantité de matière dans $m=\num{8,8}~\si{g}$ de dioxyde de carbone : $n=\dfrac{m}{M}=\dfrac{\num{8,8}}{\num{44,0}}=\num{0,20}~\si{mol}$.
+\end{exemple}
+
+% ---------- e ----------
+\partie{e}{La quantité de matière d'un gaz}
+\begin{definition}
+Dans des conditions données de température et de pression (par exemple \SI{20}{\celsius} et \SI{1013}{hPa}), une mole de gaz occupe toujours le même volume, appelé \textbf{volume molaire} et noté $V_\mathrm{m}$ (environ \SI{24,0}{L.mol^{-1}} dans ces conditions).
+\end{definition}
+\formule{n=\frac{V}{V_\mathrm{m}}}
+\begin{retenir}
+Le volume molaire ne dépend pas de la nature du gaz : dans les mêmes conditions, 1 mole de dihydrogène occupe le même volume que 1 mole de dioxygène.
+\end{retenir}
+\begin{exemple}
+Un ballon contient $V=\SI{12,0}{L}$ d'hélium à \SI{20}{\celsius} et \SI{1013}{hPa} : $n=\dfrac{V}{V_\mathrm{m}}=\dfrac{\num{12,0}}{\num{24,0}}=\num{0,500}~\si{mol}$.
+\end{exemple}
+
+% ---------- f ----------
+\partie{f}{La concentration en quantité de matière}
+\begin{definition}
+La \textbf{concentration en quantité de matière} d'une espèce en solution, notée $C$, est le quotient de la quantité de matière $n$ de soluté par le volume de la solution. Elle s'exprime en \textbf{mol/L}.
+\end{definition}
+\formule{C=\frac{n}{V_\text{solution}}}
+\begin{exemple}
+On dissout $n=\num{0,050}~\si{mol}$ de sel dans de l'eau pour obtenir $V=\SI{0,250}{L}$ de solution : $C=\dfrac{\num{0,050}}{\num{0,250}}=\num{0,20}~\si{mol/L}$.
+\end{exemple}
+
+% ---------- g ----------
+\partie{g}{La dilution}
+\begin{definition}
+La \textbf{dilution} d'une solution aqueuse consiste à ajouter de l'eau à cette solution afin de \textbf{diminuer} sa concentration en soluté.
+\end{definition}
+Au cours d'une dilution, la quantité de matière de soluté prélevée dans la solution mère ($n_\mathrm{m}$) est \textbf{égale} à celle présente dans la solution fille ($n_\mathrm{f}$) :
+\[ n_\mathrm{m}=n_\mathrm{f}\quad\text{donc}\quad C_\mathrm{m}\times V_\mathrm{m}=C_\mathrm{f}\times V_\mathrm{f}. \]
+On définit le \textbf{facteur de dilution} $F$ :
+\formule{F=\frac{C_\mathrm{m}}{C_\mathrm{f}}=\frac{V_\mathrm{f}}{V_\mathrm{m}}\qquad(F>1)}
+\begin{attention}
+Diluer ne change pas la quantité de matière de soluté : seule sa \textbf{concentration} diminue, parce que le volume augmente.
+\end{attention}
+\begin{exemple}
+Pour diluer 10 fois une solution et obtenir $V_\mathrm{f}=\SI{100,0}{mL}$ de solution fille, on prélève $V_\mathrm{m}=\dfrac{V_\mathrm{f}}{F}=\dfrac{\num{100,0}}{10}=\SI{10,0}{mL}$ de solution mère.
+\end{exemple}
+
+% ---------- h ----------
+\newpage
+\partie{h}{Protocole expérimental de la dilution}
+\begin{methode}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=0pt]
+\item \textbf{Verser la solution mère dans un bécher dédié.} Verser une quantité suffisante de solution mère dans un bécher propre et sec : c'est dans ce bécher que l'on prélève ensuite.\\
+{\small\itshape\twemoji{1f440} Ne jamais plonger la pipette directement dans le flacon d'origine : on risquerait de contaminer tout le stock.}
+\item \textbf{Prélever $V_\mathrm{m}$ à la pipette jaugée,} munie d'une propipette (jamais à la bouche). Ajuster le bas du ménisque sur le trait de jauge.\\
+{\small\itshape\twemoji{1f440} Viser avec le bas du ménisque, l'œil à hauteur du trait, pour éviter l'erreur de parallaxe.}
+\item \textbf{Transférer dans la fiole jaugée} de volume $V_\mathrm{f}$, pointe de la pipette contre la paroi du col.\\
+{\small\itshape\twemoji{1f440} Laisser s'écouler par gravité, sans souffler : la dernière goutte est prise en compte dans le jaugeage.}
+\item \textbf{Ajouter de l'eau distillée aux deux tiers et homogénéiser} par des mouvements circulaires doux.\\
+{\small\itshape\twemoji{1f440} Ne pas aller jusqu'au trait tout de suite : il faut pouvoir ajuster précisément ensuite.}
+\item \textbf{Compléter jusqu'au trait de jauge} au compte-gouttes, le bas du ménisque tangent au trait.\\
+{\small\itshape\twemoji{1f440} Goutte à goutte à l'approche du trait : un excès oblige à tout recommencer.}
+\item \textbf{Boucher et homogénéiser par retournement} (une dizaine de fois), en tenant fermement le bouchon.\\
+{\small\itshape\twemoji{1f440} Sans homogénéisation, la concentration n'est pas la même partout dans la fiole.}
+\end{enumerate}
+\end{methode}
+\partie{i}{Synthèse}
+\begin{essentiel}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X}
+\textbf{Je connais…} & \textbf{Relation} & \textbf{Unités}\\ \hline
+le nombre d'entités $N$ & $n=\dfrac{N}{N_\mathrm{A}}$ & $n$ en mol ; $N_\mathrm{A}=\num{6,02e23}~\si{mol^{-1}}$\\
+la masse $m$ & $n=\dfrac{m}{M}$ & $m$ en g ; $M$ en g/mol\\
+le volume $V$ d'un gaz & $n=\dfrac{V}{V_\mathrm{m}}$ & $V$ en L ; $V_\mathrm{m}$ en L/mol\\
+la concentration $C$ et le volume $V$ & $n=C\times V$ & $C$ en mol/L ; $V$ en L\\
+une dilution & $F=\dfrac{C_\mathrm{m}}{C_\mathrm{f}}=\dfrac{V_\mathrm{f}}{V_\mathrm{m}}$ & $F$ sans unité, $F>1$\\
+\end{tabularx}
+\end{essentiel}
+\end{document}

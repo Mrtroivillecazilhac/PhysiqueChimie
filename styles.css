@@ -474,7 +474,7 @@ footer{
    modules-common.js) : seul le panneau Cours est imprimé.
    ============================================================ */
 .print-only{ display:none; }
-.print-btn{
+.print-btn{ text-decoration:none;
   display:inline-flex; align-items:center; gap:6px; margin-top:12px;
   font-family:var(--font-body); font-size:0.88rem; cursor:pointer;
   color:var(--teal); background:transparent; border:1px solid var(--teal); border-radius:999px;
