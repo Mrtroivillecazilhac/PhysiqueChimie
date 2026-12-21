@@ -199,6 +199,23 @@ input[type=range]{width:100%;accent-color:var(--gold);height:28px}
 @keyframes glow{50%{opacity:.85}}
 .node-row{animation:fadein .5s ease both}
 @keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+/* classement */
+.podium{position:relative;z-index:5;max-width:528px;margin:22px auto 0;padding:14px 16px;border-radius:20px;background:rgba(8,20,40,.72);border:1.5px solid rgba(232,196,104,.4)}
+.podium:empty{display:none}
+.podium h2{font-family:var(--font-display);color:var(--gold);margin:0 0 6px;font-size:1.35rem}
+.podium ol{list-style:none;margin:0;padding:0}
+.podium li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px}
+.podium li.moi{background:rgba(232,196,104,.18)}
+.podium .n{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}.podium .n small{display:block;font-weight:500;color:var(--dim);font-size:.75rem}
+.podium li b{white-space:nowrap}
+.podium p{color:var(--dim);font-size:.88rem;line-height:1.45;margin:8px 0 0}.podium p.toi{color:var(--ice)}
+.podium .btn{margin-top:10px}
+@media (max-width:560px){.podium{margin-left:16px;margin-right:16px}}
+@media (min-width:1100px){.podium{position:fixed;right:24px;top:84px;width:240px;margin:0}}
+.choixnom{z-index:65}
+.classes{display:flex;gap:12px;flex-wrap:wrap}.classes .btn{flex:1 1 140px}
+.noms{display:flex;gap:8px;flex-wrap:wrap}.noms .binbtn{font-size:1rem;padding:10px 14px}
+.lien{background:none;border:none;color:var(--dim);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;padding:8px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 @media (max-width:520px){.hud{padding:8px 10px}.pill{padding:5px 9px;font-size:.85rem}.pill small{display:none}.hud a.back{padding:5px 9px;font-size:.78rem}.chap{padding-left:100px}.chap svg.igloo{width:84px}.chap h2{font-size:1.25rem}.node .lbl{display:none}.qtext{font-size:1.05rem}}
 </style>
@@ -629,7 +646,7 @@ function buildLesson(node){
 const KEY='noel2nde-v1';
 let S={done:{},xp:0,days:{},err:{},name:'',seenRules:false};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(window.noelSync)window.noelSync();}
 const PROF=/[?&]prof\b/.test(location.search);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function dayAdd(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -863,5 +880,7 @@ if(!S.seenRules)rules();
 setTimeout(()=>{const n=document.querySelector('.node.current');if(n&&unlockedIndex()>0)n.scrollIntoView({block:'center'});},200);
 window.__TEST__={BANK,NODES,buildLesson,parseNum};
 </script>
+<script src="noel-classement.js"></script>
+<script>initClassementNoel();</script>
 </body>
 </html>
