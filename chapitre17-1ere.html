@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 17 — Combustion — 1ère spé PC</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Notation vectorielle : flèche au-dessus des grandeurs vectorielles
+     (ex. v_i, Δv, ΣF, M_iM_i+1). À terme, ce bloc peut être déplacé dans
+     styles.css pour être réutilisé par les autres chapitres. */
+  .vec { position: relative; display: inline-block; padding-top: 0.55em; }
+  .vec::before {
+    content: "";
+    position: absolute;
+    top: 0.18em;
+    left: 0;
+    right: 6px;
+    border-top: 1.4px solid currentColor;
+  }
+  .vec::after {
+    content: "";
+    position: absolute;
+    top: -0.03em;
+    right: -1px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 3px 0 3px 5px;
+    border-color: transparent transparent transparent currentColor;
+  }
+</style>
+<script src="animations-common.js"></script>
+<script src="animations-ch17.js?v=1"></script>
+<script src="modules-common.js"></script>
+<style>
+  /* ---------- Lien vers les slides du cours (page-head) ---------- */
+  .slides-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:12px;
+    font-family:var(--font-body); font-size:0.88rem; text-decoration:none;
+    color:var(--teal); border:1px solid var(--teal); border-radius:999px;
+    padding:6px 14px; transition:background 0.2s ease, color 0.2s ease;
+  }
+  .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
+  /* Blocs d'animation grand format, mis à l'échelle de la page */
+  .ch17-stage{ width:100%; position:relative; overflow:hidden; margin:10px 0 26px; border-radius:14px; }
+  .ch17-stage-inner{ position:absolute; top:0; left:0; width:1780px; box-sizing:border-box; padding:36px 50px 40px; transform-origin:0 0; background:#16261f; border:2px solid rgba(242,237,225,0.14); border-radius:30px; font-family:'Space Grotesk',sans-serif; color:#f2ede1; }
+  .ch17-stage-inner *{ box-sizing:border-box; }
+  .ch17-stage-inner button{ margin:0; box-shadow:none; }
+  .ch17-stage-inner button:disabled{ opacity:.4; cursor:default; }
+  .unites{ font-family:var(--font-body); font-size:0.88rem; color:var(--chalk-dim); margin-top:8px; }
+  .signes{ width:100%; border-collapse:collapse; margin:14px 0; text-align:center; }
+  .signes th, .signes td{ border:1px solid var(--line); padding:10px 8px; }
+  .signes th{ color:var(--yellow); }
+  details.corrige{ margin-top:12px; border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+  details.corrige summary{ cursor:pointer; color:var(--teal); }
+  .energies{ border-collapse:collapse; margin:14px auto; text-align:center; }
+  .energies th, .energies td{ border:1px solid var(--line); padding:7px 26px; }
+  .energies th{ color:var(--yellow); }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1>Chapitre 17 — Combustion</h1>
+  <p class="sub">Choisis ton mode : Cours pour apprendre, Entraînement pour t'exercer, Synthèse pour réviser vite.</p>
+  <a class="slides-link" href="slides/ch17-1ere.html" target="_blank" rel="noopener">📽️ Voir les slides du cours</a>
+  <a class="print-btn" href="imprimables/chapitre17-1ere.pdf" target="_blank" rel="noopener">🖨️ Version imprimable du cours (PDF)</a>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progression du chapitre</span>
+    <span id="progressLabel_ch17-1ere">0 / 0 activités réussies</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill_ch17-1ere"></div>
+  </div>
+</div>
+
+<div class="mode-tabs">
+  <button class="mode-tab" data-panel="panelCours">📖 Cours</button>
+  <button class="mode-tab" data-panel="panelEntrainement">✏️ Entraînement</button>
+  <button class="mode-tab" data-panel="panelSynthese">🗂️ Synthèse</button>
+</div>
+
+<main>
+
+<div class="mode-panel" id="panelCours">
+
+  <section>
+    <div class="objectifs-box">
+      <span class="box-label">🎯 Objectifs du chapitre</span>
+      <ul>
+        <li>Connaître les conditions d'une combustion et ajuster l'équation d'une combustion complète</li>
+        <li>Calculer l'énergie transférée avec l'énergie molaire de combustion ou le pouvoir calorifique</li>
+        <li>Estimer une énergie molaire de combustion à partir des énergies de liaison</li>
+        <li>Citer les enjeux des combustions : énergie, climat, sécurité</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>1. La réaction de combustion</h2>
+    <div class="definition-box"><span class="box-label">📘 Définition</span>
+      Une combustion est une réaction d'<strong>oxydoréduction</strong>. Le <strong>combustible</strong> est oxydé ; le <strong>comburant</strong>, en général le dioxygène O<sub>2</sub> de l'air, est réduit.
+    </div>
+    <p class="course-text">Pour démarrer, la réaction a aussi besoin d'une <strong>énergie d'activation</strong> : étincelle, allumette, forte chaleur.</p>
+    <div class="print-only"><svg width="400" height="210" viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="17"><path d="M200 20 L90 170 L310 170 Z" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linejoin="round"/><text x="200" y="130" fill="#f2ede1" text-anchor="middle">combustion</text><text x="132" y="80" fill="var(--yellow)" text-anchor="end">combustible</text><text x="268" y="80" fill="var(--blue)" text-anchor="start">comburant</text><text x="200" y="198" fill="var(--coral)" text-anchor="middle">énergie d'activation</text></svg></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Active les trois conditions pour allumer le feu, puis retires-en une.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17FiCoursSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17FiCours0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Combustible</button><button id="c17FiCours1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Comburant</button><button id="c17FiCours2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Énergie d'activation</button></div>
+      <div id="c17FiCoursRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <h3>Combustion complète</h3>
+    <div class="recall-box"><span class="box-label">📌 À retenir</span>
+      Si le combustible ne contient que les éléments C, H et éventuellement O, sa combustion est <strong>complète</strong> quand elle ne forme que du dioxyde de carbone CO<sub>2</sub> et de l'eau H<sub>2</sub>O.
+    </div>
+    <div class="method-box"><span class="box-label">✏️ Exemple</span>
+      Combustion complète du propane, modélisée par l'équation :
+    </div>
+    <div class="formula">C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(g)</div>
+    <div class="method-box"><span class="box-label">🔧 Méthode</span>
+      On garde un nombre stœchiométrique de 1 pour le combustible, puis on ajuste dans cet ordre : le <strong>carbone</strong>, l'<strong>hydrogène</strong>, et l'<strong>oxygène</strong> en dernier.
+    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Choisis un combustible et ajuste l'équation, élément par élément.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17EqCoursSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17EqCours0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Méthane</button><button id="c17EqCours1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Propane</button><button id="c17EqCours2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Éthanol</button><button id="c17EqCoursP" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">◀ Précédent</button><span id="c17EqCoursL" style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;"></span><button id="c17EqCoursN" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Suivant ▶</button></div>
+      <div id="c17EqCoursRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <h3>Quelques combustibles</h3>
+    <ul class="course-text"><li><strong>Combustibles fossiles</strong> : pétrole, charbon, gaz naturel. Ils ne sont pas renouvelables à l'échelle humaine.</li><li><strong>Agrocombustibles</strong> : éthanol, ester de colza, agrométhane, bois. Produits à partir de la <strong>biomasse</strong>, ils sont renouvelables à l'échelle humaine.</li></ul>
+  </section>
+  <section>
+    <h2>2. La conversion de l'énergie</h2>
+    <h3>2a. Énergie transférée lors d'une combustion</h3>
+    <div class="definition-box"><span class="box-label">📘 Définition</span>
+      Le système étudié est le combustible avec le dioxygène. En brûlant, il <strong>libère</strong> une énergie Q : la transformation est <strong>exothermique</strong> et Q &lt; 0.
+    </div>
+    <p class="course-text">Cette énergie dépend de la quantité de combustible brûlée. On la calcule de deux façons.</p>
+    <div class="recall-box"><span class="box-label">📌 À retenir</span>
+      L'<strong>énergie molaire de combustion</strong> E<sub>comb</sub> est l'énergie transférée quand une mole de combustible brûle. Elle est <strong>négative</strong>.
+    </div>
+    <div class="formula">Q = n × E<sub>comb</sub><div class="unites">Q en J ; n en mol ; E<sub>comb</sub> en J·mol⁻¹</div></div>
+    <div class="recall-box"><span class="box-label">📌 À retenir</span>
+      Le <strong>pouvoir calorifique</strong> PC est l'énergie que l'on récupère en brûlant un kilogramme de combustible. Il est <strong>positif</strong>.
+    </div>
+    <div class="formula">Q = −m × PC<div class="unites">Q en J ; m en kg ; PC en J·kg⁻¹</div></div>
+    <div class="warning-box"><span class="box-label">⚠️ Attention au signe</span>
+      E<sub>comb</sub> est définie pour le système qui brûle : il perd de l'énergie, d'où le signe négatif. PC est défini pour le système chauffé (casserole et eau) : il en reçoit, d'où le signe positif.
+    </div>
+    <p class="course-text">La masse molaire M du combustible relie les deux grandeurs :</p>
+    <div class="formula">E<sub>comb</sub> = −PC × M<div class="unites">E<sub>comb</sub> en J·mol⁻¹ ; PC en J·kg⁻¹ ; M en <strong>kg·mol⁻¹</strong></div></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Change la masse et le combustible : compare les deux façons de calculer Q.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17HeCoursSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17HeCours0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Méthane</button><button id="c17HeCours1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Propane</button><button id="c17HeCours2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Éthanol</button><div style="display:flex;align-items:center;gap:8px;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">masse m (g)</span><button id="c17HeCoursMm" aria-label="Diminuer masse m (g)" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:32px;width:52px;height:52px;padding:0;line-height:1;">−</button><span id="c17HeCoursMv" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:90px;text-align:center;"></span><button id="c17HeCoursMp" aria-label="Augmenter masse m (g)" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:32px;width:52px;height:52px;padding:0;line-height:1;">+</button></div></div>
+      <div id="c17HeCoursRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+  </section>
+  <section>
+    <h2>2b. Énergie molaire de combustion et énergie de liaison</h2>
+    <div class="definition-box"><span class="box-label">📘 Définition</span>
+      L'énergie de liaison E<sub>ℓ</sub> d'une liaison covalente A–B est l'énergie à fournir pour <strong>rompre</strong> une mole de ces liaisons et obtenir les atomes A et B isolés, à l'état gazeux.
+    </div>
+    <table class="energies">
+      <tr><th>Liaison</th><th>Énergie de liaison (kJ·mol⁻¹)</th></tr>
+      <tr><td>C–H</td><td>413</td></tr>
+      <tr><td>C–C</td><td>348</td></tr>
+      <tr><td>C–O</td><td>360</td></tr>
+      <tr><td>O=O</td><td>496</td></tr>
+      <tr><td>O–H</td><td>463</td></tr>
+      <tr><td>C=O (en général)</td><td>804</td></tr>
+      <tr><td>C=O dans CO<sub>2</sub></td><td>796</td></tr>
+    </table>
+    <p class="course-text">Pendant une combustion, les liaisons des réactifs sont <strong>rompues</strong>, ce qui demande de l'énergie. Celles des produits se <strong>forment</strong>, ce qui en libère.</p>
+    <div class="formula">E<sub>comb</sub> = Σ E<sub>ℓ</sub>(liaisons rompues) − Σ E<sub>ℓ</sub>(liaisons formées)<div class="unites">pour un nombre stœchiométrique de 1 devant le combustible, toutes les espèces étant à l'état gazeux</div></div>
+    <p class="course-text">La formation des produits libère plus d'énergie que la rupture n'en consomme : E<sub>comb</sub> &lt; 0.</p>
+    <div class="method-box"><span class="box-label">✏️ Exemple</span>
+      Combustion du méthane : CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g).<br>Liaisons rompues : 4 C–H et 2 O=O, soit 4 × 413 + 2 × 496 = 2 644 kJ.<br>Liaisons formées : 2 C=O et 4 O–H, soit 2 × 796 + 4 × 463 = 3 444 kJ.<br>E<sub>comb</sub> = 2 644 − 3 444 = <strong>−800 kJ·mol⁻¹</strong>.
+    </div>
+    <div class="print-only"><svg width="470" height="290" viewBox="0 0 470 290" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="17"><line x1="40" y1="275" x2="40.0" y2="23.0" stroke="#f2ede1" stroke-width="2.4"/><polygon points="40,12 45.0,23.0 35.0,23.0" fill="#f2ede1"/><text x="50" y="22" fill="#f2ede1" text-anchor="start">énergie</text><line x1="150" y1="50" x2="430" y2="50" stroke="#f2ede1" stroke-width="2.4"/><text x="290" y="42" fill="#f2ede1" text-anchor="middle">C + 4 H + 4 O</text><line x1="70" y1="197" x2="215" y2="197" stroke="#f2ede1" stroke-width="2.4"/><text x="142" y="219" fill="#f2ede1" text-anchor="middle">CH<tspan dy="4" font-size="12">4</tspan><tspan dy="-4">​</tspan> + 2 O<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">​</tspan></text><line x1="270" y1="241" x2="430" y2="241" stroke="#f2ede1" stroke-width="2.4"/><text x="350" y="263" fill="#f2ede1" text-anchor="middle">CO<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">​</tspan> + 2 H<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">​</tspan>O</text><line x1="180" y1="195" x2="180.0" y2="64.0" stroke="var(--blue)" stroke-width="2.4"/><polygon points="180,53 185.0,64.0 175.0,64.0" fill="var(--blue)"/><text x="172" y="120" fill="var(--blue)" text-anchor="end">rompre</text><text x="172" y="140" fill="var(--blue)" text-anchor="end">2 644 kJ</text><line x1="390" y1="52" x2="390.0" y2="227.0" stroke="var(--coral)" stroke-width="2.4"/><polygon points="390,238 385.0,227.0 395.0,227.0" fill="var(--coral)"/><text x="382" y="120" fill="var(--coral)" text-anchor="end">former</text><text x="382" y="140" fill="var(--coral)" text-anchor="end">3 444 kJ</text><line x1="215" y1="197" x2="260" y2="197" stroke="#c9c2b0" stroke-width="1.4" stroke-dasharray="4 4"/><line x1="240" y1="199" x2="240.0" y2="228.0" stroke="#7a5ba6" stroke-width="2.4"/><polygon points="240,239 235.0,228.0 245.0,228.0" fill="#7a5ba6"/><text x="232" y="240" fill="#7a5ba6" text-anchor="end"><tspan>E</tspan><tspan dy="4" font-size="12">comb</tspan></text><text x="232" y="262" fill="#7a5ba6" text-anchor="end">−800 kJ</text></svg></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Suis les atomes et l'énergie, des réactifs aux produits.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17BoCoursSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17BoCours0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Méthane</button><button id="c17BoCours1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Propane</button><button id="c17BoCours2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Éthanol</button><button id="c17BoCoursP" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">◀ Précédent</button><span id="c17BoCoursL" style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;"></span><button id="c17BoCoursN" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Suivant ▶</button></div>
+      <div id="c17BoCoursRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+  </section>
+  <section>
+    <h2>3. Les enjeux des réactions de combustion</h2>
+    <ul class="course-text"><li><strong>Énergie</strong> : les combustions alimentent les transports, le chauffage et une partie de la production d'électricité.</li><li><strong>Climat</strong> : elles émettent du dioxyde de carbone CO<sub>2</sub>, un gaz à effet de serre qui participe au réchauffement climatique.</li><li><strong>Santé</strong> : si le dioxygène manque, la combustion est <strong>incomplète</strong>. Elle peut produire du monoxyde de carbone CO, un gaz très toxique.</li></ul>
+    <div class="recall-box"><span class="box-label">📌 À retenir</span>
+      Au XXI<sup>e</sup> siècle, il faut réduire les émissions de CO<sub>2</sub>. Deux pistes : remplacer des combustibles fossiles par d'autres sources, comme les agrocarburants, et améliorer le rendement des appareils (chaudières à condensation, par exemple).
+    </div>
+    <p class="course-text">Des équipes de recherche étudient aussi des carburants issus de micro-algues, qui captent du CO<sub>2</sub> en se développant.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Suis le carbone (points gris) dans les trois situations.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17StCoursSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17StCours0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Combustible fossile</button><button id="c17StCours1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Agrocombustible</button><button id="c17StCours2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Combustion incomplète</button></div>
+      <div id="c17StCoursRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+  </section>
+
+</div>
+
+<div class="mode-panel" id="panelEntrainement">
+
+  <section>
+    <h2>Cours à trous</h2>
+    <div class="course-text" id="courseText">
+      <h3>1. La réaction de combustion</h3>
+      <p>Une combustion est une réaction d'<input class="blank" data-answer="oxydoréduction|oxydo-réduction" size="16">. Le <input class="blank" data-answer="combustible" size="14"> s'oxyde et le <input class="blank" data-answer="comburant" size="14"> se réduit. Il faut aussi une énergie d'<input class="blank" data-answer="activation" size="14">.</p>
+      <p>Une combustion complète ne forme que du dioxyde de carbone et de l'<input class="blank" data-answer="eau" size="8">. On ajuste d'abord l'élément <input class="blank" data-answer="carbone|C" size="14">, puis l'hydrogène, et enfin l'<input class="blank" data-answer="oxygène|O" size="14">.</p>
+      <p>Le pétrole est un combustible <input class="blank" data-answer="fossile" size="14">. Le bois est renouvelable : il est issu de la <input class="blank" data-answer="biomasse" size="14">.</p>
+      <h3>2a. Énergie transférée</h3>
+      <p>Une combustion est <input class="blank" data-answer="exothermique" size="14"> : l'énergie Q est <input class="blank" data-answer="négative" size="14">. L'énergie transférée par une <input class="blank" data-answer="mole" size="8"> de combustible est l'énergie molaire de combustion. Le pouvoir calorifique correspond à un <input class="blank" data-answer="kilogramme|kg" size="14"> de combustible.</p>
+      <h3>2b. Énergie de liaison</h3>
+      <p>Pour <input class="blank" data-answer="rompre|casser|briser" size="14"> une liaison, il faut fournir de l'énergie. Quand une liaison se <input class="blank" data-answer="forme" size="10">, de l'énergie est libérée.</p>
+      <h3>3. Enjeux</h3>
+      <p>Le dioxyde de carbone est un gaz à effet de <input class="blank" data-answer="serre" size="8">. Une combustion <input class="blank" data-answer="incomplète" size="14"> peut produire du <input class="blank" data-answer="monoxyde" size="14"> de carbone, très toxique.</p>
+    </div>
+    <div class="score-line" id="scoreLine"></div>
+    <div class="actions"><button id="checkCourseBtn">✅ Corriger</button></div>
+  </section>
+  <section>
+    <h2>1. Le triangle du feu</h2>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Active les trois conditions pour allumer le feu, puis retires-en une.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17FiEntrSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17FiEntr0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Combustible</button><button id="c17FiEntr1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Comburant</button><button id="c17FiEntr2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Énergie d'activation</button></div>
+      <div id="c17FiEntrRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <div class="activity-block"><div id="actFi"></div></div>
+  </section>
+  <section>
+    <h2>1. Ajuster une équation de combustion</h2>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Choisis un combustible et ajuste l'équation, élément par élément.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17EqEntrSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17EqEntr0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Méthane</button><button id="c17EqEntr1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Propane</button><button id="c17EqEntr2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Éthanol</button><button id="c17EqEntrP" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">◀ Précédent</button><span id="c17EqEntrL" style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;"></span><button id="c17EqEntrN" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Suivant ▶</button></div>
+      <div id="c17EqEntrRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <div class="activity-block"><div id="actEq"></div></div>
+  </section>
+  <section>
+    <h2>2a. Deux façons de calculer Q</h2>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Change la masse et le combustible : compare les deux façons de calculer Q.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17HeEntrSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17HeEntr0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Méthane</button><button id="c17HeEntr1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Propane</button><button id="c17HeEntr2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Éthanol</button><div style="display:flex;align-items:center;gap:8px;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">masse m (g)</span><button id="c17HeEntrMm" aria-label="Diminuer masse m (g)" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:32px;width:52px;height:52px;padding:0;line-height:1;">−</button><span id="c17HeEntrMv" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:90px;text-align:center;"></span><button id="c17HeEntrMp" aria-label="Augmenter masse m (g)" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:32px;width:52px;height:52px;padding:0;line-height:1;">+</button></div></div>
+      <div id="c17HeEntrRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <div class="activity-block"><div id="actHe"></div></div>
+  </section>
+  <section>
+    <h2>2b. Des liaisons à l'énergie</h2>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Suis les atomes et l'énergie, des réactifs aux produits.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17BoEntrSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17BoEntr0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Méthane</button><button id="c17BoEntr1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Propane</button><button id="c17BoEntr2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Éthanol</button><button id="c17BoEntrP" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">◀ Précédent</button><span id="c17BoEntrL" style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;"></span><button id="c17BoEntrN" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Suivant ▶</button></div>
+      <div id="c17BoEntrRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <div class="activity-block"><div id="actBo"></div></div>
+  </section>
+  <section>
+    <h2>3. Climat et sécurité</h2>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Suis le carbone (points gris) dans les trois situations.</p>
+    <div class="ch17-stage"><div class="ch17-stage-inner">
+      <svg id="c17StEntrSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="c17StEntr0" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Combustible fossile</button><button id="c17StEntr1" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Agrocombustible</button><button id="c17StEntr2" style="font-family:Kalam,cursive;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Combustion incomplète</button></div>
+      <div id="c17StEntrRead" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <div class="activity-block"><div id="actSt"></div></div>
+  </section>
+  <section>
+    <h2>Exercices</h2>
+    <p class="course-text"><strong>Données pour les trois exercices :</strong> M(H) = 1,0 g·mol⁻¹ ; M(C) = 12,0 g·mol⁻¹ ; M(O) = 16,0 g·mol⁻¹ ; Q = n × E<sub>comb</sub> ; E<sub>comb</sub> = −PC × M ; E<sub>comb</sub> = Σ E<sub>ℓ</sub>(rompues) − Σ E<sub>ℓ</sub>(formées).</p>
+    <h3>⭐ Exercice 1. Le briquet</h3>
+    <p class="course-text">Un briquet contient du butane C<sub>4</sub>H<sub>10</sub>. On écrit l'équation de sa combustion complète avec un nombre stœchiométrique de 1 pour le butane.</p>
+    <div class="activity-block"><div id="exo1"></div></div>
+    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text">C : 4 CO<sub>2</sub>. H : 5 H<sub>2</sub>O. O : 4 × 2 + 5 = 13 atomes, donc 13 / 2 = 6,5 O<sub>2</sub>.<br>C<sub>4</sub>H<sub>10</sub>(g) + <strong>6,5</strong> O<sub>2</sub>(g) → 4 CO<sub>2</sub>(g) + 5 H<sub>2</sub>O(g)</p></details>
+    <h3>⭐⭐ Exercice 2. Le réchaud de camping</h3>
+    <p class="course-text">Pendant un week-end, un réchaud brûle 88 g de propane C<sub>3</sub>H<sub>8</sub>. La combustion est complète et E<sub>comb</sub> = −2 000 kJ·mol⁻¹. L'air est à 20 °C.</p>
+    <div class="activity-block"><div id="exo2a"></div></div>
+    <div class="activity-block"><div id="exo2b"></div></div>
+    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text"><strong>a.</strong> M(C<sub>3</sub>H<sub>8</sub>) = 3 × 12,0 + 8 × 1,0 = 44,0 g·mol⁻¹, donc n = 88 / 44,0 = 2,0 mol.<br>Q = 2,0 × (−2 000) = <strong>−4,0 × 10³ kJ</strong>. La température de l'air est une donnée inutile.<br><strong>b.</strong> Une mole de propane donne 3 mol de CO<sub>2</sub> : n(CO<sub>2</sub>) = 6,0 mol.<br>m(CO<sub>2</sub>) = 6,0 × 44,0 = <strong>264 g</strong>, soit environ 2,6 × 10² g.</p></details>
+    <h3>⭐⭐⭐ Exercice 3. Le méthanol, carburant de course</h3>
+    <p class="course-text">Le méthanol CH<sub>3</sub>OH contient 3 liaisons C–H, 1 liaison C–O et 1 liaison O–H. Sa combustion complète est modélisée par : CH<sub>3</sub>OH(g) + 1,5 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g). Utilise la table des énergies de liaison du cours.</p>
+    <div class="activity-block"><div id="exo3a"></div></div>
+    <div class="activity-block"><div id="exo3b"></div></div>
+    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text"><strong>a.</strong> Rompues : 3 × 413 + 360 + 463 + 1,5 × 496 = 2 806 kJ. Formées : 2 × 796 + 4 × 463 = 3 444 kJ.<br>E<sub>comb</sub> = 2 806 − 3 444 = <strong>−638 kJ·mol⁻¹</strong>.<br><strong>b.</strong> M = 12,0 + 4 × 1,0 + 16,0 = 32,0 g·mol⁻¹ = 0,0320 kg·mol⁻¹.<br>PC = −E<sub>comb</sub> / M = 638 / 0,0320 = 1,99 × 10⁴ kJ·kg⁻¹, soit <strong>19,9 MJ·kg⁻¹</strong>.</p></details>
+  </section>
+
+</div>
+
+<div class="mode-panel" id="panelSynthese">
+
+  <section>
+    <h2>Tableau récapitulatif</h2>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
+        <thead><tr style="border-bottom:2px solid var(--line);"><th style="text-align:left; padding:10px 8px; color:var(--teal); font-family:var(--font-display); font-size:1rem;">Notion</th><th style="text-align:left; padding:10px 8px; color:var(--yellow); font-family:var(--font-display); font-size:1rem;">Formule</th><th style="text-align:left; padding:10px 8px; color:var(--chalk-dim); font-family:var(--font-display); font-size:1rem;">À retenir</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Combustion</td><td style="padding:10px 8px; color:var(--yellow);">combustible + comburant</td><td style="padding:10px 8px; color:var(--chalk-dim);">oxydoréduction ; demande une énergie d'activation</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Combustion complète</td><td style="padding:10px 8px; color:var(--yellow);">… + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O</td><td style="padding:10px 8px; color:var(--chalk-dim);">ajuster C, puis H, puis O</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Énergie transférée</td><td style="padding:10px 8px; color:var(--yellow);">Q = n × E<sub>comb</sub><br>Q = −m × PC</td><td style="padding:10px 8px; color:var(--chalk-dim);">Q &lt; 0 : transformation exothermique</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Énergie molaire et pouvoir calorifique</td><td style="padding:10px 8px; color:var(--yellow);">E<sub>comb</sub> = −PC × M</td><td style="padding:10px 8px; color:var(--chalk-dim);">E<sub>comb</sub> &lt; 0 ; PC &gt; 0 ; M en kg·mol⁻¹</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Énergies de liaison</td><td style="padding:10px 8px; color:var(--yellow);">E<sub>comb</sub> = Σ E<sub>ℓ</sub>(rompues) − Σ E<sub>ℓ</sub>(formées)</td><td style="padding:10px 8px; color:var(--chalk-dim);">1 mole de combustible, espèces à l'état gazeux</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Enjeux</td><td style="padding:10px 8px; color:var(--yellow);">CO<sub>2</sub> et CO</td><td style="padding:10px 8px; color:var(--chalk-dim);">climat ; intoxication si la combustion est incomplète</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="method-box" style="margin-top:20px;">
+      <span class="box-label">🔧 Estimer une énergie molaire de combustion</span>
+      <ol style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
+        <li>Écrire l'équation avec un nombre stœchiométrique de <strong>1</strong> pour le combustible</li>
+        <li>Compter les liaisons <strong>rompues</strong> dans les réactifs, sans oublier O<sub>2</sub></li>
+        <li>Compter les liaisons <strong>formées</strong> : 2 C=O par CO<sub>2</sub>, 2 O–H par H<sub>2</sub>O</li>
+        <li>Calculer : rompues − formées, et vérifier que le résultat est <strong>négatif</strong></li>
+      </ol>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<footer>Chapitre 17 — Combustion (1ère spé PC).</footer>
+
+<script>
+/* ---------- Correction du texte à trous (mode entraînement) ---------- */
+function normalize(str) {
+  return str.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+document.getElementById("checkCourseBtn").addEventListener("click", () => {
+  const blanks = document.querySelectorAll(".blank");
+  let correct = 0;
+  blanks.forEach(input => {
+    const accepted = input.dataset.answer.split("|").map(normalize);
+    const value = normalize(input.value);
+    input.classList.remove("ok", "ko");
+    const existingReveal = input.nextElementSibling;
+    if (existingReveal && existingReveal.classList.contains("reveal")) existingReveal.remove();
+    if (accepted.includes(value)) {
+      input.classList.add("ok");
+      correct++;
+    } else {
+      input.classList.add("ko");
+      const span = document.createElement("span");
+      span.className = "reveal";
+      span.textContent = "→ " + input.dataset.answer.split("|")[0];
+      input.insertAdjacentElement("afterend", span);
+    }
+  });
+  document.getElementById("scoreLine").textContent = `${correct} / ${blanks.length} bonnes réponses`;
+  if (correct === blanks.length) ProgressStore.record("ch17-1ere", "trous-complet", true);
+});
+
+/* ---------- Animations — instance "Cours" ---------- */
+initCh17Fire({ svgId: "c17FiCoursSvg", readoutId: "c17FiCoursRead", modeIds: ["c17FiCours0", "c17FiCours1", "c17FiCours2"] });
+initCh17Equation({ svgId: "c17EqCoursSvg", readoutId: "c17EqCoursRead", prevId: "c17EqCoursP", nextId: "c17EqCoursN", stepId: "c17EqCoursL", modeIds: ["c17EqCours0", "c17EqCours1", "c17EqCours2"] });
+initCh17Heat({ svgId: "c17HeCoursSvg", readoutId: "c17HeCoursRead", steppers: { M: ["c17HeCoursMm", "c17HeCoursMp", "c17HeCoursMv"] }, modeIds: ["c17HeCours0", "c17HeCours1", "c17HeCours2"] });
+initCh17Bonds({ svgId: "c17BoCoursSvg", readoutId: "c17BoCoursRead", prevId: "c17BoCoursP", nextId: "c17BoCoursN", stepId: "c17BoCoursL", modeIds: ["c17BoCours0", "c17BoCours1", "c17BoCours2"] });
+initCh17Stakes({ svgId: "c17StCoursSvg", readoutId: "c17StCoursRead", modeIds: ["c17StCours0", "c17StCours1", "c17StCours2"] });
+
+/* ---------- Animations — instance "Entraînement" ---------- */
+initCh17Fire({ svgId: "c17FiEntrSvg", readoutId: "c17FiEntrRead", modeIds: ["c17FiEntr0", "c17FiEntr1", "c17FiEntr2"] });
+initCh17Equation({ svgId: "c17EqEntrSvg", readoutId: "c17EqEntrRead", prevId: "c17EqEntrP", nextId: "c17EqEntrN", stepId: "c17EqEntrL", modeIds: ["c17EqEntr0", "c17EqEntr1", "c17EqEntr2"] });
+initCh17Heat({ svgId: "c17HeEntrSvg", readoutId: "c17HeEntrRead", steppers: { M: ["c17HeEntrMm", "c17HeEntrMp", "c17HeEntrMv"] }, modeIds: ["c17HeEntr0", "c17HeEntr1", "c17HeEntr2"] });
+initCh17Bonds({ svgId: "c17BoEntrSvg", readoutId: "c17BoEntrRead", prevId: "c17BoEntrP", nextId: "c17BoEntrN", stepId: "c17BoEntrL", modeIds: ["c17BoEntr0", "c17BoEntr1", "c17BoEntr2"] });
+initCh17Stakes({ svgId: "c17StEntrSvg", readoutId: "c17StEntrRead", modeIds: ["c17StEntr0", "c17StEntr1", "c17StEntr2"] });
+initCh17Stages();
+
+/* ---------- Activités et exercices ---------- */
+initQCM({
+  containerId: "actFi", chapterId: "ch17-1ere", activityId: "qcm-fi",
+  prompt: "Pour éteindre une casserole d'huile en feu, on la couvre. Quelle condition supprime-t-on ?",
+  options: [
+    { text: "Le comburant", correct: true },
+    { text: "Le combustible", correct: false },
+    { text: "La réaction d'oxydoréduction", correct: false }
+  ],
+  explanation: "Le couvercle empêche le dioxygène de l'air d'arriver : il n'y a plus de comburant. Il ne faut jamais verser d'eau sur de l'huile en feu."
+});
+
+initQCM({
+  containerId: "actEq", chapterId: "ch17-1ere", activityId: "qcm-eq",
+  prompt: "Dans la combustion complète de l'éthane C₂H₆ (nombre 1 devant l'éthane), quel est le nombre devant O₂ ?",
+  options: [
+    { text: "5", correct: false },
+    { text: "3,5", correct: true },
+    { text: "7", correct: false }
+  ],
+  explanation: "2 CO₂ et 3 H₂O contiennent 2 × 2 + 3 = 7 atomes O, donc 7 / 2 = 3,5 molécules de O₂."
+});
+
+initVraiFaux({
+  containerId: "actHe", chapterId: "ch17-1ere", activityId: "vf-he",
+  prompt: "L'énergie Q transférée par un combustible qui brûle est positive.",
+  correct: false,
+  explanation: "Faux : le système qui brûle perd de l'énergie, donc Q est négative. La transformation est exothermique."
+});
+
+initQCM({
+  containerId: "actBo", chapterId: "ch17-1ere", activityId: "qcm-bo",
+  prompt: "Pourquoi une combustion libère-t-elle de l'énergie ?",
+  options: [
+    { text: "Former les liaisons des produits libère plus d'énergie qu'il n'en faut pour rompre celles des réactifs", correct: true },
+    { text: "Rompre les liaisons des réactifs libère de l'énergie", correct: false },
+    { text: "Des atomes disparaissent pendant la réaction", correct: false }
+  ],
+  explanation: "Rompre une liaison demande toujours de l'énergie. C'est la formation des liaisons de CO₂ et H₂O qui en libère davantage."
+});
+
+initQCM({
+  containerId: "actSt", chapterId: "ch17-1ere", activityId: "qcm-st",
+  prompt: "Un chauffage au gaz fonctionne dans une pièce mal aérée. Quel gaz très toxique peut-il produire ?",
+  options: [
+    { text: "Le dioxyde de carbone CO₂", correct: false },
+    { text: "Le monoxyde de carbone CO", correct: true },
+    { text: "Le dioxygène O₂", correct: false }
+  ],
+  explanation: "Si le dioxygène manque, la combustion est incomplète et produit du monoxyde de carbone, invisible et sans odeur."
+});
+
+initEstimation({
+  containerId: "exo1", chapterId: "ch17-1ere", activityId: "exo1",
+  prompt: "Quel est le nombre stœchiométrique de O₂ ?",
+  answer: 6.5, tolerance: 0.01, unit: "",
+  explanation: "On compte 13 atomes d'oxygène dans les produits."
+});
+
+initEstimation({
+  containerId: "exo2a", chapterId: "ch17-1ere", activityId: "exo2a",
+  prompt: "a. Quelle est l'énergie Q transférée ? Attention au signe.",
+  answer: -4000, tolerance: 60, unit: "kJ",
+  explanation: "Il faut d'abord calculer la quantité de matière de propane."
+});
+
+initEstimation({
+  containerId: "exo2b", chapterId: "ch17-1ere", activityId: "exo2b",
+  prompt: "b. Quelle masse de CO₂ est émise ?",
+  answer: 264, tolerance: 5, unit: "g",
+  explanation: "Une mole de propane forme trois moles de CO₂."
+});
+
+initEstimation({
+  containerId: "exo3a", chapterId: "ch17-1ere", activityId: "exo3a",
+  prompt: "a. Quelle est l'énergie molaire de combustion du méthanol ? Attention au signe.",
+  answer: -638, tolerance: 3, unit: "kJ·mol⁻¹",
+  explanation: "Énergies des liaisons rompues moins énergies des liaisons formées."
+});
+
+initEstimation({
+  containerId: "exo3b", chapterId: "ch17-1ere", activityId: "exo3b",
+  prompt: "b. Quel est son pouvoir calorifique ?",
+  answer: 19.9, tolerance: 0.3, unit: "MJ·kg⁻¹",
+  explanation: "La masse molaire doit être en kg·mol⁻¹."
+});
+
+/* ---------- Onglets + barre de progression ---------- */
+initModeTabs("ch17-1ere");
+initProgressBar("ch17-1ere", 11); // texte à trous complet + activités et exercices
+</script>
+</body>
+</html>

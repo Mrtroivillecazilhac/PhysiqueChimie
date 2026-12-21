@@ -158,6 +158,7 @@ def inline(node, math=False):
     if n in ("em", "i"): return f"\\emph{{{kids()}}}" if not math else kids()
     if n == "sub":
         t = kids(False)
+        if math and node.get_text().strip() == "ℓ": return r"_{\ell}"
         return f"_{{\\mathrm{{{t}}}}}" if math else f"\\textsubscript{{{t}}}"
     if n == "sup":
         t = kids(False)

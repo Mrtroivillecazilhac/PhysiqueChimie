@@ -4852,6 +4852,100 @@ const QUIZ_BANQUES = [
   ]
  },
  {
+  "id": "chapitre17-1ere",
+  "niveau": "1ère spé PC",
+  "titre": "Chapitre 17 — Combustion",
+  "questions": [
+   {
+    "prompt": "Pour éteindre une casserole d'huile en feu, on la couvre. Quelle condition supprime-t-on ?",
+    "explanation": "Le couvercle empêche le dioxygène de l'air d'arriver : il n'y a plus de comburant. Il ne faut jamais verser d'eau sur de l'huile en feu.",
+    "options": [
+     {
+      "text": "Le comburant",
+      "correct": true
+     },
+     {
+      "text": "Le combustible",
+      "correct": false
+     },
+     {
+      "text": "La réaction d'oxydoréduction",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Dans la combustion complète de l'éthane C₂H₆ (nombre 1 devant l'éthane), quel est le nombre devant O₂ ?",
+    "explanation": "2 CO₂ et 3 H₂O contiennent 2 × 2 + 3 = 7 atomes O, donc 7 / 2 = 3,5 molécules de O₂.",
+    "options": [
+     {
+      "text": "5",
+      "correct": false
+     },
+     {
+      "text": "3,5",
+      "correct": true
+     },
+     {
+      "text": "7",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "L'énergie Q transférée par un combustible qui brûle est positive.",
+    "explanation": "Faux : le système qui brûle perd de l'énergie, donc Q est négative. La transformation est exothermique.",
+    "vf": true,
+    "options": [
+     {
+      "text": "Vrai",
+      "correct": false
+     },
+     {
+      "text": "Faux",
+      "correct": true
+     }
+    ]
+   },
+   {
+    "prompt": "Pourquoi une combustion libère-t-elle de l'énergie ?",
+    "explanation": "Rompre une liaison demande toujours de l'énergie. C'est la formation des liaisons de CO₂ et H₂O qui en libère davantage.",
+    "options": [
+     {
+      "text": "Former les liaisons des produits libère plus d'énergie qu'il n'en faut pour rompre celles des réactifs",
+      "correct": true
+     },
+     {
+      "text": "Rompre les liaisons des réactifs libère de l'énergie",
+      "correct": false
+     },
+     {
+      "text": "Des atomes disparaissent pendant la réaction",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Un chauffage au gaz fonctionne dans une pièce mal aérée. Quel gaz très toxique peut-il produire ?",
+    "explanation": "Si le dioxygène manque, la combustion est incomplète et produit du monoxyde de carbone, invisible et sans odeur.",
+    "options": [
+     {
+      "text": "Le dioxyde de carbone CO₂",
+      "correct": false
+     },
+     {
+      "text": "Le monoxyde de carbone CO",
+      "correct": true
+     },
+     {
+      "text": "Le dioxygène O₂",
+      "correct": false
+     }
+    ]
+   }
+  ]
+ },
+ {
   "id": "chapitre18-1ere",
   "niveau": "1ère spé PC",
   "titre": "Chapitre 18 — Énergie des systèmes électriques",
