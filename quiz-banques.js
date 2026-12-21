@@ -4848,6 +4848,42 @@ const QUIZ_BANQUES = [
       "correct": false
      }
     ]
+   },
+   {
+    "prompt": "Un réactif est en solution aqueuse. Pour en prélever une quantité précise, que mesure-t-on ?",
+    "explanation": "Le soluté est déjà dissous : on ne peut pas le peser seul. On mesure un volume de solution, et la concentration donne la quantité de matière.",
+    "options": [
+     {
+      "text": "La masse du soluté",
+      "correct": false
+     },
+     {
+      "text": "Le volume de solution",
+      "correct": true
+     },
+     {
+      "text": "La température de la solution",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Quel est le rôle du réfrigérant dans un montage de chauffage à reflux ?",
+    "explanation": "Les vapeurs se liquéfient au contact des parois froides et retombent dans le ballon : on chauffe sans perdre de matière.",
+    "options": [
+     {
+      "text": "Liquéfier les vapeurs pour éviter les pertes de matière",
+      "correct": true
+     },
+     {
+      "text": "Refroidir le ballon pour ralentir la réaction",
+      "correct": false
+     },
+     {
+      "text": "Évacuer les vapeurs hors du montage",
+      "correct": false
+     }
+    ]
    }
   ]
  },
