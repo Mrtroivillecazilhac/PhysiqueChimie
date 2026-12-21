@@ -1,4 +1,4 @@
-/* Animations du chapitre "Spectrophotométrie UV-visible colorées" — 1ère spé PC
+/* Animations du chapitre "Spectrophotométrie UV-visible" — 1ère spé PC
    (scindé depuis l'ancien chapitre 1 — la partie composition/quantité de matière
    est restée dans animations-ch1.js) */
 

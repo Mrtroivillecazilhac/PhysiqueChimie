@@ -4022,7 +4022,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre2-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 2. Spectrophotométrie UV-visible colorées",
+  "titre": "Chapitre 2. Spectrophotométrie UV-visible",
   "questions": [
    {
     "prompt": "Pourquoi la droite d'étalonnage A = f(C) passe-t-elle par l'origine ?",

@@ -30,7 +30,7 @@
       <span class="badge badge-chimie">Chimie</span>
     </a>
     <a href="chapitre2-1ere.html" class="chapter-card">
-      <span class="ch-title"><span class="ch-num">Chapitre 2</span> Spectrophotométrie UV-visible colorées</span>
+      <span class="ch-title"><span class="ch-num">Chapitre 2</span> Spectrophotométrie UV-visible</span>
       <span class="badge badge-chimie">Chimie</span>
     </a>
     <a href="chapitre3-1ere.html" class="chapter-card">
@@ -138,82 +138,9 @@
     </a>
   </section>
 
-  <section>
-    <h2>Roue de chimie</h2>
-    <div class="wheel-zone">
-      <div class="wheel-wrap">
-        <div class="pointer"></div>
-        <svg id="wheel-chimie" class="wheel" viewBox="0 0 200 200"></svg>
-        <div class="hub"></div>
-      </div>
-      <div class="spin-panel">
-        <button id="spinBtn-chimie" class="spin-btn">🎡 Tourner la roue</button>
-        <div class="result-card">
-          <div class="tag" id="resultTag-chimie">En attente</div>
-          <div class="q" id="resultQ-chimie">Lance la roue pour une question flash.</div>
-          <div class="timer" id="timer-chimie"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Roue de physique</h2>
-    <div class="wheel-zone">
-      <div class="wheel-wrap">
-        <div class="pointer"></div>
-        <svg id="wheel-physique" class="wheel" viewBox="0 0 200 200"></svg>
-        <div class="hub"></div>
-      </div>
-      <div class="spin-panel">
-        <button id="spinBtn-physique" class="spin-btn">🎡 Tourner la roue</button>
-        <div class="result-card">
-          <div class="tag" id="resultTag-physique">En attente</div>
-          <div class="q" id="resultQ-physique">Lance la roue pour une question flash.</div>
-          <div class="timer" id="timer-physique"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Activité : Grandeurs, symboles & unités</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:14px;">Activité transversale, valable toute l'année — deux manches : symboles puis unités.</p>
-    <a href="grandeurs-1ere.html" class="spin-btn">📏 Ouvrir l'activité</a>
-  </section>
 </main>
 
 <footer>Site pédagogique de physique-chimie.</footer>
 
-<script src="script.js"></script>
-<script>
-  initWheel({
-    levelLabel: "1ère spé PC — Chimie",
-    wheelId: "wheel-chimie",
-    spinBtnId: "spinBtn-chimie",
-    resultTagId: "resultTag-chimie",
-    resultQId: "resultQ-chimie",
-    timerId: "timer-chimie",
-    questions: [
-      "Donne la relation entre concentration, quantité de matière et volume d'une solution.",
-      "Qu'est-ce que la quantité de matière et dans quelle unité l'exprime-t-on ?",
-      "Comment prépare-t-on une solution par dilution ?"
-    ]
-  });
-
-  initWheel({
-    levelLabel: "1ère spé PC — Physique",
-    wheelId: "wheel-physique",
-    spinBtnId: "spinBtn-physique",
-    resultTagId: "resultTag-physique",
-    resultQId: "resultQ-physique",
-    timerId: "timer-physique",
-    questions: [
-      "Définis la vitesse moyenne et donne son unité usuelle.",
-      "Qu'est-ce que l'énergie cinétique d'un objet en mouvement ?",
-      "Cite deux exemples d'ondes mécaniques."
-    ]
-  });
-</script>
 </body>
 </html>
