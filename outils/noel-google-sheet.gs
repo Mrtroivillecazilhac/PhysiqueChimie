@@ -38,11 +38,11 @@ function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// Lecture : la liste, ou la partie enregistrée d'un élève (?c=classe&n=prénom)
+// Lecture : la liste, ou la partie enregistrée d'un élève (?classe=…&n=prénom ; « c » est réservé par Google)
 function doGet(e) {
   const l = lignes_(feuille_()), p = (e && e.parameter) || {};
   if (!p.n) return json_({ eleves: liste_(l) });
-  const i = trouver_(l, p.c, p.n);
+  const i = trouver_(l, p.classe, p.n);
   return json_({ partie: i < 0 ? "" : String(l[i][8]) });
 }
 

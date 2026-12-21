@@ -122,7 +122,7 @@ function initClassementNoel() {
     $("cNon").onclick = () => choisir(e.c);
     $("cOui").onclick = async ev => {
       const b = ev.target; b.disabled = true; b.textContent = "Un instant…";
-      try { if (e.x > 0) fusionner((await lire({ c: e.c, n: e.n })).partie); }
+      try { if (e.x > 0) fusionner((await lire({ classe: e.c, n: e.n })).partie); }
       catch (err) { b.disabled = false; b.textContent = "Oui, c'est moi"; toast("Connexion impossible, réessaie"); return; }
       retenir({ c: e.c, n: e.n });
       if (!S.name) S.name = e.n;
