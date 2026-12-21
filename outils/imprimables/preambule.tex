@@ -6,6 +6,7 @@
 \usepackage[version=4]{mhchem}
 \usepackage{siunitx}\sisetup{locale=FR,separate-uncertainty}
 \usepackage[most]{tcolorbox}
+\usepackage{adjustbox}
 \usepackage{tikz}\usetikzlibrary{positioning}
 \usepackage{graphicx,needspace,twemojis,enumitem,tabularx,fancyhdr,titlesec,xcolor,booktabs}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
@@ -48,4 +49,7 @@
   left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=5pt,after skip=5pt,
   title={#3},fonttitle=\bfseries\color{#1},coltitle=#1,colbacktitle=#2,attach title to upper,after title={\par\smallskip}}
 \newcommand{\souspartie}[1]{\par\Needspace{5\baselineskip}\medskip{\bfseries\color{orange!80!black}#1}\par\smallskip}
-\renewcommand{\partie}[2]{\Needspace{8\baselineskip}\section*{\if\relax\detokenize{#1}\relax\else\colorbox{orange}{\color{white}\,#1\,}\; \fi #2}}
+\renewcommand{\partie}[2]{\Needspace{12\baselineskip}\section*{\if\relax\detokenize{#1}\relax\else\colorbox{orange}{\color{white}\,#1\,}\; \fi #2}}
+
+\emergencystretch=3em
+\hyphenpenalty=200

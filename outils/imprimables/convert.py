@@ -109,8 +109,10 @@ def tex_text(s, math=False):
             else: out.append(("raw", c))
         i += 1
     r = "".join(x for _, x in out).replace("\x01", "^{e}" if math else "\\textsuperscript{e}")
+    if not math:
+        r = re.sub(r"(?<=[a-zà-ÿ]{3})/(?=[a-zà-ÿ]{3})", "/\\\\allowbreak{}", r)
     if math:  # mots de 2 lettres ou plus en romain
-        r = re.sub(r"(?<![\\A-Za-zÀ-ÿ])([A-Za-zÀ-ÿ'’]{2,}(?:\s+[A-Za-zÀ-ÿ'’]{2,})*)", lambda m: f"\\text{{{m.group(1)}}}", r)
+        r = re.sub(r"(?<![\\A-Za-zÀ-ÿ])([A-Za-zÀ-ÿ'’]{2,}(?:\s+[A-Za-zÀ-ÿ'’]{2,})*)", lambda m: (f"\\text{{ {m.group(1)} }}" if m.group(1).islower() and len(m.group(1)) > 2 else f"\\text{{{m.group(1)}}}"), r)
         r = r.replace(" ", "\\ ")
     return r
 
@@ -217,10 +219,16 @@ def block(node, base):
             body = blocks_or_text(node, base)
             return f"\\Needspace{{6\\baselineskip}}\\begin{{cadre}}{{{col}}}{{{bg}}}{{{label}}}\n{body}\n\\end{{cadre}}\n"
     if "formula" in c or "big-equation" in c:
+        extra = ""
+        for d in node.find_all("div", recursive=False):
+            t = inline(d).strip(); d.extract()
+            if t: extra += f"\\begin{{center}}\\vspace{{-4pt}}{{\\small\\itshape {t}}}\\end{{center}}\n"
         r = inline(node, True)
         r = re.sub(r"^(?:\\ |\s)+|(?:\\ |\s)+$", "", r)
         r = re.sub(r"\\ (?=[=×+−<>≈(),~]|\\dfrac)|(?<=[=×+−<>≈(,])\\ ", "", r)
-        return f"\\formule{{{r}}}\n"
+        if re.search(r"→|⇌|⟶|\(aq\)|\(s\)|\(g\)|\(l\)", node.get_text()) and "dfrac" not in r and "vec" not in r and "overrightarrow" not in r:
+            r = r"\mathrm{" + r + "}"
+        return f"\\formule{{{r}}}\n" + extra
     if "prep-steps" in c: return prep(node, base)
     if "doi" in c: return doi(node)
     if "spectrum" in c: return spectrum(node)
@@ -394,7 +402,7 @@ def prep(node, base):
     return "\\par\\noindent " + "\\hfill\n".join(cells) + "\\par\n"
 
 # ---------------------------------------------------------------- document
-LEVEL = {"1ere": "Première spécialité", "2nde": "Seconde", "4eme": "Quatrième", "terminale": "Terminale, enseignement scientifique"}
+LEVEL = {"1ere": "Première spécialité", "2nde": "Seconde", "4eme": "Quatrième", "terminale": "Terminale"}
 def convert(fname):
     src = open(f"{REPO}/{fname}", encoding="utf-8").read()
     soup = BeautifulSoup(src, "html.parser")
@@ -415,12 +423,12 @@ def convert(fname):
     doc = head.replace("@FOOT@", tex_text(chap)) + f"""
 \\begin{{document}}
 \\noindent
-\\begin{{minipage}}[t]{{0.66\\linewidth}}\\vspace{{0pt}}
-\\textbf{{\\large Physique-Chimie, {LEVEL[lvl]}}}\\\\
+\\begin{{minipage}}[t]{{0.56\\linewidth}}\\vspace{{0pt}}
+\\textbf{{\\large {"Enseignement scientifique" if lvl == "terminale" else "Physique-Chimie"}, {LEVEL[lvl]}}}\\\\
 {{\\small\\itshape Cours à garder dans le classeur, à relire avec la page du site.}}
 \\end{{minipage}}\\hfill
-\\begin{{minipage}}[t]{{0.32\\linewidth}}\\vspace{{0pt}}\\raggedleft
-\\tcbox[colback=orangeF,colframe=orange,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt]{{\\twemoji{{{em}}}\\; \\textbf{{{tex_text(theme + ' · ' if theme else '')}{tex_text(chap)}}}}}
+\\begin{{minipage}}[t]{{0.42\\linewidth}}\\vspace{{0pt}}\\raggedleft
+\\adjustbox{{max width=\\linewidth}}{{\\tcbox[colback=orangeF,colframe=orange,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt]{{\\twemoji{{{em}}}\\; \\textbf{{{tex_text(theme + ' · ' if theme else '')}{tex_text(chap)}}}}}}}
 \\end{{minipage}}\\par
 \\vspace{{3pt}}{{\\color{{orange}}\\rule{{\\linewidth}}{{0.6pt}}}}
 \\begin{{center}}\\LARGE\\bfseries {tex_text(title)}\\end{{center}}
