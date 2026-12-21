@@ -411,7 +411,9 @@ def convert(fname):
     panel = soup.find(id="panelCours")
     base = fname[:-5]
     lvl = "terminale" if fname.startswith("terminale") else re.search(r"-(1ere|2nde|4eme)", fname).group(1)
-    h1 = soup.find("h1").get_text(" ", strip=True)
+    h = soup.find("h1"); cn = h.find(class_="ch-num")  # « Chapitre 18 » est dans son propre span
+    if cn: cn.replace_with(cn.get_text(strip=True) + " — ")
+    h1 = " ".join(h.get_text().split())
     m = re.match(r"^(.*?)\s*[—–-]\s+(.*)$", h1)
     chap, title = (m.group(1), m.group(2)) if m else ("", h1)
     badge = soup.find(class_="badge-inline")

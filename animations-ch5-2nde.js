@@ -8,7 +8,7 @@ var CH5 = {
   board: "#16261f", board2: "#1d3229", chalk: "#f2ede1", dim: "#c9c2b0",
   yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63",
   line: "rgba(242,237,225,0.28)",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 var CH5_G = 6.67e-11;
 
@@ -459,7 +459,7 @@ function initForceVector(cfg) {
     ch5Toggle([[b1, 1], [b2, 2], [b3, 3]], (k) => k <= step);
     if (bF) ch5Toggle([[bF, 1]], () => flip);
     if (readout) {
-      const row = (lab, val, on) => `<div style="display:flex;flex-wrap:wrap;column-gap:16px;opacity:${on ? 1 : 0.35};"><span style="font-family:Kalam,cursive;color:#6bbfab;min-width:9em;">${lab}</span><span>${on ? val : "…"}</span></div>`;
+      const row = (lab, val, on) => `<div style="display:flex;flex-wrap:wrap;column-gap:16px;opacity:${on ? 1 : 0.35};"><span style="font-family:LMRoman,Georgia,serif;color:#6bbfab;min-width:9em;">${lab}</span><span>${on ? val : "…"}</span></div>`;
       readout.innerHTML = row("point d'application", "le point M", true)
         + row("direction", "la droite d'action (pointillés)", step >= 1)
         + row("sens", flip ? "vers le bas, à gauche" : "vers le haut, à droite", step >= 2)

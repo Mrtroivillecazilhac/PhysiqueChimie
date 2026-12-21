@@ -176,7 +176,7 @@ function initFieldDistance(cfg) {
 /* Partie 2 : animations grand format (diapos et site, largeur 1780)   */
 /* ================================================================== */
 var CH11_VERSION = 2;
-var CH11 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", b2: "#1d3229", fh: "Kalam, cursive", fb: "Space Grotesk, sans-serif" };
+var CH11 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", b2: "#1d3229", fh: "LMRoman,Georgia,serif", fb: "Space Grotesk, sans-serif" };
 
 function c11$(id) { return id ? document.getElementById(id) : null; }
 function c11f(v) { return (+v).toFixed(1); }
@@ -210,7 +210,7 @@ function c11tween(st, dur, onFrame) {
   st.raf = requestAnimationFrame(step);
 }
 function c11readout(title, body, col) {
-  return '<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:Kalam,cursive;font-size:40px;color:' + (col || "#e8c468") + ';line-height:1.15;">' + title + '</div><div style="font-size:28px;line-height:1.45;text-wrap:pretty;color:#f2ede1;">' + body + '</div></div>';
+  return '<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:LMRoman,Georgia,serif;font-size:40px;color:' + (col || "#e8c468") + ';line-height:1.15;">' + title + '</div><div style="font-size:28px;line-height:1.45;text-wrap:pretty;color:#f2ede1;">' + body + '</div></div>';
 }
 function c11arrow(x1, y1, x2, y2, col, w, head, op) {
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);

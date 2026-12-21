@@ -181,7 +181,7 @@ function initDoublePeriodicity(cfg) {
 }
 
 
-var CH6 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "Kalam, cursive", fb: "Space Grotesk, sans-serif" };
+var CH6 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "LMRoman,Georgia,serif", fb: "Space Grotesk, sans-serif" };
 
 function ch6fr(n, d) { return Number(n).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function ch6visible(el) {
@@ -407,7 +407,7 @@ function initDelayAB(cfg) {
   const ry = (xm) => Y - AMP * Math.exp(-(((xm - c()) / WM) ** 2));
   const px = (m) => X0 + m * PXM;
   function chip(lab, val, col) {
-    return `<div style="border:2px solid ${col}55;background:${col}14;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px;min-width:0;"><span style="font-size:24px;color:#c9c2b0;">${lab}</span><span style="font-family:Kalam,cursive;font-size:42px;color:${col};line-height:1.2;">${val}</span></div>`;
+    return `<div style="border:2px solid ${col}55;background:${col}14;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px;min-width:0;"><span style="font-size:24px;color:#c9c2b0;">${lab}</span><span style="font-family:LMRoman,Georgia,serif;font-size:42px;color:${col};line-height:1.2;">${val}</span></div>`;
   }
   function draw() {
     const d = D(), v = Vv(), xB = XA + d;
@@ -440,7 +440,7 @@ function initDelayAB(cfg) {
     h += chip("Retard", tB !== null ? `Δt = ${ch6fr(tB - tA, 2)} s` : dash, "#e8c468");
     h += `</div>`;
     if (tB !== null) {
-      h += `<div style="display:flex;align-items:center;gap:14px;font-family:Kalam,cursive;font-size:42px;color:#e8c468;margin-top:14px;flex-wrap:wrap;"><span><em>v</em> =</span>${ch6frac("<em>d</em>", "Δ<em>t</em>")}<span>=</span>${ch6frac(d, ch6fr(tB - tA, 2))}<span>= ${ch6fr(d / (tB - tA), 1)} m·s⁻¹</span></div>`;
+      h += `<div style="display:flex;align-items:center;gap:14px;font-family:LMRoman,Georgia,serif;font-size:42px;color:#e8c468;margin-top:14px;flex-wrap:wrap;"><span><em>v</em> =</span>${ch6frac("<em>d</em>", "Δ<em>t</em>")}<span>=</span>${ch6frac(d, ch6fr(tB - tA, 2))}<span>= ${ch6fr(d / (tB - tA), 1)} m·s⁻¹</span></div>`;
     } else {
       h += `<div style="font-size:28px;color:#c9c2b0;margin-top:14px;">${t < 0 ? "Règle d et v, puis lance la perturbation." : "La perturbation parcourt la corde…"}</div>`;
     }
@@ -508,7 +508,7 @@ function initMediaRace(cfg) {
     m += `<line x1="${FX}" y1="36" x2="${FX}" y2="580" stroke="${CH6.y}" stroke-width="3" stroke-dasharray="12 10"/>`;
     m += ch6text(FX, 28, "arrivée : 1 km", { size: 26, fill: CH6.y, anchor: "middle" });
     ch6set(svg, m);
-    let h = `<div style="font-family:Kalam,cursive;font-size:48px;color:#f2ede1;">t = ${ch6fr(Math.max(0, t), 3)} s</div>`;
+    let h = `<div style="font-family:LMRoman,Georgia,serif;font-size:48px;color:#f2ede1;">t = ${ch6fr(Math.max(0, t), 3)} s</div>`;
     if (t >= END - 0.4) h += `<div style="font-size:29px;line-height:1.45;">La célérité dépend du milieu : ici <strong style="color:#e8c468;">acier</strong> &gt; <strong style="color:#6bbfab;">eau</strong> &gt; air. Dans le vide, aucune onde mécanique ne se propage.</div>`;
     else h += `<div style="font-size:29px;color:#c9c2b0;">${t < 0 ? "Même source, même distance : quel milieu arrive en premier ?" : "Les perturbations se propagent…"}</div>`;
     ch6set(readout, h);
@@ -593,7 +593,7 @@ function initDoublePeriod(cfg) {
     ch6set(sS, drawSpace()); ch6set(sT, drawTime());
     if (tL) tL.textContent = `T = ${ch6fr(T(), 1)} s`;
     if (lL) lL.textContent = `λ = ${ch6fr(L(), 1)} m`;
-    let h = `<div style="font-family:Kalam,cursive;font-size:38px;line-height:1.35;"><div><span style="color:#d97a63;">f</span> = 1 / T = ${ch6fr(1 / T(), 2)} Hz</div><div><span style="color:#e8c468;">v</span> = λ / T = <strong style="color:#e8c468;">${ch6fr(L() / T(), 2)} m·s⁻¹</strong></div></div>`;
+    let h = `<div style="font-family:LMRoman,Georgia,serif;font-size:38px;line-height:1.35;"><div><span style="color:#d97a63;">f</span> = 1 / T = ${ch6fr(1 / T(), 2)} Hz</div><div><span style="color:#e8c468;">v</span> = λ / T = <strong style="color:#e8c468;">${ch6fr(L() / T(), 2)} m·s⁻¹</strong></div></div>`;
     h += `<div style="font-size:27px;line-height:1.45;color:${frozen ? "#f2ede1" : "#c9c2b0"};margin-top:12px;">${frozen ? "Le point entouré est dans le <strong style=\"color:#e8c468\">même état vibratoire</strong> que le point jaune : à une distance λ dans l'espace, une durée T plus tôt dans le temps." : "Le point jaune monte et descend sur place. En bas, on enregistre son élongation au cours du temps."}</div>`;
     ch6set(readout, h);
   };
@@ -645,7 +645,7 @@ function initOnePeriod(cfg) {
     if (tL) tL.textContent = `T = ${ch6fr(T(), 1)} s`;
     if (lL) lL.textContent = `λ = ${ch6fr(L(), 1)} m`;
     let h;
-    if (done) h = `<div style="font-size:29px;line-height:1.45;">En une période <strong style="color:#d97a63;">T = ${ch6fr(T(), 1)} s</strong>, la crête a parcouru une longueur d'onde <strong style="color:#e8c468;">λ = ${ch6fr(L(), 1)} m</strong>.</div><div style="display:flex;align-items:center;gap:14px;font-family:Kalam,cursive;font-size:42px;color:#e8c468;margin-top:10px;flex-wrap:wrap;"><span><em>v</em> =</span>${ch6frac("λ", "T")}<span>=</span>${ch6frac(ch6fr(L(), 1), ch6fr(T(), 1))}<span>= ${ch6fr(L() / T(), 2)} m·s⁻¹</span></div>`;
+    if (done) h = `<div style="font-size:29px;line-height:1.45;">En une période <strong style="color:#d97a63;">T = ${ch6fr(T(), 1)} s</strong>, la crête a parcouru une longueur d'onde <strong style="color:#e8c468;">λ = ${ch6fr(L(), 1)} m</strong>.</div><div style="display:flex;align-items:center;gap:14px;font-family:LMRoman,Georgia,serif;font-size:42px;color:#e8c468;margin-top:10px;flex-wrap:wrap;"><span><em>v</em> =</span>${ch6frac("λ", "T")}<span>=</span>${ch6frac(ch6fr(L(), 1), ch6fr(T(), 1))}<span>= ${ch6fr(L() / T(), 2)} m·s⁻¹</span></div>`;
     else h = `<div style="font-size:29px;color:#c9c2b0;line-height:1.45;">${running ? "La crête jaune avance…" : "Lance le chrono : on suit la crête jaune pendant exactement une période T."}</div>`;
     ch6set(readout, h);
   }
@@ -725,7 +725,7 @@ function initSineExplorer(cfg) {
     if (aL) aL.textContent = `A = ${ch6fr(a, 1)} cm`;
     if (pL) pL.textContent = `${Pn} = ${ch6fr(p, 1)} ${un}`;
     if (fL) fL.textContent = `${ph} = ${PHI[k]}`;
-    ch6set(formula, `<div style="display:flex;align-items:center;gap:10px;font-family:Kalam,cursive;font-size:44px;color:${mode === "t" ? "#d97a63" : "#6bbfab"};flex-wrap:wrap;"><span><em>y</em>(<em>${v}</em>) = ${ch6fr(a, 1)} cos(</span>${ch6frac("2π", ch6fr(p, 1))}<span>× <em>${v}</em> + ${PHI[k]})</span></div>`);
+    ch6set(formula, `<div style="display:flex;align-items:center;gap:10px;font-family:LMRoman,Georgia,serif;font-size:44px;color:${mode === "t" ? "#d97a63" : "#6bbfab"};flex-wrap:wrap;"><span><em>y</em>(<em>${v}</em>) = ${ch6fr(a, 1)} cos(</span>${ch6frac("2π", ch6fr(p, 1))}<span>× <em>${v}</em> + ${PHI[k]})</span></div>`);
     let s;
     if (myst) {
       const ok = myst.A === a && myst.P === p && myst.k === k;

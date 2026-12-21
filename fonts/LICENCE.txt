@@ -1,0 +1,2 @@
+Latin Modern (GUST e-foundry), licence GUST Font License : https://www.gust.org.pl/projects/e-foundry/licenses
+Fichiers convertis en WOFF2 ; lm-math-symboles.woff2 est un extrait de Latin Modern Math (lettres grecques, symboles).

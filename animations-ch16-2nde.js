@@ -3,7 +3,7 @@
 
 var C16 = {
   chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63", blue: "#9fd3e6",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 function c16N(v) { return Math.round(v * 100) / 100; }
 function c16El(id) { return id ? document.getElementById(id) : null; }
@@ -98,7 +98,7 @@ function initNucleus(cfg) {
     var it = C16_ISO[cur], N = it.A - it.Z;
     var same = C16_ISO.filter(function (o, j) { return o.Z === it.Z && j !== cur; })
       .map(function (o) { return c16Nuc(o.A, o.Z, o.s); }).join(" , ");
-    var h = '<div style="font-family:Kalam,cursive;font-size:' + px(96) + ';color:' + C16.yellow + ';line-height:1;margin-bottom:' + px(14) + ';">' + c16Nuc(it.A, it.Z, it.s) + "</div>"
+    var h = '<div style="font-family:LMRoman,Georgia,serif;font-size:' + px(96) + ';color:' + C16.yellow + ';line-height:1;margin-bottom:' + px(14) + ';">' + c16Nuc(it.A, it.Z, it.s) + "</div>"
       + "<div><em>Z</em> = " + c16Strong(it.Z, C16.coral) + " proton" + (it.Z > 1 ? "s" : "") + "</div>"
       + "<div><em>A</em> = " + c16Strong(it.A) + " nucléon" + (it.A > 1 ? "s" : "") + "</div>"
       + "<div><em>N</em> = <em>A</em> − <em>Z</em> = " + it.A + " − " + it.Z + " = " + c16Strong(N, C16.blue) + " neutron" + (N > 1 ? "s" : "") + "</div>"
@@ -145,7 +145,7 @@ function initNuclearEq(cfg) {
   function sum(list, k) { return list.reduce(function (a, x) { return a + x[k]; }, 0); }
   function row(label, L, R, ok, color) {
     return '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:' + px(18) + ';font-size:' + px(31) + ';">'
-      + '<span style="min-width:' + px(120) + ';font-family:Kalam,cursive;color:' + color + ';">' + label + "</span>"
+      + '<span style="min-width:' + px(120) + ';font-family:LMRoman,Georgia,serif;color:' + color + ';">' + label + "</span>"
       + "<span>" + L + "</span><span>" + (ok == null ? "=" : ok ? "=" : "≠") + "</span><span>" + R + "</span>"
       + (ok == null ? "" : '<span>' + (ok ? "✅" : "❌") + "</span>") + "</div>";
   }
@@ -160,7 +160,7 @@ function initNuclearEq(cfg) {
       + "<span>→</span>" + prod.map(function (x) { return c16Nuc(x.A, x.Z, x.s, C16.coral); }).join("<span>+</span>")
       + "<span>+</span>" + unk;
     var h = '<div style="font-size:' + px(30) + ';color:' + C16.dim + ';">' + R.t + "</div>"
-      + '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:' + px(22) + ';font-family:Kalam,cursive;font-size:' + px(92) + ';line-height:1;min-height:' + px(130) + ';">' + eq + "</div>";
+      + '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:' + px(22) + ';font-family:LMRoman,Georgia,serif;font-size:' + px(92) + ';line-height:1;min-height:' + px(130) + ';">' + eq + "</div>";
     var lA = reac.map(function (x) { return x.A; }).join(" + "), lZ = reac.map(function (x) { return c16Sgn(x.Z); }).join(" + ");
     var pA = prod.map(function (x) { return x.A; }), pZ = prod.map(function (x) { return c16Sgn(x.Z); });
     if (P) {

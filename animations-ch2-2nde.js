@@ -12,7 +12,7 @@ const CH2 = (() => {
   const txt = (x, y, s, o = {}) =>
     `<text x="${x}" y="${y}" font-size="${o.size || 13}" fill="${o.fill || "var(--chalk)"}" text-anchor="${o.anchor || "middle"}"` +
     (o.weight ? ` font-weight="${o.weight}"` : "") +
-    (o.hand ? ` font-family="Kalam, 'Segoe Print', cursive"` : "") +
+    (o.hand ? ` font-family="LMRoman,Georgia,serif"` : "") +
     (o.op != null ? ` opacity="${o.op}"` : "") + `>${s}</text>`;
   const ln = (x1, y1, x2, y2, stroke, w = 1.5, extra = "") =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`;
@@ -502,7 +502,7 @@ function initDensityCalculator(cfg) {
       s += ln(230, 76, 334, 76, "var(--chalk-dim)", 1, `opacity="0.6"`);
       s += txt(282, (yE + 33).toFixed(1), "E", { size: 16, hand: true, weight: 700 });
       s += txt(282, (yW + 33).toFixed(1), "eau", { size: 15, hand: true, weight: 700 });
-      s += txt(282, 209, light ? "E surnage" : heavy ? "E coule sous l'eau" : "même densité que l'eau", { size: 14, fill: "var(--yellow)", hand: true, weight: 700 });
+      s += txt(282, 209, light ? "E surnage" : heavy ? "E coule sous l'eau" : "même densité que l'eau", { size: light || heavy ? 14 : 12, fill: "var(--yellow)", hand: true, weight: 700 });
     } else {
       const by = CH2.smooth(st, "by", light ? 62 : heavy ? 158 : 110, dt, 1.6) + 2 * Math.sin(t * 2.2);
       s += txt(282, 20, "ballon rempli de E, dans l'air", { size: 10.5, fill: "var(--chalk-dim)" });

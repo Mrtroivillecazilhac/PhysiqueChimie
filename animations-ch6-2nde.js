@@ -8,7 +8,7 @@ var CH6 = {
   board: "#16261f", board2: "#1d3229", chalk: "#f2ede1", dim: "#c9c2b0",
   yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63",
   line: "rgba(242,237,225,0.28)", faint: "rgba(242,237,225,0.14)",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 
 function ch6N(v) { return Math.round(v * 100) / 100; }

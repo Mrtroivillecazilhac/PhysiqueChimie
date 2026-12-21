@@ -124,7 +124,7 @@ function initSetupExplorer(cfg) {
     if (active) {
       const it = INFO[active];
       info.style.opacity = "1";
-      info.innerHTML = `<div style="font-family:Kalam,cursive;font-size:40px;color:${it.c};margin-bottom:8px;">${it.t}</div><div style="font-size:32px;line-height:1.45;color:#f2ede1;">${it.d}</div>`;
+      info.innerHTML = `<div style="font-family:LMRoman,Georgia,serif;font-size:40px;color:${it.c};margin-bottom:8px;">${it.t}</div><div style="font-size:32px;line-height:1.45;color:#f2ede1;">${it.d}</div>`;
     } else {
       info.style.opacity = "0.7";
       info.innerHTML = `<div style="font-size:30px;color:#c9c2b0;line-height:1.45;">Clique sur un élément du montage ou sur son nom.</div>`;
@@ -190,7 +190,7 @@ function initTitrationBench(cfg) {
     return ch5rgba(ch5mix(CH5_CLEAR, CH5_IODE, Math.pow(f, 0.45)));
   }
 
-  const pill = (txt, c) => `<span style="display:inline-block;font-family:Kalam,cursive;font-size:30px;padding:4px 20px;border-radius:999px;border:2px solid ${c};color:${c};background:rgba(0,0,0,0.2);">${txt}</span>`;
+  const pill = (txt, c) => `<span style="display:inline-block;font-family:LMRoman,Georgia,serif;font-size:30px;padding:4px 20px;border-radius:999px;border:2px solid ${c};color:${c};background:rgba(0,0,0,0.2);">${txt}</span>`;
 
   function renderPanels(q) {
     const vb = ch5fr(Math.round(s.VB * 20) / 20, 2);
@@ -206,7 +206,7 @@ function initTitrationBench(cfg) {
       const MAX = 1.5;
       const rows = [["I₂", q.nI2, "#e8c468"], ["S₂O₃²⁻", q.nS, "#6bbfab"], ["I⁻", q.nI, "#d97a63"], ["S₄O₆²⁻", q.nS4, "#f2ede1"]];
       const html = rows.map(([l, n, c]) => `<div style="display:grid;grid-template-columns:150px minmax(0,1fr) 190px;align-items:center;gap:18px;">
-        <span style="font-family:Kalam,cursive;font-size:32px;color:${c};">${l}</span>
+        <span style="font-family:LMRoman,Georgia,serif;font-size:32px;color:${c};">${l}</span>
         <span style="display:block;height:24px;background:rgba(242,237,225,0.07);border-radius:6px;overflow:hidden;"><span style="display:block;height:100%;width:${Math.min(100, n / MAX * 100).toFixed(1)}%;background:${c};opacity:.85;border-radius:6px;"></span></span>
         <span style="font-size:28px;color:#f2ede1;text-align:right;">${ch5fr(n, 3)} mmol</span></div>`).join("");
       if (html !== lastBars) { bars.innerHTML = html; lastBars = html; }
@@ -250,7 +250,7 @@ function initTitrationBench(cfg) {
     const frac = (n, d) => `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;"><span style="padding:0 8px 4px;">${n}</span><span style="border-top:2px solid currentColor;padding:4px 8px 0;">${d}</span></span>`;
     const cA = CB * VE / (2 * VA) * 100;
     calc.innerHTML = `<div style="font-size:28px;color:#c9c2b0;margin-bottom:10px;">Le virage se produit pour <em>V</em><sub>E</sub> = <strong style="color:#f2ede1">${ch5fr(VE, 2)} mL</strong></div>
-      <div style="font-size:32px;color:#f2ede1;display:flex;align-items:center;flex-wrap:wrap;gap:4px;"><em>C</em><sub>A</sub> = ${frac("1", "2")} × ${frac("<em>C</em><sub>B</sub> × <em>V</em><sub>E</sub>", "<em>V</em><sub>A</sub>")} = ${frac("1", "2")} × ${frac("5,0 × 10⁻² × " + ch5fr(VE, 2), "20,0")} = <strong style="color:#e8c468;font-family:Kalam,cursive;font-size:40px;">${ch5fr(cA, 2)} × 10⁻² mol·L⁻¹</strong></div>`;
+      <div style="font-size:32px;color:#f2ede1;display:flex;align-items:center;flex-wrap:wrap;gap:4px;"><em>C</em><sub>A</sub> = ${frac("1", "2")} × ${frac("<em>C</em><sub>B</sub> × <em>V</em><sub>E</sub>", "<em>V</em><sub>A</sub>")} = ${frac("1", "2")} × ${frac("5,0 × 10⁻² × " + ch5fr(VE, 2), "20,0")} = <strong style="color:#e8c468;font-family:LMRoman,Georgia,serif;font-size:40px;">${ch5fr(cA, 2)} × 10⁻² mol·L⁻¹</strong></div>`;
     calc.style.opacity = "1";
   });
 
@@ -280,15 +280,15 @@ function initTitrationGraph(cfg) {
   const base = (() => {
     let m = `<rect x="${X0}" y="${Y1}" width="${px(VE) - X0}" height="${Y0 - Y1}" fill="rgba(107,191,171,0.07)"/>`;
     m += `<rect x="${px(VE)}" y="${Y1}" width="${X1 - px(VE)}" height="${Y0 - Y1}" fill="rgba(232,196,104,0.06)"/>`;
-    m += `<text x="${(X0 + px(VE)) / 2}" y="${Y1 + 26}" text-anchor="middle" font-family="Kalam, cursive" font-size="19" fill="#6bbfab">S₂O₃²⁻ limitant</text>`;
-    m += `<text x="${(px(VE) + X1) / 2}" y="${Y1 + 26}" text-anchor="middle" font-family="Kalam, cursive" font-size="19" fill="#e8c468">I₂ limitant</text>`;
+    m += `<text x="${(X0 + px(VE)) / 2}" y="${Y1 + 26}" text-anchor="middle" font-family="LMRoman,Georgia,serif" font-size="19" fill="#6bbfab">S₂O₃²⁻ limitant</text>`;
+    m += `<text x="${(px(VE) + X1) / 2}" y="${Y1 + 26}" text-anchor="middle" font-family="LMRoman,Georgia,serif" font-size="19" fill="#e8c468">I₂ limitant</text>`;
     m += `<line x1="${X0}" y1="${Y0}" x2="${X1 + 8}" y2="${Y0}" stroke="#c9c2b0" stroke-width="1.8"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 10}" stroke="#c9c2b0" stroke-width="1.8"/>`;
     for (let v = 0; v <= VMAX; v += 10) m += `<line x1="${px(v)}" y1="${Y0}" x2="${px(v)}" y2="${Y0 + 6}" stroke="#c9c2b0"/><text x="${px(v)}" y="${Y0 + 26}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" fill="#c9c2b0">${v}</text>`;
     for (let n = 0; n <= NMAX + 0.001; n += 0.25) m += `<line x1="${X0 - 6}" y1="${py(n)}" x2="${X0}" y2="${py(n)}" stroke="#c9c2b0"/><text x="${X0 - 12}" y="${py(n) + 5}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="15" fill="#c9c2b0">${ch5fr(n, 2)}</text>`;
     m += `<text x="${X1 + 8}" y="${Y0 + 48}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="16" fill="#c9c2b0">V_B (mL)</text>`.replace("V_B", "V<tspan baseline-shift=\"sub\" font-size=\"12\">B</tspan>");
     m += `<text x="${X0 - 10}" y="${Y1 - 16}" font-family="Space Grotesk, sans-serif" font-size="16" fill="#c9c2b0">n (mmol)</text>`;
     m += `<line x1="${px(VE)}" y1="${Y0}" x2="${px(VE)}" y2="${Y1}" stroke="#e8c468" stroke-width="1.5" stroke-dasharray="6 5"/>`;
-    m += `<text x="${px(VE) + 6}" y="${Y0 - 8}" font-family="Kalam, cursive" font-size="20" fill="#e8c468">V<tspan baseline-shift="sub" font-size="14">E</tspan></text>`;
+    m += `<text x="${px(VE) + 6}" y="${Y0 - 8}" font-family="LMRoman,Georgia,serif" font-size="20" fill="#e8c468">V<tspan baseline-shift="sub" font-size="14">E</tspan></text>`;
     SER.forEach(([k, c, , dash]) => { m += `<path d="${path(k)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="0.9"/>`; });
     return m;
   })();
@@ -299,9 +299,9 @@ function initTitrationGraph(cfg) {
     SER.forEach(([k, c]) => { m += `<circle cx="${px(v)}" cy="${py(Q[k])}" r="6.5" fill="${c}" stroke="#16261f" stroke-width="2"/>`; });
     svg.innerHTML = m;
     const lim = v < VE ? `<strong style="color:#6bbfab">S₂O₃²⁻ (titrant)</strong>` : v === VE ? `<strong style="color:#e8c468">les deux : mélange stœchiométrique</strong>` : `<strong style="color:#e8c468">I₂ (titré)</strong>`;
-    readout.innerHTML = `<div style="font-family:Kalam,cursive;font-size:40px;color:#f2ede1;margin-bottom:10px;"><em>V</em><sub>B</sub> = ${ch5fr(v, 1)} mL</div>
+    readout.innerHTML = `<div style="font-family:LMRoman,Georgia,serif;font-size:40px;color:#f2ede1;margin-bottom:10px;"><em>V</em><sub>B</sub> = ${ch5fr(v, 1)} mL</div>
       <div style="display:grid;grid-template-columns:auto auto;gap:6px 26px;font-size:29px;margin-bottom:14px;">
-      ${SER.map(([k, c, l]) => `<span style="color:${c};font-family:Kalam,cursive;font-size:31px;">n(${l})</span><span style="color:#f2ede1;">${ch5fr(Q[k], 2)} mmol</span>`).join("")}
+      ${SER.map(([k, c, l]) => `<span style="color:${c};font-family:LMRoman,Georgia,serif;font-size:31px;">n(${l})</span><span style="color:#f2ede1;">${ch5fr(Q[k], 2)} mmol</span>`).join("")}
       </div><div style="font-size:29px;color:#c9c2b0;line-height:1.4;">Réactif limitant : ${lim}</div>`;
   }
   range.addEventListener("input", draw);
@@ -399,7 +399,7 @@ function initMicroTitration(cfg) {
 
     const c = { I2: nI2, S: 0, I: 0, S4: 0 };
     P.forEach((p) => { if (p.t !== "I2") c[p.t]++; });
-    const chip = (l, n, col) => `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.2);border-radius:12px;padding:10px 20px;"><span style="font-family:Kalam,cursive;font-size:32px;color:${col};">${l}</span><span style="font-family:Kalam,cursive;font-size:40px;color:#f2ede1;">${n}</span></div>`;
+    const chip = (l, n, col) => `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.2);border-radius:12px;padding:10px 20px;"><span style="font-family:LMRoman,Georgia,serif;font-size:32px;color:${col};">${l}</span><span style="font-family:LMRoman,Georgia,serif;font-size:40px;color:#f2ede1;">${n}</span></div>`;
     const ch = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">${chip("I₂", c.I2, "#e8c468")}${chip("S₂O₃²⁻", c.S, "#6bbfab")}${chip("I⁻", c.I, "#d97a63")}${chip("S₄O₆²⁻", c.S4, "#f2ede1")}</div>
       <div style="font-size:28px;color:#c9c2b0;margin-top:14px;">Gouttes versées : <strong style="color:#f2ede1">${drops}</strong> → ${2 * drops} ion${drops > 0 ? "s" : ""} S₂O₃²⁻ ajouté${drops > 0 ? "s" : ""}</div>`;
     if (ch !== lastC) { counts.innerHTML = ch; lastC = ch; }

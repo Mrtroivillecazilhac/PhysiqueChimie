@@ -15,7 +15,7 @@ const CH1K = (() => {
   const txt = (x, y, s, o = {}) =>
     `<text x="${x}" y="${y}" font-size="${o.size || 13}" fill="${o.fill || "var(--chalk)"}" text-anchor="${o.anchor || "middle"}"` +
     (o.weight ? ` font-weight="${o.weight}"` : "") +
-    (o.hand ? ` font-family="Kalam, 'Segoe Print', cursive"` : "") +
+    (o.hand ? ` font-family="LMRoman,Georgia,serif"` : "") +
     (o.op != null ? ` opacity="${o.op}"` : "") + `>${s}</text>`;
   const ln = (x1, y1, x2, y2, stroke, w = 1.5, extra = "") =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`;
@@ -631,7 +631,7 @@ function initMoleZoom(cfg) {
 var C11 = {
   chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63",
   line: "rgba(242,237,225,0.28)", faint: "rgba(242,237,225,0.12)",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 var C11_MNUC = 1.67e-27;
 var C11_ATOMS = {

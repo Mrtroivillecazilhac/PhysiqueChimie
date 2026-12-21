@@ -169,7 +169,7 @@ function initPerceivedColor(cfg) {
 /* ================================================================== */
 /* Partie 2 : animations grand format (diapos, largeur 1780)           */
 /* ================================================================== */
-var CH8 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "Kalam, cursive", fb: "Space Grotesk, sans-serif",
+var CH8 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "LMRoman,Georgia,serif", fb: "Space Grotesk, sans-serif",
   R: "#ff5a4e", G: "#4fd96b", B: "#6b8cff", Cy: "#36d4d9", Ma: "#e766d6", Ja: "#ecd94a" };
 var CH8_PURE = ["rgb(255,0,0)", "rgb(0,255,0)", "rgb(0,0,255)"];
 var CH8_COMP = [CH8.R, CH8.G, CH8.B];
@@ -227,7 +227,7 @@ function ch8seg(x1, y1, x2, y2, col, w, arrow, op) {
   return s;
 }
 function ch8readout(hex, title, body) {
-  return `<div style="display:flex;gap:24px;align-items:center;">${ch8swatch(hex, 78)}<div style="display:flex;flex-direction:column;gap:4px;min-width:0;"><div style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;line-height:1.15;">${title}</div><div style="font-size:27px;line-height:1.45;text-wrap:pretty;">${body}</div></div></div>`;
+  return `<div style="display:flex;gap:24px;align-items:center;">${ch8swatch(hex, 78)}<div style="display:flex;flex-direction:column;gap:4px;min-width:0;"><div style="font-family:LMRoman,Georgia,serif;font-size:40px;color:#e8c468;line-height:1.15;">${title}</div><div style="font-size:27px;line-height:1.45;text-wrap:pretty;">${body}</div></div></div>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -435,7 +435,7 @@ function initCh8Interaction(cfg) {
     ob.forEach((b, i) => ch8setBtn(b, i === k));
     const abs = o.k.map((x) => !x), dif = o.op ? o.k : [0, 0, 0], tr = o.op ? [0, 0, 0] : o.k;
     const words = (a) => { const l = CH8_COMPN.filter((x, i) => a[i]).map((x) => "le " + x); return l.length ? ch8list(l) : "rien"; };
-    const chip = (lab, a) => `<div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.22);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:8px;min-width:0;"><span style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">${lab}</span><div style="display:flex;gap:14px;align-items:center;">${ch8dots(a)}<span style="font-size:26px;">${words(a)}</span></div></div>`;
+    const chip = (lab, a) => `<div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.22);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:8px;min-width:0;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#6bbfab;">${lab}</span><div style="display:flex;gap:14px;align-items:center;">${ch8dots(a)}<span style="font-size:26px;">${words(a)}</span></div></div>`;
     const see = ch8name(o.k);
     let msg;
     if (k === 3) msg = "L'objet noir absorbe toute la lumière incidente : il paraît <strong>noir</strong>.";

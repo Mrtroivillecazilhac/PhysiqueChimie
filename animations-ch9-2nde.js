@@ -6,7 +6,7 @@ var C9 = {
   board: "#16261f", board2: "#1d3229", chalk: "#f2ede1", dim: "#c9c2b0",
   yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63", red: "#b4483a",
   line: "rgba(242,237,225,0.28)", faint: "rgba(242,237,225,0.12)",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 
 function c9N(v) { return Math.round(v * 100) / 100; }
@@ -204,7 +204,7 @@ function c9Scope(s, yLabel) {
   s += '<line x1="' + X0 + '" y1="' + (YC + H) + '" x2="' + X0 + '" y2="' + (YC - H - 4) + '" stroke="' + C9.line + '" stroke-width="0.8"/>';
   s += c9Text(X0 - 3, YC + 2, "0", C9.dim, 6, "end");
   s += c9Text(X0 + 2, 14, yLabel || "Tension (mV)", C9.chalk, 6.5, "start", true);
-  s += c9Text(X1 + 4, YC + H + 9, "t (ms)", C9.chalk, 6.5, "end", true);
+  s += c9Text(X1 + 4, YC + H - 2, "t (ms)", C9.chalk, 6.5, "end", true);
   return { s: s, X0: X0, X1: X1, YC: YC, H: H, tx: function (ms) { return X0 + (X1 - X0) * ms / 10; }, uy: function (mv) { return YC - mv * H / 50; } };
 }
 
@@ -275,7 +275,7 @@ function initFrequencyDomain(cfg) {
     s += '<rect x="' + c9N(b) + '" y="46" width="' + c9N(X1 - b) + '" height="36" fill="rgba(217,122,99,' + (d === "ultra" ? 0.22 : 0.08) + ')"/>';
     s += c9Text((X0 + a) / 2, 67, "infrasons", d === "infra" ? C9.coral : C9.dim, 7, "middle", true, d === "infra" ? 700 : 400);
     s += c9Text((a + b) / 2, 67, "sons audibles", d === "aud" ? C9.teal : C9.dim, 7.5, "middle", true, d === "aud" ? 700 : 400);
-    s += c9Text((b + X1) / 2, 67, "ultrasons", d === "ultra" ? C9.coral : C9.dim, 7, "middle", true, d === "ultra" ? 700 : 400);
+    s += c9Text((b + X1) / 2, 67, "ultrasons", d === "ultra" ? C9.coral : C9.dim, 6, "middle", true, d === "ultra" ? 700 : 400);
     s += '<line x1="' + X0 + '" y1="' + YA + '" x2="' + (X1 + 5) + '" y2="' + YA + '" stroke="' + C9.chalk + '" stroke-width="0.9"/>';
     s += '<polygon points="' + (X1 + 8) + "," + YA + " " + (X1 + 4) + "," + (YA - 2) + " " + (X1 + 4) + "," + (YA + 2) + '" fill="' + C9.chalk + '"/>';
     ["1 Hz", "10 Hz", "100 Hz", "1 kHz", "10 kHz", "100 kHz"].forEach(function (lab, i) {

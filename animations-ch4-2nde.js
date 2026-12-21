@@ -35,7 +35,7 @@ function makePausableAnimation(el, frameFn) {
 }
 
 /* ---------- Palette (les attributs SVG reçoivent des couleurs en dur) ---------- */
-var C4 = { board: "#16261f", board2: "#1d3229", chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63", line: "rgba(242,237,225,0.25)", hand: "Kalam,cursive" };
+var C4 = { board: "#16261f", board2: "#1d3229", chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63", line: "rgba(242,237,225,0.25)", hand: "LMRoman,Georgia,serif" };
 function c4Fr(x, d) { return Number(x).toFixed(d).replace(".", ","); }
 function c4Sup(n) { const m = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" }; return String(n).split("").map(c => m[c] || c).join(""); }
 function c4Num(x) {

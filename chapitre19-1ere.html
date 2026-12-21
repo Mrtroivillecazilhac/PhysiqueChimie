@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 19 — Lumière : ondes et particules — 1ère spé PC</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<title>Chapitre 19. Lumière : ondes et particules (1ère spé PC)</title>
+<link rel="stylesheet" href="styles.css?v=latex1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <script src="animations-common.js"></script>
-<script src="animations-ch19.js?v=3"></script>
+<script src="animations-ch19.js?v=latex1"></script>
 <script src="modules-common.js"></script>
 <style>
   .slides-link{
@@ -42,7 +42,7 @@
 
 <header class="page-head">
   <div class="badge-inline physique">Physique</div>
-  <h1>Chapitre 19 — Lumière : ondes et particules</h1>
+  <h1><span class="ch-num">Chapitre 19</span> Lumière : ondes et particules</h1>
   <p class="sub">Choisis ton mode : Cours pour apprendre, Entraînement pour t'exercer, Synthèse pour réviser vite.</p>
   <span class="hors-prog">Chapitre hors progression annuelle</span><br>
   <a class="slides-link" href="slides/ch19-1ere.html" target="_blank" rel="noopener">📽️ Voir les slides du cours</a>
@@ -242,7 +242,7 @@
 
 </main>
 
-<footer>Chapitre 19 — Lumière : ondes et particules (1ère spé PC).</footer>
+<footer>Chapitre 19. Lumière : ondes et particules (1ère spé PC).</footer>
 
 <script>
 function normalize(str) {
@@ -274,10 +274,10 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 
 /* ---------- Blocs d'animation (même rendu que les diapos) ---------- */
 (function () {
-  var BTN = "font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 18px;cursor:pointer;";
+  var BTN = "font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 18px;cursor:pointer;";
   var ROW = '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;">';
   function svg(id) { return '<svg id="' + id + '" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;"></svg>'; }
-  function rng(lab, id, min, max, step, val, w, ml, mw) { return '<label style="display:flex;align-items:center;gap:16px;font-family:Kalam,cursive;font-size:28px;color:#c9c2b0;margin-left:' + ml + 'px;"><span>' + lab + '</span><input id="' + id + '" class="c19r" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" style="width:' + w + 'px;color:#e8c468;"><span id="' + id + 'V" style="color:#e8c468;min-width:' + mw + 'px;">–</span></label>'; }
+  function rng(lab, id, min, max, step, val, w, ml, mw) { return '<label style="display:flex;align-items:center;gap:16px;font-family:LMRoman,Georgia,serif;font-size:28px;color:#c9c2b0;margin-left:' + ml + 'px;"><span>' + lab + '</span><input id="' + id + '" class="c19r" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" style="width:' + w + 'px;color:#e8c468;"><span id="' + id + 'V" style="color:#e8c468;min-width:' + mw + 'px;">–</span></label>'; }
   function grp(id, attr, list) { return '<div id="' + id + '" style="display:flex;gap:10px;flex-wrap:wrap;">' + list.map(function (c) { return '<button ' + attr + '="' + c[0] + '" style="' + BTN + '">' + c[1] + '</button>'; }).join("") + '</div>'; }
   function ro(id) { return '</div><div id="' + id + '" style="margin-top:14px;min-height:150px;"></div>'; }
   var DOMS = [["g", "γ"], ["x", "X"], ["uv", "UV"], ["vis", "visible"], ["ir", "IR"], ["mo", "micro-ondes"], ["radio", "radio"]];
@@ -286,7 +286,7 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
     var k = el.getAttribute("data-stage"), x = el.getAttribute("data-sfx"), h = "";
     if (k === "em") h = svg("c19EmSvg" + x) + ROW + grp("c19EmDom" + x, "data-dom", DOMS) + rng("<em>λ</em>", "c19EmL" + x, -13, 3, 0.01, -6.22, 420, 24, 200) + ro("c19EmReadout" + x);
     if (k === "ph") h = svg("c19PhSvg" + x) + ROW + grp("c19PhPre" + x, "data-nm", NMS) + rng("<em>λ</em>", "c19PhL" + x, 200, 1100, 10, 600, 460, 24, 130) + ro("c19PhReadout" + x);
-    if (k === "at") h = svg("c19AtSvg" + x) + ROW + '<button id="c19AtReset' + x + '" style="' + BTN + '">Effacer les spectres ↺</button><span style="font-family:Kalam,cursive;font-size:28px;color:#c9c2b0;">clique directement sur un niveau du diagramme</span>' + ro("c19AtReadout" + x);
+    if (k === "at") h = svg("c19AtSvg" + x) + ROW + '<button id="c19AtReset' + x + '" style="' + BTN + '">Effacer les spectres ↺</button><span style="font-family:LMRoman,Georgia,serif;font-size:28px;color:#c9c2b0;">clique directement sur un niveau du diagramme</span>' + ro("c19AtReadout" + x);
     el.className = "ch19-stage";
     el.innerHTML = '<div class="ch19-stage-inner">' + h + '</div>';
   });

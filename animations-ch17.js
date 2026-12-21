@@ -3,7 +3,7 @@
 /* Animations grand format (largeur 1780)                              */
 /* ================================================================== */
 var CH17_VERSION = 1;
-var CH17 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", water: "#5a96d2", fh: "Kalam, cursive", fb: "Space Grotesk, sans-serif" };
+var CH17 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", water: "#5a96d2", fh: "LMRoman,Georgia,serif", fb: "Space Grotesk, sans-serif" };
 
 function c17$(id) { return id ? document.getElementById(id) : null; }
 function c17f(v) { return (+v).toFixed(1); }
@@ -61,7 +61,7 @@ function c17tween(st, dur, onFrame) {
   st.raf = requestAnimationFrame(step);
 }
 function c17readout(title, body, col) {
-  return '<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:Kalam,cursive;font-size:40px;color:' + (col || "#e8c468") + ';line-height:1.15;">' + title + '</div><div style="font-size:28px;line-height:1.5;text-wrap:pretty;color:#f2ede1;">' + body + '</div></div>';
+  return '<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:LMRoman,Georgia,serif;font-size:40px;color:' + (col || "#e8c468") + ';line-height:1.15;">' + title + '</div><div style="font-size:28px;line-height:1.5;text-wrap:pretty;color:#f2ede1;">' + body + '</div></div>';
 }
 function c17line(x1, y1, x2, y2, col, w, dash, op) {
   return '<line x1="' + c17f(x1) + '" y1="' + c17f(y1) + '" x2="' + c17f(x2) + '" y2="' + c17f(y2) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + c17op(op) + '/>';
@@ -429,7 +429,7 @@ function initCh17Stakes(cfg) {
       s += c17t(CAR[0] + 110, 384, "combustion", { size: 30, fill: CH17.y });
       const out = [CAR, [CAR[0] + 55, 300], [CAR[0] + 55, 230]];
       if (k === 0) {
-        s += '<ellipse cx="300" cy="510" rx="210" ry="52" fill="rgba(0,0,0,0.45)"/>' + c17t(560, 560, "gisement fossile, formé en millions d'années", { size: 28 });
+        s += '<ellipse cx="300" cy="510" rx="210" ry="52" fill="rgba(0,0,0,0.45)"/>' + c17t(536, 560, "gisement fossile, formé en millions d'années", { size: 26 });
         const T = 1.1, cyc = t % (N * T + 5);
         let sent = 0;
         for (let i = 0; i < 4; i++) s += dotC(sky(i), 0.9);

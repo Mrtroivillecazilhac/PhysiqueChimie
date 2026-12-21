@@ -238,7 +238,7 @@ function initFocusSharpness(cfg) {
 /* ================================================================== */
 /* Partie 2 : animations grand format (diapos, largeur 1780)           */
 /* ================================================================== */
-var CH7 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "Kalam, cursive", fb: "Space Grotesk, sans-serif" };
+var CH7 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "LMRoman,Georgia,serif", fb: "Space Grotesk, sans-serif" };
 
 function ch7fr(n, d) { return Number(n).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−"); }
 function ch7text(x, y, s, o) {
@@ -261,7 +261,7 @@ function ch7frac(a, b) {
   return `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;"><span style="border-bottom:3px solid currentColor;padding:0 8px 4px;align-self:stretch;text-align:center;">${a}</span><span style="padding:4px 8px 0;">${b}</span></span>`;
 }
 function ch7chip(lab, val, col) {
-  return `<div style="border:2px solid ${col}55;background:${col}14;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px;min-width:0;"><span style="font-size:24px;color:#c9c2b0;">${lab}</span><span style="font-family:Kalam,cursive;font-size:40px;color:${col};line-height:1.2;">${val}</span></div>`;
+  return `<div style="border:2px solid ${col}55;background:${col}14;border-radius:12px;padding:10px 20px;display:flex;flex-direction:column;gap:2px;min-width:0;"><span style="font-size:24px;color:#c9c2b0;">${lab}</span><span style="font-family:LMRoman,Georgia,serif;font-size:40px;color:${col};line-height:1.2;">${val}</span></div>`;
 }
 function ch7conj(xa, f) {
   if (Math.abs(xa + f) < 1e-6) return null;
@@ -469,8 +469,8 @@ function initFocusBench(cfg) {
     if (sL) sL.innerHTML = `écran : <em>x</em> = ${ch7fr(xs, 1)} cm`;
     if (fL) fL.innerHTML = `<em>f</em>′ = ${ch7fr(f, 1)} cm`;
     if (readout) readout.innerHTML = sharp
-      ? `<div style="font-family:Kalam,cursive;font-size:42px;color:#6bbfab;">✔ Image nette</div><div style="font-size:28px;line-height:1.45;">L'écran est à l'endroit où se forme l'image : <em>x</em><sub>A′</sub> = ${ch7fr(r.xap, 1)} cm.</div>`
-      : `<div style="font-family:Kalam,cursive;font-size:42px;color:#d97a63;">Image floue</div><div style="font-size:28px;line-height:1.45;color:#c9c2b0;">Les rayons issus de B ne se rejoignent pas sur l'écran : ils forment une tache. Déplace l'écran ou change <em>f</em>′.</div>`;
+      ? `<div style="font-family:LMRoman,Georgia,serif;font-size:42px;color:#6bbfab;">✔ Image nette</div><div style="font-size:28px;line-height:1.45;">L'écran est à l'endroit où se forme l'image : <em>x</em><sub>A′</sub> = ${ch7fr(r.xap, 1)} cm.</div>`
+      : `<div style="font-family:LMRoman,Georgia,serif;font-size:42px;color:#d97a63;">Image floue</div><div style="font-size:28px;line-height:1.45;color:#c9c2b0;">Les rayons issus de B ne se rejoignent pas sur l'écran : ils forment une tache. Déplace l'écran ou change <em>f</em>′.</div>`;
   }
   [sR, fR].forEach((x) => x.addEventListener("input", draw));
   draw();

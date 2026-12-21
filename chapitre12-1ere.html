@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 12 — Fluide au repos — 1ère spé PC</title>
-<link rel="stylesheet" href="styles.css">
+<title>Chapitre 12. Fluide au repos (1ère spé PC)</title>
+<link rel="stylesheet" href="styles.css?v=latex1">
 <script src="animations-common.js"></script>
-<script src="animations-ch12.js?v=1"></script>
+<script src="animations-ch12.js?v=latex1"></script>
 <script src="modules-common.js"></script>
 <style>
   /* ---------- Lien vers les slides du cours (page-head) ---------- */
@@ -36,7 +36,7 @@
 
 <header class="page-head">
   <div class="badge-inline physique">Physique</div>
-  <h1>Chapitre 12 — Description d'un fluide au repos</h1>
+  <h1><span class="ch-num">Chapitre 12</span> Description d'un fluide au repos</h1>
   <p class="sub">Choisis ton mode : Cours pour apprendre, Entraînement pour t'exercer, Synthèse pour réviser vite.</p>
   <a class="slides-link" href="slides/ch12-1ere.html" target="_blank" rel="noopener">📽️ Voir les slides du cours</a>
   <a class="print-btn" href="imprimables/chapitre12-1ere.pdf" target="_blank" rel="noopener">🖨️ Version imprimable du cours (PDF)</a>
@@ -77,7 +77,7 @@
   </section>
 
   <section>
-    <h2>a. Les fluides au repos — échelles macro/micro</h2>
+    <h2>a. Les fluides au repos : échelles macro/micro</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
       À l'échelle <strong>macroscopique</strong>, un fluide au repos n'a pas de mouvement d'ensemble. À l'échelle <strong>microscopique</strong> pourtant, les molécules qui le constituent sont en mouvement incessant et <strong>désordonné</strong>.
@@ -93,7 +93,7 @@
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem; margin-top:20px;">👉 Change la température et le nombre d'entités : observe l'agitation et la fréquence des chocs sur les parois.</p>
     <div class="ch12-stage"><div class="ch12-stage-inner">
       <svg id="c12MiSvgCours" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">température</span><button id="c12MiTmCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12MiTvCours" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">20</span><button id="c12MiTpCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div><div style="width:30px;"></div><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">entités</span><button id="c12MiNmCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12MiNvCours" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">18</span><button id="c12MiNpCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">température</span><button id="c12MiTmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12MiTvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">20</span><button id="c12MiTpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div><div style="width:30px;"></div><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">entités</span><button id="c12MiNmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12MiNvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">18</span><button id="c12MiNpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
       <div id="c12MiReadoutCours" style="margin-top:14px;"></div>
     </div></div>
   </section>
@@ -112,7 +112,7 @@
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Observe comment la pression augmente ou diminue en modifiant F et S.</p>
     <div class="ch12-stage"><div class="ch12-stage-inner">
       <svg id="c12PrSvgCours" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">F (N)</span><button id="c12PrFmCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12PrFvCours" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">200</span><button id="c12PrFpCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div><div style="width:30px;"></div><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">S (m²)</span><button id="c12PrSmCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12PrSvCours" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">2,0</span><button id="c12PrSpCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">F (N)</span><button id="c12PrFmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12PrFvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">200</span><button id="c12PrFpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div><div style="width:30px;"></div><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">S (m²)</span><button id="c12PrSmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12PrSvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">2,0</span><button id="c12PrSpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
       <div id="c12PrReadoutCours" style="margin-top:14px;"></div>
     </div></div>
   </section>
@@ -129,13 +129,13 @@
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais descendre le point B : la pression augmente avec la profondeur. Le point C, à la même profondeur, subit la même pression.</p>
     <div class="ch12-stage"><div class="ch12-stage-inner">
       <svg id="c12DpSvgCours" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><button id="c12DpF0Cours" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Eau douce</button><button id="c12DpF1Cours" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Eau de mer</button><button id="c12DpF2Cours" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Huile</button><div style="flex:1;"></div><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">profondeur (m)</span><button id="c12DpZmCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12DpZvCours" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">10</span><button id="c12DpZpCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><button id="c12DpF0Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Eau douce</button><button id="c12DpF1Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Eau de mer</button><button id="c12DpF2Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Huile</button><div style="flex:1;"></div><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">profondeur (m)</span><button id="c12DpZmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12DpZvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">10</span><button id="c12DpZpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
       <div id="c12DpReadoutCours" style="margin-top:14px;"></div>
     </div></div>
   </section>
 
   <section>
-    <h2>d. La pression dans un gaz au repos — loi de Mariotte</h2>
+    <h2>d. La pression dans un gaz au repos : loi de Mariotte</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
       À température <strong>constante</strong> et à quantité de matière <strong>constante</strong>, le produit de la pression P d'un gaz par le volume V qu'il occupe est <strong>constant</strong>.
@@ -149,7 +149,7 @@
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais descendre le ballon dans le bassin : comme P×V est constant, son volume change avec la pression.</p>
     <div class="ch12-stage"><div class="ch12-stage-inner">
       <svg id="c12MbSvgCours" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:Kalam,cursive;font-size:30px;color:#c9c2b0;margin-right:4px;">profondeur (m)</span><button id="c12MbZmCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12MbZvCours" style="font-family:Kalam,cursive;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">0</span><button id="c12MbZpCours" style="font-family:Kalam,cursive;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;justify-content:flex-end;"><div style="display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">profondeur (m)</span><button id="c12MbZmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c12MbZvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:64px;text-align:center;">0</span><button id="c12MbZpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div></div>
       <div id="c12MbReadoutCours" style="margin-top:14px;"></div>
     </div></div>
   </section>
@@ -165,7 +165,7 @@
     <h2>Cours à trous</h2>
     <div class="course-text" id="courseText">
 
-      <h3>a. Les fluides au repos — échelles macro/micro</h3>
+      <h3>a. Les fluides au repos : échelles macro/micro</h3>
       <p>
         À l'échelle <input class="blank" data-answer="macroscopique" size="16">, un fluide au repos n'a pas de mouvement d'ensemble. À l'échelle <input class="blank" data-answer="microscopique" size="16"> pourtant, les molécules qui le constituent sont en mouvement incessant et <input class="blank" data-answer="désordonné|desordonne" size="14">.
       </p>
@@ -194,7 +194,7 @@
         L'axe des coordonnées verticales z est orienté vers le <input class="blank" data-answer="haut" size="10">.
       </p>
 
-      <h3>d. La pression dans un gaz au repos — loi de Mariotte</h3>
+      <h3>d. La pression dans un gaz au repos : loi de Mariotte</h3>
       <p>
         À température <input class="blank" data-answer="constante" size="14"> et à quantité de matière <input class="blank" data-answer="constante" size="14">, le produit de la pression P d'un gaz par le volume V qu'il occupe est <input class="blank" data-answer="constant" size="14">.
       </p>
@@ -307,7 +307,7 @@
 
 </main>
 
-<footer>Chapitre 12 — Description d'un fluide au repos (1ère spé PC).</footer>
+<footer>Chapitre 12. Description d'un fluide au repos (1ère spé PC).</footer>
 
 <script>
 /* ---------- Correction du texte à trous (mode entraînement) ---------- */

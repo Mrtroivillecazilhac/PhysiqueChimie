@@ -4,7 +4,7 @@
 
 var C15 = {
   chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63", blue: "#9fd3e6",
-  line: "rgba(242,237,225,0.4)", font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  line: "rgba(242,237,225,0.4)", font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 function c15N(v) { return Math.round(v * 100) / 100; }
 function c15El(id) { return id ? document.getElementById(id) : null; }

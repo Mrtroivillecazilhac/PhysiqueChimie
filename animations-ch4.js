@@ -651,7 +651,7 @@ function initRecipeStage(cfg) {
       const top = i * ROW_H + (isP ? 18 : 0);
       const lab = document.createElement("div");
       lab.style.cssText = "position:absolute;left:0;top:" + top + "px;height:" + ROW_H + "px;width:" + (LABEL_W - 16) +
-        "px;display:flex;flex-direction:column;justify-content:center;font-family:Kalam,cursive;line-height:1.1;font-size:" + LBL + "px;";
+        "px;display:flex;flex-direction:column;justify-content:center;font-family:LMRoman,Georgia,serif;line-height:1.1;font-size:" + LBL + "px;";
       lab.innerHTML = '<span style="color:' + sp.color + ';transition:color .3s ease;">' + sp.label + '</span><span style="color:' + CHALK + ';transition:color .3s ease;"></span>';
       stage.appendChild(lab);
       const row = { sp, top, step, tokens: [], name: lab.children[0], nEl: lab.children[1] };
@@ -787,9 +787,9 @@ function initRecipeStage(cfg) {
       const g = document.createElement("div");
       g.style.cssText = "display:flex;align-items:center;gap:12px;";
       const BS = cfg.stockBtn || 52, FS = cfg.stockFont || 30;
-      const btn = "font-family:Kalam,cursive;font-size:" + FS + "px;width:" + BS + "px;height:" + BS + "px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;line-height:1;padding:0;";
-      g.innerHTML = '<span style="font-family:Kalam,cursive;font-size:' + FS + 'px;color:' + r.color + ';min-width:' + (cfg.stockLabelW || 120) + 'px;">' + (r.stockLabel || r.label) +
-        '</span><button style="' + btn + '">−</button><span style="font-family:Kalam,cursive;font-size:' + FS + 'px;min-width:44px;text-align:center;"></span><button style="' + btn + '">+</button>';
+      const btn = "font-family:LMRoman,Georgia,serif;font-size:" + FS + "px;width:" + BS + "px;height:" + BS + "px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;line-height:1;padding:0;";
+      g.innerHTML = '<span style="font-family:LMRoman,Georgia,serif;font-size:' + FS + 'px;color:' + r.color + ';min-width:' + (cfg.stockLabelW || 120) + 'px;">' + (r.stockLabel || r.label) +
+        '</span><button style="' + btn + '">−</button><span style="font-family:LMRoman,Georgia,serif;font-size:' + FS + 'px;min-width:44px;text-align:center;"></span><button style="' + btn + '">+</button>';
       const [minus, val, plus] = [g.children[1], g.children[2], g.children[3]];
       const show = () => { val.textContent = r.n0; };
       minus.addEventListener("click", () => { r.n0 = Math.max(r.min, r.n0 - r.step); show(); build(); });
@@ -830,8 +830,8 @@ function initLimitRace(cfg) {
     const lab = document.createElement("div");
     lab.style.cssText = "position:absolute;left:0;top:" + top + "px;height:" + LANE_H + "px;width:" + (LABEL_W - 16) + "px;display:flex;flex-direction:column;justify-content:center;line-height:1.15;";
     lab.innerHTML = r.isRx
-      ? '<span style="font-family:Kalam,cursive;font-size:32px;color:' + CORAL + ';">Réaction</span><span style="font-size:24px;color:#c9c2b0;">avancement <em>x</em></span>'
-      : '<span style="font-family:Kalam,cursive;font-size:32px;color:' + r.color + ';">Si ' + r.label + ' limitant</span><span style="font-size:24px;color:#c9c2b0;">n₀(' + r.label + ') / ' + r.coef + "</span>";
+      ? '<span style="font-family:LMRoman,Georgia,serif;font-size:32px;color:' + CORAL + ';">Réaction</span><span style="font-size:24px;color:#c9c2b0;">avancement <em>x</em></span>'
+      : '<span style="font-family:LMRoman,Georgia,serif;font-size:32px;color:' + r.color + ';">Si ' + r.label + ' limitant</span><span style="font-size:24px;color:#c9c2b0;">n₀(' + r.label + ') / ' + r.coef + "</span>";
     const track = document.createElement("div");
     track.style.cssText = "position:absolute;left:" + LABEL_W + "px;top:" + (top + 24) + "px;width:" + TRACK + "px;height:52px;border-radius:10px;background:rgba(0,0,0,0.25);border:2px solid rgba(242,237,225,0.12);transition:border-color .3s ease,background .3s ease;";
     const fill = document.createElement("div");
@@ -839,7 +839,7 @@ function initLimitRace(cfg) {
     const end = document.createElement("div");
     end.style.cssText = "position:absolute;top:-8px;bottom:-8px;width:5px;margin-left:-2px;border-radius:3px;background:" + r.color + ";transition:left .35s ease;";
     const val = document.createElement("div");
-    val.style.cssText = "position:absolute;top:8px;font-family:Kalam,cursive;font-size:28px;color:#f2ede1;white-space:nowrap;transition:left .35s ease;";
+    val.style.cssText = "position:absolute;top:8px;font-family:LMRoman,Georgia,serif;font-size:28px;color:#f2ede1;white-space:nowrap;transition:left .35s ease;";
     track.appendChild(fill);
     if (!r.isRx) { track.appendChild(end); track.appendChild(val); fill.style.transition = "width .35s ease"; }
     root.appendChild(lab); root.appendChild(track);
@@ -916,8 +916,8 @@ function initLimitRace(cfg) {
       const g = document.createElement("div");
       g.style.cssText = "display:flex;align-items:center;gap:12px;";
       const BS = cfg.stockBtn || 52, FS = cfg.stockFont || 30;
-      const btn = "font-family:Kalam,cursive;font-size:" + FS + "px;width:" + BS + "px;height:" + BS + "px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;line-height:1;padding:0;";
-      g.innerHTML = '<span style="font-family:Kalam,cursive;font-size:' + FS + 'px;color:' + r.color + ';min-width:' + (cfg.stockLabelW || 130) + 'px;">n₀(' + r.label + ')</span><button style="' + btn + '">−</button><span style="font-family:Kalam,cursive;font-size:' + FS + 'px;min-width:' + (cfg.stockValW || 110) + 'px;text-align:center;"></span><button style="' + btn + '">+</button>';
+      const btn = "font-family:LMRoman,Georgia,serif;font-size:" + FS + "px;width:" + BS + "px;height:" + BS + "px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;line-height:1;padding:0;";
+      g.innerHTML = '<span style="font-family:LMRoman,Georgia,serif;font-size:' + FS + 'px;color:' + r.color + ';min-width:' + (cfg.stockLabelW || 130) + 'px;">n₀(' + r.label + ')</span><button style="' + btn + '">−</button><span style="font-family:LMRoman,Georgia,serif;font-size:' + FS + 'px;min-width:' + (cfg.stockValW || 110) + 'px;text-align:center;"></span><button style="' + btn + '">+</button>';
       const [minus, val, plus] = [g.children[1], g.children[2], g.children[3]];
       const show = () => { val.textContent = r.n0 + " mol"; };
       minus.addEventListener("click", () => { r.n0 = Math.max(r.min, r.n0 - 1); show(); run(); });
@@ -945,11 +945,11 @@ function initExcessTP(cfg) {
   const lane = (top, label, sub, color) => {
     const lab = document.createElement("div");
     lab.style.cssText = "position:absolute;left:0;top:" + top + "px;height:92px;width:" + (LABEL_W - 16) + "px;display:flex;flex-direction:column;justify-content:center;line-height:1.15;";
-    lab.innerHTML = '<span style="font-family:Kalam,cursive;font-size:32px;color:' + color + ';">' + label + '</span><span style="font-size:24px;color:#c9c2b0;">' + sub + "</span>";
+    lab.innerHTML = '<span style="font-family:LMRoman,Georgia,serif;font-size:32px;color:' + color + ';">' + label + '</span><span style="font-size:24px;color:#c9c2b0;">' + sub + "</span>";
     const bar = document.createElement("div");
     bar.style.cssText = "position:absolute;left:" + LABEL_W + "px;top:" + (top + 20) + "px;height:52px;border-radius:8px;background:" + color + ";opacity:.85;transition:width .3s ease;";
     const val = document.createElement("div");
-    val.style.cssText = "position:absolute;top:" + (top + 26) + "px;font-family:Kalam,cursive;font-size:32px;color:#f2ede1;white-space:nowrap;transition:left .3s ease;";
+    val.style.cssText = "position:absolute;top:" + (top + 26) + "px;font-family:LMRoman,Georgia,serif;font-size:32px;color:#f2ede1;white-space:nowrap;transition:left .3s ease;";
     root.appendChild(lab); root.appendChild(bar); root.appendChild(val);
     return { bar, val };
   };

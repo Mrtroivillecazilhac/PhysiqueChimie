@@ -4,7 +4,7 @@
 
 var C17 = {
   chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63", blue: "#9fd3e6",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive", line: "rgba(242,237,225,0.14)"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif", line: "rgba(242,237,225,0.14)"
 };
 function c17N(v) { return Math.round(v * 100) / 100; }
 function c17El(id) { return id ? document.getElementById(id) : null; }
@@ -140,7 +140,7 @@ function initBranches(cfg) {
     var x = vals;
     readout.innerHTML =
       "<div><em>I</em><sub>1</sub> = " + c17Strong(mA(x.I1) + " mA", C17.teal) + " · <em>I</em><sub>2</sub> = " + c17Strong(mA(x.I2) + " mA", C17.coral) + "</div>"
-      + '<div style="font-family:Kalam,cursive;font-size:' + px(40) + ';color:' + C17.yellow + ';margin:' + px(8) + ' 0;">'
+      + '<div style="font-family:LMRoman,Georgia,serif;font-size:' + px(40) + ';color:' + C17.yellow + ';margin:' + px(8) + ' 0;">'
       + "Nœud A : <em>I</em> = <em>I</em><sub>1</sub> + <em>I</em><sub>2</sub> = " + mA(x.I) + " mA</div>"
       + '<div style="color:' + C17.chalk + ';">Mailles : <em>U</em><sub>PN</sub> = <em>U</em><sub>R₁</sub> = <em>U</em><sub>R₂</sub> = ' + c17Strong(c17Fr(x.E, 1) + " V") + "</div>"
       + '<div style="font-size:' + px(25) + ';margin-top:' + px(6) + ';">La branche de plus faible résistance est parcourue par le courant le plus intense.</div>';
@@ -205,7 +205,7 @@ function initOhm(cfg) {
     } else {
       var R = k * 1000;
       readout.innerHTML = pts.length + " points alignés sur une " + c17Strong("droite passant par l'origine") + "."
-        + '<div style="font-family:Kalam,cursive;font-size:' + px(38) + ';color:' + C17.yellow + ';margin-top:' + px(8) + ';">'
+        + '<div style="font-family:LMRoman,Georgia,serif;font-size:' + px(38) + ';color:' + C17.yellow + ';margin-top:' + px(8) + ';">'
         + "<em>R</em> = <em>U</em> / <em>I</em> ≈ " + c17Fr(Math.round(R)) + " Ω</div>"
         + '<div style="font-size:' + px(25) + ';">La résistance est le coefficient directeur de la droite (<em>I</em> en ampères).</div>';
     }
@@ -252,7 +252,7 @@ function initThermistor(cfg) {
     svg.innerHTML = s;
     if (oT) oT.textContent = T + " °C";
     if (readout) readout.innerHTML =
-      '<div>Ohmmètre : <span style="font-family:Kalam,cursive;font-size:' + px(46) + ';color:' + C17.yellow + ';">' + c17Fr(R, 1) + " Ω</span></div>"
+      '<div>Ohmmètre : <span style="font-family:LMRoman,Georgia,serif;font-size:' + px(46) + ';color:' + C17.yellow + ';">' + c17Fr(R, 1) + " Ω</span></div>"
       + "<div>À " + c17Strong(T + " °C", C17.chalk) + ", la thermistance a une résistance de " + c17Strong(c17Fr(R, 1) + " Ω") + ".</div>"
       + '<div style="font-size:' + px(25) + ';margin-top:' + px(8) + ';">Quand la température augmente, la résistance diminue. Inversement, une résistance mesurée permet de lire la température sur la courbe.</div>';
   }

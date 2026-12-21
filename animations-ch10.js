@@ -343,7 +343,7 @@ function initLiquidExtraction(cfg) {
 /* ================================================================== */
 /* Partie 2 : animations grand format (diapos et site, largeur 1780)   */
 /* ================================================================== */
-var CH10 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", b2: "#1d3229", w: "#5a96d2", fh: "Kalam, cursive", fb: "Space Grotesk, sans-serif" };
+var CH10 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", b2: "#1d3229", w: "#5a96d2", fh: "LMRoman,Georgia,serif", fb: "Space Grotesk, sans-serif" };
 var CH10_UID = 0;
 
 function ch10$(id) { return id ? document.getElementById(id) : null; }
@@ -379,7 +379,7 @@ function ch10tween(st, from, to, dur, onFrame, onDone) {
   st.raf = requestAnimationFrame(step);
 }
 function ch10readout(title, body, col) {
-  return `<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:Kalam,cursive;font-size:40px;color:${col || "#e8c468"};line-height:1.15;">${title}</div><div style="font-size:28px;line-height:1.45;text-wrap:pretty;color:#f2ede1;">${body}</div></div>`;
+  return `<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:LMRoman,Georgia,serif;font-size:40px;color:${col || "#e8c468"};line-height:1.15;">${title}</div><div style="font-size:28px;line-height:1.45;text-wrap:pretty;color:#f2ede1;">${body}</div></div>`;
 }
 function ch10arrow(x1, y1, x2, y2, col, w, head, op) {
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);

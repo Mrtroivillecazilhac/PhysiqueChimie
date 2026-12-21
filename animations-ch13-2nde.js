@@ -6,7 +6,7 @@
 var C13 = {
   chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63",
   ice: "#9fd3e6", board: "#16261f", line: "rgba(242,237,225,0.28)", faint: "rgba(242,237,225,0.13)",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 function c13N(v) { return Math.round(v * 100) / 100; }
 function c13El(id) { return id ? document.getElementById(id) : null; }

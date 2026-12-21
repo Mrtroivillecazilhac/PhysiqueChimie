@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 4 — Tableau d'avancement — 1ère spé PC</title>
-<link rel="stylesheet" href="styles.css">
+<title>Chapitre 4. Tableau d'avancement (1ère spé PC)</title>
+<link rel="stylesheet" href="styles.css?v=latex1">
 <script src="animations-common.js"></script>
-<script src="animations-ch4.js"></script>
+<script src="animations-ch4.js?v=latex1"></script>
 <script src="modules-common.js"></script>
 <style>
   .big-equation{
@@ -127,7 +127,7 @@
 
 <header class="page-head">
   <div class="badge-inline chimie">Chimie</div>
-  <h1>Chapitre 4 — Tableau d'avancement</h1>
+  <h1><span class="ch-num">Chapitre 4</span> Tableau d'avancement</h1>
   <p class="sub">Choisis ton mode : Cours pour apprendre, Entraînement pour t'exercer, Synthèse pour réviser vite.</p>
   <a class="slides-link" href="slides/ch4-1ere.html" target="_blank" rel="noopener">📽️ Voir les slides du cours</a>
   <a class="print-btn" href="imprimables/chapitre4-1ere.pdf" target="_blank" rel="noopener">🖨️ Version imprimable du cours (PDF)</a>
@@ -259,7 +259,7 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle les quantités initiales et fais avancer la réaction : observe le réactif limitant, et repère le cas particulier du mélange stœchiométrique.</p>
-    <h3 style="font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-bottom:10px;">Réaction entre le diiode et les ions thiosulfate — une oxydo-réduction</h3>
+    <h3 style="font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-bottom:10px;">Réaction entre le diiode et les ions thiosulfate : une oxydo-réduction</h3>
     <div class="big-equation">
       <span class="coef">1</span> <span style="color:var(--yellow);">I₂</span>
       &nbsp;+&nbsp;
@@ -445,7 +445,7 @@
 
 </main>
 
-<footer>Chapitre 4 — Tableau d'avancement (1ère spé PC).</footer>
+<footer>Chapitre 4. Tableau d'avancement (1ère spé PC).</footer>
 
 <script>
 /* ---------- Correction du texte à trous (mode entraînement) ---------- */
@@ -480,7 +480,7 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 (function () {
   const Y = "#e8c468", T = "#6bbfab", C = "#d97a63", K = "#f2ede1";
   const dot = (color, size, txt) => '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + color +
-    ';color:#16261f;font-family:Kalam,cursive;font-weight:700;font-size:' + Math.round(size * 0.55) + 'px;display:flex;align-items:center;justify-content:center;flex:none;">' + (txt || "") + "</div>";
+    ';color:#16261f;font-family:LMRoman,Georgia,serif;font-weight:700;font-size:' + Math.round(size * 0.55) + 'px;display:flex;align-items:center;justify-content:center;flex:none;">' + (txt || "") + "</div>";
   const pair = (a, b, s) => '<div style="display:flex;align-items:center;">' + dot(a, s) + '<div style="margin-left:-6px;">' + dot(b, s) + "</div></div>";
   const ids = (p, extra) => Object.assign({ stageId: p + "Stage", counterId: p + "Counter", msgId: p + "Msg", plusId: p + "Plus", minusId: p + "Minus", playId: p + "Play", resetId: p + "Reset" }, extra);
   const small = { stockBtn: 36, stockFont: 20, stockLabelW: 70, labelSize: 24, playLabel: "▶ Jusqu'au bout" };

@@ -5,7 +5,7 @@
 var C12 = {
   chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63",
   board: "#16261f", line: "rgba(242,237,225,0.28)", faint: "rgba(242,237,225,0.12)",
-  font: "'Space Grotesk',sans-serif", hand: "Kalam,cursive"
+  font: "'Space Grotesk',sans-serif", hand: "LMRoman,Georgia,serif"
 };
 function c12N(v) { return Math.round(v * 100) / 100; }
 function c12El(id) { return id ? document.getElementById(id) : null; }

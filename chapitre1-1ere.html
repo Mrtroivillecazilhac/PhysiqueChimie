@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 1 — Détermination de la composition d'un système chimique — 1ère spé PC</title>
-<link rel="stylesheet" href="styles.css">
+<title>Chapitre 1. Détermination de la composition d'un système chimique (1ère spé PC)</title>
+<link rel="stylesheet" href="styles.css?v=latex1">
 <script src="animations-common.js"></script>
 <script src="verrerie-svg.js"></script>
-<script src="animations-ch1.js"></script>
+<script src="animations-ch1.js?v=latex1"></script>
 <script src="modules-common.js"></script>
 <style>
   /* Tableau périodique (repris du chapitre 9) */
@@ -52,7 +52,7 @@
 
 <header class="page-head">
   <div class="badge-inline chimie">Chimie</div>
-  <h1>Chapitre 1 — Détermination de la composition d'un système chimique</h1>
+  <h1><span class="ch-num">Chapitre 1</span> Détermination de la composition d'un système chimique</h1>
   <p class="sub">Choisis ton mode : Cours pour apprendre, Entraînement pour t'exercer, Synthèse pour réviser vite.</p>
   <a class="slides-link" href="slides/ch1-1ere.html" target="_blank" rel="noopener">📽️ Voir les slides du cours</a>
   <a class="print-btn" href="imprimables/chapitre1-1ere.pdf" target="_blank" rel="noopener">🖨️ Version imprimable du cours (PDF)</a>
@@ -185,7 +185,7 @@
       <div class="anim-controls">
         <label>Quantité de matière n (nombre de boules)</label>
         <input type="range" id="scaleNCours" min="1" max="10" value="4" step="1">
-        <label>Masse molaire M (g/mol) — masse d'une boule</label>
+        <label>Masse molaire M (g/mol) : masse d'une boule</label>
         <input type="range" id="scaleMCours" min="10" max="200" value="60" step="1">
         <div class="anim-readout" id="scaleReadoutCours"></div>
       </div>
@@ -272,7 +272,7 @@
         <svg id="diluSvgCours" viewBox="0 0 200 220"></svg>
       </div>
       <div class="anim-controls">
-        <label>Quantité de matière n (mol) — solution mère V = 1,0 L</label>
+        <label>Quantité de matière n (mol) : solution mère V = 1,0 L</label>
         <input type="range" id="diluNCours" min="10" max="100" value="50" step="5">
         <div class="actions" style="justify-content:flex-start; margin:10px 0;">
           <button id="diluLockCours">✅ Sélectionner</button>
@@ -441,7 +441,7 @@
       <div class="anim-controls">
         <label>Quantité de matière n (nombre de boules)</label>
         <input type="range" id="scaleN" min="1" max="10" value="4" step="1">
-        <label>Masse molaire M (g/mol) — masse d'un élément (une boule)</label>
+        <label>Masse molaire M (g/mol) : masse d'un élément (une boule)</label>
         <input type="range" id="scaleM" min="10" max="200" value="60" step="1">
         <div class="anim-readout" id="scaleReadout"></div>
       </div>
@@ -497,7 +497,7 @@
         <svg id="diluSvg" viewBox="0 0 200 220"></svg>
       </div>
       <div class="anim-controls">
-        <label>Quantité de matière n (mol) — solution mère V = 1,0 L</label>
+        <label>Quantité de matière n (mol) : solution mère V = 1,0 L</label>
         <input type="range" id="diluN" min="10" max="100" value="50" step="5">
         <div class="actions" style="justify-content:flex-start; margin:10px 0;">
           <button id="diluLock">✅ Sélectionner</button>
@@ -551,7 +551,7 @@
 
 </main>
 
-<footer>Chapitre 1 — Détermination de la composition d'un système chimique (1ère spé PC).</footer>
+<footer>Chapitre 1. Détermination de la composition d'un système chimique (1ère spé PC).</footer>
 
 <script>
 /* ---------- Correction du texte à trous (mode entraînement) ---------- */

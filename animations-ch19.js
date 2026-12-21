@@ -1,7 +1,7 @@
 /* Animations du chapitre 19 — Lumière : ondes et particules — 1ère spé PC */
 /* Grand format (SVG 1780 × 600), utilisé par les diapos et par la page du site (mise à l'échelle). */
 var CH19_VERSION = 1;
-var C19 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "Kalam, cursive", fb: "Space Grotesk, sans-serif" };
+var C19 = { chalk: "#f2ede1", dim: "#c9c2b0", y: "#e8c468", t: "#6bbfab", c: "#d97a63", board: "#16261f", fh: "LMRoman,Georgia,serif", fb: "Space Grotesk, sans-serif" };
 var C19_H = 6.63e-34, C19_C = 3.00e8, C19_EV = 1.60e-19;
 
 function c19$(id) { return id ? document.getElementById(id) : null; }
@@ -41,7 +41,7 @@ function c19arrow(x1, y1, x2, y2, col, w) {
 }
 function c19panel() { return c19rect(1130, 20, 630, 560, { rx: 22, fill: "rgba(0,0,0,0.22)", stroke: "rgba(242,237,225,0.16)", w: 2 }); }
 function c19readout(title, body, col) {
-  return '<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:Kalam,cursive;font-size:38px;color:' + (col || "#e8c468") + ';line-height:1.15;">' + title + '</div><div style="font-size:27px;line-height:1.5;text-wrap:pretty;color:#f2ede1;">' + body + '</div></div>';
+  return '<div style="display:flex;flex-direction:column;gap:6px;"><div style="font-family:LMRoman,Georgia,serif;font-size:38px;color:' + (col || "#e8c468") + ';line-height:1.15;">' + title + '</div><div style="font-size:27px;line-height:1.5;text-wrap:pretty;color:#f2ede1;">' + body + '</div></div>';
 }
 function c19setBtn(b, on) {
   if (!b) return;

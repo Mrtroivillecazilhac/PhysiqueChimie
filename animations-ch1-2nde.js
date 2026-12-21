@@ -31,7 +31,7 @@ const CH1 = (() => {
   const txt = (x, y, s, o = {}) =>
     `<text x="${x}" y="${y}" font-size="${o.size || 13}" fill="${o.fill || "var(--chalk)"}" text-anchor="${o.anchor || "middle"}"` +
     (o.weight ? ` font-weight="${o.weight}"` : "") +
-    (o.hand ? ` font-family="Kalam, 'Segoe Print', cursive"` : "") +
+    (o.hand ? ` font-family="LMRoman,Georgia,serif"` : "") +
     (o.op != null ? ` opacity="${o.op}"` : "") + `>${s}</text>`;
   const ln = (x1, y1, x2, y2, stroke, w = 1.5, extra = "") =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${w}" ${extra}/>`;
@@ -363,7 +363,7 @@ function initScientificNotation(cfg) {
     const side = dir < 0 ? "gauche" : "droite";
     s += txt(180, 132, `virgule décalée de ${done} rang${done > 1 ? "s" : ""} vers la ${side}`, { size: 13, fill: "var(--chalk-dim)" });
     const fo = prog(t, tF + 0.5, tF + 1);
-    s += `<text x="180" y="174" font-size="30" fill="var(--yellow)" text-anchor="middle" font-family="Kalam, 'Segoe Print', cursive" font-weight="700" opacity="${fo}">${ex.a} × 10<tspan dy="-14" font-size="19">${sup(ex.n)}</tspan></text>`;
+    s += `<text x="180" y="174" font-size="30" fill="var(--yellow)" text-anchor="middle" font-family="LMRoman,Georgia,serif" font-weight="700" opacity="${fo}">${ex.a} × 10<tspan dy="-14" font-size="19">${sup(ex.n)}</tspan></text>`;
     s += txt(180, 199, dir < 0 ? "virgule vers la gauche → n positif" : "virgule vers la droite → n négatif", { size: 12, fill: "var(--teal)", op: fo });
     return s;
   }
@@ -516,7 +516,7 @@ function initSigFigOperations(cfg) {
     const o = prog(t, 0.3, 0.7);
     s += `<path d="M${X0} 158 v6 H${keptEnd} v-6" fill="none" stroke="var(--yellow)" stroke-width="1.5" opacity="${o}"/>`;
     s += txt((X0 + keptEnd) / 2, 180, `on garde ${st.minCS} CS`, { size: 12, fill: "var(--yellow)", op: o });
-    s += txt(345, 180, `c ≈ ${frs(st.c)}`, { size: 26, hand: true, weight: 700, fill: "var(--yellow)", anchor: "end", op: prog(t, 0.6, 1) });
+    s += txt(345, 180, `c ≈ ${frs(st.c)}`, { size: frs(st.c).length > 4 ? 18 : 26, hand: true, weight: 700, fill: "var(--yellow)", anchor: "end", op: prog(t, 0.6, 1) });
     s += txt(180, 208, st.cs1 === st.cs2 ? `même précision : ${st.minCS} CS` : `arrondi au plus petit nombre de CS : ${st.minCS}`, { size: 12, fill: "var(--chalk-dim)", op: prog(t, 0.6, 1) });
     return s;
   }

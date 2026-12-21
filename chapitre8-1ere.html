@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 8 — Couleurs — 1ère spé PC</title>
-<link rel="stylesheet" href="styles.css">
+<title>Chapitre 8. Couleurs (1ère spé PC)</title>
+<link rel="stylesheet" href="styles.css?v=latex1">
 <script src="animations-common.js"></script>
-<script src="animations-ch8.js"></script>
+<script src="animations-ch8.js?v=latex1"></script>
 <script src="modules-common.js"></script>
 <style>
   /* ---------- Lien vers les slides du cours (page-head) ---------- */
@@ -38,7 +38,7 @@
 
 <header class="page-head">
   <div class="badge-inline physique">Physique</div>
-  <h1>Chapitre 8 — Couleurs</h1>
+  <h1><span class="ch-num">Chapitre 8</span> Couleurs</h1>
   <p class="sub">Choisis ton mode : Cours pour apprendre, Entraînement pour t'exercer, Synthèse pour réviser vite.</p>
   <a class="slides-link" href="slides/ch8-1ere.html" target="_blank" rel="noopener">📽️ Voir les slides du cours</a>
   <a class="slides-link" href="python-halo-violet-1ere.html">🐍 Activité Python : le halo violet</a>
@@ -95,16 +95,16 @@
 <svg id="webAddSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
   <div style="display:flex;gap:44px;align-items:flex-start;margin-top:18px;">
     <div style="width:520px;flex:none;display:flex;flex-direction:column;gap:6px;">
-      <div style="display:flex;flex-direction:column;gap:0;"><div id="webAddRL" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webAddR" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
-      <div style="display:flex;flex-direction:column;gap:0;"><div id="webAddGL" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webAddG" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
-      <div style="display:flex;flex-direction:column;gap:0;"><div id="webAddBL" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webAddB" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
+      <div style="display:flex;flex-direction:column;gap:0;"><div id="webAddRL" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webAddR" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
+      <div style="display:flex;flex-direction:column;gap:0;"><div id="webAddGL" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webAddG" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
+      <div style="display:flex;flex-direction:column;gap:0;"><div id="webAddBL" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webAddB" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;gap:18px;min-width:0;">
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <button id="webAddP0" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Les trois</button>
-        <button id="webAddP1" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Rouge + vert</button>
-        <button id="webAddP2" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Vert + bleu</button>
-        <button id="webAddP3" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Rouge + bleu</button>
+        <button id="webAddP0" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Les trois</button>
+        <button id="webAddP1" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Rouge + vert</button>
+        <button id="webAddP2" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Vert + bleu</button>
+        <button id="webAddP3" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Rouge + bleu</button>
       </div>
       <div id="webAddReadout"></div>
     </div>
@@ -128,13 +128,13 @@
   <div style="display:flex;gap:44px;align-items:flex-start;margin-top:18px;">
     <div style="width:680px;flex:none;display:flex;flex-direction:column;gap:12px;">
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <button id="webEyeM0" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Une radiation</button>
-        <button id="webEyeM1" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Deux radiations</button>
-        <button id="webEyeM2" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Lumière blanche</button>
+        <button id="webEyeM0" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Une radiation</button>
+        <button id="webEyeM1" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Deux radiations</button>
+        <button id="webEyeM2" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Lumière blanche</button>
       </div>
       <div style="display:flex;gap:24px;">
-        <div style="flex:1;display:flex;flex-direction:column;gap:0;"><div id="webEyeL1L" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webEyeL1" min="400" max="700" step="5" value="575" style="width:100%;height:32px;"></div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:0;"><div id="webEyeL2L" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webEyeL2" min="400" max="700" step="5" value="470" style="width:100%;height:32px;"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:0;"><div id="webEyeL1L" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webEyeL1" min="400" max="700" step="5" value="575" style="width:100%;height:32px;"></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:0;"><div id="webEyeL2L" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webEyeL2" min="400" max="700" step="5" value="470" style="width:100%;height:32px;"></div>
       </div>
     </div>
     <div id="webEyeReadout" style="flex:1;min-width:0;border-left:4px solid rgba(242,237,225,0.2);padding:6px 24px;"></div>
@@ -154,13 +154,13 @@
 <svg id="webIntSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center;">
     <span style="font-size:26px;color:#c9c2b0;margin-right:8px;">Objet éclairé :</span>
-    <button id="webIntO0" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Feuille blanche</button>
-    <button id="webIntO1" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Feuille rouge</button>
-    <button id="webIntO2" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Feuille jaune</button>
-    <button id="webIntO3" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Objet noir</button>
-    <button id="webIntO4" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Filtre rouge</button>
-    <button id="webIntO5" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Filtre cyan</button>
-    <button id="webIntO6" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Vitre</button>
+    <button id="webIntO0" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Feuille blanche</button>
+    <button id="webIntO1" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Feuille rouge</button>
+    <button id="webIntO2" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Feuille jaune</button>
+    <button id="webIntO3" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Objet noir</button>
+    <button id="webIntO4" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Filtre rouge</button>
+    <button id="webIntO5" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Filtre cyan</button>
+    <button id="webIntO6" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Vitre</button>
   </div>
   <div id="webIntReadout" style="margin-top:16px;"></div>
 </div></div>
@@ -182,17 +182,17 @@
 <svg id="webSubSvg" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
   <div style="display:flex;gap:44px;align-items:flex-start;margin-top:18px;">
     <div style="width:520px;flex:none;display:flex;flex-direction:column;gap:6px;">
-      <div style="display:flex;flex-direction:column;gap:0;"><div id="webSubCL" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webSubC" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
-      <div style="display:flex;flex-direction:column;gap:0;"><div id="webSubML" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webSubM" min="0" max="100" step="5" value="0" style="width:100%;height:32px;"></div>
-      <div style="display:flex;flex-direction:column;gap:0;"><div id="webSubYL" style="font-family:Kalam,cursive;font-size:32px;"></div><input type="range" id="webSubY" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
+      <div style="display:flex;flex-direction:column;gap:0;"><div id="webSubCL" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webSubC" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
+      <div style="display:flex;flex-direction:column;gap:0;"><div id="webSubML" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webSubM" min="0" max="100" step="5" value="0" style="width:100%;height:32px;"></div>
+      <div style="display:flex;flex-direction:column;gap:0;"><div id="webSubYL" style="font-family:LMRoman,Georgia,serif;font-size:32px;"></div><input type="range" id="webSubY" min="0" max="100" step="5" value="100" style="width:100%;height:32px;"></div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;gap:18px;min-width:0;">
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <button id="webSubP0" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Cyan + jaune</button>
-        <button id="webSubP1" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Cyan + magenta</button>
-        <button id="webSubP2" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Magenta + jaune</button>
-        <button id="webSubP3" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Les trois</button>
-        <button id="webSubP4" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Aucun</button>
+        <button id="webSubP0" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Cyan + jaune</button>
+        <button id="webSubP1" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Cyan + magenta</button>
+        <button id="webSubP2" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Magenta + jaune</button>
+        <button id="webSubP3" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Les trois</button>
+        <button id="webSubP4" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Aucun</button>
       </div>
       <div id="webSubReadout"></div>
     </div>
@@ -211,24 +211,24 @@
 <svg id="webPcSvg" viewBox="0 0 1780 580" style="width:100%;height:auto;display:block;flex:none;"></svg>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;align-items:center;">
     <span style="font-size:26px;color:#c9c2b0;width:120px;">Lumière</span>
-    <button id="webPcL0" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Blanche</button>
-    <button id="webPcL1" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Rouge</button>
-    <button id="webPcL2" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Verte</button>
-    <button id="webPcL3" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Bleue</button>
-    <button id="webPcL4" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Jaune</button>
-    <button id="webPcL5" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Cyan</button>
-    <button id="webPcL6" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Magenta</button>
+    <button id="webPcL0" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Blanche</button>
+    <button id="webPcL1" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Rouge</button>
+    <button id="webPcL2" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Verte</button>
+    <button id="webPcL3" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Bleue</button>
+    <button id="webPcL4" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Jaune</button>
+    <button id="webPcL5" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Cyan</button>
+    <button id="webPcL6" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Magenta</button>
   </div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;align-items:center;">
     <span style="font-size:26px;color:#c9c2b0;width:120px;">Objet</span>
-    <button id="webPcO0" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Blanc</button>
-    <button id="webPcO1" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Noir</button>
-    <button id="webPcO2" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Rouge</button>
-    <button id="webPcO3" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Vert</button>
-    <button id="webPcO4" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Bleu</button>
-    <button id="webPcO5" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Jaune</button>
-    <button id="webPcO6" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Cyan</button>
-    <button id="webPcO7" style="font-family:Kalam,cursive;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Magenta</button>
+    <button id="webPcO0" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Blanc</button>
+    <button id="webPcO1" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Noir</button>
+    <button id="webPcO2" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Rouge</button>
+    <button id="webPcO3" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Vert</button>
+    <button id="webPcO4" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Bleu</button>
+    <button id="webPcO5" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Jaune</button>
+    <button id="webPcO6" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Cyan</button>
+    <button id="webPcO7" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:6px 18px;cursor:pointer;">Magenta</button>
   </div>
   <div id="webPcReadout" style="margin-top:14px;"></div>
 </div></div>
@@ -400,7 +400,7 @@
 
 </main>
 
-<footer>Chapitre 8 — Couleurs (1ère spé PC).</footer>
+<footer>Chapitre 8. Couleurs (1ère spé PC).</footer>
 
 <script>
 /* ---------- Correction du texte à trous (mode entraînement) ---------- */

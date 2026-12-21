@@ -18,7 +18,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre1-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 1 — Constitution de la matière",
+  "titre": "Chapitre 1. Constitution de la matière",
   "questions": [
    {
     "prompt": "Dans quel état la matière est-elle compressible ?",
@@ -109,7 +109,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre2-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 2 — Transformations chimiques",
+  "titre": "Chapitre 2. Transformations chimiques",
   "questions": [
    {
     "prompt": "Un glaçon qui fond dans un verre d'eau : de quel type de transformation s'agit-il ?",
@@ -185,7 +185,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre3-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 3 — Organisation de la matière dans l'Univers",
+  "titre": "Chapitre 3. Organisation de la matière dans l'Univers",
   "questions": [
    {
     "prompt": "Quelle est la durée de la période de révolution de la Terre autour du Soleil ?",
@@ -261,7 +261,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre4-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 4 — Les mouvements",
+  "titre": "Chapitre 4. Les mouvements",
   "questions": [
    {
     "prompt": "Un passager assis dans un train qui roule est-il en mouvement par rapport au train ?",
@@ -322,7 +322,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre5-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 5 — Les interactions",
+  "titre": "Chapitre 5. Les interactions",
   "questions": [
    {
     "prompt": "Un aimant attire un trombone à distance. Que peut-on dire du trombone ?",
@@ -380,7 +380,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre6-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 6 — L'énergie",
+  "titre": "Chapitre 6. L'énergie",
   "questions": [
    {
     "prompt": "Une pomme contient de l'énergie...",
@@ -441,7 +441,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre7-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 7 — Circuit électrique",
+  "titre": "Chapitre 7. Circuit électrique",
   "questions": [
    {
     "prompt": "Une diode branchée dans le mauvais sens laisse quand même passer le courant.",
@@ -499,7 +499,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre8-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 8 — Les signaux lumineux et les signaux sonores",
+  "titre": "Chapitre 8. Les signaux lumineux et les signaux sonores",
   "questions": [
    {
     "prompt": "La Lune émet-elle sa propre lumière ?",
@@ -593,7 +593,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre1-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 1 — Introduction : la précision en physique-chimie",
+  "titre": "Chapitre 1. Introduction : la précision en physique-chimie",
   "questions": [
    {
     "prompt": "Dans la vie de tous les jours, il n'y a aucune incertitude sur une mesure, contrairement à la physique-chimie.",
@@ -806,7 +806,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre2-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 2 — Corps purs et mélanges",
+  "titre": "Chapitre 2. Corps purs et mélanges",
   "questions": [
    {
     "prompt": "Dans un mélange hétérogène, que peut-on observer à l'œil nu, même après agitation ?",
@@ -1011,7 +1011,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre3-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 3 — Solutions aqueuses",
+  "titre": "Chapitre 3. Solutions aqueuses",
   "questions": [
    {
     "prompt": "Le glucose dissous en solution aqueuse, noté C₆H₁₂O₆(aq), est un soluté…",
@@ -1209,7 +1209,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre4-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 4 — Description des mouvements",
+  "titre": "Chapitre 4. Description des mouvements",
   "questions": [
    {
     "prompt": "Pour situer ET dater chaque position d'un ballon, il faut…",
@@ -1446,7 +1446,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre5-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 5 — Modéliser une action mécanique sur un système",
+  "titre": "Chapitre 5. Modéliser une action mécanique sur un système",
   "questions": [
    {
     "prompt": "Avec l'échelle 1 graduation ↔ 100 N, combien de graduations mesure le vecteur représentant une force de 350 N ?",
@@ -1648,7 +1648,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre6-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 6 — Principe d'inertie",
+  "titre": "Chapitre 6. Principe d'inertie",
   "questions": [
    {
     "prompt": "Une force qui s'exerce sur un système peut modifier…",
@@ -1835,7 +1835,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre7-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 7 — De l'atome à l'élément chimique",
+  "titre": "Chapitre 7. De l'atome à l'élément chimique",
   "questions": [
    {
     "prompt": "Un atome possède toujours autant de protons que d'électrons. Sa charge électrique totale est donc…",
@@ -2040,7 +2040,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre8-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 8 — Vers des entités plus stables",
+  "titre": "Chapitre 8. Vers des entités plus stables",
   "questions": [
    {
     "prompt": "Un atome de soufre S gagne 2 électrons pour former un ion stable, de configuration identique à l'argon. Quelle est la charge de cet ion ?",
@@ -2227,7 +2227,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre9-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 9 — Émission et perception d'un son",
+  "titre": "Chapitre 9. Émission et perception d'un son",
   "questions": [
    {
     "prompt": "Un signal sonore peut se propager dans le vide.",
@@ -2443,7 +2443,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre10-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 10 — Spectres d'émission",
+  "titre": "Chapitre 10. Spectres d'émission",
   "questions": [
    {
     "prompt": "La lumière d'un laser est décomposée en plusieurs couleurs par un prisme.",
@@ -2644,7 +2644,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre11-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 11 — La quantité de matière",
+  "titre": "Chapitre 11. La quantité de matière",
   "questions": [
    {
     "prompt": "Un clou en fer a une masse de 5,6 g. Avec m(Fe) = 9,35 × 10⁻²⁶ kg, combien contient-il d'atomes de fer ?",
@@ -2824,7 +2824,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre12-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 12 — La transformation chimique",
+  "titre": "Chapitre 12. La transformation chimique",
   "questions": [
    {
     "prompt": "On fait brûler 2 mol de CH₄ avec 3 mol de O₂ (CH₄ + 2 O₂ → CO₂ + 2 H₂O). Quel est le réactif limitant ?",
@@ -3007,7 +3007,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre13-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 13 — Transformation physique",
+  "titre": "Chapitre 13. Transformation physique",
   "questions": [
    {
     "prompt": "Quel est le nom du changement d'état gaz → solide ?",
@@ -3183,7 +3183,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre14-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 14 — Réfraction et réflexion de la lumière",
+  "titre": "Chapitre 14. Réfraction et réflexion de la lumière",
   "questions": [
    {
     "prompt": "Un rayon arrive sur l'eau en faisant un angle de 30° avec la surface. Que vaut l'angle d'incidence ?",
@@ -3377,7 +3377,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre15-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 15 — Lentilles minces convergentes",
+  "titre": "Chapitre 15. Lentilles minces convergentes",
   "questions": [
    {
     "prompt": "Une lentille a une distance focale f' = 5,0 cm. Quelle est la distance entre ses deux foyers F et F' ?",
@@ -3575,7 +3575,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre16-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 16 — Transformation nucléaire",
+  "titre": "Chapitre 16. Transformation nucléaire",
   "questions": [
    {
     "prompt": "Quels noyaux sont isotopes ?",
@@ -3776,7 +3776,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre17-2nde",
   "niveau": "2nde",
-  "titre": "Chapitre 17 — Lois de l'électricité",
+  "titre": "Chapitre 17. Lois de l'électricité",
   "questions": [
    {
     "prompt": "Au nœud A arrive I = 250 mA ; il repart I₁ = 100 mA et I₂. Que vaut I₂ ?",
@@ -3981,7 +3981,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre1-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 1 — Détermination de la composition d'un système chimique",
+  "titre": "Chapitre 1. Détermination de la composition d'un système chimique",
   "questions": [
    {
     "prompt": "Dans le zoom interactif ci-dessus, si tu doubles n (par exemple de 1 à 2 mol), que devient le nombre d'entités N ?",
@@ -4022,7 +4022,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre2-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 2 — Spectrophotométrie UV-visible colorées",
+  "titre": "Chapitre 2. Spectrophotométrie UV-visible colorées",
   "questions": [
    {
     "prompt": "Pourquoi la droite d'étalonnage A = f(C) passe-t-elle par l'origine ?",
@@ -4047,7 +4047,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre3-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 3 — Oxydo-réduction",
+  "titre": "Chapitre 3. Oxydo-réduction",
   "questions": [
    {
     "prompt": "Sur l'animation ci-dessus, M cède des électrons pour devenir Mⁿ⁺. Quel rôle M jouait-il avant de céder ces électrons ?",
@@ -4088,7 +4088,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre4-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 4 — Tableau d'avancement",
+  "titre": "Chapitre 4. Tableau d'avancement",
   "questions": [
    {
     "prompt": "Règle n₀(I₂) = 3 mmol et n₀(S₂O₃²⁻) = 4 mmol sur l'animation, puis fais avancer la réaction jusqu'au bout. Quel est le réactif limitant ?",
@@ -4129,7 +4129,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre5-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 5 — Titrages colorimétriques",
+  "titre": "Chapitre 5. Titrages colorimétriques",
   "questions": [
    {
     "prompt": "Juste avant l'équivalence, quel est le réactif limitant ?",
@@ -4169,7 +4169,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre6-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 6 — Ondes mécaniques",
+  "titre": "Chapitre 6. Ondes mécaniques",
   "questions": [
    {
     "prompt": "Sur l'animation ci-dessus, une onde mécanique progressive transporte de la matière lors de sa propagation (le point jaune finit par avancer avec l'onde).",
@@ -4210,7 +4210,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre7-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 7 — Lentilles minces convergentes",
+  "titre": "Chapitre 7. Lentilles minces convergentes",
   "questions": [
    {
     "prompt": "Le rayon qui passe par le centre optique O de la lentille…",
@@ -4251,7 +4251,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre8-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 8 — Couleurs",
+  "titre": "Chapitre 8. Couleurs",
   "questions": [
    {
     "prompt": "Sur le simulateur, quelle couleur obtient-on en superposant les 3 lumières (rouge, vert, bleu) à intensité maximale ?",
@@ -4309,7 +4309,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre9-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 9 — Structure et polarité",
+  "titre": "Chapitre 9. Structure et polarité",
   "questions": [
    {
     "prompt": "L'oxygène a 6 électrons de valence. Combien de doublets non liants (paires) a-t-il dans son schéma de Lewis ?",
@@ -4382,7 +4382,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre10-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 10 — Cohésion de la matière",
+  "titre": "Chapitre 10. Cohésion de la matière",
   "questions": [
    {
     "prompt": "Parmi les trois types d'interactions comparées sur l'animation, laquelle est en général la plus intense ?",
@@ -4441,7 +4441,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre11-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 11 — Forces et champs",
+  "titre": "Chapitre 11. Forces et champs",
   "questions": [
    {
     "prompt": "Sur l'animation ci-dessus, si tu doubles À LA FOIS les deux masses (ou charges) A et B, sans changer la distance, par quel facteur l'intensité de la force est-elle multipliée ?",
@@ -4482,7 +4482,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre12-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 12 — Fluide au repos",
+  "titre": "Chapitre 12. Fluide au repos",
   "questions": [
    {
     "prompt": "Sur l'animation microscopique, si on augmente la température sans changer la masse volumique, qu'est-ce qui augmente ?",
@@ -4523,7 +4523,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre13-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 13 — Mouvements d'un système",
+  "titre": "Chapitre 13. Mouvements d'un système",
   "questions": [
    {
     "prompt": "Quand l'écart temporel Δt devient très petit, le vecteur déplacement M_iM_{i+1} devient…",
@@ -4596,7 +4596,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre14-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 14 — Étude énergétique",
+  "titre": "Chapitre 14. Étude énergétique",
   "questions": [
    {
     "prompt": "La vitesse d'un véhicule est multipliée par 3. Son énergie cinétique est multipliée par…",
@@ -4756,7 +4756,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre15-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 15 — Structure des entités organiques",
+  "titre": "Chapitre 15. Structure des entités organiques",
   "questions": [
    {
     "prompt": "Quelle est la différence entre un aldéhyde et une cétone ?",
@@ -4814,7 +4814,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre16-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 16 — Synthèse chimique",
+  "titre": "Chapitre 16. Synthèse chimique",
   "questions": [
    {
     "prompt": "À quelle étape du protocole utilise-t-on un montage de chauffage à reflux ?",
@@ -4890,7 +4890,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre17-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 17 — Combustion",
+  "titre": "Chapitre 17. Combustion",
   "questions": [
    {
     "prompt": "Pour éteindre une casserole d'huile en feu, on la couvre. Quelle condition supprime-t-on ?",
@@ -4984,7 +4984,7 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre18-1ere",
   "niveau": "1ère spé PC",
-  "titre": "Chapitre 18 — Énergie des systèmes électriques",
+  "titre": "Chapitre 18. Énergie des systèmes électriques",
   "questions": [
    {
     "prompt": "Pour une source réelle (résistance interne r > 0), quand l'intensité I augmente, la tension U aux bornes de la source…",
@@ -5024,7 +5024,7 @@ const QUIZ_BANQUES = [
  {
   "id": "terminale-chap0-histoire-electricite",
   "niveau": "Terminale ES",
-  "titre": "Chapitre 0 — Une brève histoire de l'électricité",
+  "titre": "Chapitre 0. Une brève histoire de l'électricité",
   "questions": [
    {
     "prompt": "D'où vient le mot « électricité » ?",
