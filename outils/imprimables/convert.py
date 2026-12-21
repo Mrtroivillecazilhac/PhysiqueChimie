@@ -246,6 +246,7 @@ def block(node, base):
     if n == "svg":
         name, w = svg_pdf(node, base)
         frac = min(0.85, max(0.3, w / 520))
+        if node.get("data-print-width"): frac = float(node["data-print-width"])  # largeur imposée dans la page
         return f"\\begin{{center}}\\includegraphics[width={frac:.2f}\\linewidth]{{{name}.pdf}}\\end{{center}}\n"
     if n == "p":
         st = node.get("style", "")
