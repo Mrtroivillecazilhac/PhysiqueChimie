@@ -135,4 +135,6 @@ def serie(f):  # le contenu est calculé par la page (mode ?papier)
     ch = re.match(r'(Chapitre \d+), ([^.]*)', sub); document(f[:-5], 'Série d’exercices', f'{ch[1]} · {ch[2]}', h1.split(' : ')[1][:1].upper() + h1.split(' : ')[1][1:], blocs(m, f[:-5]), 'À faire à la maison, puis se corriger en ligne.', nom=False, em='270f')
 if __name__ == '__main__':
     os.chdir(REPO)
-    for f in sys.argv[1:] or sorted(glob.glob('fiche-*2nde.html') + glob.glob('serie-*2nde.html') + glob.glob('entrainement-*2nde*.html')): (serie if f.startswith('serie') else fiche)(os.path.basename(f))
+    for f in sys.argv[1:] or sorted(glob.glob('fiche-*2nde.html') + glob.glob('serie-*2nde.html') + glob.glob('entrainement-*2nde*.html')):
+        if os.path.exists(f'outils/fiches/{os.path.basename(f)[:-5]}/'): continue  # PDF écrit à la main en LaTeX (schémas de Lewis), voir ce dossier
+        (serie if f.startswith('serie') else fiche)(os.path.basename(f))

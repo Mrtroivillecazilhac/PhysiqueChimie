@@ -12,3 +12,4 @@ Les PDF du dossier `imprimables/` sont générés à partir du panneau « Cours 
 - `outils/fiches/imprime.py page.html …` : fiche, série ou évaluation d'entraînement -> PDF (sujet, et corrigé s'il est dans la page). Sans argument : toutes.
 - `outils/fiches/figures.py` : figures à l'échelle, en SVG. `outils/fiches/maths.py` : grandeurs en italique, espaces insécables.
 - `fiche.css` : mise en page de la feuille affichée sur le site.
+- `outils/fiches/serie-entites-2nde/` : source LaTeX du PDF de la série du chapitre 8 (`xelatex serie-entites-2nde.tex`, deux fois). Ce PDF n'est pas généré par `imprime.py` : si on change la page, modifier aussi le .tex.

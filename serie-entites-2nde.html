@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : des électrons aux molécules (chapitre 8) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-cfg input.num { width:220px; max-width:100%; } .champ-int input.num { width:100px; }
+  .champ input.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .mols { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px; margin:14px 0 6px; } .mol { margin:0; text-align:center; } .mol figcaption { font-size:0.85rem; font-style:italic; color:var(--chalk-dim); }
+  svg.lewis { max-width:100%; height:auto; display:block; margin:0 auto; } .lewis-zone { padding:6px 0; }
+  .lw { stroke:var(--chalk); stroke-width:2.2; stroke-linecap:round; } .lw-nl { stroke:var(--yellow); }
+  .lw-at { fill:var(--chalk); font-size:20px; font-weight:600; text-anchor:middle; pointer-events:none; }
+  .lw-cell { fill:rgba(255,255,255,0.03); stroke:var(--line); stroke-dasharray:4 4; cursor:pointer; } .lw-cell:hover { stroke:var(--yellow); }
+  .lw-dot { fill:var(--teal); } .lw-hit { fill:transparent; cursor:pointer; } .lw-hit:hover { fill:rgba(232,196,104,0.16); }
+  [data-act]:focus { outline:none; } [data-act]:focus-visible { stroke:var(--yellow); stroke-width:2; }
+  table.tp { border-collapse:collapse; margin:10px auto 4px; } .tp td, .tp th { width:52px; height:32px; text-align:center; } .tp td { border:1px solid var(--chalk-dim); } .tp td.v, .tp tr:first-child td { border:none; } .tp th { font-weight:normal; color:var(--teal); font-size:0.85rem; } .tp sub { font-size:0.7em; color:var(--chalk-dim); margin-right:2px; }
+  .cap { text-align:center; font-size:0.82rem; font-style:italic; color:var(--chalk-dim); margin:4px 0; }
+  svg.graphe { display:block; width:100%; min-width:560px; max-width:760px; margin:14px auto 0; } .graphe text { fill:var(--chalk); font-size:13px; } .graphe .g0 { stroke:var(--chalk); opacity:0.10; } .graphe .g1 { stroke:var(--chalk); opacity:0.28; } .graphe .ax { fill:none; stroke:var(--chalk); stroke-width:1.5; } .graphe .cb { fill:none; stroke:var(--yellow); stroke-width:2; } .graphe circle { fill:var(--yellow); }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 8</span> Des électrons aux molécules</h1>
+  <p class="sub">Chapitre 8, Vers des entités plus stables. Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-entites-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 4 pages</span></span></a>
+  <a class="res res-slides" href="chapitre8-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 8</b><span>Vers des entités plus stables</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Configurations : écris simplement <b>1s2 2s2 2p6</b>. Formules : écris <b>Na+</b>, <b>Ca2+</b> ou <b>CaCl2</b>, en respectant les majuscules. L'écriture propre s'affiche à côté.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>8,3e-18</b> ou <b>8,3×10^-18</b>.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">L'atelier des molécules</h3>
+    <ul>
+      <li>Dans l'exercice 5, tu construis tes schémas de Lewis : choisis un atome et clique sur une case pour le placer, puis <b>clique entre deux atomes voisins</b> pour créer une liaison.</li>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 exploite un graphique, l'exercice 5 donne un avant-goût de la spécialité de première.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 8 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-entites-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Molécules (schémas de Lewis sur une grille) ============ */
+const VAL = {H:1, C:4, N:3, O:2, B:3}, DNL = {H:0, C:0, N:1, O:2, B:0};
+/* at : [colonne, ligne, symbole, doublets non liants] ; bo : [colonne, ligne, 'h' ou 'v', ordre] (liaison vers la droite ou vers le bas) */
+const M = (w, h, at, bo) => ({w, h, at, bo});
+const CH3 = x => [[x,0,'H',0],[x,1,'C',0],[x,2,'H',0]], CH3b = x => [[x,0,'v',1],[x,1,'v',1]];
+const ACIDE = d => M(5,3,[[0,1,'H',0],...CH3(1),[2,1,'C',0],[2,0,'O',d],[3,1,'O',d],[4,1,'H',0]], [[0,1,'h',1],...CH3b(1),[1,1,'h',1],[2,0,'v',2],[2,1,'h',1],[3,1,'h',1]]);
+const PROPANONE = d => M(5,3,[[0,1,'H',0],...CH3(1),[2,1,'C',0],[2,0,'O',d],...CH3(3),[4,1,'H',0]], [[0,1,'h',1],...CH3b(1),[1,1,'h',1],[2,0,'v',2],[2,1,'h',1],...CH3b(3),[3,1,'h',1]]);
+const METHYLAMINE = d => M(4,3,[[0,1,'H',0],...CH3(1),[2,1,'N',d],[2,2,'H',0],[3,1,'H',0]], [[0,1,'h',1],...CH3b(1),[1,1,'h',1],[2,1,'v',1],[2,1,'h',1]]);
+const METHANOL = M(4,3,[[0,1,'H',0],...CH3(1),[2,1,'O',2],[3,1,'H',0]], [[0,1,'h',1],...CH3b(1),[1,1,'h',1],[2,1,'h',1]]);
+const DIAZOTE = M(2,1,[[0,0,'N',1],[1,0,'N',1]], [[0,0,'h',3]]);
+const AMINE1 = M(5,3,[[0,1,'H',0],...CH3(1),...CH3(2),[3,1,'N',1],[3,2,'H',0],[4,1,'H',0]], [[0,1,'h',1],...CH3b(1),[1,1,'h',1],...CH3b(2),[2,1,'h',1],[3,1,'v',1],[3,1,'h',1]]);
+const AMINE2 = M(5,3,[[0,1,'H',0],...CH3(1),[2,1,'N',1],[2,2,'H',0],...CH3(3),[4,1,'H',0]], [[0,1,'h',1],...CH3b(1),[1,1,'h',1],[2,1,'v',1],[2,1,'h',1],...CH3b(3),[3,1,'h',1]]);
+
+const PAS = 58, MG = 34;
+function lewisSVG(m, edit){
+  const X = x => MG + x * PAS, Y = y => MG + y * PAS, key = (x, y) => x + ',' + y;
+  const at = {}, bo = {}; m.at.forEach(a => at[key(a[0], a[1])] = a); m.bo.forEach(b => bo[key(b[0], b[1]) + b[2]] = b[3]);
+  const act = (a, lab) => ' data-act="' + a + '" tabindex="0" role="button" aria-label="' + lab + '"';
+  let s = '', top = '';
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    [['h', 1, 0], ['v', 0, 1]].forEach(([d, dx, dy]) => {
+      const a = at[key(x, y)], b = at[key(x + dx, y + dy)]; if (!a || !b) return;
+      const n = bo[key(x, y) + d] || 0, cx = X(x) + dx * PAS / 2, cy = Y(y) + dy * PAS / 2, L = 14;
+      for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * 6; s += '<line x1="' + (cx - dx * L + dy * o) + '" y1="' + (cy - dy * L + dx * o) + '" x2="' + (cx + dx * L + dy * o) + '" y2="' + (cy + dy * L + dx * o) + '" class="lw"/>'; }
+      if (edit === 'build') { if (!n) s += '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" class="lw-dot"/>';
+        top += '<rect x="' + (cx - 13) + '" y="' + (cy - 13) + '" width="26" height="26" class="lw-hit"' + act('b,' + x + ',' + y + ',' + d, 'Liaison ' + a[2] + ' ' + b[2] + ', ' + n) + '/>'; }
+    });
+    const a = at[key(x, y)];
+    if (!a) { if (edit === 'build') s += '<rect x="' + (X(x) - 15) + '" y="' + (Y(y) - 15) + '" width="30" height="30" rx="7" class="lw-cell"' + act('c,' + x + ',' + y, 'Case vide') + '/>'; continue; }
+    const pris = [bo[key(x, y) + 'h'], bo[key(x, y) + 'v'], bo[key(x - 1, y) + 'h'], bo[key(x, y - 1) + 'v']]; // droite, bas, gauche, haut
+    const lib = c => c % 2 ? false : !pris[c / 2]; // directions 0..7 par pas de 45°
+    let dirs = [[6, 2], [4, 0]].filter(p => p.every(lib)).flat(); dirs = dirs.concat([6, 2, 4, 0].filter(c => lib(c) && !dirs.includes(c)), [5, 7, 1, 3]);
+    dirs.slice(0, a[3]).forEach(c => { const t = c * Math.PI / 4, px = X(x) + 14 * Math.cos(t), py = Y(y) + 14 * Math.sin(t); s += '<line x1="' + (px - 8 * Math.sin(t)) + '" y1="' + (py + 8 * Math.cos(t)) + '" x2="' + (px + 8 * Math.sin(t)) + '" y2="' + (py - 8 * Math.cos(t)) + '" class="lw lw-nl"/>'; });
+    s += '<text x="' + X(x) + '" y="' + (Y(y) + 6.5) + '" class="lw-at">' + a[2] + '</text>';
+    if (edit) top += '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="15" class="lw-hit"' + act('a,' + x + ',' + y, 'Atome ' + a[2] + ', ' + a[3] + ' doublet non liant') + '/>';
+  }
+  const W = (m.w - 1) * PAS + 2 * MG, H = (m.h - 1) * PAS + 2 * MG;
+  return '<svg class="lewis" viewBox="0 0 ' + W + ' ' + H + '" style="width:' + W + 'px">' + s + top + '</svg>';
+}
+const mol = (m, nom) => '<figure class="mol">' + lewisSVG(m) + (nom ? '<figcaption>' + nom + '</figcaption>' : '') + '</figure>';
+const mols = (...l) => '<div class="mols">' + l.join('') + '</div>';
+
+/* ============ Tableau périodique et graphique ============ */
+const TP = (() => {
+  const E = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca'.split(' '), COL = [1,18,1,2,13,14,15,16,17,18,1,2,13,14,15,16,17,18,1,2], PER = z => z < 3 ? 1 : z < 11 ? 2 : z < 19 ? 3 : 4;
+  let h = '<div class="scroll"><table class="tp"><tr><td></td>' + [1,2,13,14,15,16,17,18].map(c => '<th>' + c + '</th>').join('') + '</tr>';
+  for (let p = 1; p < 5; p++) h += '<tr><th>' + p + '</th>' + [1,2,13,14,15,16,17,18].map(c => { const i = E.findIndex((e, k) => PER(k + 1) === p && COL[k] === c); return i < 0 ? '<td class="v"></td>' : '<td><sub>' + (i + 1) + '</sub>' + E[i] + '</td>'; }).join('') + '</tr>';
+  return h + '</table></div><p class="cap">Numéros de colonne en haut, périodes à gauche.</p>';
+})();
+const EI = [2.18,3.94,0.86,1.49,1.33,1.80,2.33,2.18,2.79,3.45,0.82,1.22,0.96,1.31,1.68,1.66,2.08,2.52];
+const GRAPHE = (() => {
+  const X = z => 50 + z * 35, Y = e => 310 - e * 70; let s = '';
+  for (let k = 0; k <= 42; k++) { const e = k / 10, f = k % 5 === 0; s += '<line x1="50" x2="700" y1="' + Y(e) + '" y2="' + Y(e) + '" class="' + (f ? 'g1' : 'g0') + '"/>'; if (f) s += '<text x="43" y="' + (Y(e) + 4) + '" text-anchor="end">' + String(e).replace('.', ',') + '</text>'; }
+  for (let z = 1; z <= 18; z++) s += '<line x1="' + X(z) + '" x2="' + X(z) + '" y1="' + Y(4.2) + '" y2="310" class="g1"/><text x="' + X(z) + '" y="327" text-anchor="middle">' + z + '</text>';
+  s += '<path d="M50 ' + Y(4.2) + 'V310H700" class="ax"/><polyline class="cb" points="' + EI.map((e, k) => X(k + 1) + ',' + Y(e)).join(' ') + '"/>' + EI.map((e, k) => '<circle cx="' + X(k + 1) + '" cy="' + Y(e) + '" r="4"/>').join('');
+  return '<div class="scroll"><svg class="graphe" viewBox="0 0 710 352" role="img" aria-label="Énergie à fournir pour arracher un électron en fonction du numéro atomique">' + s + '<text x="375" y="347" text-anchor="middle">Numéro atomique Z</text><text transform="translate(13 165) rotate(-90)" text-anchor="middle">E (en 10⁻¹⁸ J)</text></svg></div>';
+})();
+
+/* ============ Contenu ============ */
+const UNITS = ['J', 'N', 'kg', 'm', 'sans unité'];
+const C = s => s.replace(/([sp])(\d)/g, '$1<sup>$2</sup>').replace(/ /g, '\u00a0');
+const j18 = '×10<sup>−18</sup> J';
+const cfg = (l, a) => ({l, k:'cfg', a}), int = (l, a) => ({l, k:'int', a}), form = (l, a) => ({l, k:'form', a});
+const ident = (nom, c, v, p, col) => ({t:'fields', pts:0.75, label:nom, f:[cfg('Configuration', c), int('Électrons de valence', v), int('Période', p), int('Colonne', col)]});
+const ligne = (nom, c, v, m, l, d) => ({t:'fields', pts:0.5, label:nom, f:[cfg('Configuration', c), int('Électrons de valence', v), int('Électrons manquants', m), int('Nombre de liaisons', l), int('Doublets non liants', d)]});
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e4-7', 'e5-5', 'e5-6']);
+const EX = [
+{
+ id:'e1', title:'Exercice 1. La fiche d\'identité des atomes',
+ ctx:'On détermine la configuration électronique de quelques atomes, puis leur place dans le tableau périodique.',
+ data:['Numéros atomiques : Z(He) = 2 ; Z(Be) = 4 ; Z(B) = 5 ; Z(C) = 6 ; Z(F) = 9 ; Z(Al) = 13 ; Z(Cl) = 17 ; Z(Ar) = 18.'],
+ qs:[
+  {n:'1', text:'Que sont les électrons de valence d\'un atome ?',
+   items:[{t:'choice', pts:1, opts:['Les électrons de la couche de nombre n le plus élevé','Les électrons de la dernière sous-couche remplie seulement','Tous les électrons de l\'atome','Les électrons de la couche n = 1'], ans:0}],
+   hint:'Ce sont eux qui sont responsables de la réactivité chimique de l\'atome.',
+   corr:'Pour Z ≤ 18, ce sont les électrons de la couche électronique de nombre n le plus élevé.'},
+  {n:'2', text:'Pour l\'atome de bore B, un élève écrit : ' + C('1s2 2p3') + '. Quelle est son erreur ? Écris la bonne configuration.',
+   items:[{t:'choice', pts:0.5, label:'Son erreur :', opts:['Il a oublié la sous-couche 2s, qui se remplit avant la 2p','Il a placé trop d\'électrons au total','Il a mis trop d\'électrons dans la sous-couche 1s','Une sous-couche p ne peut pas contenir 3 électrons'], ans:0},
+          {t:'fields', pts:0.5, f:[cfg('Configuration de B', '1s2 2s2 2p1')]}],
+   hint:'Ordre de remplissage : 1s, puis 2s, puis 2p, puis 3s, puis 3p.',
+   corr:'La sous-couche 2s doit être remplie avant la 2p. Bore : ' + C('1s2 2s2 2p1') + '.'},
+  {n:'3', text:'Complète la fiche d\'identité de chaque atome à partir de son numéro atomique.',
+   items:[ident('Carbone C', '1s2 2s2 2p2', 4, 2, 14), ident('Fluor F', '1s2 2s2 2p5', 7, 2, 17), ident('Aluminium Al', '1s2 2s2 2p6 3s2 3p1', 3, 3, 13), ident('Argon Ar', '1s2 2s2 2p6 3s2 3p6', 8, 3, 18)],
+   hint:'La période est le n le plus grand. Si la configuration se termine en p, colonne = 12 + nombre d\'électrons de cette sous-couche p.',
+   corr:'C : ' + C('1s2 2s2 2p2') + ', 4 électrons de valence, période 2, colonne 12 + 2 = 14.<br>F : ' + C('1s2 2s2 2p5') + ', 7 électrons de valence, période 2, colonne 12 + 5 = 17.<br>Al : ' + C('1s2 2s2 2p6 3s2 3p1') + ', 3 électrons de valence, période 3, colonne 12 + 1 = 13.<br>Ar : ' + C('1s2 2s2 2p6 3s2 3p6') + ', 8 électrons de valence, période 3, colonne 12 + 6 = 18.'},
+  {n:'4', text:'Un élément est placé dans la 3<sup>e</sup> période et la colonne 14. Donne son nombre d\'électrons de valence, puis écris la configuration électronique complète de son atome.',
+   items:[{t:'fields', pts:0.5, f:[int('Électrons de valence', 4)]}, {t:'fields', pts:0.5, f:[cfg('Configuration', '1s2 2s2 2p6 3s2 3p2')]}],
+   hint:'Colonnes 13 à 18 : nombre d\'électrons de valence = numéro de colonne − 10. Les couches 1 et 2 sont pleines.',
+   corr:'14 − 10 = 4 électrons de valence, sur la couche n = 3 : ' + C('3s2 3p2') + '. Configuration complète : ' + C('1s2 2s2 2p6 3s2 3p2') + '. C\'est le silicium.'},
+  {n:'5', text:'Le fluor et le chlore ont-ils des propriétés chimiques voisines ?',
+   items:[{t:'choice', pts:1, opts:['Oui : leurs atomes ont tous les deux 7 électrons de valence, ils sont dans la même famille','Oui : leurs atomes ont le même nombre total d\'électrons','Non : ils ne sont pas dans la même période','Non : leurs atomes n\'ont pas la même couche de valence'], ans:0}],
+   hint:'Écris les deux configurations et compare le nombre d\'électrons de valence.',
+   corr:'Oui. F : ' + C('1s2 2s2 2p5') + ' et Cl : ' + C('1s2 2s2 2p6 3s2 3p5') + ' ont tous les deux 7 électrons de valence. Ils sont dans la même colonne, donc dans la même famille chimique.'},
+  {n:'6', ouv:true, text:'L\'hélium et le béryllium ont tous les deux 2 électrons de valence. Pourtant, le béryllium est dans la colonne 2 et l\'hélium dans la colonne 18. Pourquoi ne les a-t-on pas rangés ensemble ?',
+   items:[{t:'self', pts:1}],
+   hint:'On range ensemble les éléments qui se ressemblent. La couche de valence de chacun est-elle pleine ?',
+   corr:'On range ensemble les éléments aux propriétés voisines. La couche de valence de l\'hélium (' + C('1s2') + ') est pleine : il est très stable, comme les gaz nobles. Celle du béryllium (' + C('2s2') + ') ne l\'est pas, car la sous-couche 2p est vide : il réagit en perdant 2 électrons.'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. Des sels dans la maison',
+ ctx:'Kenza lit les étiquettes de la maison : le sel de cuisine (chlorure de sodium) n\'est pas le seul « sel ». Le « sel sans sodium » contient du chlorure de potassium, les absorbeurs d\'humidité du chlorure de calcium et certains dentifrices du fluorure de sodium. Tous sont des solides ioniques, électriquement neutres.',
+ data:['Extrait du tableau périodique :' + TP],
+ qs:[
+  {n:'1', text:'Écris la formule des ions suivants.',
+   items:[{t:'fields', pts:1, label:'Cations', f:[form('Ion sodium', 'Na+'), form('Ion potassium', 'K+'), form('Ion calcium', 'Ca2+'), form('Ion hydrogène', 'H+')]},
+          {t:'fields', pts:0.5, label:'Anions', f:[form('Ion chlorure', 'Cl-'), form('Ion fluorure', 'F-')]}],
+   hint:'Ce sont des ions à connaître par cœur. Les ions d\'une même colonne ont la même charge.',
+   corr:'Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, H<sup>+</sup> ; Cl<sup>−</sup>, F<sup>−</sup>.'},
+  {n:'2', text:'Écris la configuration électronique de l\'atome de sodium. Quel est le gaz noble le plus proche ? Explique la charge de l\'ion sodium.',
+   items:[{t:'fields', pts:0.5, f:[cfg('Configuration de Na', '1s2 2s2 2p6 3s1')]},
+          {t:'choice', pts:0.5, label:'Gaz noble le plus proche :', opts:['Le néon','L\'argon','L\'hélium'], ans:0},
+          {t:'choice', pts:0.5, label:'Pour obtenir cette configuration, l\'atome de sodium :', opts:['perd 1 électron : il a alors un proton de plus que d\'électrons','gagne 1 électron : sa charge augmente','gagne 1 proton','perd 7 électrons'], ans:0}],
+   hint:'Compare le nombre d\'électrons du sodium (11) avec celui du néon (10) et de l\'argon (18).',
+   corr:'Na : ' + C('1s2 2s2 2p6 3s1') + '. Le gaz noble le plus proche est le néon. L\'atome perd son électron 3s pour obtenir la configuration du néon : l\'ion porte une charge positive, Na<sup>+</sup>.'},
+  {n:'3', text:'Fais de même pour le fluor. Montre que les ions sodium et fluorure ont la même configuration électronique.',
+   items:[{t:'fields', pts:0.5, f:[cfg('Configuration de F', '1s2 2s2 2p5')]},
+          {t:'choice', pts:0.5, label:'Pour obtenir la configuration du gaz noble le plus proche, l\'atome de fluor :', opts:['gagne 1 électron et obtient celle du néon','perd 1 électron et obtient celle du néon','perd 7 électrons et obtient celle de l\'hélium','gagne 1 électron et obtient celle de l\'argon'], ans:0},
+          {t:'fields', pts:0.5, f:[cfg('Configuration de l\'ion sodium', '1s2 2s2 2p6'), cfg('Configuration de l\'ion fluorure', '1s2 2s2 2p6')]}],
+   hint:'Combien d\'électrons possède chaque ion ?',
+   corr:'F : ' + C('1s2 2s2 2p5') + '. Le gaz noble le plus proche est le néon : l\'atome gagne 1 électron et forme F<sup>−</sup>. Les ions Na<sup>+</sup> et F<sup>−</sup> ont tous les deux 10 électrons, donc la même configuration : ' + C('1s2 2s2 2p6') + '.'},
+  {n:'4', text:'Sans écrire la configuration du potassium, justifie la charge de l\'ion potassium.',
+   items:[{t:'choice', pts:1, opts:['Le potassium est dans la même colonne que le sodium : les deux éléments forment des ions de même charge','Le potassium est dans la même période que le calcium : les deux éléments forment des ions de même charge','Le potassium a 19 protons, donc son ion porte 19 charges positives','Le potassium est un métal, et tous les métaux forment des ions de charge +1'], ans:0}],
+   hint:'Regarde ce qu\'il y a au-dessus du potassium dans le tableau.',
+   corr:'Le potassium est dans la même colonne que le sodium. Les éléments d\'une même colonne forment des ions de même charge, donc l\'ion potassium est K<sup>+</sup>.'},
+  {n:'5', text:'Écris la formule du chlorure de calcium. Justifie.',
+   items:[{t:'fields', pts:0.5, f:[form('Chlorure de calcium', 'CaCl2')]},
+          {t:'choice', pts:0.5, label:'Justification :', opts:['Il faut deux ions chlorure pour compenser les deux charges positives d\'un ion calcium','Il faut deux ions calcium pour compenser un ion chlorure','Le calcium est dans la colonne 2, donc on écrit toujours un 2 à la fin'], ans:0}],
+   hint:'Le solide est électriquement neutre : les charges positives et négatives se compensent.',
+   corr:'Un ion Ca<sup>2+</sup> apporte deux charges positives : il faut deux ions Cl<sup>−</sup> pour que le solide soit neutre. Formule : CaCl<sub>2</sub>.'},
+  {n:'6', text:'Une fine couche d\'alumine protège les canettes en aluminium. C\'est un solide ionique formé à partir des éléments aluminium et oxygène. Détermine la formule des deux ions, puis celle de l\'alumine.',
+   items:[{t:'fields', pts:0.5, f:[form('Ion formé par l\'aluminium', 'Al3+')]}, {t:'fields', pts:0.5, f:[form('Ion formé par l\'oxygène', 'O2-')]}, {t:'fields', pts:0.5, f:[form('Alumine', 'Al2O3')]}],
+   hint:'Cherche le gaz noble le plus proche de chaque élément. Puis trouve combien d\'ions de chaque sorte il faut pour que les charges se compensent.',
+   corr:'L\'aluminium (colonne 13) perd 3 électrons : Al<sup>3+</sup>. L\'oxygène (colonne 16) en gagne 2 : O<sup>2−</sup>. Neutralité : 2 × 3 charges positives = 3 × 2 charges négatives, d\'où Al<sub>2</sub>O<sub>3</sub>.'},
+  {n:'7', ouv:true, text:'« L\'ion Na<sup>+</sup> a la même configuration électronique que le néon, donc c\'est du néon. » Discute cette affirmation.',
+   items:[{t:'self', pts:1}],
+   hint:'Qu\'est-ce qui définit un élément chimique : ses électrons ou ses protons ?',
+   corr:'C\'est faux. Un élément est défini par son nombre de protons : Na<sup>+</sup> a 11 protons, le néon en a 10. De plus, Na<sup>+</sup> est chargé (11 protons, 10 électrons), alors que l\'atome de néon est neutre. Seule la configuration électronique est commune.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. Sous l\'évier et dans la salle de bains',
+ ctx:'Le vinaigre contient de l\'acide éthanoïque et certains dissolvants pour vernis contiennent de la propanone. La méthylamine, elle, participe à l\'odeur du poisson. Le schéma de Lewis de l\'acide éthanoïque est complet. Il manque les doublets non liants sur les deux autres.' + mols(mol(ACIDE(2), 'Acide éthanoïque'), mol(PROPANONE(0), 'Propanone (incomplet)'), mol(METHYLAMINE(0), 'Méthylamine (incomplet)')),
+ data:['Énergies de liaison (en USI) : C–C : 348 ; C–O : 351 ; C–H : 413 ; O–H : 463 ; C=O : 730.'],
+ qs:[
+  {n:'1', text:'Compte les doublets liants, puis les doublets non liants, de la molécule d\'acide éthanoïque. Une liaison double compte pour deux doublets liants.',
+   items:[{t:'fields', pts:1, f:[int('Doublets liants', 8), int('Doublets non liants', 4)]}],
+   hint:'Un tiret entre deux atomes est un doublet liant. Un tiret posé sur un seul atome est un doublet non liant.',
+   corr:'8 doublets liants : trois C–H, un C–C, deux pour C=O, un C–O et un O–H. 4 doublets non liants : deux sur chaque atome d\'oxygène.'},
+  {n:'2', text:'Pour chaque sorte d\'atome de cette molécule, compte les électrons qui entourent l\'atome. La règle de stabilité est-elle respectée ?',
+   items:[{t:'fields', pts:1.5, f:[int('Autour d\'un H', 2), int('Autour d\'un C', 8), int('Autour d\'un O', 8)]},
+          {t:'choice', pts:0.5, label:'Règle de stabilité :', opts:['Respectée : duet pour H, octet pour C et O','Non respectée : H n\'a pas d\'octet','Non respectée : C n\'a pas de doublet non liant'], ans:0}],
+   hint:'Chaque doublet, liant ou non liant, compte pour 2 électrons autour de l\'atome.',
+   corr:'H : 1 doublet liant, soit 2 électrons, duet. C : 4 doublets liants, soit 8 électrons, octet. O : 2 doublets liants et 2 non liants, soit 8 électrons, octet. La règle est respectée.'},
+  {n:'3', text:'Pourquoi cette molécule est-elle plus stable que les atomes isolés ?',
+   items:[{t:'choice', pts:1, opts:['Dans la molécule, chaque atome a la configuration de valence d\'un gaz noble, ce qui n\'est pas le cas des atomes isolés','Dans la molécule, il y a plus d\'électrons que dans les atomes isolés','Dans la molécule, les atomes sont devenus des ions','Dans la molécule, chaque atome a perdu ses électrons de valence'], ans:0}],
+   hint:'Quelles entités sont très stables, et pourquoi ?',
+   corr:'Dans la molécule, chaque atome est entouré d\'un duet ou d\'un octet, comme un gaz noble. Ce n\'est pas le cas des atomes isolés : la molécule est donc plus stable.'},
+  {n:'4', text:'Complète les schémas de Lewis de la propanone et de la méthylamine. <b>Clique sur un atome</b> pour lui ajouter un doublet non liant.',
+   items:[{t:'lewis', pts:0.75, label:'Propanone', mode:'dnl', m:PROPANONE(0)}, {t:'lewis', pts:0.75, label:'Méthylamine', mode:'dnl', m:METHYLAMINE(0)}],
+   hint:'Compte les électrons apportés par les doublets liants autour de O et de N. Combien en manque-t-il pour atteindre 8 ?',
+   corr:'Propanone : O est entouré de 2 doublets liants (4 électrons), il lui faut 2 doublets non liants pour l\'octet. Méthylamine : N est entouré de 3 doublets liants (6 électrons), il lui faut 1 doublet non liant.' + mols(mol(PROPANONE(2), 'Propanone'), mol(METHYLAMINE(1), 'Méthylamine'))},
+  {n:'5', text:'Dans l\'acide éthanoïque, quelle liaison est la plus difficile à rompre ? Laquelle est la plus facile à rompre ?',
+   items:[{t:'choice', pts:0.75, label:'La plus difficile à rompre :', opts:['C=O','O–H','C–H','C–O','C–C'], ans:0}, {t:'choice', pts:0.75, label:'La plus facile à rompre :', opts:['C–C','C–O','C–H','O–H','C=O'], ans:0}],
+   hint:'L\'énergie de liaison est l\'énergie à fournir pour rompre la liaison.',
+   corr:'Plus l\'énergie de liaison est grande, plus la liaison est difficile à rompre. La plus difficile : C=O (730 USI). La plus facile : C–C (348 USI).'},
+  {n:'6', text:'Un élève affirme : « La liaison C=O a une grande énergie de liaison, donc elle se casse facilement. » Que penser de cette affirmation ?',
+   items:[{t:'choice', pts:1, opts:['Elle est fausse : l\'énergie de liaison est l\'énergie qu\'il faut fournir pour rompre la liaison, donc C=O est difficile à casser','Elle est juste : la liaison contient beaucoup d\'énergie, qui l\'aide à se casser','Elle est fausse : toutes les liaisons se cassent aussi facilement','Elle est juste, car une liaison double est moins stable qu\'une liaison simple'], ans:0}],
+   hint:'Reprends la définition de l\'énergie de liaison : cette énergie est-elle fournie ou contenue ?',
+   corr:'L\'énergie de liaison est l\'énergie qu\'il faut <b>fournir</b> pour rompre la liaison. Si elle est grande, la liaison est difficile à rompre, donc très stable.'},
+  {n:'7', ouv:true, text:'La molécule de monoxyde d\'azote NO contient un atome d\'azote (5 électrons de valence) et un atome d\'oxygène (6 électrons de valence). Peut-on regrouper tous ces électrons en doublets ? Que peut-on prévoir pour la stabilité de cette molécule ?',
+   items:[{t:'self', pts:1}],
+   hint:'Additionne les électrons de valence. Le total est-il pair ?',
+   corr:'5 + 6 = 11 électrons, un nombre impair : un électron reste seul. Les deux atomes ne peuvent pas être tous les deux entourés de 8 électrons : on prévoit une molécule réactive.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. Arracher un électron',
+ ctx:'Pour transformer un atome en ion positif, il faut lui fournir de l\'énergie. Le graphique donne l\'énergie minimale E à fournir pour arracher <b>un</b> électron à un atome isolé, en fonction de son numéro atomique Z.' + GRAPHE,
+ data:['Extrait du tableau périodique :' + TP],
+ qs:[
+  {n:'1', text:'Lis la valeur de E pour le néon (Z = 10) et pour le sodium (Z = 11).',
+   items:[{t:'num', pts:0.5, label:'E(Ne) =', val:3.45e-18, unit:'J', cs:[2,3]}, {t:'num', pts:0.5, label:'E(Na) =', val:0.82e-18, unit:'J', cs:[1,2], tol:0.13}],
+   hint:'Attention à l\'axe : les valeurs sont en 10<sup>−18</sup> J. Par exemple, 2,0 se note 2,0e-18.',
+   corr:'E(Ne) ≈ 3,4' + j18 + ' et E(Na) ≈ 0,8' + j18 + '. On accepte un écart de 0,1' + j18 + '.'},
+  {n:'2', text:'Combien de fois faut-il plus d\'énergie pour arracher un électron au néon qu\'au sodium ? Calcule le quotient des deux valeurs.',
+   items:[{t:'num', pts:1, label:'E(Ne) / E(Na) =', val:4.2, unit:'sans unité', cs:[1,2], tol:0.13}],
+   hint:'Les deux énergies ont la même unité et la même puissance de 10 : elles se simplifient.',
+   corr:'3,4 / 0,8 ≈ 4. Il faut environ 4 fois plus d\'énergie pour arracher un électron au néon qu\'au sodium.'},
+  {n:'3', text:'Pour chacune des trois premières périodes, quel élément a la plus grande valeur de E ? À quelle famille ces trois éléments appartiennent-ils ?',
+   items:[{t:'fields', pts:0.75, label:'Symbole de l\'élément', f:[form('Période 1', 'He'), form('Période 2', 'Ne'), form('Période 3', 'Ar')]}, {t:'choice', pts:0.25, label:'Leur famille :', opts:['Les gaz nobles','Les halogènes','Les alcalins'], ans:0}],
+   hint:'Période 1 : Z = 1 et 2. Période 2 : Z de 3 à 10. Période 3 : Z de 11 à 18.',
+   corr:'L\'hélium (Z = 2), le néon (Z = 10) et l\'argon (Z = 18) : la famille des gaz nobles.'},
+  {n:'4', text:'Pourquoi est-il si difficile d\'arracher un électron à ces atomes ?',
+   items:[{t:'choice', pts:1, opts:['Ils ont déjà une configuration de valence en duet ou en octet, très stable, qu\'ils perdraient','Ils n\'ont pas d\'électrons de valence','Ils ont trop d\'électrons pour en perdre un','Ce sont des gaz, et on ne peut pas ioniser un gaz'], ans:0}],
+   hint:'Pense à la règle de stabilité.',
+   corr:'Ces atomes ont déjà une configuration de valence en duet ou en octet, très stable. Arracher un électron leur ferait perdre cette stabilité.'},
+  {n:'5', text:'Quels sont les éléments des 2<sup>e</sup> et 3<sup>e</sup> périodes pour lesquels E est la plus faible ? Donne leur colonne et fais le lien avec l\'ion qu\'ils forment.',
+   items:[{t:'fields', pts:0.5, label:'Symbole de l\'élément', f:[form('Période 2', 'Li'), form('Période 3', 'Na')]}, {t:'fields', pts:0.5, f:[int('Leur colonne', 1)]},
+          {t:'choice', pts:0.5, label:'Lien avec l\'ion formé :', opts:['Ils perdent facilement leur unique électron de valence et obtiennent la configuration d\'un gaz noble : ils forment Li⁺ et Na⁺','Ils gagnent facilement un électron : ils forment Li⁻ et Na⁻','Ils perdent facilement deux électrons : ils forment Li²⁺ et Na²⁺'], ans:0}],
+   hint:'Cherche les deux points les plus bas, puis retrouve les éléments dans le tableau.',
+   corr:'Le lithium et le sodium, dans la colonne 1. Ils n\'ont qu\'un électron de valence ; en le perdant, ils obtiennent la configuration d\'un gaz noble : ils forment facilement Li<sup>+</sup> et Na<sup>+</sup>.'},
+  {n:'6', text:'Un rayonnement apporte 1,1' + j18 + ' à un atome. À quels atomes peut-il arracher un électron ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1, opts:['Lithium (Z = 3)','Béryllium (Z = 4)','Bore (Z = 5)','Sodium (Z = 11)','Magnésium (Z = 12)','Aluminium (Z = 13)'], ans:[0,3,5]}],
+   hint:'Trace une ligne horizontale à 1,1 sur le graphique. Quels points sont en dessous ?',
+   corr:'Aux atomes pour lesquels E est inférieure à 1,1' + j18 + ' : le lithium, le sodium et l\'aluminium.'},
+  {n:'7', text:'Le potassium (Z = 19) n\'est pas sur le graphique. Où se situerait son point ?',
+   items:[{t:'choice', pts:1, opts:['Très bas, à une valeur proche de celle du sodium : il est dans la même colonne, juste après un gaz noble','Un peu plus haut que l\'argon : la courbe continue de monter','Tout en haut, à une valeur proche de celle de l\'hélium','On ne peut rien prévoir sans mesure'], ans:0}],
+   hint:'Que se passe-t-il sur la courbe juste après chaque gaz noble ?',
+   corr:'Le potassium est dans la colonne 1, juste après un gaz noble : son point serait très bas, à une valeur proche de celle du sodium, ou un peu plus faible puisque E diminue du lithium au sodium. Valeur réelle : 0,70' + j18 + '.'},
+  {n:'8', ouv:true, text:'Du lithium au néon, E augmente globalement. Pourtant, les électrons de valence de ces atomes sont tous sur la couche n = 2. Propose une explication en pensant à ce qui change dans le noyau.',
+   items:[{t:'self', pts:1.5}],
+   hint:'Quelle est la charge du noyau ? Comment évolue-t-elle du lithium au néon ?',
+   corr:'Du lithium au néon, le nombre de protons passe de 3 à 10. Le noyau, de plus en plus chargé positivement, attire plus fortement les électrons d\'une même couche : ils sont plus difficiles à arracher. En première, on parlera d\'électronégativité.'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. Construire des molécules, vers la première spécialité',
+ ctx:'Jusqu\'ici, les schémas de Lewis étaient donnés. Dans cet exercice, on les construit à partir des configurations électroniques.',
+ data:['Un atome forme autant de liaisons qu\'il lui manque d\'électrons pour atteindre le duet (H) ou l\'octet : chaque doublet liant lui apporte un électron de plus.','Ses électrons de valence qui ne servent pas aux liaisons se regroupent par deux en doublets non liants.','Deux atomes peuvent être reliés par une liaison simple, double ou triple.','Z(H) = 1 ; Z(B) = 5 ; Z(C) = 6 ; Z(N) = 7 ; Z(O) = 8.'],
+ qs:[
+  {n:'1', text:'Complète la fiche de chaque atome.',
+   items:[ligne('Hydrogène H', '1s1', 1, 1, 1, 0), ligne('Carbone C', '1s2 2s2 2p2', 4, 4, 4, 0), ligne('Azote N', '1s2 2s2 2p3', 5, 3, 3, 1), ligne('Oxygène O', '1s2 2s2 2p4', 6, 2, 2, 2)],
+   hint:'Électrons manquants = 8 − électrons de valence (ou 2 − 1 pour H). Les électrons de valence restants forment les doublets non liants.',
+   corr:'H : ' + C('1s1') + ' ; 1 électron de valence, il en manque 1 : 1 liaison, 0 doublet non liant.<br>C : ' + C('1s2 2s2 2p2') + ' ; 4 électrons de valence, il en manque 4 : 4 liaisons, 0 doublet non liant.<br>N : ' + C('1s2 2s2 2p3') + ' ; 5 électrons de valence, il en manque 3 : 3 liaisons, 1 doublet non liant.<br>O : ' + C('1s2 2s2 2p4') + ' ; 6 électrons de valence, il en manque 2 : 2 liaisons, 2 doublets non liants.'},
+  {n:'2', text:'Construis le schéma de Lewis du méthanol, de formule CH<sub>4</sub>O. L\'atome de carbone est lié à l\'atome d\'oxygène.',
+   items:[{t:'lewis', pts:1.5, mode:'build', w:5, h:3, f:{C:1, H:4, O:1}}],
+   hint:'Place C au milieu, O à côté, puis les H autour. C forme 4 liaisons, O en forme 2 et porte 2 doublets non liants.',
+   corr:'C forme 4 liaisons, O en forme 2 et porte 2 doublets non liants.' + mols(mol(METHANOL, 'Méthanol'))},
+  {n:'3', text:'En additionnant les électrons de valence de tous les atomes, montre que le schéma de Lewis du méthanol doit contenir 7 doublets. Vérifie sur le schéma.',
+   items:[{t:'order', pts:0.5, label:'Remets les étapes dans l\'ordre :', steps:['L\'atome C apporte 4 électrons de valence, chaque atome H en apporte 1, l\'atome O en apporte 6.','Total : 4 + 4 × 1 + 6 = 14 électrons de valence.','Un doublet contient 2 électrons : 14 / 2 = 7 doublets.']},
+          {t:'fields', pts:0.5, label:'Vérification sur le schéma', f:[int('Doublets liants', 5), int('Doublets non liants', 2)]}],
+   hint:'Compte d\'abord les électrons, puis regroupe-les par deux.',
+   corr:'4 + 4 × 1 + 6 = 14 électrons de valence, soit 14 / 2 = 7 doublets. Sur le schéma : 5 doublets liants et 2 non liants, soit bien 7.'},
+  {n:'4', text:'Construis le schéma de Lewis du diazote N<sub>2</sub>.',
+   items:[{t:'lewis', pts:1, mode:'build', w:4, h:1, f:{N:2}}],
+   hint:'Il manque 3 électrons à chaque atome d\'azote. Clique plusieurs fois entre les deux atomes.',
+   corr:'Il manque 3 électrons à chaque atome d\'azote : ils partagent 3 doublets, donc une liaison triple, et chacun garde 1 doublet non liant.' + mols(mol(DIAZOTE, 'Diazote'))},
+  {n:'5', text:'Deux molécules différentes ont pour formule C<sub>2</sub>H<sub>7</sub>N. Construis leurs schémas de Lewis.',
+   items:[{t:'lewis', pts:0.75, label:'Première molécule', mode:'build', w:5, h:3, f:{C:2, H:7, N:1}}, {t:'lewis', pts:0.75, label:'Seconde molécule', mode:'build', w:5, h:3, f:{C:2, H:7, N:1}, diff:0}],
+   hint:'L\'azote forme 3 liaisons. Il peut être au bout de la chaîne, ou ailleurs…',
+   corr:'L\'azote forme 3 liaisons. Il peut être lié à un seul carbone ou placé entre les deux.' + mols(mol(AMINE1), mol(AMINE2))},
+  {n:'6', text:'L\'ion hydrogène H<sup>+</sup> n\'a plus aucun électron, mais la molécule d\'ammoniac NH<sub>3</sub> possède un doublet non liant. Comment ces deux entités peuvent-elles se lier ? Donne la formule de l\'ion obtenu, puis vérifie la règle de stabilité pour chaque atome.',
+   items:[{t:'choice', pts:0.5, label:'La liaison se forme car :', opts:['l\'azote partage son doublet non liant avec H⁺','H⁺ donne un électron à l\'azote','l\'azote perd un de ses atomes d\'hydrogène'], ans:0},
+          {t:'fields', pts:0.5, f:[form('Formule de l\'ion obtenu', 'NH4+')]}, {t:'fields', pts:0.5, label:'Électrons autour de chaque atome', f:[int('Autour de N', 8), int('Autour d\'un H', 2)]}],
+   hint:'H<sup>+</sup> a besoin de 2 électrons pour avoir un duet. Pour la charge : NH<sub>3</sub> est neutre.',
+   corr:'L\'azote partage son doublet non liant avec H<sup>+</sup> : une quatrième liaison N–H se forme. On obtient l\'ion NH<sub>4</sub><sup>+</sup>, de charge +1 : NH<sub>3</sub> est neutre et H<sup>+</sup> apporte une charge positive. N : 4 doublets, 8 électrons, octet ; chaque H : 2 électrons, duet.'},
+  {n:'7', ouv:true, text:'Dans la molécule BH<sub>3</sub>, l\'atome de bore est lié à trois atomes d\'hydrogène par des liaisons simples. Combien d\'électrons entourent le bore ? Pourquoi cette molécule se lie-t-elle facilement à une molécule d\'ammoniac NH<sub>3</sub> ?',
+   items:[{t:'fields', pts:0.5, f:[int('Électrons autour de B', 6)]}, {t:'self', pts:1, label:'Rédige l\'explication sur ta feuille, puis ouvre la correction pour te noter.'}],
+   hint:'Combien manque-t-il d\'électrons au bore pour atteindre l\'octet ? Que possède l\'azote de NH<sub>3</sub> ?',
+   corr:'3 doublets liants, soit 6 électrons autour du bore. Il en manque 2 pour l\'octet. L\'azote de NH<sub>3</sub> peut partager son doublet non liant avec le bore, qui atteint alors l\'octet. En première, on dira que le bore possède une lacune électronique.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ta démonstration apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = 'champs';
+    R.it.f.forEach((f, k) => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span><input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : f.k === 'cfg' ? 'placeholder="ex. 1s2 2s1"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>');
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value, R.it.f[k].k); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  },
+  lewis(R){
+    const it = R.it, build = it.mode === 'build', vide = () => build ? {w:it.w, h:it.h, at:[], bo:[]} : JSON.parse(JSON.stringify(it.m));
+    const s = st(R.id); if (!s.m) s.m = vide();
+    let outil = build ? Object.keys(it.f)[0] : 'dnl';
+    const bar = document.createElement('div'); bar.className = 'draw-tools';
+    if (build) {
+      const nom = {dnl:'Doublet non liant', gomme:'Gomme'};
+      Object.keys(it.f).concat(['dnl', 'gomme']).forEach(o => { const b = document.createElement('button'); b.className = 'vbtn'; b.dataset.o = o; b.textContent = nom[o] || 'Atome ' + o; b.onclick = () => { outil = o; maj(); }; bar.appendChild(b); });
+    }
+    const raz = document.createElement('button'); raz.className = 'small-btn'; raz.textContent = 'Tout effacer'; raz.onclick = () => { st(R.id).m = vide(); fini(); }; bar.appendChild(raz);
+    const aide = document.createElement('div'); aide.className = 'len-live'; const zone = document.createElement('div'); zone.className = 'scroll lewis-zone';
+    R.box.append(bar, aide, zone);
+    const AIDE = {dnl:'Clique sur un atome pour lui ajouter un doublet non liant (après 3, on revient à 0).', gomme:'Clique sur un atome pour le retirer.'};
+    function maj(){ bar.querySelectorAll('.vbtn').forEach(b => b.classList.toggle('active', b.dataset.o === outil));
+      const m = st(R.id).m; aide.textContent = (AIDE[outil] || 'Clique sur une case vide pour placer un atome ' + outil + '.') + (build && m.at.length > 1 ? ' Clique entre deux atomes voisins pour créer une liaison, puis encore pour la doubler ou la tripler.' : '');
+      zone.innerHTML = lewisSVG(m, it.mode); }
+    function fini(){ const x = st(R.id); delete x.ok; setFb(R, '', ''); save(); maj(); updateScores(); }
+    function agir(a){
+      const m = st(R.id).m, [k, x, y, d] = a.split(','), i = m.at.findIndex(p => p[0] === +x && p[1] === +y);
+      if (k === 'c') { if (VAL[outil]) m.at.push([+x, +y, outil, 0]); else return; }
+      if (k === 'a') { if (outil === 'dnl') m.at[i][3] = (m.at[i][3] + 1) % 4; else if (outil === 'gomme') { m.at.splice(i, 1); m.bo = m.bo.filter(b => !((b[0] === +x && b[1] === +y) || (b[2] === 'h' && b[0] === x - 1 && b[1] === +y) || (b[2] === 'v' && b[0] === +x && b[1] === y - 1))); } else m.at[i][2] = outil; }
+      if (k === 'b') { const b = m.bo.find(b => b[0] === +x && b[1] === +y && b[2] === d); if (!b) m.bo.push([+x, +y, d, 1]); else if (b[3] === 3) m.bo.splice(m.bo.indexOf(b), 1); else b[3]++; }
+      fini();
+      const f = zone.querySelector('[data-act="' + a + '"]'); if (f) f.focus({preventScroll:true});
+    }
+    zone.onclick = e => { const t = e.target.closest('[data-act]'); if (t) agir(t.dataset.act); };
+    zone.onkeydown = e => { const t = e.target.closest('[data-act]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); agir(t.dataset.act); } };
+    maj();
+  }
+};
+
+/* ---- Lecture des configurations et des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normCfg = s => plat(s).toLowerCase().replace(/[.,;·*-]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v, k){
+  if (k === 'cfg') { const n = normCfg(v); return /^(\d[sp]\d)+$/.test(n) ? n.replace(/(\d[sp])(\d)/g, '$1<sup>$2</sup> ') : ''; }
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function verifMol(m, f){
+  const n = {}, NOM = {H:'d\'hydrogène', C:'de carbone', N:'d\'azote', O:'d\'oxygène'}; m.at.forEach(a => n[a[2]] = (n[a[2]] || 0) + 1);
+  if (f) for (const e in f) if ((n[e] || 0) !== f[e]) return 'La formule n\'est pas respectée : il faut ' + f[e] + ' atome' + (f[e] > 1 ? 's' : '') + ' ' + NOM[e] + ', tu en as placé ' + (n[e] || 0) + '.';
+  const id = (x, y) => m.at.findIndex(a => a[0] === x && a[1] === y), li = m.at.map(() => 0), vo = m.at.map(() => []);
+  m.bo.forEach(b => { const i = id(b[0], b[1]), j = id(b[0] + (b[2] === 'h'), b[1] + (b[2] === 'v')); li[i] += b[3]; li[j] += b[3]; vo[i].push(j); vo[j].push(i); });
+  const vu = new Set([0]), file = [0]; while (file.length) vo[file.pop()].forEach(j => { if (!vu.has(j)) { vu.add(j); file.push(j); } });
+  if (vu.size < m.at.length) return 'Tous les atomes ne sont pas reliés entre eux.';
+  for (let i = 0; i < m.at.length; i++) { const a = m.at[i], e = 2 * (li[i] + a[3]), but = a[2] === 'H' ? 2 : 8;
+    if (li[i] !== VAL[a[2]]) return 'Un atome ' + NOM[a[2]] + ' forme ' + li[i] + ' liaison' + (li[i] > 1 ? 's' : '') + ' : ce n\'est pas le bon nombre. (Une liaison double compte pour 2.)';
+    if (a[3] !== DNL[a[2]]) return 'Un atome ' + NOM[a[2]] + ' est entouré de ' + e + ' électrons au lieu de ' + but + ' : vérifie ses doublets non liants.'; }
+  return '';
+}
+const voisinsC = m => { const k = m.at.findIndex(a => a[2] === 'N'), N = m.at[k]; const el = (x, y) => (m.at.find(a => a[0] === x && a[1] === y) || [])[2];
+  return m.bo.filter(b => (b[0] === N[0] && b[1] === N[1] && el(b[0] + (b[2] === 'h'), b[1] + (b[2] === 'v')) === 'C') || (b[0] + (b[2] === 'h') === N[0] && b[1] + (b[2] === 'v') === N[1] && el(b[0], b[1]) === 'C')).length; };
+
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 1,8e-18 ou 1,8×10^-18.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {J:[1,'E'], N:[1,'F'], kg:[1,'M'], m:[1,'L'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val; let m = 'Valeur incorrecte.';
+      [[1e18,'As-tu oublié la puissance de 10 de l\'axe ?']].forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'cfg') { const n = normCfg(v), b = normCfg(f.a); if (n === b) return false;
+        const e = x => (x.match(/\d[sp]\d/g) || []).reduce((t, y) => t + +y[2], 0);
+        msgs.push(!/^(\d[sp]\d)+$/.test(n) ? f.l + ' : écris-la sous la forme 1s2 2s2 2p6.' : e(n) !== e(b) ? f.l + ' : tu as placé ' + e(n) + ' électrons, ce n\'est pas le bon nombre.' : f.l + ' : le nombre d\'électrons est bon, mais vérifie l\'ordre et le remplissage des sous-couches.'); return true; }
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  lewis(R, show){
+    const it = R.it, s = st(R.id), m = s.m;
+    if (it.mode === 'build' ? !m.at.length : !m.at.some(a => a[3])) { if (show) setFb(R, 'bad', it.mode === 'build' ? 'Place d\'abord les atomes.' : 'Ajoute les doublets non liants.'); return; }
+    let e = verifMol(m, it.f);
+    if (!e && it.diff !== undefined) { const m0 = st(R.qid + '-i' + it.diff).m; if (m0 && m0.at.length && !verifMol(m0, it.f) && voisinsC(m0) === voisinsC(m)) e = 'Ce schéma est juste, mais c\'est la même molécule que la première. Cherche une autre place pour l\'azote.'; }
+    s.ok = !e; if (show) setFb(R, e ? 'bad' : 'good', e || '✓ Juste ! Chaque atome respecte le duet ou l\'octet.');
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Démonstration dans le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-entites-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>
