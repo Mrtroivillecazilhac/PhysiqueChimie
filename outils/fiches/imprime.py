@@ -15,6 +15,7 @@ def inline(node, math=False):
         if 'v' in c and node.name == 'i':
             t = node.get_text(); return t if math else f'${t}$'
         if 'pts' in c: return ''
+        if 'hp' in c: return f"\\textit{{\\color{{corail}}{''.join(inline(k) for k in node.children)}}}"
         if 'vec' in c and 'pt' in c:
             r = ''.join((f'_{{\\text{{{k.get_text()}}}}}' if isinstance(k, Tag) else f'\\mathrm{{{k}}}') for k in node.children); return f'$\\overrightarrow{{{r}}}$' if not math else f'\\overrightarrow{{{r}}}'
         if 'vw' in c and node.find(class_='vec') is None: return ''.join(inline(k, math) for k in node.children)

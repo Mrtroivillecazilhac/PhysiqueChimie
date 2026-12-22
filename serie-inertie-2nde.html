@@ -24,6 +24,7 @@
   .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
   .q-head { line-height:1.6; }
   .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
   .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
   .tag-ouv { font-family:var(--font-display); color:var(--coral); }
   .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
@@ -139,6 +140,7 @@
       <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
       <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
       <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
       <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>8,3e2</b> ou <b>8,3×10^2</b>. Écris le résultat avec le nombre de <b>chiffres significatifs</b> que tu choisirais sur ta copie : il est vérifié.</li>
       <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
     </ul>
@@ -220,6 +222,8 @@ const tL = Math.sqrt(2 * 0.18 / 9.8), tH = Math.sqrt(2 * 0.26 / 9.8);
 /* Exercice 5 : montgolfière */
 const m5 = 500, g5 = 9.81, f5 = 60, P5 = m5 * g5;
 
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e3-7', 'e4-3', 'e4-4', 'e4-5', 'e5-6']);
 const EX = [
 {
  id:'e1', title:'Exercice 1. Le café dans le train',
@@ -766,7 +770,7 @@ EX.forEach(ex => {
     const qid = ex.id + '-q' + qi;
     const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
     const tot = q.items.reduce((a, it) => a + it.pts, 0);
-    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + q.text +
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
       '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
     const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
     let hasAuto = false;
@@ -845,7 +849,7 @@ function renderPaper(){
   let tot = 0; const rows = EX.map(ex => { const p = ex.qs.reduce((a, q) => a + q.items.reduce((b, it) => b + it.pts, 0), 0); tot += p; return [ex.title, p]; });
   let h = '<div class="p-info"><b>Consignes.</b> Répondre sur copie. Le corrigé est disponible dans la version en ligne de cette série (même numérotation, même barème). ' +
     'Chaque résultat numérique est donné dans une phrase, avec son unité et un nombre de chiffres significatifs adapté. Les schémas sont à l\'échelle : imprimer en taille réelle (100 %) et tracer directement dessus. ' +
-    '« Exprimer » une grandeur, c\'est écrire une égalité qui ne contient que des lettres ; « montrer que », c\'est partir d\'une relation du cours et arriver au résultat annoncé, étape par étape.</div>';
+    '« Exprimer » une grandeur, c\'est écrire une égalité qui ne contient que des lettres ; « montrer que », c\'est partir d\'une relation du cours et arriver au résultat annoncé, étape par étape. Les questions « hors programme, pas évaluable » vont plus loin que le cours : elles ne seront pas à l\'évaluation.</div>';
   h += '<table class="p-bar"><tr>' + rows.map(r => '<th>' + r[0].split('.')[0] + '</th>').join('') + '<th>Total</th></tr><tr>' + rows.map(r => '<td>… / ' + fmt(r[1]) + '</td>').join('') + '<td>… / ' + fmt(tot) + '</td></tr></table>';
   const figShown = [];
   EX.forEach(ex => {
@@ -855,7 +859,7 @@ function renderPaper(){
     ex.qs.forEach((q, qi) => {
       const qp = q.items.reduce((a, it) => a + it.pts, 0);
       const txt = (typeof PTEXT !== 'undefined' && PTEXT[ex.id + '-' + qi]) || toInf(q.text.replace(/ Choisis le vecteur, puis fais glisser depuis son point d'application\./, '').replace(/Le quadrillage est en centimètres\./, 'Le quadrillage du schéma est en centimètres.'));
-      h += '<div class="p-q"><b>' + q.n + '.</b> ' + (q.ouv ? '<i>(ouverture)</i> ' : '') + txt + ' <b class="p-pts">[' + fmt(qp) + ' pt' + (qp > 1 ? 's' : '') + ']</b>';
+      h += '<div class="p-q"><b>' + q.n + '.</b> ' + (q.ouv ? '<i>(ouverture)</i> ' : '') + (HP.has(ex.id + '-' + qi) ? '<em class="hp">(hors programme, pas évaluable)</em> ' : '') + txt + ' <b class="p-pts">[' + fmt(qp) + ' pt' + (qp > 1 ? 's' : '') + ']</b>';
       q.items.forEach(it => {
         if (it.t === 'fig') { figShown.push(it.pts0); h += '<div class="p-fig">' + sceneSVG(it) + '<div class="p-cap">' + (it.cap || 'Schéma à l\'échelle : 1 carreau = 1 cm.') + '</div></div>'; }
         if (it.t === 'draw' && !figShown.includes(it.pts0)) h += '<div class="p-fig">' + sceneSVG(it) + '<div class="p-cap">Schéma à compléter, à l\'échelle : 1 carreau = 1 cm.</div></div>';
