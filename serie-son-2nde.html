@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : émission et perception d'un son (chapitre 9) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-int input.num { width:100px; }
+  .champ input.faux, .champ select.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .noy { display:inline-grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; } .noy .champ:nth-child(1) { grid-area:1/1; } .noy .champ:nth-child(2) { grid-area:2/1; } .noy .champ:nth-child(3) { grid-area:1/2/3/2; } .noy .apercu { display:none; }
+  .nuc { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .nuc .az { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; } .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 4px; } .frac > span:last-child { padding:0 4px; }
+  .loi { display:inline-block; margin:8px 0; font-size:1.1rem; }
+  table.tb { border-collapse:collapse; margin:12px auto 4px; } .tb td, .tb th { border:1px solid var(--chalk-dim); padding:5px 14px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; font-size:0.9rem; }
+  .osc { margin:14px 0 4px; } .osc figcaption { color:var(--yellow); font-size:0.92rem; }
+  .osc svg, svg.ech { display:block; width:100%; max-width:660px; height:auto; } svg.ech { min-width:520px; }
+  .osc text, .ech text { fill:var(--chalk); font-family:var(--font-body); font-size:14px; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline physique">Physique</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 9</span> Émission et perception d’un son</h1>
+  <p class="sub">Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-son-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 3 pages</span></span></a>
+  <a class="res res-slides" href="chapitre9-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 9</b><span>Émission et perception d’un son</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>4,5e-3</b> ou <b>4,5×10^-3</b>. Pense à l'unité et aux chiffres significatifs.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">Par où commencer ?</h3>
+    <ul>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 demande plus de calculs et de réflexion.</li>
+      <li>L'exercice 5 donne un avant-goût de la spécialité de première : la loi nouvelle est donnée dans l'énoncé.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 9 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-son-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Contenu ============ */
+const UNITS = ['s', 'ms', 'µs', 'Hz', 'kHz', 'm', 'cm', 'mm', 'm·s⁻¹', 'dB', 'W·m⁻²', '%', 'sans unité'];
+const p10 = (m, e) => (m ? m + ' × ' : '') + '10<sup>' + String(e).replace('-', '−') + '</sup>';
+const int = (l, a) => ({l, k:'int', a}), sel = (l, a, o) => ({l, k:'sel', a, o});
+const tab = (h, rows) => '<div class="scroll"><table class="tb"><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+const frac = (a, b) => '<span class="frac"><span>' + a + '</span><span>' + b + '</span></span>';
+const V = '<i>v</i>', T = '<i>T</i>', F = '<i>f</i>', D = '<i>d</i>', DT = 'Δ<i>t</i>';
+/* Oscillogramme : g = {titre, u (unité du temps), max, pas (grille), lab (graduations écrites), A, y (graduation en tension), f: fonction de t} */
+function graphe(g){
+  const W = 640, H = 250, x0 = 58, x1 = 590, y0 = 30, y1 = 215, ym = (y0 + y1) / 2, ech = (y1 - y0) / 2 / (g.y * 1.25);
+  const X = t => x0 + (x1 - x0) * t / g.max, Y = u => ym - u * ech; let s = '';
+  for (let t = 0; t <= g.max + 1e-9; t += g.pas) s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + y0 + '" y2="' + y1 + '" stroke="rgba(242,237,225,0.17)"/>';
+  [-g.y, g.y].forEach(u => s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + Y(u) + '" y2="' + Y(u) + '" stroke="rgba(242,237,225,0.17)"/>');
+  s += '<path d="M' + x0 + ' ' + (y1 + 4) + 'V' + (y0 - 8) + 'M' + x0 + ' ' + ym + 'H' + (x1 + 14) + '" stroke="#f2ede1" stroke-width="1.5" fill="none"/>';
+  s += '<path d="M' + (x0 - 4) + ' ' + (y0 - 6) + 'l4 -9 4 9zM' + (x1 + 12) + ' ' + (ym - 4) + 'l9 4 -9 4z" fill="#f2ede1"/>';
+  [-g.y, 0, g.y].forEach(u => s += '<text x="' + (x0 - 8) + '" y="' + (Y(u) + 5) + '" text-anchor="end">' + String(u).replace('-', '−') + '</text>');
+  for (let t = g.lab; t <= g.max + 1e-9; t += g.lab) s += '<text x="' + X(t) + '" y="' + (y1 + 19) + '" text-anchor="middle">' + t + '</text>';
+  s += '<text x="' + (x0 + 10) + '" y="17">Tension (mV)</text><text x="' + (x1 + 46) + '" y="' + (ym - 11) + '" text-anchor="end"><tspan font-style="italic">t</tspan> (' + g.u + ')</text>';
+  let p = ''; for (let k = 0; k <= 900; k++) { const t = g.max * k / 900; p += (k ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(g.f(t)).toFixed(1); }
+  s += '<path d="' + p + '" fill="none" stroke="#6bbfab" stroke-width="2.2" stroke-linejoin="round"/>';
+  return '<figure class="osc"><figcaption>' + g.titre + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + g.titre + '">' + s + '</svg></figure>';
+}
+const bois = P => t => 40 * (Math.cos(2 * Math.PI * t / P) + 0.35 * Math.cos(4 * Math.PI * t / P)) / 1.35;
+const flute = P => t => 30 * (Math.cos(2 * Math.PI * t / P) + 0.5 * Math.cos(6 * Math.PI * t / P)) / 1.5;
+const osc = (titre, f) => graphe({titre, u:'ms', max:14, pas:1, lab:2, y:40, f});
+function echelle(){
+  const X = L => 40 + L * 4.75; let s = '<path d="M30 70H622" stroke="#f2ede1" stroke-width="1.5"/><path d="M620 66l9 4 -9 4z" fill="#f2ede1"/>';
+  for (let L = 0; L <= 120; L += 10) s += '<path d="M' + X(L) + ' 65v10" stroke="#f2ede1"/><text x="' + X(L) + '" y="93" text-anchor="middle" style="fill:#e8c468">' + L + '</text><text x="' + X(L) + '" y="55" text-anchor="middle" style="fill:#6bbfab;font-size:13px">10<tspan dy="-5" font-size="10">' + (L === 120 ? '0' : '−' + (12 - L / 10)) + '</tspan></text>';
+  s += '<text x="30" y="24" style="fill:#6bbfab">Intensité sonore I (W·m⁻²)</text><text x="30" y="122" style="fill:#e8c468">Niveau d\'intensité sonore L (dB)</text>';
+  return '<div class="scroll"><svg class="ech" viewBox="0 0 640 135" role="img" aria-label="Échelle de niveau d\'intensité sonore">' + s + '</svg></div>';
+}
+const DOM = ['infrason', 'son audible', 'ultrason'], ID = ['identique', 'différent'];
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e4-4', 'e5-4', 'e5-5']);
+const EX = [
+{
+ id:'e1', title:'Exercice 1. L\'essentiel du son',
+ ctx:'On revoit le vocabulaire du chapitre et la relation entre période et fréquence.',
+ data:['Aucune donnée : tout est dans le cours.'],
+ qs:[
+  {n:'1', text:'Parmi ces affirmations, lesquelles sont vraies ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['Un objet doit vibrer pour émettre un signal sonore.', 'Une caisse de résonance rend le son plus aigu.', 'Un signal sonore peut se propager dans un solide.', 'Les molécules de l\'air voyagent de la source jusqu\'à l\'oreille.', 'Un signal sonore ne se propage pas dans le vide.'], ans:[0,2,4]}],
+   hint:'Repense à la molécule jaune des slides : que fait-elle quand le son passe ?',
+   corr:'Vraies : la 1<sup>re</sup>, la 3<sup>e</sup> et la 5<sup>e</sup>. La 2<sup>e</sup> est fausse : la caisse de résonance amplifie le son, elle ne change pas sa fréquence. La 4<sup>e</sup> est fausse : chaque molécule vibre autour de sa position, c\'est la vibration qui se transmet de proche en proche.'},
+  {n:'2', text:'Dans un tambour, quel est le rôle de chaque partie ?',
+   items:[{t:'fields', pts:1, f:[sel('La peau', 'elle vibre et émet le son', ['elle vibre et émet le son', 'elle amplifie le son']), sel('Le corps creux du tambour', 'il amplifie le son', ['il vibre et émet le son', 'il amplifie le son'])]}],
+   hint:'Quelle partie frappe-t-on ?',
+   corr:'La peau frappée vibre : elle émet le signal sonore. Le corps creux joue le rôle de caisse de résonance : il amplifie le son.'},
+  {n:'3', text:'À quelle caractéristique du signal chaque perception est-elle liée ?',
+   items:[{t:'fields', pts:1.5, f:['La hauteur', 'Le timbre', 'Le niveau sonore'].map((l, i) => sel(l, ['la fréquence', 'la forme', 'l\'amplitude'][i], ['l\'amplitude', 'la forme', 'la fréquence']))}],
+   hint:'Un son aigu n\'est pas forcément un son fort.',
+   corr:'Hauteur : fréquence (plus elle est élevée, plus le son est aigu). Timbre : forme du signal. Niveau sonore : amplitude (plus elle est grande, plus le son est fort).'},
+  {n:'4', text:'Calcule la fréquence d\'un son de période ' + T + ' = 4,0 ms, puis la période d\'un son de fréquence ' + F + ' = 50 Hz.',
+   items:[{t:'num', pts:0.75, label:'Fréquence du premier son :', val:250, unit:'Hz', cs:[2], trap:[[0.001, 'Convertis T en seconde avant de calculer f.'], [0.000016, 'La fréquence est l\'inverse de la période : f = 1 / T.']]}, {t:'num', pts:0.75, label:'Période du second son :', val:0.020, unit:'s', cs:[2]}],
+   hint:F + ' = 1 / ' + T + ', avec ' + T + ' en seconde et ' + F + ' en hertz. 1 ms = ' + p10('', -3) + ' s.',
+   corr:'Premier son : ' + T + ' = 4,0 ms = ' + p10('4,0', -3) + ' s, donc ' + F + ' = 1 / (' + p10('4,0', -3) + ') = ' + p10('2,5', 2) + ' Hz.<br>Second son : ' + T + ' = 1 / ' + F + ' = 1 / 50 = ' + p10('2,0', -2) + ' s, soit 20 ms.<br>Avec deux chiffres significatifs, 250 Hz s\'écrit ' + p10('2,5', 2) + ' Hz.'},
+  {n:'5', text:'Dans quel domaine se trouve chaque fréquence ?',
+   items:[{t:'fields', pts:1, f:[sel('12 Hz', 'infrason', DOM), sel('440 Hz', 'son audible', DOM), sel('18 kHz', 'son audible', DOM), sel('40 kHz', 'ultrason', DOM)]}],
+   hint:'L\'oreille humaine perçoit les sons de 20 Hz à 20 kHz.',
+   corr:'12 Hz est inférieur à 20 Hz : infrason. 440 Hz et 18 kHz sont compris entre 20 Hz et 20 kHz : sons audibles. 40 kHz est supérieur à 20 kHz : ultrason.'},
+  {n:'6', ouv:true, text:'Deux pots de yaourt reliés par une ficelle forment un téléphone. Il fonctionne quand la ficelle est tendue, mais pas quand elle est molle. Propose une explication.',
+   items:[{t:'self', pts:1}],
+   hint:'Quel est le milieu de propagation ici ? Que doit-il transmettre ?',
+   corr:'La voix fait vibrer le fond du premier pot, qui fait vibrer la ficelle. Tendue, la ficelle transmet la vibration de proche en proche jusqu\'au second pot, qui fait vibrer l\'air près de l\'oreille. Molle, elle absorbe la vibration au lieu de la transmettre.'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. Le xylophone de Zoé',
+ ctx:'Zoé fabrique un xylophone avec des lames de bois. Pour savoir quelles notes elle a obtenues, elle frappe deux lames et enregistre chaque son avec un microphone. Elle enregistre aussi une flûte.',
+ data:['Fréquences des notes :' + tab(['Note', 'Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'], [[F + ' (Hz)', 262, 294, 330, 349, 392, 440, 494]]) + osc('Lame 1', bois(3.03)) + osc('Lame 2', bois(2.273)) + osc('Flûte', flute(3.03))],
+ qs:[
+  {n:'1', text:'Sur l\'enregistrement de la lame 1, mesure la durée de 4 périodes, puis déduis-en la période ' + T + '<sub>1</sub>.',
+   items:[{t:'num', pts:0.5, label:'Durée de 4 périodes :', val:12.1, unit:'ms', cs:[2,3], trap:[[1.25, 'Tu as compté 5 périodes : entre 5 sommets, il y a 4 périodes.'], [0.75, 'Tu as compté 3 périodes : il en faut 4.']]}, {t:'num', pts:0.5, label:'Période ' + T + '<sub>1</sub> :', val:3.03, unit:'ms', cs:[2,3], trap:[[4, 'Divise la durée par le nombre de périodes.']]}],
+   hint:'Pars du grand sommet situé à ' + '<i>t</i>' + ' = 0 et avance de 4 grands sommets.',
+   corr:'Le premier grand sommet est à 0 ms, le cinquième à environ 12 ms : 4 périodes durent 12 ms. Donc ' + T + '<sub>1</sub> = 12 / 4 = 3,0 ms. Mesurer plusieurs périodes d\'un coup donne une valeur plus précise.'},
+  {n:'2', text:'Calcule la fréquence ' + F + '<sub>1</sub> du son de la lame 1. Quelle note Zoé a-t-elle obtenue ?',
+   items:[{t:'num', pts:1, label:F + '<sub>1</sub> =', val:331, unit:'Hz', cs:[2,3], trap:[[0.001, 'Convertis T en seconde avant de calculer f.']]}, {t:'choice', pts:0.5, label:'La note est :', opts:['un Mi', 'un Fa', 'un Ré', 'un Do'], ans:0}],
+   hint:'3,0 ms = ' + p10('3,0', -3) + ' s. Cherche ensuite la fréquence la plus proche dans le tableau.',
+   corr:F + '<sub>1</sub> = 1 / ' + T + '<sub>1</sub> = 1 / (' + p10('3,0', -3) + ') = ' + p10('3,3', 2) + ' Hz. La note la plus proche est le Mi (330 Hz).'},
+  {n:'3', text:'Sans calcul, quelle lame émet le son le plus aigu ?',
+   items:[{t:'choice', pts:1, opts:['La lame 2 : sa période est plus petite, donc sa fréquence est plus grande', 'La lame 1 : sa période est plus grande, donc sa fréquence est plus grande', 'La lame 2 : son amplitude est plus grande, donc sa hauteur est plus grande', 'Aucune des deux : les deux signaux ont la même forme et la même amplitude'], ans:0}],
+   hint:'Sur la même durée, quel signal se répète le plus de fois ?',
+   corr:'Le signal de la lame 2 se répète plus de fois en 14 ms : sa période est plus petite, sa fréquence est donc plus grande, et le son est plus aigu. (Le calcul donne environ 440 Hz : c\'est un La.)'},
+  {n:'4', text:'On note ' + DT + ' la durée de <i>n</i> périodes. Montre que la fréquence s\'écrit ' + F + ' = <i>n</i> / ' + DT + '.',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['La durée de <i>n</i> périodes est ' + DT + ' = <i>n</i> × ' + T + '.', 'On isole la période : ' + T + ' = ' + DT + ' / <i>n</i>.', 'On remplace ' + T + ' dans la relation ' + F + ' = 1 / ' + T + '.', 'On obtient ' + F + ' = 1 / (' + DT + ' / <i>n</i>) = <i>n</i> / ' + DT + '.']}],
+   hint:'Diviser par une fraction, c\'est multiplier par son inverse.',
+   corr:DT + ' = <i>n</i> × ' + T + ', donc ' + T + ' = ' + DT + ' / <i>n</i>. Or ' + F + ' = 1 / ' + T + ', donc ' + F + ' = <i>n</i> / ' + DT + '. C\'est cohérent : la fréquence est bien un nombre de périodes divisé par une durée.'},
+  {n:'5', text:'Zoé frappe la lame 1 plus fort. Qu\'est-ce qui augmente ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1, opts:['L\'amplitude du signal', 'La fréquence du signal', 'La période du signal', 'Le niveau d\'intensité sonore', 'La hauteur du son'], ans:[0,3]}],
+   hint:'La note change-t-elle quand on frappe plus fort ?',
+   corr:'La lame joue toujours la même note : période, fréquence et hauteur ne changent pas. L\'amplitude augmente, donc l\'intensité sonore et le niveau d\'intensité sonore aussi.'},
+  {n:'6', text:'Compare le son de la flûte et celui de la lame 1.',
+   items:[{t:'fields', pts:1, f:[sel('Hauteur', 'identique', ID), sel('Timbre', 'différent', ID)]}],
+   hint:'Compare les périodes, puis les formes.',
+   corr:'Les deux signaux ont la même période, donc la même fréquence : les sons ont la même hauteur. Leurs formes sont différentes : ils n\'ont pas le même timbre.'},
+  {n:'7', ouv:true, text:'Zoé pense que plus une lame est courte, plus le son est aigu. Propose une expérience pour le vérifier.',
+   items:[{t:'self', pts:1}],
+   hint:'Que faut-il faire varier ? Que faut-il garder identique ? Que faut-il mesurer ?',
+   corr:'On prend plusieurs lames du même bois, de même largeur et de même épaisseur, mais de longueurs différentes. On les frappe l\'une après l\'autre, on enregistre chaque son, on mesure la période et on calcule la fréquence. L\'hypothèse est validée si la fréquence augmente quand la longueur diminue.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. Dans la foule du festival',
+ ctx:'Lors d\'un grand festival en plein air, Émile se trouve à 138 m de la scène. Il remarque un décalage : il voit le batteur frapper avant d\'entendre le coup.',
+ data:['Vitesse de propagation de la lumière et des ondes radio dans l\'air : <i>c</i> = ' + p10('3,00', 8) + ' m·s<sup>−1</sup>.', 'Des enceintes, appelées tours de relais, sont installées à 69,0 m de la scène.'],
+ qs:[
+  {n:'1', text:'Quelle est la valeur approchée de la vitesse de propagation du son dans l\'air ?',
+   items:[{t:'choice', pts:0.5, opts:['345 m·s<sup>−1</sup>', '1 500 m·s<sup>−1</sup>', '34,5 m·s<sup>−1</sup>', p10('3,00', 8) + ' m·s<sup>−1</sup>'], ans:0}],
+   hint:'En 3 secondes, le tonnerre parcourt environ 1 km.',
+   corr:'Le son se propage à environ 345 m·s<sup>−1</sup> dans l\'air. 1 500 m·s<sup>−1</sup> est sa vitesse dans l\'eau, et ' + p10('3,00', 8) + ' m·s<sup>−1</sup> celle de la lumière. Utilise 345 m·s<sup>−1</sup> dans la suite.'},
+  {n:'2', text:'À partir de ' + V + ' = ' + D + ' / ' + DT + ', exprime la durée ' + DT + ' en fonction de ' + D + ' et ' + V + '. Calcule la durée que met le son pour arriver à Émile.',
+   items:[{t:'choice', pts:0.5, label:'Expression :', opts:[DT + ' = ' + D + ' / ' + V, DT + ' = ' + V + ' / ' + D, DT + ' = ' + D + ' × ' + V], ans:0}, {t:'num', pts:1, label:DT + ' =', val:0.400, unit:'s', cs:[3], trap:[[6.25, 'Tu as calculé v / d : inverse le quotient.']]}],
+   hint:'Multiplie les deux membres par ' + DT + ', puis divise par ' + V + '.',
+   corr:DT + ' = ' + D + ' / ' + V + ' = 138 / 345 = 0,400 s. Le son arrive 0,400 s après l\'image, qui est presque instantanée.'},
+  {n:'3', text:'Pour que le public n\'entende pas deux fois le même coup, le son des tours de relais doit partir avec un retard. Calcule ce retard.',
+   items:[{t:'num', pts:1, label:'Retard :', val:0.200, unit:'s', cs:[3], trap:[[2, 'Prends la distance entre la scène et les tours, pas celle d\'Émile.']]}, {t:'choice', pts:0.5, label:'Ce retard permet au son des tours de partir :', opts:['au moment où le son de la scène arrive aux tours', 'au moment où le son de la scène arrive à Émile', 'au moment où le batteur frappe sur scène'], ans:0}],
+   hint:'Combien de temps le son de la scène met-il pour parcourir 69,0 m ?',
+   corr:DT + ' = 69,0 / 345 = 0,200 s. Le son de la scène met 0,200 s pour arriver aux tours. Si les tours émettent à cet instant, les deux sons continuent ensemble vers Émile.'},
+  {n:'4', text:'Une ingénieure vérifie la vitesse du son : elle place deux microphones à 2,00 m l\'un de l\'autre, s\'aligne avec eux et frappe dans ses mains. Le second micro reçoit le signal 5,8 ms après le premier. Calcule la vitesse mesurée.',
+   items:[{t:'num', pts:1.5, label:V + ' =', val:344.8, unit:'m·s⁻¹', cs:[2], trap:[[0.001, 'Convertis la durée en seconde.']]}],
+   hint:'5,8 ms = ' + p10('5,8', -3) + ' s.',
+   corr:V + ' = ' + D + ' / ' + DT + ' = 2,00 / (' + p10('5,8', -3) + ') = ' + p10('3,4', 2) + ' m·s<sup>−1</sup>. C\'est cohérent avec la valeur de référence, 345 m·s<sup>−1</sup>.'},
+  {n:'5', text:'Le concert est retransmis en direct à la radio. Louise l\'écoute chez elle, à 300 km de la scène. On suppose que le micro est collé à la batterie et que Louise est tout près de son poste. Calcule la durée du trajet des ondes radio. Qui entend le coup en premier ?',
+   items:[{t:'num', pts:1, label:'Durée du trajet radio :', val:1.00e-3, unit:'s', cs:[3], trap:[[0.001, 'Convertis 300 km en mètre.']]}, {t:'choice', pts:0.5, label:'Le premier à entendre est :', opts:['Louise, pourtant 2 000 fois plus loin de la scène', 'Émile, car il est beaucoup plus proche de la scène', 'Les deux entendent le coup exactement en même temps'], ans:0}],
+   hint:'300 km = ' + p10('3,00', 5) + ' m. Compare ensuite avec la durée de la question 2.',
+   corr:DT + ' = ' + p10('3,00', 5) + ' / (' + p10('3,00', 8) + ') = ' + p10('1,00', -3) + ' s, contre 0,400 s pour Émile. Louise entend le coup en premier. (En réalité, une radio numérique ajoute plusieurs secondes de traitement.)'},
+  {n:'6', ouv:true, text:'Quand des milliers de spectateurs tapent dans leurs mains en rythme avec la musique, on finit souvent par entendre un brouhaha. Propose une explication.',
+   items:[{t:'self', pts:1}],
+   hint:'Tous les spectateurs entendent-ils la musique au même instant ?',
+   corr:'Le son met plus de temps à atteindre les spectateurs éloignés : ils tapent donc en retard sur ceux du premier rang. En plus, le bruit de leurs mains met lui aussi du temps à revenir. Les coups arrivent décalés les uns par rapport aux autres et se mélangent.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. Une journée à l\'atelier',
+ ctx:'Nolan fait son stage dans une menuiserie. La ponceuse produit un niveau de 88 dB à son poste, la scie circulaire 97 dB. Il se demande combien de temps il peut travailler sans protection.',
+ data:['Durée limite d\'exposition par jour, sans protection :' + tab(['<i>L</i> (dB)', 85, 88, 91, 94, 97, 100], [['Durée limite', '8 h', '4 h', '2 h', '1 h', '30 min', '15 min']]), 'Échelle de niveau d\'intensité sonore :' + echelle(), 'Le casque antibruit de Nolan diminue le niveau d\'intensité sonore de 25 dB.'],
+ qs:[
+  {n:'1', text:'Lis sur l\'échelle le niveau d\'intensité sonore d\'une conversation (<i>I</i> = ' + p10('', -6) + ' W·m<sup>−2</sup>) et l\'intensité sonore dans l\'atelier quand <i>L</i> = 90 dB.',
+   items:[{t:'num', pts:0.5, label:'Conversation : <i>L</i> =', val:60, unit:'dB', tol:0.005}, {t:'num', pts:0.5, label:'Atelier : <i>I</i> =', val:1e-3, unit:'W·m⁻²'}],
+   hint:'Les valeurs écrites l\'une au-dessus de l\'autre se correspondent. Pour ' + p10('', -3) + ', écris 1e-3.',
+   corr:'<i>I</i> = ' + p10('', -6) + ' W·m<sup>−2</sup> correspond à 60 dB. <i>L</i> = 90 dB correspond à ' + p10('', -3) + ' W·m<sup>−2</sup>.'},
+  {n:'2', text:'Le niveau passe de 40 dB à 80 dB : il est multiplié par 2. Par combien l\'intensité sonore est-elle multipliée ? Conclus.',
+   items:[{t:'num', pts:1, label:'<i>I</i> est multipliée par', val:1e4, unit:'sans unité', trap:[[0.0002, 'Tu as supposé que I et L sont proportionnelles : lis plutôt I sur l\'échelle.']]}, {t:'choice', pts:0.5, label:'Conclusion :', opts:['<i>I</i> et <i>L</i> varient dans le même sens mais ne sont pas proportionnelles', '<i>I</i> et <i>L</i> varient dans le même sens et sont proportionnelles', '<i>I</i> et <i>L</i> varient en sens contraire et ne sont pas proportionnelles'], ans:0}],
+   hint:'Lis <i>I</i> pour 40 dB et pour 80 dB, puis calcule le quotient.',
+   corr:'À 40 dB, <i>I</i> = ' + p10('', -8) + ' W·m<sup>−2</sup> ; à 80 dB, <i>I</i> = ' + p10('', -4) + ' W·m<sup>−2</sup>. Le quotient vaut ' + p10('', -4) + ' / ' + p10('', -8) + ' = ' + p10('', 4) + '. <i>L</i> double alors que <i>I</i> est multipliée par 10 000 : les deux grandeurs varient dans le même sens, mais elles ne sont pas proportionnelles.'},
+  {n:'3', text:'Nolan utilise la scie 45 min dans la journée, sans protection. Prend-il un risque ? Quel serait le niveau à son oreille avec le casque ?',
+   items:[{t:'choice', pts:0.5, opts:['Oui : à 97 dB, la durée limite est de 30 min', 'Non : à 97 dB, la durée limite est de 1 h', 'Non : il faut dépasser 120 dB pour prendre un risque'], ans:0}, {t:'num', pts:0.5, label:'Niveau avec le casque :', val:72, unit:'dB', tol:0.005}],
+   hint:'Cherche 97 dB dans le tableau.',
+   corr:'À 97 dB, la durée limite est de 30 min : avec 45 min, Nolan prend un risque. Avec le casque, <i>L</i> = 97 − 25 = 72 dB, un niveau inférieur à 85 dB : il peut travailler toute la journée.'},
+  {n:'4', text:'Un autre jour, sans casque, Nolan ponce pendant 2 h (88 dB) puis scie pendant 15 min (97 dB). Chaque machine utilise une fraction de la durée autorisée. Calcule le pourcentage utilisé par chacune, puis le total.',
+   items:[{t:'num', pts:0.5, label:'Ponceuse :', val:50, unit:'%', tol:0.005}, {t:'num', pts:0.5, label:'Scie :', val:50, unit:'%', tol:0.005}, {t:'choice', pts:0.5, label:'Nolan peut-il encore poncer sans casque ce jour-là ?', opts:['Non : il a déjà utilisé 100 % de la durée autorisée', 'Oui : il lui reste 2 h de ponceuse autorisées', 'Oui : il lui reste 50 % de la durée autorisée'], ans:0}],
+   hint:'Divise la durée de travail par la durée limite de la machine.',
+   corr:'Ponceuse : 2 h sur 4 h, soit 50 %. Scie : 15 min sur 30 min, soit 50 %. Total : 100 %. Les expositions s\'ajoutent : Nolan a atteint la limite et doit mettre son casque.'},
+  {n:'5', text:'Deux ponceuses identiques fonctionnent côte à côte : l\'intensité sonore double et le niveau augmente de 3 dB. Donne le nouveau niveau et la durée limite d\'exposition.',
+   items:[{t:'num', pts:0.5, label:'Nouveau niveau :', val:91, unit:'dB', tol:0.005, trap:[[1.934, 'Les niveaux en décibel ne s\'additionnent pas.']]}, {t:'choice', pts:0.5, label:'Durée limite :', opts:['2 h : elle est divisée par deux', '4 h : elle ne change pas', '8 h : elle est multipliée par deux'], ans:0}],
+   hint:'Une ponceuse seule produit 88 dB.',
+   corr:'<i>L</i> = 88 + 3 = 91 dB, et non 176 dB. La durée limite passe de 4 h à 2 h : une petite augmentation du niveau suffit à diviser par deux la durée autorisée.'},
+  {n:'6', text:'Quels sont les dangers d\'une exposition sonore trop élevée ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1, opts:['Une surdité partielle ou totale', 'Des dégâts souvent irréversibles', 'Une surdité toujours guérie par le repos', 'Des sifflements dans les oreilles (acouphènes)'], ans:[0,1,3]}],
+   hint:'Les cellules de l\'oreille interne ne se renouvellent pas.',
+   corr:'Une exposition trop élevée peut provoquer des acouphènes et une surdité partielle ou totale. Les cellules détruites ne repoussent pas : les dégâts peuvent être irréversibles, et le repos ne suffit pas toujours.'},
+  {n:'7', ouv:true, text:'Nolan affirme : « Tant que je n\'ai pas mal aux oreilles, il n\'y a pas de danger. » La douleur apparaît vers 120 dB. Que lui réponds-tu ?',
+   items:[{t:'self', pts:1}],
+   hint:'Compare 120 dB avec les valeurs du tableau.',
+   corr:'Il a tort. Le risque existe dès 85 dB si l\'exposition dure 8 h par jour, donc bien avant la douleur. Le danger dépend du niveau et de la durée. L\'oreille ne prévient pas : il faut mesurer le niveau avec un sonomètre et se protéger avant d\'avoir mal.'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. La chasse de la chauve-souris. Vers la première spécialité',
+ ctx:'Une chauve-souris chasse un papillon dans le noir. Elle émet des cris très brefs, puis écoute l\'écho renvoyé par l\'insecte. On enregistre une partie d\'un cri avec un microphone spécial.',
+ data:['Vitesse de propagation des sons et des ultrasons dans l\'air : ' + V + ' = 345 m·s<sup>−1</sup>.', '1 µs = ' + p10('', -6) + ' s.', graphe({titre:'Extrait d\'un cri', u:'µs', max:100, pas:10, lab:20, y:20, f:t => 18 * Math.sin(2 * Math.PI * t / 20)}), '<b>Document (programme de première spécialité).</b> Pendant une période ' + T + ', le signal avance d\'une distance appelée longueur d\'onde, notée λ : λ = ' + V + ' × ' + T + '. Un obstacle renvoie un écho net si sa taille est supérieure ou égale à λ.'],
+ qs:[
+  {n:'1', text:'Détermine la période du cri, puis sa fréquence. Peux-tu entendre ce cri ?',
+   items:[{t:'num', pts:0.5, label:T + ' =', val:20, unit:'µs', cs:[2,3], trap:[[0.5, 'Entre deux passages par zéro, il n\'y a qu\'une demi-période.'], [5, 'Le graphique montre 5 périodes : divise par 5.']]}, {t:'num', pts:1, label:F + ' =', val:5.0e4, unit:'Hz', cs:[2,3], trap:[[0.000001, 'Convertis T en seconde : 1 µs = 10⁻⁶ s.'], [0.001, '1 µs = 10⁻⁶ s, pas 10⁻³ s.']]}, {t:'choice', pts:0.5, opts:['Non : c\'est un ultrason, sa fréquence dépasse 20 kHz', 'Non : c\'est un infrason, sa fréquence est inférieure à 20 Hz', 'Oui : sa fréquence est comprise entre 20 Hz et 20 kHz'], ans:0}],
+   hint:'Mesure la durée de 5 périodes, puis divise par 5.',
+   corr:'5 périodes durent 100 µs, donc ' + T + ' = 20 µs = ' + p10('2,0', -5) + ' s. ' + F + ' = 1 / (' + p10('2,0', -5) + ') = ' + p10('5,0', 4) + ' Hz = 50 kHz. C\'est supérieur à 20 kHz : ce cri est un ultrason, inaudible pour nous.'},
+  {n:'2', text:'L\'écho revient une durée ' + DT + ' après l\'émission. Montre que la distance entre la chauve-souris et le papillon est ' + D + ' = ' + V + ' × ' + DT + ' / 2.',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['Pendant ' + DT + ', le signal va jusqu\'au papillon et revient.', 'La distance parcourue par le signal est donc 2 × ' + D + '.', 'Avec la définition de la vitesse, 2 × ' + D + ' = ' + V + ' × ' + DT + '.', 'On divise par 2 : ' + D + ' = ' + V + ' × ' + DT + ' / 2.']}],
+   hint:'Quel trajet le signal effectue-t-il pendant ' + DT + ' ?',
+   corr:'Le signal fait un aller-retour : il parcourt 2 × ' + D + ' pendant ' + DT + '. Donc 2 × ' + D + ' = ' + V + ' × ' + DT + ', d\'où ' + D + ' = ' + V + ' × ' + DT + ' / 2.'},
+  {n:'3', text:'Un premier écho revient après 12 ms. À quelle distance se trouve le papillon ?',
+   items:[{t:'num', pts:1, label:D + ' =', val:2.07, unit:'m', cs:[2], trap:[[2, 'Tu as oublié que le signal fait un aller-retour.'], [1000, 'Convertis la durée en seconde.']]}],
+   hint:'12 ms = ' + p10('12', -3) + ' s.',
+   corr:D + ' = 345 × ' + p10('12', -3) + ' / 2 = 2,1 m.'},
+  {n:'4', text:'0,20 s plus tard, l\'écho revient après 8,0 ms. Calcule la nouvelle distance, puis la vitesse à laquelle la chauve-souris se rapproche du papillon.',
+   items:[{t:'num', pts:1, label:'Nouvelle distance :', val:1.38, unit:'m', cs:[2], trap:[[2, 'Tu as oublié que le signal fait un aller-retour.']]}, {t:'num', pts:1, label:'Vitesse de rapprochement :', val:3.45, tol:0.06, unit:'m·s⁻¹', cs:[2]}],
+   hint:'De combien la distance a-t-elle diminué en 0,20 s ?',
+   corr:'Nouvelle distance : 345 × ' + p10('8,0', -3) + ' / 2 = 1,4 m. La distance a diminué de 2,07 − 1,38 = 0,69 m en 0,20 s, donc la vitesse de rapprochement est 0,69 / 0,20 = 3,5 m·s<sup>−1</sup>.'},
+  {n:'5', text:'Calcule la longueur d\'onde λ de ce cri. Le papillon mesure 1,5 cm : renvoie-t-il un écho net ?',
+   items:[{t:'num', pts:1, label:'λ =', val:6.9e-3, unit:'m', cs:[2], trap:[[1e6, 'Convertis T en seconde.']]}, {t:'choice', pts:0.5, opts:['Oui : le papillon est plus grand que λ', 'Non : le papillon est plus petit que λ', 'On ne peut pas savoir sans la distance'], ans:0}],
+   hint:'Convertis ' + T + ' en seconde, puis compare λ et 1,5 cm dans la même unité.',
+   corr:'λ = ' + V + ' × ' + T + ' = 345 × ' + p10('2,0', -5) + ' = ' + p10('6,9', -3) + ' m = 6,9 mm. Le papillon mesure 15 mm : il est plus grand que λ, l\'écho est net.'},
+  {n:'6', text:'Une autre espèce chasse des moustiques de 4,0 mm. Exprime ' + F + ' en fonction de ' + V + ' et λ, puis calcule la fréquence minimale de ses cris.',
+   items:[{t:'choice', pts:0.5, label:'Expression :', opts:[F + ' = ' + V + ' / λ', F + ' = λ / ' + V, F + ' = ' + V + ' × λ'], ans:0}, {t:'num', pts:1, label:F + ' =', val:8.625e4, unit:'Hz', cs:[2], trap:[[0.001, 'Convertis 4,0 mm en mètre.']]}],
+   hint:'Dans λ = ' + V + ' × ' + T + ', remplace ' + T + ' par 1 / ' + F + '.',
+   corr:'λ = ' + V + ' × ' + T + ' = ' + V + ' / ' + F + ', donc ' + F + ' = ' + V + ' / λ = 345 / (' + p10('4,0', -3) + ') = ' + p10('8,6', 4) + ' Hz, soit 86 kHz. Pour détecter une proie plus petite, il faut une fréquence plus élevée.'},
+  {n:'7', ouv:true, text:'Un cri dure 3,0 ms. Quand la chauve-souris s\'approche de sa proie, elle raccourcit ses cris. Pourquoi ? Appuie-toi sur un calcul.',
+   items:[{t:'self', pts:1.5}],
+   hint:'Que se passe-t-il si l\'écho revient alors que la chauve-souris crie encore ?',
+   corr:'Si l\'écho revient avant la fin du cri, il se mélange avec lui et la chauve-souris ne le distingue plus. C\'est le cas si ' + DT + ' < 3,0 ms, donc si ' + D + ' < 345 × ' + p10('3,0', -3) + ' / 2 = 0,52 m. À moins d\'une cinquantaine de centimètres, elle doit donc raccourcir ses cris.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ta démonstration apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = R.it.noy ? 'noy' : 'champs';
+    R.it.f.forEach(f => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span>' + (f.k === 'sel' ? '<select><option value="">choisir…</option>' + f.o.map(o => '<option>' + o + '</option>').join('') + '</select>' :
+        '<input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>'));
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input,select')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  }
+};
+
+/* ---- Lecture des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v){
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 4,5e-3 ou 4,5×10^-3.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {s:[1,'T'], ms:[1e-3,'T'], 'µs':[1e-6,'T'], Hz:[1,'F'], kHz:[1e3,'F'], m:[1,'L'], cm:[1e-2,'L'], mm:[1e-3,'L'], 'm·s⁻¹':[1,'V'], dB:[1,'dB'], 'W·m⁻²':[1,'I'], '%':[1,'%'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val, tol = 0.04; let m = 'Valeur incorrecte.';
+      (it.trap || []).concat([[-1, 'Vérifie le signe.']]).forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'sel') return v !== f.a;
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (it.noy && +R.ins[0].value === it.f[1].a && +R.ins[1].value === it.f[0].a) msgs.push('Tu as inversé A et Z : le nombre de nucléons s\'écrit en haut.');
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Démonstration dans le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-son-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>
