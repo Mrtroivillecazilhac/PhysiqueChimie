@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP enregistrer un son (2nde)</title>
+<!-- Page autonome : enregistre 1 s de son avec le micro, affiche le signal, mesure des durées avec deux curseurs.
+     La période et la fréquence ne sont volontairement PAS calculées : c'est le travail des élèves. Aucun son n'est envoyé. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+@font-face{ font-family:LMRoman; font-weight:400; font-style:normal; font-display:swap; src:url(fonts/lmroman10-regular.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:700; font-style:normal; font-display:swap; src:url(fonts/lmroman10-bold.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:400; font-style:italic; font-display:swap; src:url(fonts/lmroman10-italic.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:700; font-style:italic; font-display:swap; src:url(fonts/lmroman10-bolditalic.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:400; font-display:swap; src:url(fonts/lm-math-symboles.woff2) format('woff2'); unicode-range:U+3B1,U+3B2,U+3B3,U+3B4,U+3B5,U+3B6,U+3B7,U+3B8,U+3B9,U+3BA,U+3BB,U+3BC,U+3BD,U+3BE,U+3BF,U+3C0,U+3C1,U+3C2,U+3C3,U+3C4,U+3C5,U+3C6,U+3C7,U+3C8,U+3C9,U+3D1,U+3D5,U+3D6,U+3F0,U+3F1,U+3F4,U+3F5,U+2113,U+211D,U+2194,U+2195,U+2196,U+2197,U+2198,U+2199,U+219A,U+219B,U+219E,U+219F,U+21A0,U+21A1,U+21A2,U+21A3,U+21A4,U+21A5,U+21A6,U+21A7,U+21A9,U+21AA,U+21AB,U+21AC,U+21AD,U+21AE,U+21B0,U+21B1,U+21B2,U+21B3,U+21B4,U+21B5,U+21B6,U+21B7,U+21BA,U+21BB,U+21BC,U+21BD,U+21BE,U+21BF,U+21C0,U+21C1,U+21C2,U+21C3,U+21C4,U+21C5,U+21C6,U+21C7,U+21C8,U+21C9,U+21CA,U+21CB,U+21CC,U+21CD,U+21CE,U+21CF,U+21D0,U+21D1,U+21D2,U+21D3,U+21D4,U+21D5,U+21D6,U+21D7,U+21D8,U+21D9,U+21DA,U+21DB,U+21DC,U+21DD,U+21E6,U+21E7,U+21E8,U+21E9,U+21F3,U+21F5,U+21F6,U+2200,U+2201,U+2202,U+2203,U+2204,U+2205,U+2206,U+2207,U+2208,U+2209,U+220A,U+220B,U+220C,U+220D,U+220E,U+220F,U+2210,U+2211,U+2213,U+2214,U+2216,U+2218,U+2219,U+221D,U+221F,U+2220,U+2221,U+2223,U+2224,U+2225,U+2226,U+2227,U+2228,U+2229,U+222A,U+222B,U+222C,U+222D,U+222E,U+222F,U+2230,U+2231,U+2232,U+2233,U+2234,U+2235,U+2236,U+2237,U+2238,U+2239,U+223A,U+223B,U+223C,U+223D,U+223E,U+223F,U+2240,U+2241,U+2242,U+2243,U+2244,U+2245,U+2246,U+2247,U+2248,U+2249,U+224A,U+224B,U+224C,U+224D,U+224E,U+224F,U+2250,U+2251,U+2252,U+2253,U+2254,U+2255,U+2256,U+2257,U+2258,U+2259,U+225A,U+225B,U+225C,U+225D,U+225E,U+225F,U+2260,U+2261,U+2262,U+2263,U+2264,U+2265,U+2266,U+2267,U+2268,U+2269,U+226A,U+226B,U+226C,U+226D,U+226E,U+226F,U+2270,U+2271,U+2272,U+2273,U+2274,U+2275,U+2276,U+2277,U+2278,U+2279,U+227A,U+227B,U+227C,U+227D,U+227E,U+227F,U+2280,U+2281,U+2282,U+2283,U+2284,U+2285,U+2286,U+2287,U+2288,U+2289,U+228A,U+228B,U+228C,U+228D,U+228E,U+228F,U+2290,U+2291,U+2292,U+2293,U+2294,U+2295,U+2296,U+2297,U+2298,U+2299,U+229A,U+229B,U+229C,U+229D,U+229E,U+229F,U+22A0,U+22A1,U+22A2,U+22A3,U+22A4,U+22A5,U+22A6,U+22A7,U+22A8,U+22A9,U+22AA,U+22AB,U+22AC,U+22AD,U+22AE,U+22AF,U+22B2,U+22B3,U+22B4,U+22B5,U+22B6,U+22B7,U+22B8,U+22B9,U+22BA,U+22BB,U+22BC,U+22BD,U+22BE,U+22BF,U+22C0,U+22C1,U+22C2,U+22C3,U+22C4,U+22C5,U+22C6,U+22C7,U+22C8,U+22C9,U+22CA,U+22CB,U+22CC,U+22CD,U+22CE,U+22CF,U+22D0,U+22D1,U+22D2,U+22D3,U+22D5,U+22D6,U+22D7,U+22D8,U+22D9,U+22DA,U+22DB,U+22DC,U+22DD,U+22DE,U+22DF,U+22E0,U+22E1,U+22E2,U+22E3,U+22E4,U+22E5,U+22E6,U+22E7,U+22E8,U+22E9,U+22EA,U+22EB,U+22EC,U+22ED,U+22EE,U+22EF,U+22F0,U+22F1; }
+@font-face{ font-family:LMRoman; font-weight:700; font-display:swap; src:url(fonts/lm-math-symboles.woff2) format('woff2'); unicode-range:U+3B1,U+3B2,U+3B3,U+3B4,U+3B5,U+3B6,U+3B7,U+3B8,U+3B9,U+3BA,U+3BB,U+3BC,U+3BD,U+3BE,U+3BF,U+3C0,U+3C1,U+3C2,U+3C3,U+3C4,U+3C5,U+3C6,U+3C7,U+3C8,U+3C9,U+3D1,U+3D5,U+3D6,U+3F0,U+3F1,U+3F4,U+3F5,U+2113,U+211D,U+2194,U+2195,U+2196,U+2197,U+2198,U+2199,U+219A,U+219B,U+219E,U+219F,U+21A0,U+21A1,U+21A2,U+21A3,U+21A4,U+21A5,U+21A6,U+21A7,U+21A9,U+21AA,U+21AB,U+21AC,U+21AD,U+21AE,U+21B0,U+21B1,U+21B2,U+21B3,U+21B4,U+21B5,U+21B6,U+21B7,U+21BA,U+21BB,U+21BC,U+21BD,U+21BE,U+21BF,U+21C0,U+21C1,U+21C2,U+21C3,U+21C4,U+21C5,U+21C6,U+21C7,U+21C8,U+21C9,U+21CA,U+21CB,U+21CC,U+21CD,U+21CE,U+21CF,U+21D0,U+21D1,U+21D2,U+21D3,U+21D4,U+21D5,U+21D6,U+21D7,U+21D8,U+21D9,U+21DA,U+21DB,U+21DC,U+21DD,U+21E6,U+21E7,U+21E8,U+21E9,U+21F3,U+21F5,U+21F6,U+2200,U+2201,U+2202,U+2203,U+2204,U+2205,U+2206,U+2207,U+2208,U+2209,U+220A,U+220B,U+220C,U+220D,U+220E,U+220F,U+2210,U+2211,U+2213,U+2214,U+2216,U+2218,U+2219,U+221D,U+221F,U+2220,U+2221,U+2223,U+2224,U+2225,U+2226,U+2227,U+2228,U+2229,U+222A,U+222B,U+222C,U+222D,U+222E,U+222F,U+2230,U+2231,U+2232,U+2233,U+2234,U+2235,U+2236,U+2237,U+2238,U+2239,U+223A,U+223B,U+223C,U+223D,U+223E,U+223F,U+2240,U+2241,U+2242,U+2243,U+2244,U+2245,U+2246,U+2247,U+2248,U+2249,U+224A,U+224B,U+224C,U+224D,U+224E,U+224F,U+2250,U+2251,U+2252,U+2253,U+2254,U+2255,U+2256,U+2257,U+2258,U+2259,U+225A,U+225B,U+225C,U+225D,U+225E,U+225F,U+2260,U+2261,U+2262,U+2263,U+2264,U+2265,U+2266,U+2267,U+2268,U+2269,U+226A,U+226B,U+226C,U+226D,U+226E,U+226F,U+2270,U+2271,U+2272,U+2273,U+2274,U+2275,U+2276,U+2277,U+2278,U+2279,U+227A,U+227B,U+227C,U+227D,U+227E,U+227F,U+2280,U+2281,U+2282,U+2283,U+2284,U+2285,U+2286,U+2287,U+2288,U+2289,U+228A,U+228B,U+228C,U+228D,U+228E,U+228F,U+2290,U+2291,U+2292,U+2293,U+2294,U+2295,U+2296,U+2297,U+2298,U+2299,U+229A,U+229B,U+229C,U+229D,U+229E,U+229F,U+22A0,U+22A1,U+22A2,U+22A3,U+22A4,U+22A5,U+22A6,U+22A7,U+22A8,U+22A9,U+22AA,U+22AB,U+22AC,U+22AD,U+22AE,U+22AF,U+22B2,U+22B3,U+22B4,U+22B5,U+22B6,U+22B7,U+22B8,U+22B9,U+22BA,U+22BB,U+22BC,U+22BD,U+22BE,U+22BF,U+22C0,U+22C1,U+22C2,U+22C3,U+22C4,U+22C5,U+22C6,U+22C7,U+22C8,U+22C9,U+22CA,U+22CB,U+22CC,U+22CD,U+22CE,U+22CF,U+22D0,U+22D1,U+22D2,U+22D3,U+22D5,U+22D6,U+22D7,U+22D8,U+22D9,U+22DA,U+22DB,U+22DC,U+22DD,U+22DE,U+22DF,U+22E0,U+22E1,U+22E2,U+22E3,U+22E4,U+22E5,U+22E6,U+22E7,U+22E8,U+22E9,U+22EA,U+22EB,U+22EC,U+22ED,U+22EE,U+22EF,U+22F0,U+22F1; }
+
+/* ---------------------------------------------------------------
+   1. COULEURS ET POLICES : les mêmes variables que styles.css,
+      recopiées ici pour que la page reste autonome.
+   --------------------------------------------------------------- */
+:root {
+  --board: #16261f;
+  --board-2: #1d3229;
+  --chalk: #f2ede1;
+  --chalk-dim: #c9c2b0;
+  --yellow: #e8c468;
+  --teal: #6bbfab;
+  --coral: #d97a63;
+  --line: rgba(242,237,225,0.14);
+  --font-display: LMRoman,Georgia,serif;
+  --font-body: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --rayon: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; background: var(--board); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 42px 42px; color: var(--chalk); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+header { border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; background: var(--board); }
+h1 { font-family: var(--font-display); font-size: 26px; margin: 0; }
+header a { color: var(--teal); }
+main { display: flex; gap: 16px; padding: 14px 16px; align-items: flex-start; }
+aside { width: 320px; flex-shrink: 0; }
+.carte { background: var(--board-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+h2 { font-family: var(--font-display); font-size: 20px; margin: 0 0 8px; color: var(--teal); }
+p { margin: 6px 0; }
+.aide { color: var(--chalk-dim); font-size: 14px; }
+#scene { flex: 1; min-width: 0; }
+button { font: inherit; font-weight: 600; color: var(--chalk); background: transparent; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 14px; min-height: 42px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--yellow); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, canvas:focus-visible, summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+button.fort { background: var(--yellow); border-color: var(--yellow); color: var(--board); width: 100%; font-size: 18px; min-height: 50px; }
+button.fort.rec { background: var(--coral); border-color: var(--coral); }
+.vu { height: 14px; border-radius: 7px; background: rgba(0,0,0,.35); overflow: hidden; margin: 6px 0 2px; }
+.vu i { display: block; height: 100%; width: 0; background: var(--teal); }
+#msg { min-height: 1.4em; color: var(--yellow); font-size: 15px; }
+.ligne { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.ligne button { flex: 1; text-align: left; }
+.ligne button.on { border-color: var(--yellow); color: var(--yellow); }
+.ligne button.sup { flex: 0 0 42px; text-align: center; padding: 8px 0; }
+canvas { display: block; width: 100%; height: 420px; border-radius: 10px; background: #0f1c17; touch-action: none; }
+.regl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; margin-top: 10px; }
+.regl label { display: block; font-size: 14px; color: var(--chalk-dim); }
+input[type=range] { width: 100%; accent-color: var(--yellow); height: 30px; margin: 0; }
+.mes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.mes div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.mes span { display: block; font-size: 13px; color: var(--chalk-dim); }
+.mes b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.outils { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+summary { cursor: pointer; min-height: 32px; }
+@media (max-width: 860px) { main { flex-direction: column; align-items: stretch; } aside { width: auto; } canvas { height: 320px; } .mes { grid-template-columns: 1fr 1fr; } .regl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>TP : enregistrer un son</h1><a href="chapitre9-2nde.html">Retour au chapitre 9</a></header>
+<main>
+  <aside>
+    <div class="carte">
+      <h2>1. Enregistrer</h2>
+      <button id="bMic">🎤 Activer le micro</button>
+      <div class="vu" aria-hidden="true"><i id="vu"></i></div>
+      <p class="aide">Niveau reçu par le micro</p>
+      <button id="bRec" class="fort" disabled>Enregistrer 1 seconde</button>
+      <p id="msg" role="status">Active le micro et accepte la demande du navigateur.</p>
+    </div>
+    <div class="carte">
+      <h2>2. Mes enregistrements</h2>
+      <div id="liste"><p class="aide">Aucun enregistrement pour l'instant.</p></div>
+      <label class="aide"><input type="checkbox" id="meme" checked> Même échelle verticale pour tous</label>
+    </div>
+    <div class="carte">
+      <details><summary>Le micro ne marche pas ?</summary>
+        <p class="aide">Charge des sons d'essai pour t'entraîner aux mesures.</p>
+        <div class="ligne"><button data-essai="0">Essai A</button><button data-essai="1">Essai B</button><button data-essai="2">Essai C</button></div>
+      </details>
+      <p class="aide">Les sons restent sur cet ordinateur : rien n'est envoyé sur Internet. Ils disparaissent quand on ferme la page.</p>
+    </div>
+  </aside>
+  <section id="scene">
+    <div class="carte">
+      <h2 id="titre">3. Mesurer</h2>
+      <canvas id="c" tabindex="0" aria-label="Représentation temporelle du signal, avec deux curseurs à déplacer"></canvas>
+      <div class="regl">
+        <label>Durée affichée : <b id="lz"></b><input type="range" id="zoom" min="0" max="100" value="26"></label>
+        <label>Se déplacer dans l'enregistrement<input type="range" id="pos" min="0" max="1000" value="0"></label>
+      </div>
+      <div class="mes">
+        <div><span>Curseur 1 (jaune)</span><b id="m1">–</b></div>
+        <div><span>Curseur 2 (corail)</span><b id="m2">–</b></div>
+        <div><span>Durée entre les curseurs</span><b id="md">–</b></div>
+        <div><span>Amplitude à l'écran</span><b id="ma">–</b></div>
+      </div>
+      <div class="outils"><button id="bCur">Ramener les curseurs à l'écran</button><button id="bImg">Enregistrer l'image</button></div>
+      <p class="aide">Fais glisser les curseurs sur le graphique. Réglage fin : clique sur un curseur, puis utilise les flèches ← et → du clavier. L'amplitude est donnée dans une unité arbitraire : elle sert seulement à comparer deux enregistrements faits avec le même ordinateur, à la même distance.</p>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id), css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COUPE = 0.3, DUREE = 1, MAX = 6;          // on jette les 0,3 premières secondes, on garde 1 s
+let ctx = null, flux = null, morceaux = null, recus = 0, sons = [], actif = -1, num = 0;
+let t0 = 0, c1 = 5, c2 = 15, choix = 1;          // en ms
+const fr = (x, n) => x.toFixed(n).replace('.', ',').replace('-', '−');
+const dit = m => { $('msg').textContent = m; };
+const fen = () => Math.min(1000, 5 * Math.pow(200, $('zoom').value / 100));   // de 5 ms à 1000 ms
+
+/* ---------- Micro ---------- */
+async function activer() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { dit('Ce navigateur ne donne pas accès au micro. Essaie avec Chrome.'); return; }
+  try {
+    flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume();
+    const src = ctx.createMediaStreamSource(flux), muet = ctx.createGain(); muet.gain.value = 0; let noeud;
+    if (ctx.audioWorklet) {
+      const code = "registerProcessor('capte',class extends AudioWorkletProcessor{process(e){if(e[0][0])this.port.postMessage(e[0][0].slice());return true}})";
+      const u = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })); await ctx.audioWorklet.addModule(u); URL.revokeObjectURL(u);
+      noeud = new AudioWorkletNode(ctx, 'capte'); noeud.port.onmessage = e => recoit(e.data);
+    } else { noeud = ctx.createScriptProcessor(1024, 1, 1); noeud.onaudioprocess = e => recoit(e.inputBuffer.getChannelData(0).slice()); }
+    src.connect(noeud); noeud.connect(muet); muet.connect(ctx.destination);
+    $('bMic').disabled = true; $('bMic').textContent = '🎤 Micro activé'; $('bRec').disabled = false;
+    dit('Prêt. Approche le micro de la source, puis enregistre.');
+  } catch (e) { if (flux) flux.getTracks().forEach(t => t.stop()); dit(e.name === 'NotAllowedError' ? 'Micro refusé : clique sur le cadenas à côté de l\'adresse, autorise le micro, puis recharge la page.' : 'Micro introuvable : vérifie qu\'il est branché et qu\'aucun autre logiciel ne l\'utilise.'); }
+}
+let vuMax = 0;
+function recoit(d) {
+  let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); vuMax = Math.max(m, vuMax * 0.97);
+  if (morceaux) { morceaux.push(d); recus += d.length; if (recus >= (COUPE + DUREE) * ctx.sampleRate) finir(); }
+}
+setInterval(() => { $('vu').style.width = Math.min(100, 100 * Math.sqrt(vuMax)) + '%'; }, 80);
+function enregistrer() {
+  if (sons.length >= MAX) { dit('Supprime un enregistrement avant d\'en faire un autre.'); return; }
+  morceaux = []; recus = 0; $('bRec').disabled = true; $('bRec').classList.add('rec'); $('bRec').textContent = 'Enregistrement…'; dit('Maintiens le son jusqu\'au bout.');
+}
+function finir() {
+  const tout = new Float32Array(recus); let k = 0; morceaux.forEach(m => { tout.set(m, k); k += m.length; }); morceaux = null;
+  const a = Math.round(COUPE * ctx.sampleRate), d = tout.slice(a, a + Math.round(DUREE * ctx.sampleRate));
+  let moy = 0; d.forEach(x => moy += x); moy /= d.length; let m = 0; for (let i = 0; i < d.length; i++) { m = Math.max(m, Math.abs(d[i])); d[i] -= moy; }
+  $('bRec').disabled = false; $('bRec').classList.remove('rec'); $('bRec').textContent = 'Enregistrer 1 seconde';
+  ajouter(d, ctx.sampleRate, 'Son ' + (++num));
+  dit(m > 0.98 ? 'Signal trop fort : les sommets sont coupés. Éloigne le micro et recommence.' : m < 0.005 ? 'Signal très faible : rapproche le micro et recommence.' : 'Enregistrement réussi. Place les curseurs pour mesurer.');
+}
+
+/* ---------- Sons d'essai (sans micro) ---------- */
+const ESSAIS = [[392, [1]], [440, [1, 0.04]], [436, [0.5, 0.9, 0.55, 0.3, 0.12]]];
+function essai(n) {
+  if (sons.length >= MAX) { dit('Supprime un enregistrement avant d\'en charger un autre.'); return; }
+  const fe = 48000, [f, h] = ESSAIS[n], s = h.reduce((a, b) => a + b, 0), d = new Float32Array(fe);
+  for (let i = 0; i < fe; i++) { let y = 0; h.forEach((a, k) => y += a * Math.sin(2 * Math.PI * f * (k + 1) * i / fe + k * 0.8)); d[i] = 0.4 * y / s + 0.004 * (Math.random() - 0.5); }
+  ajouter(d, fe, 'Essai ' + 'ABC'[n]); dit('Son d\'essai chargé.');
+}
+
+/* ---------- Liste ---------- */
+function ajouter(d, fe, nom) { let max = 0; d.forEach(x => max = Math.max(max, Math.abs(x))); sons.push({ d, fe, nom, max }); actif = sons.length - 1; $('pos').value = 0; t0 = 0; curseurs(); lister(); }
+function lister() {
+  const L = $('liste'); L.textContent = '';
+  if (!sons.length) { const p = document.createElement('p'); p.className = 'aide'; p.textContent = 'Aucun enregistrement pour l\'instant.'; L.append(p); }
+  sons.forEach((s, i) => {
+    const r = document.createElement('div'), b = document.createElement('button'), n = document.createElement('button'), x = document.createElement('button'); r.className = 'ligne';
+    b.textContent = s.nom; b.className = i === actif ? 'on' : ''; b.setAttribute('aria-pressed', i === actif); b.onclick = () => { actif = i; lister(); };
+    n.textContent = '✎'; n.className = 'sup'; n.title = 'Renommer'; n.setAttribute('aria-label', 'Renommer ' + s.nom);
+    n.onclick = () => { const e = document.createElement('input'); e.value = s.nom; e.maxLength = 24; e.style.cssText = 'flex:1;min-width:0;font:inherit;padding:8px'; e.setAttribute('aria-label', 'Nouveau nom'); r.replaceChild(e, b); e.focus(); e.select(); let fini = false; const ok = () => { if (fini) return; fini = true; s.nom = e.value.trim() || s.nom; lister(); }; e.onblur = ok; e.onkeydown = v => { if (v.key === 'Enter') ok(); }; };
+    x.textContent = '✕'; x.className = 'sup'; x.title = 'Supprimer'; x.setAttribute('aria-label', 'Supprimer ' + s.nom); x.onclick = () => { sons.splice(i, 1); actif = actif > i ? actif - 1 : Math.min(actif, sons.length - 1); lister(); };
+    r.append(b, n, x); L.append(r);
+  });
+  dessine();
+}
+
+/* ---------- Graphique ---------- */
+const cv = $('c'), G = { g: 62, d: 18, h: 26, b: 40 };
+const X = (t, W) => G.g + (t - t0) / fen() * (W - G.g - G.d), T = (x, W) => t0 + (x - G.g) / (W - G.g - G.d) * fen();
+const joli = v => { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
+function curseurs() { const F = fen(); c1 = t0 + F * 0.25; c2 = t0 + F * 0.75; }
+function dessine() {
+  const r = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W) return; cv.width = W * r; cv.height = H * r;
+  const g = cv.getContext('2d'); g.scale(r, r); g.fillStyle = '#0f1c17'; g.fillRect(0, 0, W, H); g.font = '14px "Space Grotesk", sans-serif';
+  const F = fen(), s = sons[actif], ym = (G.h + H - G.b) / 2, demi = (H - G.b - G.h) / 2;
+  t0 = $('pos').value / 1000 * (1000 - F);
+  $('lz').textContent = fr(F, F < 100 ? 1 : 0) + ' ms'; $('titre').textContent = '3. Mesurer' + (s ? ' : ' + s.nom : '');
+  const pas = joli(F / 10), ndec = pas < 1 ? 1 : 0;
+  for (let k = Math.ceil(t0 / pas - 1e-9); k * pas <= t0 + F + 1e-9; k++) {
+    const x = X(k * pas, W); g.strokeStyle = 'rgba(242,237,225,0.2)'; g.beginPath(); g.moveTo(x, G.h); g.lineTo(x, H - G.b); g.stroke();
+    g.fillStyle = css('--chalk-dim'); g.textAlign = 'center'; g.fillText(fr(k * pas, ndec), x, H - G.b + 19);
+  }
+  const ech = 1.12 * Math.max(0.002, s ? ($('meme').checked ? Math.max(...sons.map(q => q.max)) : s.max) : 1), py = joli(ech / 2.6), Y = v => ym - v / ech * demi;
+  for (let k = -Math.floor(ech / py); k * py <= ech; k++) { const y = Y(k * py); g.strokeStyle = k ? 'rgba(242,237,225,0.14)' : 'rgba(242,237,225,0.7)'; g.beginPath(); g.moveTo(G.g, y); g.lineTo(W - G.d, y); g.stroke(); g.textAlign = 'right'; g.fillStyle = css('--chalk-dim'); g.fillText(fr(k * py * 100, py < 0.01 ? (py < 0.001 ? 2 : 1) : 0), G.g - 8, y + 5); }
+  g.fillStyle = css('--chalk'); g.textAlign = 'left'; g.fillText('Signal (unité arbitraire)', G.g, 17); g.textAlign = 'right'; g.fillText('t (ms)', W - G.d, H - 5);
+  let amp = 0;
+  if (s) {
+    const a = Math.max(0, Math.floor(t0 / 1000 * s.fe) - 1), b = Math.min(s.d.length - 1, Math.ceil((t0 + F) / 1000 * s.fe) + 1), par = (b - a) / (W - G.g - G.d);
+    g.save(); g.beginPath(); g.rect(G.g, G.h, W - G.g - G.d, H - G.b - G.h); g.clip(); g.strokeStyle = css('--teal'); g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath();
+    if (par <= 3) for (let i = a; i <= b; i++) { const x = X(i / s.fe * 1000, W), y = Y(s.d[i]); i === a ? g.moveTo(x, y) : g.lineTo(x, y); }
+    else for (let i = a; i <= b; i += Math.ceil(par)) { let lo = 9, hi = -9; for (let j = i; j < Math.min(b, i + par); j++) { lo = Math.min(lo, s.d[j]); hi = Math.max(hi, s.d[j]); } const x = X(i / s.fe * 1000, W); g.moveTo(x, Y(lo)); g.lineTo(x, Y(hi) - 0.5); }
+    g.stroke(); g.restore();
+    for (let i = a; i <= b; i++) amp = Math.max(amp, Math.abs(s.d[i]));
+    [[c1, '--yellow', '1'], [c2, '--coral', '2']].forEach(([t, c, n]) => { if (t < t0 - 1e-6 || t > t0 + F + 1e-6) return; const x = X(t, W); g.strokeStyle = g.fillStyle = css(c); g.lineWidth = String(choix) === n ? 2.5 : 1.5; g.beginPath(); g.moveTo(x, G.h); g.lineTo(x, H - G.b); g.stroke(); g.beginPath(); g.arc(x, G.h, 9, 0, 7); g.fill(); g.fillStyle = '#16261f'; g.textAlign = 'center'; g.fillText(n, x, G.h + 5); });
+  } else { g.fillStyle = css('--chalk-dim'); g.textAlign = 'center'; g.fillText('Le signal enregistré apparaîtra ici.', W / 2, ym - 12); }
+  $('m1').textContent = s ? fr(c1, 2) + ' ms' : '–'; $('m2').textContent = s ? fr(c2, 2) + ' ms' : '–'; $('md').textContent = s ? fr(Math.abs(c2 - c1), 2) + ' ms' : '–'; $('ma').textContent = s ? fr(amp * 100, 1) : '–';
+}
+const borne = t => Math.max(t0, Math.min(t0 + fen(), t));
+let tire = false; const posX = e => e.clientX - cv.getBoundingClientRect().left;
+const bouge = e => { const t = borne(T(posX(e), cv.clientWidth)); if (choix === 1) c1 = t; else c2 = t; dessine(); };
+cv.addEventListener('pointerdown', e => { if (!sons.length) return; const t = T(posX(e), cv.clientWidth); choix = Math.abs(t - c1) <= Math.abs(t - c2) ? 1 : 2; tire = true; cv.setPointerCapture(e.pointerId); bouge(e); });
+cv.addEventListener('pointermove', e => { if (tire) bouge(e); }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { tire = false; }));
+cv.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s || !sons.length) return; e.preventDefault(); const p = s * fen() / 1000 * (e.shiftKey ? 10 : 1); if (choix === 1) c1 = borne(c1 + p); else c2 = borne(c2 + p); dessine(); });
+$('zoom').oninput = () => { dessine(); if (c1 > t0 + fen() || c2 > t0 + fen() || c1 < t0 || c2 < t0) { curseurs(); dessine(); } }; $('pos').oninput = dessine; $('meme').onchange = dessine;
+$('bCur').onclick = () => { curseurs(); dessine(); }; $('bMic').onclick = activer; $('bRec').onclick = enregistrer;
+document.querySelectorAll('[data-essai]').forEach(b => { b.onclick = () => essai(+b.dataset.essai); });
+$('bImg').onclick = () => { if (!sons.length) return; const a = document.createElement('a'); a.download = sons[actif].nom.replace(/[^\wÀ-ÿ -]/g, '') + '.png'; a.href = cv.toDataURL('image/png'); a.click(); };
+window.addEventListener('resize', dessine); if (document.fonts) document.fonts.ready.then(dessine); dessine();
+})();
+</script>
+</body>
+</html>
