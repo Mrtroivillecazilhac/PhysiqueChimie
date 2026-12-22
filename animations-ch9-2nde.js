@@ -440,3 +440,30 @@ function initSoundLevel(cfg) {
   info();
   ch9sLoop(svg, frame);
 }
+
+/* ---------- 7. Accroche période : compter les allers-retours d'une molécule en 10 s ---------- */
+function initMoleculeCount(cfg) {
+  var svg = c9El(cfg.svgId); if (!svg) return;
+  c9View(svg, "0 0 240 112");
+  var btn = c9El(cfg.btnId), F = 0.8, DUR = 10, AMP = 6.5, LAMBDA = 130;
+  var w = 2 * Math.PI * F, k = 2 * Math.PI / LAMBDA, XM = 128, YM = 62, t0 = null, now = 0;
+  function disp(x, t) { return -AMP * Math.cos(w * t - k * (x - XM)); }
+  function frame(t) {
+    now = t;
+    var run = t0 !== null, tt = run ? Math.min(DUR, t - t0) : t, end = run && t - t0 >= DUR, s = "";
+    s += c9Speaker(16, YM, disp(26, tt) * 0.5);
+    for (var i = 0; i < 12; i++) for (var j = 0; j < 5; j++) {
+      var x = XM + (i - 5) * 15, y = YM + (j - 2) * 15;
+      if (i === 5 && j === 2) continue;
+      s += '<circle cx="' + c9N(x + disp(x, tt)) + '" cy="' + y + '" r="2.4" fill="' + C9.chalk + '" opacity="0.4"/>';
+    }
+    var xl = XM - AMP;
+    s += '<line x1="' + xl + '" y1="' + (YM - 11) + '" x2="' + xl + '" y2="' + (YM + 11) + '" stroke="' + C9.yellow + '" stroke-width="0.8" stroke-dasharray="2 1.6"/>';
+    s += '<circle cx="' + c9N(XM + disp(XM, tt)) + '" cy="' + YM + '" r="4.6" fill="' + C9.yellow + '"/>';
+    s += c9Text(120, 14, (end ? "stop : " : "chrono : ") + c9Fr(run ? tt : 0, 1) + " s", end ? C9.coral : C9.yellow, 11, "middle", true, 700);
+    svg.innerHTML = s;
+    if (btn) btn.textContent = end ? "↻ Recommencer" : (run ? "Chrono en cours…" : "▶ Lancer le chrono (10 s)");
+  }
+  c9Listen(btn, "click", function () { t0 = now; btn.blur(); });
+  ch9sLoop(svg, frame);
+}
