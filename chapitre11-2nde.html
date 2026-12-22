@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=latex4">
 <script src="animations-common.js"></script>
-<script src="animations-ch11-2nde.js?v=latex1"></script>
+<script src="animations-ch11-2nde.js?v=paquets1"></script>
 <script src="modules-common.js"></script>
 <style>
   .slides-link{
@@ -42,7 +42,11 @@
   <h1><span class="ch-num">Chapitre 11</span> La quantité de matière</h1>
 </header>
 
-<nav class="ressources seul" aria-label="Ressources du chapitre">
+<nav class="ressources" aria-label="Ressources du chapitre">
+  <div class="res-groupe" data-g="maison">
+    <p class="res-titre">À la maison, en autonomie</p>
+    <a class="res res-serie" href="serie-mole-2nde.html"><span class="res-ic" aria-hidden="true">✏️</span><span class="res-tx"><b>Série d'exercices</b><span>Correction automatique</span></span></a>
+  </div>
   <div class="res-groupe" data-g="cours">
     <p class="res-titre">Pour suivre le cours</p>
     <a class="res res-slides" href="slides/ch11-2nde.html" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">📽️</span><span class="res-tx"><b>Slides</b><span>Revoir le cours projeté</span></span></a>
@@ -159,8 +163,8 @@
       <span class="box-label">⚠️ Attention</span>
       Ne pas confondre la <strong>quantité de matière</strong> <em>n</em> (en mol, un nombre de paquets d'entités) et la <strong>masse</strong> <em>m</em> (en kg ou en g).
     </div>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Explore les 3 échelles : prélève un volume d'eau, plonge au cœur de la matière, puis regroupe les molécules en sacs d'une mole.</p>
-    <div id="moleZoomCours" class="mole-zoom-widget"></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis un échantillon, ouvre un paquet d'une mole, puis continue d'ouvrir jusqu'à une seule molécule.</p>
+    <div id="paquetsCours" class="paquets-widget"></div>
     <div class="method-box" style="margin-top:22px;">
       <span class="box-label">🔧 Méthode : de la masse à la quantité de matière</span>
       <p style="margin:6px 0 0; color:var(--chalk-dim); font-size:0.9rem;">Exemple : 1,0 g d'eau, avec <em>m</em>(H₂O) = 3,00 × 10⁻²⁶ kg.</p>
@@ -229,10 +233,10 @@
   </section>
 
   <section>
-    <h2>Le zoom sur la mole</h2>
+    <h2>La mole, paquet par paquet</h2>
     <p style="color:var(--yellow); font-family:var(--font-display); font-size:1.1rem; margin-bottom:14px;">1 mole = 6,02 × 10²³ entités</p>
-    <div id="moleZoom" class="mole-zoom-widget"></div>
-    <p style="color:var(--chalk-dim); font-size:0.78rem; margin-top:10px; text-align:center;">⚠️ Le nuage de molécules et le contenu des sacs sont des représentations symboliques : seul le nombre affiché en texte est exact.</p>
+    <div id="paquets" class="paquets-widget"></div>
+    <p style="color:var(--chalk-dim); font-size:0.85rem; margin-top:10px;">Le dessin est exact : il contient 602 cubes, puis 1 000 cubes à chaque ouverture. Les tailles sont arrondies.</p>
     <div class="activity-block"><div id="actMole"></div></div>
     <div class="activity-block"><div id="actMoleVF"></div></div>
   </section>
@@ -308,12 +312,12 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 /* Animations — Cours */
 initEntityMass({ svgId: "emSvgCours", readoutId: "emReadoutCours", buttonIds: ["emH2OCours", "emCO2Cours", "emCH4Cours", "emO2Cours"] });
 initSampleCount({ svgId: "scSvgCours", readoutId: "scReadoutCours", rangeId: "scMCours", outId: "scOutCours", buttonIds: ["scEauCours", "scCCours", "scFeCours"], showMole: true });
-initMoleZoom({ containerId: "moleZoomCours" });
+initPaquets({ containerId: "paquetsCours" });
 
 /* Animations — Entraînement */
 initEntityMass({ svgId: "emSvg", readoutId: "emReadout", buttonIds: ["emH2O", "emCO2", "emCH4", "emO2"] });
 initSampleCount({ svgId: "scSvg", readoutId: "scReadout", rangeId: "scM", outId: "scOut", buttonIds: ["scEau", "scC", "scFe"], showMole: true });
-initMoleZoom({ containerId: "moleZoom" });
+initPaquets({ containerId: "paquets" });
 
 /* Activités */
 initEstimation({
