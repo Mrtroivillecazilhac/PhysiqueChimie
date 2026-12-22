@@ -219,7 +219,7 @@ const EX = [
  ]},
 {
  id:'e2', title:'Exercice 2. La boisson de l\'effort',
- ctx:'Numa prépare une boisson pour son match. Sur l\'étiquette de la poudre, il lit : sodium, potassium, magnésium, chlorure. Ces éléments sont présents dans la boisson sous forme d\'ions.',
+ ctx:'Basile prépare une boisson pour son match. Sur l\'étiquette de la poudre, il lit : sodium, potassium, magnésium, chlorure. Ces éléments sont présents dans la boisson sous forme d\'ions.',
  data:['Noyaux : ' + N(24, 12, 'Mg') + ' ; ' + N(39, 19, 'K') + ' ; ' + N(35, 17, 'Cl') + ' ; ' + N(23, 11, 'Na') + '.', 'Charge élémentaire : e = ' + p10('1,60', -19) + ' C.', MN + ' Masse d\'un électron : <i>m</i><sub>électron</sub> = ' + p10('9,11', -31) + ' kg.'],
  qs:[
   {n:'1', text:'Comment se forme l\'ion magnésium Mg<sup>2+</sup> à partir de l\'atome de magnésium ?',
@@ -252,7 +252,7 @@ const EX = [
  ]},
 {
  id:'e3', title:'Exercice 3. La boîte de pigments',
- ctx:'Nouria fabrique sa peinture à partir de poudres colorées, les pigments. Plusieurs sont des solides ioniques : le vert de chrome, le blanc de zinc et le blanc de titane.',
+ ctx:'Capucine fabrique sa peinture à partir de poudres colorées, les pigments. Plusieurs sont des solides ioniques : le vert de chrome, le blanc de zinc et le blanc de titane.',
  data:['Ions présents dans ces pigments : Cr<sup>3+</sup> ; Zn<sup>2+</sup> ; Ti<sup>4+</sup> ; O<sup>2−</sup>.', 'Numéros atomiques : Z(Ti) = 22 ; Z(Cr) = 24 ; Z(Fe) = 26 ; Z(Cu) = 29.'],
  qs:[
   {n:'1', text:'Voici la composition de cinq entités. Lesquelles correspondent au même élément chimique ? L\'une d\'elles est un ion : écris sa formule.' + tab(['Entité','Protons','Neutrons','Électrons'], [['A',24,28,24],['B',24,28,21],['C',24,29,24],['D',22,26,22],['E',26,28,26]]),
@@ -287,7 +287,7 @@ const EX = [
  ]},
 {
  id:'e4', title:'Exercice 4. Des atomes dans ton téléphone',
- ctx:'La puce d\'un téléphone est gravée dans un morceau de silicium très pur. Elle contient des milliards de minuscules interrupteurs, les transistors. Malak se demande si l\'on pourra toujours en fabriquer de plus petits.',
+ ctx:'La puce d\'un téléphone est gravée dans un morceau de silicium très pur. Elle contient des milliards de minuscules interrupteurs, les transistors. Octave se demande si l\'on pourra toujours en fabriquer de plus petits.',
  data:['Noyau de silicium : ' + N(28, 14, 'Si') + ', de rayon <i>r</i><sub>noyau</sub> = ' + p10('3,6', -15) + ' m. Rayon d\'un atome de silicium : <i>r</i><sub>atome</sub> = 111 pm.', 'Masse de la puce : 0,17 g. Largeur de la partie la plus fine d\'un transistor : 6,0 nm.', '1 pm = 10<sup>−12</sup> m ; 1 nm = 10<sup>−9</sup> m.', MN, 'Volume d\'une boule de rayon <i>r</i> : V = <span class="frac"><span>4</span><span>3</span></span> × π × <i>r</i><sup>3</sup>.', 'Numéros atomiques : Z(Ga) = 31 ; Z(Ge) = 32 ; Z(As) = 33 ; Z(Se) = 34.'],
  qs:[
   {n:'1', text:'Convertis le rayon de l\'atome de silicium en mètre et écris-le en notation scientifique. Donne son ordre de grandeur.',
@@ -315,10 +315,10 @@ const EX = [
           {t:'num', pts:0.75, label:'V<sub>noyau</sub> / V<sub>atome</sub> =', val:3.41e-14, unit:'sans unité', cs:[2], tol:0.05, trap:[[3.243e-5/3.41e-14, 'Tu as oublié de mettre le quotient au cube.']]}],
    hint:'Écris les deux volumes avec la formule des données, puis simplifie ce qui est commun.',
    corr:'Le facteur 4/3 × π est commun aux deux volumes et se simplifie, d\'où la relation. (' + p10('3,6', -15) + ' / ' + p10('1,11', -10) + ')<sup>3</sup> = ' + p10('3,4', -14) + '. Le noyau contient presque toute la masse de l\'atome, mais n\'occupe qu\'une part infime de son volume.'},
-  {n:'7', ouv:true, text:'Malak affirme que l\'on ne pourra pas réduire indéfiniment la taille des transistors en silicium. Qu\'en penses-tu ?',
+  {n:'7', ouv:true, text:'Octave affirme que l\'on ne pourra pas réduire indéfiniment la taille des transistors en silicium. Qu\'en penses-tu ?',
    items:[{t:'self', pts:1}],
    hint:'Reprends le résultat de la question 4. Quelle est la plus petite épaisseur de silicium que l\'on puisse imaginer ?',
-   corr:'Malak a raison. La matière est constituée d\'atomes : on ne peut pas graver un motif de silicium plus fin qu\'un atome, soit environ 0,2 nm. Avec 27 atomes environ sur 6,0 nm, on approche déjà de cette limite.'}
+   corr:'Octave a raison. La matière est constituée d\'atomes : on ne peut pas graver un motif de silicium plus fin qu\'un atome, soit environ 0,2 nm. Avec 27 atomes environ sur 6,0 nm, on approche déjà de cette limite.'}
  ]},
 {
  id:'e5', title:'Exercice 5. Qu\'est-ce qui fait tenir l\'atome ? Vers la première spécialité',
