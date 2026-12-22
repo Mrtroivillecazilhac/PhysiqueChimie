@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=latex4">
 <script src="animations-common.js"></script>
-<script src="animations-ch12-2nde.js?v=latex1"></script>
+<script src="animations-ch12-2nde.js?v=synthese1"></script>
+<script src="animations-ch16.js?v=2nde1"></script>
 <script src="modules-common.js"></script>
 <style>
   .slides-link{
@@ -27,6 +28,11 @@
   .steps b{ font-family:var(--font-display); color:var(--yellow); font-size:1.05rem; display:block; margin-bottom:4px; }
   .ctrl-zone{ margin:10px 0 4px; }
   .play-btn{ font-family:var(--font-display); font-size:0.95rem; background:var(--yellow); color:var(--board); border:none; border-radius:8px; padding:8px 16px; cursor:pointer; margin-top:8px; }
+  .ch16-stage{ width:100%; position:relative; overflow:hidden; margin:10px 0 26px; border-radius:14px; }
+  .ch16-stage-inner{ position:absolute; top:0; left:0; width:1780px; box-sizing:border-box; padding:36px 50px 40px; transform-origin:0 0; background:#16261f; border:2px solid rgba(242,237,225,0.14); border-radius:30px; font-family:'Space Grotesk',sans-serif; color:#f2ede1; }
+  .ch16-stage-inner *{ box-sizing:border-box; }
+  .ch16-stage-inner button{ margin:0; box-shadow:none; }
+  .ch16-stage-inner button:disabled{ opacity:.4; cursor:default; }
 </style>
 </head>
 <body>
@@ -44,7 +50,11 @@
   <h1><span class="ch-num">Chapitre 12</span> La transformation chimique</h1>
 </header>
 
-<nav class="ressources seul" aria-label="Ressources du chapitre">
+<nav class="ressources" aria-label="Ressources du chapitre">
+  <div class="res-groupe" data-g="maison">
+    <p class="res-titre">À la maison, en autonomie</p>
+    <a class="res res-serie" href="serie-transformation-2nde.html"><span class="res-ic" aria-hidden="true">✏️</span><span class="res-tx"><b>Série d'exercices</b><span>Correction automatique</span></span></a>
+  </div>
   <div class="res-groupe" data-g="cours">
     <p class="res-titre">Pour suivre le cours</p>
     <a class="res res-slides" href="slides/ch12-2nde.html" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">📽️</span><span class="res-tx"><b>Slides</b><span>Revoir le cours projeté</span></span></a>
@@ -79,9 +89,9 @@
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
         <li>Modéliser une transformation chimique par une réaction et écrire son équation ajustée</li>
-        <li>Identifier le réactif limitant à partir des quantités de matière initiales</li>
-        <li>Distinguer une transformation exothermique d'une transformation endothermique</li>
-        <li>Décrire les étapes d'une synthèse et exploiter une chromatographie sur couche mince</li>
+        <li>Identifier le réactif limitant, à partir des quantités de matière initiales ou de l'état final</li>
+        <li>Distinguer transformations exothermique et endothermique, et prévoir l'influence de la masse du réactif limitant</li>
+        <li>Décrire les étapes d'une synthèse, schématiser un montage à reflux et exploiter une chromatographie sur couche mince</li>
       </ul>
     </div>
   </section>
@@ -122,11 +132,23 @@
       <button class="toggle-btn" id="baCH4Cours">Méthane</button>
       <button class="toggle-btn" id="baMgCours">Magnésium</button>
       <button class="toggle-btn" id="baFeCours">Fer</button>
+      <button class="toggle-btn" id="baCaCours">Calcaire et acide</button>
     </div>
     <div class="ctrl-zone" id="baCtrlCours"></div>
     <div class="anim-zone">
       <div class="anim-wrap wide"><svg id="baSvgCours" viewBox="0 0 240 130"></svg></div>
       <div class="anim-controls"><div class="anim-readout" id="baReadoutCours"></div></div>
+    </div>
+
+    <div class="recall-box">
+      <span class="box-label">📌 Cinq réactions à savoir écrire</span>
+      <ul style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
+        <li>Combustion du carbone : C (s) + O₂ (g) → CO₂ (g)</li>
+        <li>Combustion complète du méthane : CH₄ (g) + 2 O₂ (g) → CO₂ (g) + 2 H₂O (g)</li>
+        <li>Corrosion d'un métal par un acide : Zn (s) + 2 H⁺ (aq) → Zn²⁺ (aq) + H₂ (g)</li>
+        <li>Action d'un acide sur le calcaire : CaCO₃ (s) + 2 H⁺ (aq) → Ca²⁺ (aq) + CO₂ (g) + H₂O (ℓ)</li>
+        <li>Acide chlorhydrique et hydroxyde de sodium : H⁺ (aq) + HO⁻ (aq) → H₂O (ℓ)</li>
+      </ul>
     </div>
 
     <h3>c. Bilan de matière et réactif limitant</h3>
@@ -153,6 +175,12 @@
       </div>
     </div>
 
+    <div class="recall-box">
+      <span class="box-label">📌 Reconnaître le réactif limitant à l'état final</span>
+      À la fin d'une transformation totale, le réactif qui a <strong>disparu</strong> est limitant ; celui qui <strong>reste</strong> est en excès.
+    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">Exemple : du magnésium est plongé dans l'acide chlorhydrique. S'il n'y a plus de métal et que le bleu de bromothymol devient jaune, il reste des ions H⁺ : le magnésium est limitant.</p>
+
     <h3>d. Transformation exothermique et endothermique</h3>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
@@ -160,6 +188,19 @@
       Une transformation est <strong>endothermique</strong> si le système chimique reçoit de l'énergie du milieu extérieur, dont la température diminue.
     </div>
     <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">Exemples : la combustion du bois est exothermique ; la réaction entre l'acide citrique et l'hydrogénocarbonate de sodium dans l'eau est endothermique.</p>
+    <div class="recall-box">
+      <span class="box-label">📌 À retenir</span>
+      Plus la masse du <strong>réactif limitant</strong> est grande, plus la <strong>variation de température</strong> est grande.
+    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Augmente la masse de magnésium plongée dans 100 mL d'acide chlorhydrique. Que se passe-t-il au-delà de 0,40 g ?</p>
+    <div class="anim-zone">
+      <div class="anim-wrap wide"><svg id="enSvgCours" viewBox="0 0 240 130" style="width:100%;height:auto;display:block;"></svg></div>
+      <div class="anim-controls">
+        <label>Masse de magnésium <span id="enOutCours" style="color:var(--yellow);"></span></label>
+        <input type="range" id="enCours" min="0" max="0.6" step="0.05">
+        <div class="anim-readout" id="enReadoutCours"></div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -177,18 +218,36 @@
       <span class="box-label">📘 Définition</span>
       Une <strong>synthèse</strong> est la fabrication d'une espèce chimique au laboratoire. Elle s'effectue généralement en quatre étapes : prélèvement des réactifs, transformation chimique, isolement du produit brut, analyse du produit brut.
     </div>
-    <p class="course-text"><strong>Étape 1 — Prélèvement.</strong> On recherche d'abord les pictogrammes de danger et les consignes de sécurité. Pour un solide, on pèse une masse <em>m</em> ; pour une solution, on mesure un volume <em>V</em><sub>solution</sub> ; pour un liquide pur, on mesure en général un volume <em>V</em>.</p>
-    <p class="course-text"><strong>Étape 2 — Transformation chimique.</strong> Le produit est formé au cours de cette étape. Certaines transformations nécessitent un montage de chauffage à reflux.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Avance étape par étape, ou clique sur un poste de la paillasse.</p>
+    <div class="ch16-stage"><div class="ch16-stage-inner">
+      <svg id="stSvgCours" viewBox="0 0 1780 740" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="stPCours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">◀ Précédent</button><span id="stLCours" style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;"></span><button id="stNCours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Suivant ▶</button></div>
+      <div id="stReadCours" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <p class="course-text"><strong>Étape 1 : prélèvement.</strong> On recherche d'abord les pictogrammes de danger et les consignes de sécurité. Pour un solide, on pèse une masse <em>m</em> ; pour une solution, on mesure un volume <em>V</em><sub>solution</sub> ; pour un liquide pur, on mesure en général un volume <em>V</em>.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis la forme du réactif : quelle grandeur mesure-t-on, et avec quoi ?</p>
+    <div class="ch16-stage"><div class="ch16-stage-inner">
+      <svg id="prSvgCours" viewBox="0 0 1780 760" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="pr0Cours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Solide</button><button id="pr1Cours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Liquide</button><button id="pr2Cours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">En solution</button></div>
+      <div id="prReadCours" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <p class="course-text"><strong>Étape 2 : transformation chimique.</strong> Le produit est formé au cours de cette étape. Certaines transformations nécessitent un montage de chauffage à reflux.</p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
       Le montage de chauffage à reflux permet de chauffer le milieu réactionnel pour accélérer la transformation, et d'éviter les pertes de matière : le réfrigérant à eau liquéfie les vapeurs formées.
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap wide"><svg id="reSvgCours" viewBox="0 0 240 150"></svg></div>
-      <div class="anim-controls"><button class="play-btn" id="reBtnCours">⏸ Arrêter le chauffage</button></div>
-    </div>
-    <p class="course-text"><strong>Étape 3 — Isolement.</strong> Il permet de séparer l'espèce synthétisée du reste du milieu réactionnel (réactifs n'ayant pas réagi, autres produits, solvant…). Cette étape sera étudiée en première.</p>
-    <p class="course-text"><strong>Étape 4 — Analyse.</strong></p>
+    <div class="print-only"><svg width="420" height="330" viewBox="0 0 420 330" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="15"><rect x="60" y="312" width="170" height="6" fill="#c9c2b0"/><line x1="80" y1="312" x2="80" y2="14" stroke="#c9c2b0" stroke-width="4"/><line x1="80" y1="60" x2="146" y2="60" stroke="#c9c2b0" stroke-width="3"/><line x1="80" y1="165" x2="156" y2="165" stroke="#c9c2b0" stroke-width="3"/>
+<rect x="146" y="30" width="40" height="112" rx="7" fill="none" stroke="#5a96d2" stroke-width="2.4"/><path d="M158 16 V156 M174 16 V156" stroke="#f2ede1" stroke-width="2"/><path d="M158 152 V172 A38 38 0 1 0 174 172 V152" fill="none" stroke="#f2ede1" stroke-width="2.4"/><path d="M130 216 A38 38 0 0 0 202 216Z" fill="var(--yellow)" fill-opacity="0.45"/>
+<path d="M114 254 V218 H122 Q130 252 166 252 Q202 252 210 218 H218 V254Z" fill="var(--coral)" fill-opacity="0.45" stroke="#f2ede1" stroke-width="1.6"/><rect x="114" y="255" width="104" height="5" fill="#5a96d2"/><path d="M124 260 L208 306 M208 260 L124 306" stroke="#f2ede1" stroke-width="2.4"/><rect x="114" y="306" width="104" height="5" fill="#5a96d2"/>
+<line x1="190" y1="42" x2="218" y2="42" stroke="#5a96d2" stroke-width="2.2"/><polygon points="226,42 216,37 216,47" fill="#5a96d2"/><text x="232" y="47" fill="#5a96d2">sortie d'eau</text><line x1="226" y1="128" x2="198" y2="128" stroke="#5a96d2" stroke-width="2.2"/><polygon points="190,128 200,123 200,133" fill="#5a96d2"/><text x="232" y="133" fill="#5a96d2">arrivée d'eau froide</text><line x1="188" y1="86" x2="262" y2="86" stroke="#c9c2b0" stroke-width="1"/><text x="268" y="91" fill="#f2ede1">réfrigérant à eau</text><line x1="204" y1="196" x2="262" y2="196" stroke="#c9c2b0" stroke-width="1"/><text x="268" y="201" fill="#f2ede1">ballon</text><line x1="190" y1="224" x2="262" y2="224" stroke="#c9c2b0" stroke-width="1"/><text x="268" y="229" fill="#f2ede1">milieu réactionnel</text><line x1="220" y1="246" x2="262" y2="246" stroke="#c9c2b0" stroke-width="1"/><text x="268" y="251" fill="#f2ede1">chauffe-ballon</text><line x1="190" y1="284" x2="262" y2="284" stroke="#c9c2b0" stroke-width="1"/><text x="268" y="289" fill="#f2ede1">support élévateur</text></svg></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Observe le montage, puis ce qui se passe pendant et après le chauffage.</p>
+    <div class="ch16-stage"><div class="ch16-stage-inner">
+      <svg id="rxSvgCours" viewBox="0 0 1780 860" style="width:100%;height:auto;display:block;"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:20px;"><button id="rx0Cours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Le montage</button><button id="rx1Cours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">Pendant le chauffage</button><button id="rx2Cours" style="font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;cursor:pointer;font-size:30px;padding:8px 24px;">À la fin</button></div>
+      <div id="rxReadCours" style="margin-top:18px;min-height:150px;"></div>
+    </div></div>
+    <p class="course-text"><strong>Étape 3 : isolement.</strong> Il permet de séparer l'espèce synthétisée du reste du milieu réactionnel (réactifs n'ayant pas réagi, autres produits, solvant…). Cette étape sera étudiée en première.</p>
+    <p class="course-text"><strong>Étape 4 : analyse.</strong> On vérifie que l'on a bien obtenu l'espèce attendue.</p>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
       L'<strong>analyse</strong> permet l'identification et le contrôle de la pureté du produit brut obtenu.
@@ -198,6 +257,8 @@
       <span class="box-label">📌 À retenir</span>
       La <strong>chromatographie sur couche mince (CCM)</strong> permet la séparation et l'identification des espèces chimiques présentes dans un mélange. Pour un éluant donné, une espèce chimique migre de la même façon, qu'elle soit pure ou dans un mélange.
     </div>
+    <div class="print-only"><svg width="540" height="264" viewBox="0 0 540 264" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="15"><path d="M40 30 V250 H200 V30" fill="none" stroke="#f2ede1" stroke-width="2.4"/><line x1="32" y1="30" x2="208" y2="30" stroke="#f2ede1" stroke-width="3"/><rect x="41" y="226" width="158" height="23" fill="#5a96d2" fill-opacity="0.35"/><rect x="65" y="44" width="110" height="200" fill="none" stroke="#f2ede1" stroke-width="1.8"/><line x1="65" y1="64" x2="175" y2="64" stroke="#f2ede1" stroke-width="1.4"/><line x1="65" y1="210" x2="175" y2="210" stroke="#f2ede1" stroke-width="1.4"/><text x="95" y="224" text-anchor="middle" fill="#f2ede1">A</text><ellipse cx="95" cy="105" rx="6" ry="8" fill="#f2ede1"/><ellipse cx="95" cy="166" rx="6" ry="8" fill="#f2ede1"/><text x="145" y="224" text-anchor="middle" fill="#f2ede1">B</text><ellipse cx="145" cy="105" rx="6" ry="8" fill="#f2ede1"/><line x1="206" y1="30" x2="232" y2="30" stroke="#c9c2b0" stroke-width="1"/><text x="238" y="35" fill="#f2ede1">couvercle</text><line x1="175" y1="64" x2="232" y2="64" stroke="#c9c2b0" stroke-width="1"/><text x="238" y="69" fill="#f2ede1">ligne de front (niveau atteint par l'éluant)</text><line x1="152" y1="105" x2="232" y2="105" stroke="#c9c2b0" stroke-width="1"/><text x="238" y="110" fill="#f2ede1">tache</text><line x1="175" y1="150" x2="232" y2="150" stroke="#c9c2b0" stroke-width="1"/><text x="238" y="155" fill="#f2ede1">plaque</text><line x1="175" y1="210" x2="232" y2="210" stroke="#c9c2b0" stroke-width="1"/><text x="238" y="215" fill="#f2ede1">ligne de dépôt</text><line x1="199" y1="238" x2="232" y2="238" stroke="#c9c2b0" stroke-width="1"/><text x="238" y="243" fill="#f2ede1">éluant</text></svg></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">Exemple : A et B ont une tache à la même hauteur, ils contiennent une même espèce. A donne deux taches : c'est un mélange.</p>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Lance l'élution et compare les dépôts A et B.</p>
     <div class="anim-zone">
       <div class="anim-wrap wide"><svg id="tlSvgCours" viewBox="0 0 240 140"></svg></div>
@@ -238,6 +299,7 @@
       <button class="toggle-btn" id="baCH4">Méthane</button>
       <button class="toggle-btn" id="baMg">Magnésium</button>
       <button class="toggle-btn" id="baFe">Fer</button>
+      <button class="toggle-btn" id="baCa">Calcaire et acide</button>
     </div>
     <div class="ctrl-zone" id="baCtrl"></div>
     <div class="anim-zone">
@@ -267,6 +329,7 @@
   <section>
     <h2>Énergie et synthèse</h2>
     <div class="activity-block"><div id="actEndo"></div></div>
+    <div class="activity-block"><div id="actFinal"></div></div>
     <div class="anim-zone">
       <div class="anim-wrap wide"><svg id="tlSvg" viewBox="0 0 240 140"></svg></div>
       <div class="anim-controls">
@@ -296,7 +359,7 @@
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Transformation chimique</td><td style="padding:10px 8px; color:var(--yellow);">réactifs → produits</td><td style="padding:10px 8px; color:var(--chalk-dim);">espèces spectatrices non écrites</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Équation ajustée</td><td style="padding:10px 8px; color:var(--yellow);">conservation des éléments et de la charge</td><td style="padding:10px 8px; color:var(--chalk-dim);">nombres stœchiométriques ; 1 n'est pas écrit</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Réactif limitant</td><td style="padding:10px 8px; color:var(--yellow);">plus petit <em>n</em><sub>0</sub> / nombre stœchiométrique</td><td style="padding:10px 8px; color:var(--chalk-dim);">mélange stœchiométrique si tous sont consommés</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Exo / endothermique</td><td style="padding:10px 8px; color:var(--yellow);">libère / reçoit de l'énergie</td><td style="padding:10px 8px; color:var(--chalk-dim);">température extérieure ↑ / ↓</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Exo / endothermique</td><td style="padding:10px 8px; color:var(--yellow);">libère / reçoit de l'énergie</td><td style="padding:10px 8px; color:var(--chalk-dim);">température extérieure ↑ / ↓ ; plus de réactif limitant, plus grande variation</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Synthèse</td><td style="padding:10px 8px; color:var(--yellow);">prélever, transformer, isoler, analyser</td><td style="padding:10px 8px; color:var(--chalk-dim);">reflux : chauffer sans perte de matière</td></tr>
           <tr><td style="padding:10px 8px;">CCM</td><td style="padding:10px 8px; color:var(--yellow);">même hauteur = même espèce</td><td style="padding:10px 8px; color:var(--chalk-dim);">plusieurs taches = mélange</td></tr>
         </tbody>
@@ -346,13 +409,17 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 });
 
 /* Animations — Cours */
-initBalance({ svgId: "baSvgCours", ctrlId: "baCtrlCours", readoutId: "baReadoutCours", buttonIds: ["baCH4Cours", "baMgCours", "baFeCours"] });
+initBalance({ svgId: "baSvgCours", ctrlId: "baCtrlCours", readoutId: "baReadoutCours", buttonIds: ["baCH4Cours", "baMgCours", "baFeCours", "baCaCours"] });
 initLimiting({ svgId: "liSvgCours", readoutId: "liReadoutCours", rangeAId: "liACours", rangeBId: "liBCours", outAId: "liOutACours", outBId: "liOutBCours", playId: "liPlayCours" });
-initReflux({ svgId: "reSvgCours", buttonId: "reBtnCours" });
+initEnergie({ svgId: "enSvgCours", readoutId: "enReadoutCours", rangeId: "enCours", outId: "enOutCours", start: 0.1 });
+initCh16Steps({ svgId: "stSvgCours", readoutId: "stReadCours", prevId: "stPCours", nextId: "stNCours", stepId: "stLCours" });
+initCh16Sample({ svgId: "prSvgCours", readoutId: "prReadCours", modeIds: ["pr0Cours", "pr1Cours", "pr2Cours"], niveau: "2nde" });
+initCh16Reflux({ svgId: "rxSvgCours", readoutId: "rxReadCours", modeIds: ["rx0Cours", "rx1Cours", "rx2Cours"] });
+initCh16Stages();
 initTLC({ svgId: "tlSvgCours", playId: "tlPlayCours", readoutId: "tlReadoutCours" });
 
 /* Animations — Entraînement */
-initBalance({ svgId: "baSvg", ctrlId: "baCtrl", readoutId: "baReadout", buttonIds: ["baCH4", "baMg", "baFe"] });
+initBalance({ svgId: "baSvg", ctrlId: "baCtrl", readoutId: "baReadout", buttonIds: ["baCH4", "baMg", "baFe", "baCa"] });
 initLimiting({ svgId: "liSvg", readoutId: "liReadout", rangeAId: "liA", rangeBId: "liB", outAId: "liOutA", outBId: "liOutB", playId: "liPlay" });
 initTLC({ svgId: "tlSvg", playId: "tlPlay", readoutId: "tlReadout" });
 
@@ -390,6 +457,17 @@ initVraiFaux({
 });
 
 initQCM({
+  containerId: "actFinal", chapterId: "ch12-2nde", activityId: "qcm-etat-final",
+  prompt: "Une bouilloire a été détartrée : il n'y a plus de calcaire, et le liquide mousse encore si on y ajoute de la craie. Quel était le réactif limitant ?",
+  options: [
+    { text: "Le calcaire", correct: true },
+    { text: "L'acide", correct: false },
+    { text: "Les deux", correct: false }
+  ],
+  explanation: "Le calcaire a disparu : il est limitant. La craie mousse encore, donc il reste de l'acide, en excès."
+});
+
+initQCM({
   containerId: "actTLC", chapterId: "ch12-2nde", activityId: "qcm-ccm",
   prompt: "Le produit synthétisé S donne deux taches : l'une à la hauteur de l'espèce attendue E, l'autre plus bas. Que conclure ?",
   options: [
@@ -401,7 +479,7 @@ initQCM({
 });
 
 initModeTabs("ch12-2nde");
-initProgressBar("ch12-2nde", 6); // texte à trous complet + 5 activités
+initProgressBar("ch12-2nde", 7); // texte à trous complet + 6 activités
 </script>
 </body>
 </html>

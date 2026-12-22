@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : la transformation chimique (chapitre 12) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-int input.num { width:100px; }
+  .champ input.faux, .champ select.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .noy { display:inline-grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; } .noy .champ:nth-child(1) { grid-area:1/1; } .noy .champ:nth-child(2) { grid-area:2/1; } .noy .champ:nth-child(3) { grid-area:1/2/3/2; } .noy .apercu { display:none; }
+  .nuc { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .nuc .az { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; } .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 4px; } .frac > span:last-child { padding:0 4px; }
+  .loi { display:inline-block; margin:8px 0; font-size:1.1rem; }
+  table.tb { border-collapse:collapse; margin:12px auto 4px; } .tb td, .tb th { border:1px solid var(--chalk-dim); padding:5px 14px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 12</span> La transformation chimique</h1>
+  <p class="sub">Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-transformation-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 3 pages</span></span></a>
+  <a class="res res-slides" href="chapitre12-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 12</b><span>La transformation chimique</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>4,5e-3</b> ou <b>4,5×10^-3</b>. Pense à l'unité et aux chiffres significatifs.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">Par où commencer ?</h3>
+    <ul>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 demande plus de réflexion.</li>
+      <li>L'exercice 5 donne un avant-goût de la spécialité de première : les notions nouvelles sont données dans l'énoncé.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 12 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-transformation-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Contenu ============ */
+const UNITS = ['mol', 'g', 'mg', 'kg', 'mL', 'L', '°C', '°C·g⁻¹', 'g·mL⁻¹', 'g·L⁻¹', 'sans unité'];
+const p10 = (m, e) => (m ? m + ' × ' : '') + '10<sup>' + String(e).replace('-', '−') + '</sup>';
+const int = (l, a) => ({l, k:'int', a}), sel = (l, a, o) => ({l, k:'sel', a, o});
+const tab = (h, rows) => '<div class="scroll"><table class="tb"><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+const n0 = x => '<i>n</i><sub>0</sub>(' + x + ')', nn = x => '<i>n</i>(' + x + ')', DT = 'Δ<i>θ</i>';
+const F = s => s.replace(/(\d+)/g, '<sub>$1</sub>');
+const ROLE = ['réactif', 'produit', 'espèce spectatrice'];
+const LEG = ['réfrigérant à eau', 'ballon', 'chauffe-ballon', 'support élévateur', 'arrivée d\'eau', 'sortie d\'eau'];
+const REFLUX = '<svg viewBox="50 8 245 312" role="img" aria-label="Montage de chauffage à reflux, cinq éléments numérotés" style="display:block;width:260px;max-width:100%;height:auto;margin:12px auto 0;"><rect x="60" y="312" width="170" height="6" fill="#c9c2b0"/><line x1="80" y1="312" x2="80" y2="14" stroke="#c9c2b0" stroke-width="4"/><line x1="80" y1="60" x2="146" y2="60" stroke="#c9c2b0" stroke-width="3"/><line x1="80" y1="165" x2="156" y2="165" stroke="#c9c2b0" stroke-width="3"/><rect x="146" y="30" width="40" height="112" rx="7" fill="none" stroke="#5a96d2" stroke-width="2.4"/><path d="M158 16 V156 M174 16 V156" stroke="currentColor" stroke-width="2"/><path d="M158 152 V172 A38 38 0 1 0 174 172 V152" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M130 216 A38 38 0 0 0 202 216Z" fill="#e8c468" fill-opacity="0.45"/><path d="M114 254 V218 H122 Q130 252 166 252 Q202 252 210 218 H218 V254Z" fill="#d97a63" fill-opacity="0.45" stroke="currentColor" stroke-width="1.6"/><rect x="114" y="255" width="104" height="5" fill="#5a96d2"/><path d="M124 260 L208 306 M208 260 L124 306" stroke="currentColor" stroke-width="2.4"/><rect x="114" y="306" width="104" height="5" fill="#5a96d2"/><line x1="186" y1="42" x2="214" y2="42" stroke="#5a96d2" stroke-width="2.2"/><line x1="222" y1="128" x2="186" y2="128" stroke="#5a96d2" stroke-width="2.2"/><line x1="182" y1="86" x2="262" y2="86" stroke="#c9c2b0" stroke-width="1"/><circle cx="274" cy="86" r="11" fill="#e8c468"/><text x="274" y="91" text-anchor="middle" font-weight="700" font-size="14" fill="#16261f">1</text><line x1="224" y1="128" x2="262" y2="128" stroke="#c9c2b0" stroke-width="1"/><circle cx="274" cy="128" r="11" fill="#e8c468"/><text x="274" y="133" text-anchor="middle" font-weight="700" font-size="14" fill="#16261f">2</text><line x1="203" y1="190" x2="262" y2="190" stroke="#c9c2b0" stroke-width="1"/><circle cx="274" cy="190" r="11" fill="#e8c468"/><text x="274" y="195" text-anchor="middle" font-weight="700" font-size="14" fill="#16261f">3</text><line x1="218" y1="246" x2="262" y2="246" stroke="#c9c2b0" stroke-width="1"/><circle cx="274" cy="246" r="11" fill="#e8c468"/><text x="274" y="251" text-anchor="middle" font-weight="700" font-size="14" fill="#16261f">4</text><line x1="196" y1="284" x2="262" y2="284" stroke="#c9c2b0" stroke-width="1"/><circle cx="274" cy="284" r="11" fill="#e8c468"/><text x="274" y="289" text-anchor="middle" font-weight="700" font-size="14" fill="#16261f">5</text></svg>';
+const CCM = '<svg viewBox="0 0 200 216" role="img" aria-label="Chromatogramme : R une tache, P trois taches, S deux taches. Une tache de P et une tache de S sont à la hauteur de R." style="display:block;width:210px;height:auto;margin:10px auto 0;"><rect x="10" y="8" width="180" height="200" fill="rgba(255,255,255,0.06)" stroke="currentColor" stroke-width="1.6"/><line x1="10" y1="30" x2="190" y2="30" stroke="currentColor"/><line x1="10" y1="180" x2="190" y2="180" stroke="currentColor"/><line x1="50" y1="176" x2="50" y2="184" stroke="currentColor"/><text x="50" y="201" text-anchor="middle" font-size="15" fill="currentColor">R</text><ellipse cx="50" cy="90" rx="7" ry="9" fill="#e8c468"/><line x1="100" y1="176" x2="100" y2="184" stroke="currentColor"/><text x="100" y="201" text-anchor="middle" font-size="15" fill="currentColor">P</text><ellipse cx="100" cy="52" rx="7" ry="9" fill="#e8c468"/><ellipse cx="100" cy="90" rx="7" ry="9" fill="#e8c468"/><ellipse cx="100" cy="132" rx="7" ry="9" fill="#e8c468"/><line x1="150" y1="176" x2="150" y2="184" stroke="currentColor"/><text x="150" y="201" text-anchor="middle" font-size="15" fill="currentColor">S</text><ellipse cx="150" cy="90" rx="7" ry="9" fill="#e8c468"/><ellipse cx="150" cy="150" rx="7" ry="9" fill="#e8c468"/></svg>';
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e5-3', 'e5-4']);
+const EX = [
+{
+ id:'e1', title:'Exercice 1. L\'essentiel, autour d\'un barbecue',
+ ctx:'Un dimanche, on allume un barbecue. Le charbon de bois, assimilé à du carbone C (s), brûle dans l\'air du jardin en formant du dioxyde de carbone.',
+ data:['L\'air contient surtout du dioxygène O<sub>2</sub> (g) et du diazote N<sub>2</sub> (g).'],
+ qs:[
+  {n:'1', text:'Parmi ces affirmations, lesquelles sont vraies ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['Au cours d\'une transformation chimique, les éléments chimiques sont conservés.', 'Une espèce spectatrice est consommée pendant la transformation.', 'Un produit est une espèce formée pendant la transformation.', 'Le réactif limitant est toujours celui qui a la plus petite quantité initiale.', 'Une espèce synthétique peut être identique à une espèce naturelle.'], ans:[0,2,4]}],
+   hint:'Pour la 4<sup>e</sup>, pense aux hamburgers du cours : il faut deux tranches de pain pour un seul steak.',
+   corr:'Vraies : la 1<sup>re</sup>, la 3<sup>e</sup> et la 5<sup>e</sup>. La 2<sup>e</sup> est fausse : une espèce spectatrice ne réagit pas. La 4<sup>e</sup> est fausse : il faut diviser chaque quantité par son nombre stœchiométrique avant de comparer.'},
+  {n:'2', text:'Donne le rôle de chaque espèce dans le barbecue.',
+   items:[{t:'fields', pts:2, f:[sel('Carbone C', 'réactif', ROLE), sel('Dioxygène O₂', 'réactif', ROLE), sel('Diazote N₂', 'espèce spectatrice', ROLE), sel('Dioxyde de carbone CO₂', 'produit', ROLE)]}],
+   hint:'Qui est consommé ? Qui est formé ? Qui ne fait rien ?',
+   corr:'Le carbone et le dioxygène sont consommés : ce sont les réactifs. Le dioxyde de carbone est formé : c\'est le produit. Le diazote ne réagit pas : il est spectateur.'},
+  {n:'3', text:'Quelle est l\'équation de la réaction ?',
+   items:[{t:'choice', pts:1, opts:['C (s) + O₂ (g) → CO₂ (g)', 'C (s) + O₂ (g) + N₂ (g) → CO₂ (g) + N₂ (g)', 'CO₂ (g) → C (s) + O₂ (g)', '2 C (s) + O₂ (g) → CO₂ (g)'], ans:0}],
+   hint:'Les espèces spectatrices ne s\'écrivent pas.',
+   corr:'C (s) + O₂ (g) → CO₂ (g). Il y a 1 C et 2 O de chaque côté : l\'équation est ajustée.'},
+  {n:'4', text:'La combustion du charbon réchauffe la viande et l\'air. Comment qualifier cette transformation ?',
+   items:[{t:'choice', pts:1, opts:['Exothermique : le système libère de l\'énergie', 'Endothermique : le système libère de l\'énergie', 'Exothermique : le système reçoit de l\'énergie', 'Endothermique : le système reçoit de l\'énergie'], ans:0}],
+   hint:'Le système, c\'est le charbon et le dioxygène. Le milieu extérieur, c\'est tout ce qui les entoure.',
+   corr:'La température du milieu extérieur augmente : le système lui donne de l\'énergie, la transformation est exothermique.'},
+  {n:'5', text:'À la fin du repas, tout le charbon a brûlé. Quel était le réactif limitant ?',
+   items:[{t:'choice', pts:1, opts:['Le carbone', 'Le dioxygène', 'Le dioxyde de carbone', 'Les deux réactifs'], ans:0}],
+   hint:'Reste-t-il du dioxygène dans le jardin ?',
+   corr:'Le carbone a disparu : c\'est le réactif limitant. Le dioxygène de l\'air est en très large excès.'},
+  {n:'6', ouv:true, text:'Pourquoi ne faut-il jamais utiliser un barbecue dans une pièce fermée ?',
+   items:[{t:'self', pts:1}],
+   hint:'Dans une pièce fermée, la quantité de dioxygène est limitée.',
+   corr:'La combustion consomme le dioxygène de la pièce, nécessaire pour respirer. Quand le dioxygène manque, il se forme aussi du monoxyde de carbone CO, un gaz sans odeur et mortel.'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. Détartrer une bouilloire',
+ ctx:'Le fond d\'une bouilloire est couvert de calcaire CaCO₃ (s). Pour l\'enlever, Maya verse un détartrant : une solution d\'acide chlorhydrique, qui contient des ions H⁺ (aq) et Cl⁻ (aq). Le mélange mousse et le calcaire disparaît.',
+ data:['Le gaz qui s\'échappe trouble l\'eau de chaux.', 'Dans la solution finale, on trouve des ions calcium Ca<sup>2+</sup> (aq) et des ions Cl⁻ (aq). Il s\'est aussi formé de l\'eau.', 'Quantités initiales : ' + n0('CaCO₃') + ' = 0,020 mol et ' + n0('H⁺') + ' = 0,060 mol.'],
+ qs:[
+  {n:'1', text:'Écris la formule du gaz et celle de l\'ion formés.',
+   items:[{t:'fields', pts:1, f:[{l:'Gaz', k:'form', a:'CO2'}, {l:'Ion formé', k:'form', a:'Ca2+'}]}],
+   hint:'Quel gaz trouble l\'eau de chaux ?',
+   corr:'Le gaz qui trouble l\'eau de chaux est le dioxyde de carbone CO₂. L\'ion formé est l\'ion calcium Ca<sup>2+</sup>.'},
+  {n:'2', text:'Quel est le rôle des ions chlorure Cl⁻ ?',
+   items:[{t:'fields', pts:0.5, f:[sel('Ions Cl⁻', 'espèce spectatrice', ROLE)]}],
+   hint:'Sont-ils présents avant ? après ?',
+   corr:'Les ions Cl⁻ sont présents dans l\'état initial et dans l\'état final, sans avoir réagi : ils sont spectateurs et ne figurent pas dans l\'équation.'},
+  {n:'3', text:'Ajuste l\'équation : … CaCO₃ (s) + … H⁺ (aq) → … Ca<sup>2+</sup> (aq) + … CO₂ (g) + … H₂O (ℓ). (Ici, écris aussi les 1.)',
+   items:[{t:'fields', pts:1.5, f:[int('CaCO₃', 1), int('H⁺', 2), int('Ca²⁺', 1), int('CO₂', 1), int('H₂O', 1)]}],
+   hint:'Compte les atomes d\'hydrogène de chaque côté, puis vérifie la charge.',
+   corr:'CaCO₃ (s) + 2 H⁺ (aq) → Ca<sup>2+</sup> (aq) + CO₂ (g) + H₂O (ℓ). Sur ta copie, on n\'écrit pas les 1.'},
+  {n:'4', text:'Montre que cette équation respecte la conservation de la charge électrique.',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['On compte d\'abord les charges des réactifs : CaCO₃ est neutre et les 2 ions H⁺ portent en tout 2 charges positives.', 'On compte ensuite les charges des produits : CO₂ et H₂O sont neutres et l\'ion Ca²⁺ porte 2 charges positives.', 'Il y a 2 charges positives de chaque côté : la charge est conservée.']}],
+   hint:'CaCO₃, CO₂ et H₂O sont neutres.',
+   corr:'Réactifs : 2 × (+1) = +2. Produits : +2. La charge est la même de chaque côté : elle est conservée.'},
+  {n:'5', text:'Compare les deux quotients utiles, puis identifie le réactif limitant.',
+   items:[{t:'num', pts:0.5, label:n0('CaCO₃') + ' / 1 =', val:0.020, unit:'mol', cs:[2]}, {t:'num', pts:0.5, label:n0('H⁺') + ' / 2 =', val:0.030, unit:'mol', cs:[2], trap:[[2, 'Il faut diviser par le nombre stœchiométrique de H⁺.'], [4, 'Tu as multiplié au lieu de diviser.']]}, {t:'choice', pts:0.5, opts:['Le calcaire est limitant', 'Les ions H⁺ sont limitants', 'Le mélange est stœchiométrique'], ans:0}],
+   hint:'La plus petite valeur désigne le réactif limitant.',
+   corr:n0('CaCO₃') + ' / 1 = 0,020 mol et ' + n0('H⁺') + ' / 2 = 0,060 / 2 = 0,030 mol. 0,020 < 0,030 : le calcaire est le réactif limitant. C\'est cohérent avec l\'observation : il a disparu.'},
+  {n:'6', text:'Quelle quantité d\'ions H⁺ reste-t-il à la fin ?',
+   items:[{t:'num', pts:1, label:nn('H⁺') + ' restant =', val:0.020, unit:'mol', cs:[2], trap:[[2, 'C\'est la quantité consommée (0,040 mol) : il faut la retirer de la quantité initiale.']]}],
+   hint:'1 mol de calcaire consomme 2 mol d\'ions H⁺.',
+   corr:'0,020 mol de calcaire consomment 2 × 0,020 = 0,040 mol d\'ions H⁺. Il en reste 0,060 − 0,040 = 0,020 mol.'},
+  {n:'7', ouv:true, text:'Propose une expérience simple pour vérifier qu\'il reste de l\'acide dans la bouilloire. Que faut-il faire avant de s\'en resservir ?',
+   items:[{t:'self', pts:1}],
+   hint:'Comment reconnaît-on une solution acide ?',
+   corr:'On prélève un peu de liquide dans un tube à essai. Plusieurs tests conviennent : le BBT devient jaune, le papier pH indique une valeur inférieure à 7, un morceau de craie mousse. Avant de se resservir de la bouilloire, il faut la rincer plusieurs fois à l\'eau claire.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. Un arôme de poire',
+ ctx:'L\'éthanoate de propyle est une espèce naturellement présente dans la poire. Pour parfumer des bonbons, un laboratoire le synthétise en chauffant à reflux un mélange d\'acide éthanoïque et de propan-1-ol, deux liquides.',
+ data:['Le produit brut obtenu est un liquide : volume 20,0 mL, masse 17,8 g.', 'Densité de l\'éthanoate de propyle pur : 0,89. Masse volumique de l\'eau : 1,00 g·mL<sup>−1</sup>.', '<b>Chromatogramme.</b> R : éthanoate de propyle pur ; P : extrait naturel de poire ; S : produit brut de la synthèse.' + CCM],
+ qs:[
+  {n:'1', text:'Remets dans l\'ordre les quatre étapes d\'une synthèse.',
+   items:[{t:'order', pts:1, label:'Clique sur les étapes dans l\'ordre :', steps:['Prélever les réactifs', 'Réaliser la transformation chimique', 'Isoler le produit brut', 'Analyser le produit brut']}],
+   hint:'On ne peut analyser le produit qu\'après l\'avoir séparé du reste.',
+   corr:'Prélèvement des réactifs, transformation chimique, isolement du produit brut, analyse du produit brut.'},
+  {n:'2', text:'Cite les deux intérêts du chauffage à reflux.',
+   items:[{t:'choice', multi:true, pts:1, opts:['Accélérer la transformation', 'Éviter les pertes de matière', 'Séparer le produit du reste du mélange', 'Mesurer la température d\'ébullition du produit'], ans:[0,1]}],
+   hint:'À quoi sert de chauffer ? À quoi sert le réfrigérant ?',
+   corr:'Chauffer accélère la transformation. Le réfrigérant liquéfie les vapeurs, qui retombent dans le ballon : on ne perd pas de matière.'},
+  {n:'3', text:'Réalise sur ta feuille le schéma légendé du montage. Vérifie ensuite tes légendes avec ce schéma.' + REFLUX,
+   items:[{t:'fields', pts:1.5, f:[sel('1', 'réfrigérant à eau', LEG), sel('2', 'arrivée d\'eau', LEG), sel('3', 'ballon', LEG), sel('4', 'chauffe-ballon', LEG), sel('5', 'support élévateur', LEG)]}],
+   hint:'Du haut vers le bas : ce qui refroidit, ce qui contient, ce qui chauffe, ce qui porte.',
+   corr:'1 : réfrigérant à eau ; 2 : arrivée d\'eau ; 3 : ballon ; 4 : chauffe-ballon ; 5 : support élévateur. L\'eau froide arrive par le bas du réfrigérant et ressort par le haut.'},
+  {n:'4', text:'Pourquoi place-t-on un support élévateur sous le chauffe-ballon ?',
+   items:[{t:'choice', pts:0.5, opts:['Pour pouvoir éloigner vite la source de chaleur', 'Pour que le ballon chauffe plus vite', 'Pour que l\'eau monte dans le réfrigérant'], ans:0}],
+   hint:'Que faire si le mélange s\'emballe ?',
+   corr:'En abaissant le support, on éloigne rapidement le chauffe-ballon : c\'est une mesure de sécurité.'},
+  {n:'5', text:'Calcule la masse volumique du produit brut, puis sa densité.',
+   items:[{t:'num', pts:1, label:'<i>ρ</i> =', val:0.890, unit:'g·mL⁻¹', cs:[3], trap:[[1.2624, 'Tu as inversé la division.']]}, {t:'num', pts:0.5, label:'<i>d</i> =', val:0.890, unit:'sans unité', cs:[3]}],
+   hint:'La densité d\'un liquide compare sa masse volumique à celle de l\'eau.',
+   corr:'<i>ρ</i> = <i>m</i> / <i>V</i> = 17,8 / 20,0 = 0,890 g·mL<sup>−1</sup>. <i>d</i> = 0,890 / 1,00 = 0,890. Cette valeur est compatible avec celle de l\'éthanoate de propyle.'},
+  {n:'6', text:'Que peut-on conclure du chromatogramme ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['Le produit de synthèse S contient de l\'éthanoate de propyle.', 'Le produit brut S est pur.', 'L\'extrait de poire P est un mélange.', 'L\'espèce synthétisée est identique à une espèce présente dans la poire.', 'La poire ne contient que de l\'éthanoate de propyle.'], ans:[0,2,3]}],
+   hint:'Même hauteur : même espèce. Plusieurs taches : mélange.',
+   corr:'S et P ont chacun une tache à la même hauteur que R : ils contiennent tous les deux de l\'éthanoate de propyle. L\'espèce synthétisée est donc identique à celle de la poire. S donne deux taches : il n\'est pas pur. P en donne trois : c\'est un mélange.'},
+  {n:'7', ouv:true, text:'« Je n\'achète que des bonbons à l\'arôme naturel : la molécule de synthèse est moins bonne pour la santé. » Que répondre ?',
+   items:[{t:'self', pts:1}],
+   hint:'Compare la molécule naturelle et la molécule de synthèse.',
+   corr:'La molécule est la même : son effet sur le corps ne dépend pas de son origine. Ce qui compte, c\'est la dose et la pureté. Une différence existe quand même : un extrait naturel contient plusieurs espèces, donc son goût peut être plus riche. La synthèse évite aussi d\'utiliser de grandes quantités de fruits.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. Le plat qui se réchauffe tout seul',
+ ctx:'En expédition, on emporte des plats « auto-chauffants » : on verse de l\'eau sur un sachet de magnésium, et le plat se réchauffe sans feu. Des ingénieurs ont mesuré la température finale de 200 mL d\'eau pour plusieurs masses de magnésium.',
+ data:['Température initiale de l\'eau : 15 °C.' + tab(['Masse de magnésium', '1,0 g', '2,0 g', '3,0 g'], [['Température finale', '31 °C', '47 °C', '63 °C']]), 'Équation à ajuster : … Mg (s) + … H₂O (ℓ) → … Mg(OH)₂ (s) + … H₂ (g).', '2,5 g de magnésium correspondent à 0,10 mol et 200 mL d\'eau à 11 mol.', 'Une mole de gaz occupe environ 24 L.'],
+ qs:[
+  {n:'1', text:'La transformation est-elle exothermique ou endothermique ?',
+   items:[{t:'choice', pts:0.5, opts:['Exothermique', 'Endothermique', 'On ne peut pas le savoir'], ans:0}],
+   hint:'Comment évolue la température ?',
+   corr:'La température augmente : le système libère de l\'énergie, la transformation est exothermique.'},
+  {n:'2', text:'Ajuste l\'équation. (Ici, écris aussi les 1.)',
+   items:[{t:'fields', pts:1, f:[int('Mg', 1), int('H₂O', 2), int('Mg(OH)₂', 1), int('H₂', 1)]}],
+   hint:'Mg(OH)₂ contient 2 atomes O et 2 atomes H.',
+   corr:'Mg (s) + 2 H₂O (ℓ) → Mg(OH)₂ (s) + H₂ (g) : 1 Mg, 4 H et 2 O de chaque côté.'},
+  {n:'3', text:'Montre que la variation de température est proportionnelle à la masse de magnésium. De combien de degrés augmente-t-elle par gramme ?',
+   items:[{t:'num', pts:1, label:'Augmentation par gramme :', val:16, unit:'°C·g⁻¹', cs:[2], trap:[[1.9375, 'Calcule d\'abord la variation de température : température finale moins température initiale.'], [1.3125, 'Calcule d\'abord la variation de température : température finale moins température initiale.']]}],
+   hint:'Variation = température finale − température initiale.',
+   corr:'Variations : 31 − 15 = 16 °C ; 47 − 15 = 32 °C ; 63 − 15 = 48 °C. Les quotients 16 / 1,0, 32 / 2,0 et 48 / 3,0 sont tous égaux à 16 °C·g<sup>−1</sup> : il y a proportionnalité.'},
+  {n:'4', text:'On veut amener l\'eau à 55 °C. Quelle masse de magnésium faut-il utiliser ?',
+   items:[{t:'num', pts:0.5, label:'Variation de température voulue :', val:40, unit:'°C', cs:[2]}, {t:'num', pts:1, label:'Masse de magnésium :', val:2.5, unit:'g', cs:[2], trap:[[1.375, 'Utilise la variation de température (40 °C), pas la température finale.']]}],
+   hint:'L\'eau est au départ à 15 °C.',
+   corr:'La variation voulue est 55 − 15 = 40 °C. La masse est 40 / 16 = 2,5 g.'},
+  {n:'5', text:'Avec cette masse, quel est le réactif limitant ? Justifie par un calcul.',
+   items:[{t:'num', pts:0.5, label:n0('H₂O') + ' / 2 =', val:5.5, unit:'mol', cs:[2], trap:[[2, 'Divise par le nombre stœchiométrique de l\'eau.']]}, {t:'choice', pts:1, opts:['Le magnésium', 'L\'eau', 'Aucun : le mélange est stœchiométrique'], ans:0}],
+   hint:'Compare avec ' + n0('Mg') + ' / 1.',
+   corr:n0('Mg') + ' / 1 = 0,10 mol et ' + n0('H₂O') + ' / 2 = 11 / 2 = 5,5 mol. 0,10 < 5,5 : le magnésium est limitant. C\'est pour cela que sa masse fixe la variation de température.'},
+  {n:'6', text:'Montre que la réaction dégage environ 2,4 L de dihydrogène.',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['Le magnésium est limitant : ses 0,10 mol sont entièrement consommées.', 'D\'après l\'équation, 1 mol de Mg consommée forme 1 mol de H₂. Il se forme donc 0,10 mol de H₂.', 'Une mole de gaz occupe 24 L : le volume est 0,10 × 24 = 2,4 L.']}],
+   hint:'Combien de moles de H₂ pour une mole de Mg ?',
+   corr:'1 mol de Mg forme 1 mol de H₂, donc ' + nn('H₂') + ' = 0,10 mol. Volume : 0,10 × 24 = 2,4 L.'},
+  {n:'7', ouv:true, text:'« Pour que le plat soit plus chaud, il suffit de verser deux fois plus d\'eau, il y aura plus de réactif ! » Qu\'en penses-tu ? Cite aussi une précaution à prendre avec ces plats.',
+   items:[{t:'self', pts:1}],
+   hint:'Quel est le réactif limitant ? Que doit réchauffer l\'énergie libérée ?',
+   corr:'C\'est faux. L\'eau est déjà en excès : en ajouter ne fait pas réagir plus de magnésium, donc l\'énergie libérée est la même. Cette énergie doit en plus réchauffer deux fois plus d\'eau : la température augmentera environ deux fois moins. Précaution : le dihydrogène est inflammable, il faut utiliser ces plats dehors ou dans un lieu aéré, loin d\'une flamme.'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. Le blanc des feux d\'artifice. Vers la première spécialité',
+ ctx:'Les étincelles blanches des feux d\'artifice viennent de la combustion de poudre d\'aluminium. Elle forme de l\'alumine Al₂O₃ (s). On étudie cette réaction au laboratoire, dans une enceinte fermée.',
+ data:['Quantités initiales : ' + n0('Al') + ' = 0,60 mol et ' + n0('O₂') + ' = 0,30 mol.', 'Équation à ajuster : … Al (s) + … O₂ (g) → … Al₂O₃ (s).', 'Masse d\'une entité Al₂O₃ : ' + p10('1,70', -25) + ' kg. La constante d\'Avogadro est dans le cours.', '<b>Document (programme de première spécialité).</b> L\'avancement <i>x</i>, en mol, suit la progression de la réaction. Pour une réaction <i>a</i> A + <i>b</i> B → <i>c</i> C, il reste ' + n0('A') + ' − <i>a</i> × <i>x</i> de A et il s\'est formé <i>c</i> × <i>x</i> de C. À la fin, <i>x</i> atteint sa valeur maximale <i>x</i><sub>max</sub> : c\'est la plus petite des valeurs ' + n0('A') + ' / <i>a</i> et ' + n0('B') + ' / <i>b</i>.'],
+ qs:[
+  {n:'1', text:'Ajuste l\'équation avec les plus petits nombres entiers possibles.',
+   items:[{t:'fields', pts:1, f:[int('Al', 4), int('O₂', 3), int('Al₂O₃', 2)]}],
+   hint:'Cherche un nombre d\'atomes O qui soit à la fois multiple de 2 et de 3.',
+   corr:'4 Al (s) + 3 O₂ (g) → 2 Al₂O₃ (s) : 4 Al et 6 O de chaque côté.'},
+  {n:'2', text:'Identifie le réactif limitant.',
+   items:[{t:'num', pts:0.5, label:n0('Al') + ' / 4 =', val:0.15, unit:'mol', cs:[2]}, {t:'num', pts:0.5, label:n0('O₂') + ' / 3 =', val:0.10, unit:'mol', cs:[2]}, {t:'choice', pts:0.5, opts:['Le dioxygène', 'L\'aluminium', 'Aucun : le mélange est stœchiométrique'], ans:0}],
+   hint:'Divise chaque quantité initiale par son nombre stœchiométrique.',
+   corr:'0,60 / 4 = 0,15 mol et 0,30 / 3 = 0,10 mol. 0,10 < 0,15 : le dioxygène est limitant.'},
+  {n:'3', text:'Quelle quantité minimale de dioxygène aurait-il fallu pour brûler tout l\'aluminium ?',
+   items:[{t:'num', pts:1, label:nn('O₂') + ' =', val:0.45, unit:'mol', cs:[2], trap:[[1.7778, 'Tu as inversé les nombres stœchiométriques.']]}],
+   hint:'Les quantités qui réagissent sont proportionnelles aux nombres stœchiométriques : 4 mol de Al pour 3 mol de O₂.',
+   corr:nn('O₂') + ' / 3 = ' + n0('Al') + ' / 4, donc ' + nn('O₂') + ' = 3 × 0,60 / 4 = 0,45 mol.'},
+  {n:'4', text:'Donne la valeur de <i>x</i><sub>max</sub>, puis calcule la quantité d\'aluminium restante.',
+   items:[{t:'num', pts:0.5, label:'<i>x</i><sub>max</sub> =', val:0.10, unit:'mol', cs:[2]}, {t:'num', pts:1, label:nn('Al') + ' restant =', val:0.20, unit:'mol', cs:[2], trap:[[2.5, 'N\'oublie pas le nombre stœchiométrique 4 devant <i>x</i>.']]}],
+   hint:'<i>x</i><sub>max</sub> est la plus petite valeur trouvée à la question 2.',
+   corr:'<i>x</i><sub>max</sub> = 0,10 mol. Aluminium restant : 0,60 − 4 × 0,10 = 0,20 mol.'},
+  {n:'5', text:'Calcule la quantité d\'alumine formée.',
+   items:[{t:'num', pts:1, label:nn('Al₂O₃') + ' =', val:0.20, unit:'mol', cs:[2], trap:[[0.5, 'N\'oublie pas le nombre stœchiométrique 2 devant Al₂O₃.']]}],
+   hint:'Il s\'est formé 2 × <i>x</i><sub>max</sub>.',
+   corr:nn('Al₂O₃') + ' = 2 × 0,10 = 0,20 mol.'},
+  {n:'6', text:'Il s\'est formé 0,20 mol d\'alumine. Montre que cela correspond à une masse d\'environ 20 g.',
+   items:[{t:'num', pts:1, label:'<i>m</i> =', val:20.47, unit:'g', strict:true, cs:[2], trap:[[0.001, 'Ta valeur est en kg : convertis-la en g.']]}],
+   hint:'Calcule d\'abord le nombre d\'entités, comme au chapitre 11. Donne deux chiffres significatifs.',
+   corr:'<i>N</i> = <i>n</i> × <i>N</i><sub>A</sub> = 0,20 × ' + p10('6,02', 23) + ' = ' + p10('1,2', 23) + ' entités. <i>m</i> = ' + p10('1,2', 23) + ' × ' + p10('1,70', -25) + ' = ' + p10('2,0', -2) + ' kg, soit environ 20 g.'},
+  {n:'7', ouv:true, text:'Dans une vraie fusée de feu d\'artifice, on mélange à la poudre d\'aluminium une espèce solide capable de libérer du dioxygène. Pourquoi ne pas se contenter du dioxygène de l\'air ?',
+   items:[{t:'self', pts:1}],
+   hint:'La poudre est tassée dans un tube, et l\'explosion dure moins d\'une seconde.',
+   corr:'La poudre est tassée et enfermée : l\'air y pénètre très mal, le dioxygène serait donc limitant et une grande partie de l\'aluminium ne brûlerait pas. Avec un solide mélangé à la poudre, le dioxygène est disponible partout et tout de suite : la réaction est complète et très rapide.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ta démonstration apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = R.it.noy ? 'noy' : 'champs';
+    R.it.f.forEach(f => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span>' + (f.k === 'sel' ? '<select><option value="">choisir…</option>' + f.o.map(o => '<option>' + o + '</option>').join('') + '</select>' :
+        '<input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>'));
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input,select')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  }
+};
+
+/* ---- Lecture des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v){
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 4,5e-3 ou 4,5×10^-3.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {kg:[1,'M'], g:[1e-3,'M'], mg:[1e-6,'M'], mol:[1,'n'], L:[1,'V'], mL:[1e-3,'V'], '°C':[1,'T'], '°C·g⁻¹':[1,'K'], 'g·mL⁻¹':[1000,'C'], 'g·L⁻¹':[1,'C'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val, tol = 0.04; let m = 'Valeur incorrecte.';
+      (it.trap || []).concat([[-1, 'Vérifie le signe.']]).forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'sel') return v !== f.a;
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (it.noy && +R.ins[0].value === it.f[1].a && +R.ins[1].value === it.f[0].a) msgs.push('Tu as inversé A et Z : le nombre de nucléons s\'écrit en haut.');
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ C\'est le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-transformation-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 /* Animations du chapitre 12 — 2nde — « La transformation chimique ».
    initBalance (ajuster une équation), initLimiting (réactif limitant),
-   initReflux (montage de chauffage à reflux), initTLC (chromatographie sur couche mince). */
+   initEnergie (masse du réactif limitant et température), initTLC (chromatographie sur couche mince).
+   La partie synthèse reprend les animations du chapitre 16 de 1ère (animations-ch16.js). */
 
 var C12 = {
   chalk: "#f2ede1", dim: "#c9c2b0", yellow: "#e8c468", teal: "#6bbfab", coral: "#d97a63",
@@ -54,7 +55,8 @@ var C12_EL = {
   H: { fill: "#f2ede1", ink: "#16261f" },
   O: { fill: "#d97a63", ink: "#16261f" },
   Mg: { fill: "#6bbfab", ink: "#16261f" },
-  Fe: { fill: "#b08a5a", ink: "#16261f" }
+  Fe: { fill: "#b08a5a", ink: "#16261f" },
+  Ca: { fill: "#5a96d2", ink: "#16261f" }
 };
 
 /* ---------- 1. Ajuster une équation de réaction ---------- */
@@ -72,7 +74,13 @@ var C12_EQS = [
   { name: "Combustion du fer", sp: [
     { f: "Fe", st: "(s)", at: { Fe: 1 }, q: 0, side: 0 },
     { f: "O₂", st: "(g)", at: { O: 2 }, q: 0, side: 0 },
-    { f: "Fe₃O₄", st: "(s)", at: { Fe: 3, O: 4 }, q: 0, side: 1 }], els: ["Fe", "O"] }
+    { f: "Fe₃O₄", st: "(s)", at: { Fe: 3, O: 4 }, q: 0, side: 1 }], els: ["Fe", "O"] },
+  { name: "Calcaire et acide", sp: [
+    { f: "CaCO₃", st: "(s)", at: { Ca: 1, C: 1, O: 3 }, q: 0, side: 0 },
+    { f: "H⁺", st: "(aq)", at: { H: 1 }, q: 1, side: 0 },
+    { f: "Ca²⁺", st: "(aq)", at: { Ca: 1 }, q: 2, side: 1 },
+    { f: "CO₂", st: "(g)", at: { C: 1, O: 2 }, q: 0, side: 1 },
+    { f: "H₂O", st: "(ℓ)", at: { H: 2, O: 1 }, q: 0, side: 1 }], els: ["Ca", "C", "O", "H"], charge: true }
 ];
 function initBalance(cfg) {
   var svg = c12El(cfg.svgId), ctrl = c12El(cfg.ctrlId), readout = c12El(cfg.readoutId);
@@ -250,81 +258,56 @@ function initLimiting(cfg) {
   update(true);
 }
 
-/* ---------- 3. Montage de chauffage à reflux ---------- */
-function initReflux(cfg) {
-  var svg = c12El(cfg.svgId), btn = c12El(cfg.buttonId);
+/* ---------- 3. Masse du réactif limitant et variation de température ----------
+   100 mL d'acide chlorhydrique contenant 0,033 mol de H⁺ : le magnésium est limitant jusqu'à 0,40 g.
+   Énergie libérée : 467 kJ par mole de magnésium, soit environ 46 °C par gramme pour 100 mL. */
+function initEnergie(cfg) {
+  var svg = c12El(cfg.svgId), readout = c12El(cfg.readoutId), rng = c12El(cfg.rangeId), out = c12El(cfg.outId);
   if (!svg) return;
-  svg.setAttribute("viewBox", "0 0 240 150");
-  var on = cfg.startOn !== false, heat = on ? 1 : 0, last = 0;
-  var parts = [];
-  for (var i = 0; i < 14; i++) parts.push({ ph: Math.random(), sp: 0.35 + Math.random() * 0.25, dx: (Math.random() - 0.5) * 3 });
-  var bubbles = [];
-  for (var j = 0; j < 9; j++) bubbles.push({ ph: Math.random(), x: (Math.random() - 0.5) * 22, sp: 0.8 + Math.random() * 0.6 });
-  function label(x1, y1, txt) {
-    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="142" y2="' + y1 + '" stroke="' + C12.dim + '" stroke-width="0.6"/>' + c12Text(146, y1 + 2.4, txt, C12.chalk, 7, "start");
-  }
+  svg.setAttribute("viewBox", "0 0 240 130");
+  if (rng) { rng.min = "0"; rng.max = "0.6"; rng.step = "0.05"; if (cfg.start != null && !rng.__c12Set) { rng.value = String(cfg.start); rng.__c12Set = true; } }
+  var MAX = 0.4, K = 46, T0 = 20, shown = 0, last = 0;
+  function mass() { return rng ? Number(rng.value) : 0.2; }
+  function dT(m) { return K * Math.min(m, MAX); }
   function draw(t) {
-    var dt = Math.min(0.05, t - last); last = t;
-    heat += ((on ? 1 : 0) - heat) * Math.min(1, dt * 1.5);
-    var s = "", cx = 80, cy = 100, R = 19;
-    // support élévateur
-    s += '<rect x="54" y="136" width="52" height="5" fill="' + C12.dim + '" opacity="0.7"/>';
-    s += '<line x1="58" y1="126" x2="102" y2="136" stroke="' + C12.dim + '" stroke-width="1.2"/><line x1="58" y1="136" x2="102" y2="126" stroke="' + C12.dim + '" stroke-width="1.2"/>';
-    s += '<rect x="54" y="124" width="52" height="3" fill="' + C12.dim + '" opacity="0.7"/>';
-    // chauffe-ballon
-    var glow = "rgba(217,122,99," + c12N(0.15 + 0.55 * heat) + ")";
-    s += '<path d="M56 104 Q56 124 66 124 L94 124 Q104 124 104 104 Z" fill="' + glow + '" stroke="' + C12.dim + '" stroke-width="1.2"/>';
-    // ballon + liquide
-    s += '<defs><clipPath id="' + cfg.svgId + 'B"><circle cx="' + cx + '" cy="' + cy + '" r="' + (R - 1) + '"/></clipPath></defs>';
-    s += '<g clip-path="url(#' + cfg.svgId + 'B)"><rect x="' + (cx - R) + '" y="' + (cy + 2) + '" width="' + 2 * R + '" height="' + R + '" fill="rgba(107,191,171,0.4)"/>';
-    bubbles.forEach(function (b) {
-      var k = (b.ph + t * b.sp) % 1, y = cy + 16 - k * 14;
-      if (heat > 0.3) s += '<circle cx="' + c12N(cx + b.x) + '" cy="' + c12N(y) + '" r="' + c12N(0.8 + k * 1.2) + '" fill="none" stroke="' + C12.chalk + '" stroke-width="0.5" opacity="' + c12N((heat - 0.3) * (1 - k)) + '"/>';
-    });
-    s += "</g>";
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + C12.chalk + '" stroke-width="1.4"/>';
-    s += '<rect x="' + (cx - 4) + '" y="74" width="8" height="8" fill="#16261f" stroke="none"/>';
-    s += '<line x1="' + (cx - 4) + '" y1="66" x2="' + (cx - 4) + '" y2="82.5" stroke="' + C12.chalk + '" stroke-width="1.4"/><line x1="' + (cx + 4) + '" y1="66" x2="' + (cx + 4) + '" y2="82.5" stroke="' + C12.chalk + '" stroke-width="1.4"/>';
-    // réfrigérant : tube intérieur + manchon d'eau
-    s += '<rect x="70" y="20" width="20" height="44" rx="4" fill="rgba(107,191,171,0.12)" stroke="' + C12.chalk + '" stroke-width="1.2"/>';
-    var wy = (t * 14 * Math.max(0.15, heat)) % 8;
-    s += '<line x1="73" y1="60" x2="73" y2="24" stroke="' + C12.teal + '" stroke-width="1" stroke-dasharray="3 5" stroke-dashoffset="' + c12N(wy) + '" opacity="0.8"/>';
-    s += '<line x1="87" y1="60" x2="87" y2="24" stroke="' + C12.teal + '" stroke-width="1" stroke-dasharray="3 5" stroke-dashoffset="' + c12N(wy) + '" opacity="0.8"/>';
-    s += '<rect x="76" y="8" width="8" height="60" fill="#16261f" stroke="' + C12.chalk + '" stroke-width="1.2"/>';
-    // arrivée / sortie d'eau
-    s += '<line x1="90" y1="56" x2="104" y2="56" stroke="' + C12.chalk + '" stroke-width="1.2"/><line x1="90" y1="28" x2="104" y2="28" stroke="' + C12.chalk + '" stroke-width="1.2"/>';
-    s += '<path d="M106 56 L101 53.5 L101 58.5 Z" fill="' + C12.teal + '" transform="rotate(180 103.5 56)"/>';
-    s += '<path d="M108 28 L103 25.5 L103 30.5 Z" fill="' + C12.teal + '"/>';
-    // vapeurs qui montent, condensation, gouttes qui retombent
-    parts.forEach(function (p) {
-      var k = (p.ph + t * p.sp) % 1;
-      if (heat < 0.2) return;
-      var op = (heat - 0.2) / 0.8;
-      if (k < 0.55) {
-        var y = 96 - (k / 0.55) * 62;
-        s += '<circle cx="' + c12N(cx + p.dx * (1 - k)) + '" cy="' + c12N(y) + '" r="1.1" fill="' + C12.coral + '" opacity="' + c12N(op * 0.9) + '"/>';
-      } else {
-        var k2 = (k - 0.55) / 0.45, y2 = 34 + k2 * 66;
-        s += '<path d="M' + c12N(cx + p.dx * 0.6) + " " + c12N(y2 - 2) + " q1.2 2 0 2.6 q-1.2 -0.6 0 -2.6 Z" + '" fill="' + C12.teal + '" opacity="' + c12N(op) + '"/>';
-      }
-    });
-    s += label(90, 28, "Sortie d'eau");
-    s += label(84, 42, "Réfrigérant à eau");
-    s += label(90, 56, "Arrivée d'eau");
-    s += label(99, 92, "Ballon");
-    s += label(104, 114, "Chauffe-ballon");
-    s += label(106, 133, "Support élévateur");
-    if (heat > 0.5) {
-      s += c12Text(36, 52, "vapeurs", C12.coral, 6.5, "middle", true, 700);
-      s += '<path d="M44 50 L72 46" stroke="' + C12.coral + '" stroke-width="0.6" fill="none"/>';
-      s += c12Text(36, 74, "condensation", C12.teal, 6.5, "middle", true, 700);
-      s += '<path d="M44 72 L76 64" stroke="' + C12.teal + '" stroke-width="0.6" fill="none"/>';
-    }
+    var dt = Math.min(0.05, Math.max(0, t - last)); last = t;
+    var m = mass(), goal = dT(m); shown += (goal - shown) * Math.min(1, dt * 3);
+    var s = "", active = Math.abs(goal - shown) > 0.15;
+    // bécher
+    s += '<rect x="19" y="74" width="50" height="41" fill="rgba(' + (shown > 9 ? "217,122,99," : "107,191,171,") + c12N(0.22 + shown / 60) + ')"/>';
+    s += '<path d="M15 52 L18 55 L18 116 L70 116 L70 55 L73 52" fill="none" stroke="' + C12.chalk + '" stroke-width="1.3"/>';
+    var left = Math.max(0, m - MAX), show = active ? m * 0.6 : left;
+    if (show > 0.01) s += '<rect x="25" y="' + c12N(113 - 2.6) + '" width="' + c12N(4 + show * 44) + '" height="2.6" rx="1" fill="' + C12.dim + '"/>';
+    if (active && m > 0) for (var i = 0; i < 12; i++) { var k = (i * 0.37 + t * 0.9) % 1; s += '<circle cx="' + c12N(24 + (i * 17) % 38) + '" cy="' + c12N(111 - k * 36) + '" r="' + c12N(0.8 + k) + '" fill="none" stroke="' + C12.chalk + '" stroke-width="0.5"/>'; }
+    // thermomètre
+    var h = (shown + 6) / 26 * 66;
+    s += '<rect x="54" y="18" width="6" height="84" rx="3" fill="#16261f" stroke="' + C12.chalk + '" stroke-width="0.9"/><circle cx="57" cy="103" r="5" fill="' + C12.coral + '" stroke="' + C12.chalk + '" stroke-width="0.9"/>';
+    s += '<rect x="55.6" y="' + c12N(100 - h) + '" width="2.8" height="' + c12N(h + 2) + '" fill="' + C12.coral + '"/>';
+    s += c12Text(48, 28, c12Fr(T0 + shown, 1) + " °C", C12.coral, 9, "end", true, 700);
+    s += c12Text(44, 125, "100 mL d'acide", C12.dim, 6, "middle");
+    // graphique
+    var X0 = 112, Y0 = 106, KX = 190, KY = 4.2;
+    for (var g = 0; g <= 20; g += 5) s += '<line x1="' + X0 + '" y1="' + c12N(Y0 - g * KY) + '" x2="232" y2="' + c12N(Y0 - g * KY) + '" stroke="' + (g ? C12.faint : C12.line) + '" stroke-width="' + (g ? 0.5 : 1) + '"/>' + c12Text(X0 - 3, Y0 - g * KY + 2, String(g), C12.dim, 5.8, "end", true);
+    for (var q = 0; q <= 6; q += 2) s += '<line x1="' + (X0 + q * 19) + '" y1="' + Y0 + '" x2="' + (X0 + q * 19) + '" y2="' + (Y0 + 2) + '" stroke="' + C12.line + '" stroke-width="1"/>' + c12Text(X0 + q * 19, Y0 + 9, c12Fr(q / 10, 1), C12.dim, 5.8, "middle", true);
+    s += c12Text(X0 - 8, 11, "Variation de température (°C)", C12.dim, 5.8, "start") + c12Text(232, 124, "Masse de magnésium (g)", C12.dim, 5.8, "end");
+    s += '<path d="M' + X0 + " " + Y0 + " L" + (X0 + MAX * KX) + " " + c12N(Y0 - K * MAX * KY) + ' L232 ' + c12N(Y0 - K * MAX * KY) + '" fill="none" stroke="' + C12.faint + '" stroke-width="1.2" stroke-dasharray="3 3"/>';
+    var xm = X0 + m * KX, path = "M" + X0 + " " + Y0 + " L" + c12N(X0 + Math.min(m, MAX) * KX) + " " + c12N(Y0 - dT(m) * KY) + (m > MAX ? " L" + c12N(xm) + " " + c12N(Y0 - dT(m) * KY) : "");
+    if (m > 0) s += '<path d="' + path + '" fill="none" stroke="' + C12.yellow + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    s += '<circle cx="' + c12N(xm) + '" cy="' + c12N(Y0 - dT(m) * KY) + '" r="2.8" fill="' + C12.coral + '" stroke="' + C12.chalk + '" stroke-width="0.7"/>';
     svg.innerHTML = s;
   }
-  function sync() { if (btn) btn.textContent = on ? "⏸ Arrêter le chauffage" : "🔥 Chauffer"; }
-  c12Listen(btn, "click", function () { on = !on; sync(); });
-  sync();
+  function update() {
+    var m = mass(), d = dT(m);
+    if (out) out.textContent = c12Fr(m, 2) + " g";
+    if (!readout) return;
+    readout.innerHTML = m < 1e-9 ? "<div>Sans magnésium, il ne se passe rien.</div>"
+      : "<div>La température augmente de " + c12Strong(c12Fr(d, d < 10 ? 1 : 0) + " °C", C12.coral) + ".</div>"
+      + (m < MAX - 1e-9 ? "<div>" + c12Strong("Le magnésium est limitant") + " : deux fois plus de magnésium, deux fois plus de degrés.</div>"
+        : (m < MAX + 1e-9 ? "<div>" + c12Strong("Mélange stœchiométrique") + " : les deux réactifs s'épuisent ensemble.</div>"
+          : "<div>" + c12Strong("Les ions H⁺ sont limitants") + " : il reste du magnésium, la température ne monte pas plus.</div>"));
+  }
+  c12Listen(rng, "input", update);
+  update();
   ch12Loop(svg, draw);
 }
 

@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{polyglossia}\setdefaultlanguage{french}
+\usepackage{fontspec}\setmainfont{Latin Modern Roman}
+\usepackage{unicode-math}\setmathfont{Latin Modern Math}
+\usepackage[margin=1.6cm,top=1.3cm,bottom=1.6cm]{geometry}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}\sisetup{locale=FR,separate-uncertainty}
+\usepackage[most]{tcolorbox}
+\usepackage{adjustbox}
+\usepackage{tikz}\usetikzlibrary{positioning}
+\usepackage{graphicx,needspace,twemojis,enumitem,tabularx,fancyhdr,titlesec,xcolor,booktabs}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Chapitre 12 · La transformation chimique}
+\fancyfoot[R]{\footnotesize\itshape M. Troiville, professeur de physique-chimie \quad \upshape\thepage}
+
+% Couleurs pastel (lisibles aussi en noir et blanc)
+\definecolor{bleu}{HTML}{3E6FA8}  \definecolor{bleuF}{HTML}{EAF1FA}
+\definecolor{jaune}{HTML}{C08A10} \definecolor{jauneF}{HTML}{FDF5DC}
+\definecolor{corail}{HTML}{C4573F}\definecolor{corailF}{HTML}{FBEAE5}
+\definecolor{vert}{HTML}{3D8B6E}  \definecolor{vertF}{HTML}{E6F4EE}
+\definecolor{violet}{HTML}{7A5BA6}\definecolor{violetF}{HTML}{F1ECF8}
+\definecolor{orange}{HTML}{E07B22}\definecolor{orangeF}{HTML}{FFF3E8}
+
+% Titres de parties : lettre dans une pastille orange + filet
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-8pt}{\color{orange}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{9pt}{1pt}
+\newcommand{\partie}[2]{\Needspace{8\baselineskip}\section*{\colorbox{orange}{\color{white}\,#1\,}\; #2}}
+
+% Encadrés : étiquette avec emoji, fond pastel, trait de couleur à gauche
+\newcommand{\boite}[5]{\newtcolorbox{#1}[1][]{enhanced,breakable,colback=#3,colframe=#2,
+  boxrule=0pt,leftrule=3pt,arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=5pt,after skip=5pt,
+  title={\twemoji{#4}\; #5},fonttitle=\bfseries\color{#2},coltitle=#2,colbacktitle=#3,
+  attach title to upper,after title={\par\smallskip},##1}}
+\boite{objectifs}{vert}{vertF}{1f3af}{Objectifs du chapitre}
+\boite{definition}{bleu}{bleuF}{1f4d8}{Définition}
+\boite{retenir}{jaune}{jauneF}{1f4cc}{À retenir}
+\boite{attention}{corail}{corailF}{26a0}{Attention}
+\boite{exemple}{violet}{violetF}{270f}{Exemple}
+\boite{essentiel}{orange}{orangeF}{1f5c2}{L'essentiel du chapitre}
+\boite{methode}{vert}{vertF}{1f9ea}{Les 6 étapes de la dilution}
+
+% Formule encadrée
+\newcommand{\formule}[1]{\begin{center}\tcbox[colback=orangeF,colframe=orange,boxrule=0.8pt,arc=3pt,
+  left=12pt,right=12pt,top=3pt,bottom=3pt]{\large$\displaystyle #1$}\end{center}\vspace{-4pt}}
+
+
+\newtcolorbox{cadre}[3]{enhanced,breakable,colback=#2,colframe=#1,boxrule=0pt,leftrule=3pt,arc=2pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=5pt,after skip=5pt,
+  title={#3},fonttitle=\bfseries\color{#1},coltitle=#1,colbacktitle=#2,attach title to upper,after title={\par\smallskip}}
+\newcommand{\souspartie}[1]{\par\Needspace{5\baselineskip}\medskip{\bfseries\color{orange!80!black}#1}\par\smallskip}
+\renewcommand{\partie}[2]{\Needspace{12\baselineskip}\section*{\if\relax\detokenize{#1}\relax\else\colorbox{orange}{\color{white}\,#1\,}\; \fi #2}}
+
+
+\usepackage{wrapfig,colortbl}
+\geometry{margin=1.6cm,top=1.2cm,bottom=1.5cm,footskip=20pt}
+\newenvironment{centre}{\par\vspace{3pt}\begingroup\centering}{\par\endgroup\vspace{3pt}}
+\newcommand{\fpts}[1]{\if\relax\detokenize{#1}\relax\else\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil\mbox{\small\bfseries\color{corail}#1}\parfillskip=0pt\finalhyphendemerits=0\fi}
+\newcommand{\fpartie}[3]{\par\Needspace{7\baselineskip}\vspace{7pt}{\large\bfseries\colorbox{orange}{\color{white}\,#1\,}\; #2\if\relax\detokenize{#3}\relax\else\hfill{\normalsize\color{corail}#3}\fi\par}\nobreak\vspace{-7pt}{\color{orange}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{1pt}}
+\newcommand{\question}[3]{\par\Needspace{2\baselineskip}{\leftskip=2.1em\noindent\hskip-2.1em\hbox to 2.1em{\bfseries\color{orange!85!black}#1\hss}\ignorespaces#2\fpts{#3}\par}}
+\newcommand{\sousq}[3]{\par{\leftskip=3.6em\noindent\hskip-1.5em\hbox to 1.5em{\bfseries\color{orange!85!black}#1\hss}\ignorespaces#2\fpts{#3}\par}}
+
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\hp}{\textit{\color{corail}(hors programme, pas évaluable)} }
+\newcommand{\sansnum}[1]{\par\Needspace{6\baselineskip}\vspace{7pt}{\large\bfseries #1\par}\nobreak\vspace{-7pt}{\color{orange}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{1pt}}
+\newcommand{\q}[3]{\question{#1}{#2}{#3}}
+\newenvironment{donnees}[1][Données]{\begin{cadre}{vert}{vertF}{\twemoji{1f4cb}\; #1}}{\end{cadre}}
+\newenvironment{docu}[1]{\begin{cadre}{bleu}{bleuF}{\twemoji{1f4c4}\; #1}}{\end{cadre}}
+\newenvironment{consignes}[1][Consignes]{\begin{cadre}{bleu}{bleuF}{\twemoji{1f4d8}\; #1}}{\end{cadre}}
+\newcommand{\appel}[2]{\begin{tcolorbox}[enhanced,colback=jauneF,colframe=jaune,boxrule=0pt,leftrule=3pt,arc=2pt,left=8pt,right=8pt,top=3pt,bottom=3pt,before skip=4pt,after skip=4pt]\twemoji{270b}\; {\bfseries\color{jaune}#1} #2\end{tcolorbox}}
+\newcommand{\entete}[5]{\noindent\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\large Physique-Chimie, Seconde}\\{\small\itshape #3}\end{minipage}\hfill\begin{minipage}[t]{0.39\linewidth}\vspace{0pt}\raggedleft\adjustbox{max width=\linewidth}{\tcbox[colback=orangeF,colframe=orange,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt]{\twemoji{#2}\; \textbf{#1}}}\\[1pt]\mbox{\footnotesize Chapitre 12 · La transformation chimique}\end{minipage}\par\vspace{3pt}{\color{orange}\rule{\linewidth}{0.6pt}}\par #4\begin{centre}\vspace{2pt}{\LARGE\bfseries #5}\end{centre}}
+\newcommand{\nomclasse}{\vspace{2pt}{\small Nom : \dotfill\quad Classe : \makebox[2.6cm]{\dotfill}\par}}
+\renewenvironment{center}{\begin{centre}}{\end{centre}}
+\newcommand{\ouv}{\textit{(ouverture)} }
+\newcommand{\conf}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\leg}[2]{\begin{tabular}[b]{c}#1\\[4pt]{\small #2}\end{tabular}}
+\emergencystretch=3em
+\hyphenpenalty=200
+
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\nuc}[3]{\ensuremath{{}^{#1}_{#2}\mathrm{#3}}}
+\newcommand{\pdix}[2]{\mbox{$#1 \times 10^{#2}$}}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\newcommand{\ms}{\ensuremath{\mathrm{m \cdot s^{-1}}}}
+% Oscillogramme : {titre}{unité}{t max}{pas des graduations}{sous-graduations}{U max}{expression en x (degrés)}{largeur}
+\newcommand{\osc}[8]{\begin{tikzpicture}[baseline]\begin{axis}[width=#8,height=3.5cm,scale only axis=false,
+  xmin=0,xmax=#3,ymin=-1.25*#6,ymax=1.25*#6,xtick distance=#4,minor x tick num=#5,ytick={-#6,0,#6},
+  grid=both,grid style={gray!45,line width=0.3pt},major grid style={gray!60,line width=0.4pt},
+  tick label style={font=\scriptsize},label style={font=\scriptsize},title style={font=\small\bfseries,yshift=-5pt},
+  xlabel={$t$ (#2)},ylabel={Tension (mV)},xlabel style={yshift=3pt},ylabel style={yshift=-6pt},title={#1},
+  extra y ticks={0},extra y tick labels={},extra y tick style={grid style={black,line width=0.6pt}},trig format plots=deg]
+  \addplot[bleu!80!black,line width=0.9pt,domain=0:#3,samples=400,smooth]{#7};\end{axis}\end{tikzpicture}}
+
+% Appel noté : {titre}{consigne}{points 1er passage}{points 2e passage}
+\newcommand{\cocher}[1]{\raisebox{-1.5pt}{\fboxsep0pt\fboxrule0.8pt\fcolorbox{black}{white}{\rule{0pt}{10pt}\rule{10pt}{0pt}}}~#1}
+\newcommand{\appelnote}[4]{\begin{tcolorbox}[enhanced,colback=jauneF,colframe=jaune,boxrule=0pt,leftrule=3pt,arc=2pt,left=8pt,right=8pt,top=4pt,bottom=5pt,before skip=4pt,after skip=5pt]\twemoji{270b}\; {\bfseries\color{jaune!80!black}#1} #2\par\vspace{4pt}
+{\small\textbf{1\textsuperscript{er} passage :}\enspace\cocher{Validé (#3)}\enspace\cocher{À corriger}\hfill\textbf{2\textsuperscript{e} passage :}\enspace\cocher{Validé (#4)}\enspace\cocher{Débloqué (0 pt)}}\end{tcolorbox}}
+
+% ---- Quantité de matière (chapitre 11)
+\newcommand{\NA}{\ensuremath{N_{\text{A}}}}
+\newcommand{\ment}{\ensuremath{m_{\text{entité}}}}
+\newcommand{\m}[1]{\ensuremath{m(\ce{#1})}}
+\newcommand{\mnuc}{\ensuremath{m_{\text{nucléon}}}}
+\newcommand{\hosc}{3.5cm}
+% ---- Transformation chimique (chapitre 12)
+\newcommand{\nz}[1]{\ensuremath{n_0(\ce{#1})}}
+\newcommand{\qn}[1]{\ensuremath{n(\ce{#1})}}
+\newcommand{\blanc}{\ensuremath{\ldots}}
+% Chromatogramme : \begin{ccm}{nombre de dépôts} \depot{rang}{nom}{hauteurs de 0 à 1} \end{ccm}
+\newenvironment{ccm}[1]{\begin{tikzpicture}[x=0.95cm,y=2.9cm,baseline]\draw(0.4,-0.17)rectangle(#1+0.6,1.14);\draw(0.4,0)--(#1+0.6,0);\draw(0.4,1)--(#1+0.6,1);}{\end{tikzpicture}}
+\newcommand{\depot}[3]{\draw(#1,-0.025)--(#1,0.025);\node[font=\small,anchor=north,inner sep=1pt] at(#1,-0.035){#2};\foreach\h in{#3}{\fill[black!65](#1,\h)ellipse[x radius=0.09cm,y radius=0.12cm];}}

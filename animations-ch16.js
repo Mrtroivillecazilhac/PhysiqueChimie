@@ -342,14 +342,15 @@ function initCh16Sample(cfg) {
       s += c16line(728, 214, 800, 214, LAB.red, 3) + labT(812, 225, "trait de jauge", { size: 32, fill: LAB.red }) + labT(766, 70, "poire à pipeter", { size: 32 }) + labT(752, 372, "pipette jaugée", { size: 32 });
     }
     const D = [["Réactif solide", "On pèse", "une masse m", "m = n × M"], ["Réactif liquide", "On mesure ou on pèse", "volume V ou masse m", "V = m / ρ"], ["Réactif en solution", "On mesure", "un volume de solution", "V = n / C"]][k];
-    s += labCard(1200, 60, 520, 440, D[0]) + labT(1234, 200, D[1], { size: 32, fill: LAB.soft }) + labT(1234, 246, D[2], { size: 36, weight: 700 }) + c16line(1234, 292, 1686, 292, LAB.paper2, 4) + labT(1234, 346, "Lien avec la quantité de matière", { size: 28, fill: LAB.soft }) + labT(1460, 436, D[3], { size: 60, anchor: "middle", hand: 1, fill: "#b4500f" });
+    if (cfg.niveau === "2nde") D[3] = ["m = N × m(entité)", "m = ρ × V", "m = t × V"][k];
+    s += labCard(1200, 60, 520, 440, D[0]) + labT(1234, 200, D[1], { size: 32, fill: LAB.soft }) + labT(1234, 246, D[2], { size: 36, weight: 700 }) + c16line(1234, 292, 1686, 292, LAB.paper2, 4) + labT(1234, 346, cfg.niveau === "2nde" ? "Relation déjà vue" : "Lien avec la quantité de matière", { size: 28, fill: LAB.soft }) + labT(1460, 436, D[3], { size: cfg.niveau === "2nde" && k === 0 ? 48 : 60, anchor: "middle", hand: 1, fill: "#b4500f" });
     svg.innerHTML = s;
   }
   function text() {
     if (!readout) return;
     const T = [["Solide : on pèse une masse", "On remet d'abord la balance à zéro avec la coupelle vide, puis on ajoute le solide avec la spatule."],
       ["Liquide : on mesure un volume ou on pèse une masse", "La masse volumique ρ permet de passer de la masse au volume."],
-      ["Soluté : on mesure un volume de solution", "Le réactif est déjà dissous : on prélève la solution qui le contient. Sa concentration C donne la quantité de matière prélevée."]][k];
+      ["Soluté : on mesure un volume de solution", "Le réactif est déjà dissous : on prélève la solution qui le contient. " + (cfg.niveau === "2nde" ? "Sa concentration en masse t donne la masse de réactif prélevée." : "Sa concentration C donne la quantité de matière prélevée.")]][k];
     readout.innerHTML = c16readout(T[0], "Avant tout, on lit l'étiquette : pictogrammes et consignes de sécurité. " + T[1]);
   }
   c16modes(cfg.modeIds, (i) => { k = i; start = null; text(); });
