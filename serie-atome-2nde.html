@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : de l'atome à l'élément chimique (chapitre 7) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-int input.num { width:100px; }
+  .champ input.faux, .champ select.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .noy { display:inline-grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; } .noy .champ:nth-child(1) { grid-area:1/1; } .noy .champ:nth-child(2) { grid-area:2/1; } .noy .champ:nth-child(3) { grid-area:1/2/3/2; } .noy .apercu { display:none; }
+  .nuc { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .nuc .az { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; } .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 4px; } .frac > span:last-child { padding:0 4px; }
+  .loi { display:inline-block; margin:8px 0; font-size:1.1rem; }
+  table.tb { border-collapse:collapse; margin:12px auto 4px; } .tb td, .tb th { border:1px solid var(--chalk-dim); padding:5px 14px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 7</span> De l’atome à l’élément chimique</h1>
+  <p class="sub">Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-atome-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 3 pages</span></span></a>
+  <a class="res res-slides" href="chapitre7-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 7</b><span>De l’atome à l’élément chimique</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Formules : écris <b>Na+</b>, <b>Ca2+</b> ou <b>CaCl2</b>, en respectant les majuscules. L'écriture propre s'affiche en dessous.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>4,5e-26</b> ou <b>4,5×10^-26</b>. Pense à l'unité et aux chiffres significatifs.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">Par où commencer ?</h3>
+    <ul>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 demande plus de calculs et de réflexion.</li>
+      <li>L'exercice 5 donne un avant-goût de la spécialité de première : la loi nouvelle est donnée dans l'énoncé.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 7 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-atome-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Contenu ============ */
+const UNITS = ['m', 'nm', 'pm', 'kg', 'g', 'C', 'N', 'sans unité'];
+const N = (a, z, s) => '<span class="nuc"><span class="az"><span>' + a + '</span><span>' + z + '</span></span>' + s + '</span>';
+const p10 = (m, e) => m + ' × 10<sup>' + String(e).replace('-', '−') + '</sup>';
+const int = (l, a) => ({l, k:'int', a}), form = (l, a) => ({l, k:'form', a}), sel = (l, a, o) => ({l, k:'sel', a, o});
+const noyau = (a, z, s, pts, label) => ({t:'fields', noy:true, pts, label, f:[int('Nombre du haut', a), int('Nombre du bas', z), form('Symbole', s)]});
+const ENT = ['molécule', 'atome', 'anion', 'cation'], ECH = ['entité chimique', 'espèce chimique'];
+const tab = (h, rows) => '<div class="scroll"><table class="tb"><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+const MN = 'Masse d\'un nucléon : <i>m</i><sub>nucléon</sub> = ' + p10('1,67', -27) + ' kg.';
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e5-2', 'e5-4', 'e5-5', 'e5-6', 'e5-7']);
+const EX = [
+{
+ id:'e1', title:'Exercice 1. La carte d\'identité de l\'atome',
+ ctx:'On revoit la constitution de l\'atome, l\'écriture conventionnelle de son noyau et le vocabulaire des entités chimiques.',
+ data:['Numéros atomiques : Z(N) = 7 ; Z(F) = 9 ; Z(P) = 15 ; Z(Cl) = 17 ; Z(Fe) = 26.'],
+ qs:[
+  {n:'1', text:'Parmi ces affirmations sur l\'atome, lesquelles sont vraies ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['Le noyau est constitué de protons et de neutrons.','Un atome possède toujours autant de neutrons que de protons.','Un atome possède autant d\'électrons que de protons.','Le noyau est électriquement neutre.','Presque tout le volume d\'un atome est vide.'], ans:[0,2,4]}],
+   hint:'Quelles particules portent une charge ? Où se trouvent-elles ?',
+   corr:'Vraies : la 1<sup>re</sup>, la 3<sup>e</sup> et la 5<sup>e</sup>. La 2<sup>e</sup> est fausse : le nombre de neutrons peut être différent du nombre de protons (le fer 56 a 26 protons et 30 neutrons). La 4<sup>e</sup> est fausse : le noyau contient des protons, chargés +e, et des neutrons, neutres ; il est donc chargé positivement. C\'est l\'atome entier qui est neutre.'},
+  {n:'2', text:'Le noyau d\'un atome d\'aluminium s\'écrit ' + N(27, 13, 'Al') + '. Donne la composition de cet atome.',
+   items:[{t:'fields', pts:1, f:[int('Nucléons', 27), int('Protons', 13), int('Neutrons', 14), int('Électrons', 13)]}],
+   hint:'Le nombre du haut est A, le nombre de nucléons. Celui du bas est Z, le nombre de protons.',
+   corr:'A = 27 nucléons et Z = 13 protons. Neutrons : A − Z = 27 − 13 = 14. L\'atome est neutre, il a donc 13 électrons.'},
+  {n:'3', text:'Complète la composition de chaque atome.',
+   items:[{t:'fields', pts:0.5, label:'Azote N : 7 neutrons', f:[int('Protons', 7), int('Électrons', 7), int('Nucléons', 14)]},
+          {t:'fields', pts:0.5, label:'Phosphore P : 31 nucléons', f:[int('Protons', 15), int('Électrons', 15), int('Neutrons', 16)]},
+          {t:'fields', pts:0.5, label:'Fer Fe : 30 neutrons', f:[int('Protons', 26), int('Électrons', 26), int('Nucléons', 56)]}],
+   hint:'Les numéros atomiques sont dans les données. Nucléons = protons + neutrons.',
+   corr:'N : 7 protons, 7 électrons, 7 + 7 = 14 nucléons.<br>P : 15 protons, 15 électrons, 31 − 15 = 16 neutrons.<br>Fe : 26 protons, 26 électrons, 26 + 30 = 56 nucléons.'},
+  {n:'4', text:'Établis l\'écriture conventionnelle des deux noyaux suivants.',
+   items:[noyau(35, 17, 'Cl', 0.5, 'Noyau de chlore : 17 protons et 18 neutrons'), noyau(19, 9, 'F', 0.5, 'Noyau d\'un atome de fluor qui possède 9 électrons et 19 nucléons')],
+   hint:'En haut, le nombre total de nucléons. En bas, le nombre de protons.',
+   corr:'Chlore : A = 17 + 18 = 35, donc ' + N(35, 17, 'Cl') + '. Fluor : l\'atome est neutre, donc il a 9 protons : ' + N(19, 9, 'F') + '.'},
+  {n:'5', text:'Quel terme convient pour chaque entité ?',
+   items:[{t:'fields', pts:1.5, f:[sel('Fe', 'atome', ENT), sel('CO<sub>2</sub>', 'molécule', ENT), sel('Cl<sup>−</sup>', 'anion', ENT), sel('Mg<sup>2+</sup>', 'cation', ENT), sel('NH<sub>4</sub><sup>+</sup>', 'cation', ENT), sel('SO<sub>4</sub><sup>2−</sup>', 'anion', ENT)]}],
+   hint:'Regarde d\'abord s\'il y a une charge et quel est son signe. Sinon, compte les atomes.',
+   corr:'Fe : atome. CO<sub>2</sub> : molécule (plusieurs atomes, pas de charge). Cl<sup>−</sup> et SO<sub>4</sub><sup>2−</sup> : anions, car leur charge est négative. Mg<sup>2+</sup> et NH<sub>4</sub><sup>+</sup> : cations, car leur charge est positive. Un ion peut contenir plusieurs atomes.'},
+  {n:'6', ouv:true, text:'L\'atome est presque entièrement vide. Pourtant, ta main ne passe pas à travers la table. Propose une explication.',
+   items:[{t:'self', pts:1}],
+   hint:'Quelles particules se trouvent à l\'extérieur des atomes de la main et de ceux de la table ? Que font deux charges de même signe ?',
+   corr:'Les électrons occupent la partie extérieure des atomes. Quand la main s\'approche de la table, les électrons de la main et ceux de la table, tous chargés négativement, se repoussent. (La physique quantique complète cette explication dans le supérieur.)'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. La boisson de l\'effort',
+ ctx:'Numa prépare une boisson pour son match. Sur l\'étiquette de la poudre, il lit : sodium, potassium, magnésium, chlorure. Ces éléments sont présents dans la boisson sous forme d\'ions.',
+ data:['Noyaux : ' + N(24, 12, 'Mg') + ' ; ' + N(39, 19, 'K') + ' ; ' + N(35, 17, 'Cl') + ' ; ' + N(23, 11, 'Na') + '.', 'Charge élémentaire : e = ' + p10('1,60', -19) + ' C.', MN + ' Masse d\'un électron : <i>m</i><sub>électron</sub> = ' + p10('9,11', -31) + ' kg.'],
+ qs:[
+  {n:'1', text:'Comment se forme l\'ion magnésium Mg<sup>2+</sup> à partir de l\'atome de magnésium ?',
+   items:[{t:'choice', pts:1, opts:['L\'atome perd 2 électrons, son noyau ne change pas','L\'atome gagne 2 protons, ses électrons ne changent pas','L\'atome gagne 2 électrons, son noyau ne change pas','L\'atome perd 2 neutrons, ses électrons ne changent pas'], ans:0}],
+   hint:'Lors de la formation d\'un ion, une seule sorte de particule est échangée.',
+   corr:'L\'atome perd 2 électrons. Il reste 12 protons pour 10 électrons : l\'ion porte 2 charges positives. Le noyau ne change pas.'},
+  {n:'2', text:'Donne la composition de ces trois ions.',
+   items:[{t:'fields', pts:0.75, label:'Ion magnésium Mg<sup>2+</sup>', f:[int('Protons', 12), int('Neutrons', 12), int('Électrons', 10)]},
+          {t:'fields', pts:0.75, label:'Ion potassium K<sup>+</sup>', f:[int('Protons', 19), int('Neutrons', 20), int('Électrons', 18)]},
+          {t:'fields', pts:0.75, label:'Ion chlorure Cl<sup>−</sup>', f:[int('Protons', 17), int('Neutrons', 18), int('Électrons', 18)]}],
+   hint:'Trouve d\'abord la composition de l\'atome. Pour un cation, retire des électrons ; pour un anion, ajoutes-en.',
+   corr:'Mg<sup>2+</sup> : 12 protons, 24 − 12 = 12 neutrons, 12 − 2 = 10 électrons.<br>K<sup>+</sup> : 19 protons, 39 − 19 = 20 neutrons, 19 − 1 = 18 électrons.<br>Cl<sup>−</sup> : 17 protons, 35 − 17 = 18 neutrons, 17 + 1 = 18 électrons.'},
+  {n:'3', text:'Un quatrième ion de la boisson possède 11 protons, 12 neutrons et 10 électrons. Identifie-le.',
+   items:[{t:'fields', pts:0.5, f:[form('Formule de l\'ion', 'Na+'), sel('C\'est un', 'cation', ['cation', 'anion'])]}],
+   hint:'Le nombre de protons donne l\'élément. Compare ensuite le nombre de protons et le nombre d\'électrons.',
+   corr:'11 protons : c\'est l\'élément sodium. Il y a un proton de plus que d\'électrons : la charge est +e. C\'est le cation Na<sup>+</sup>.'},
+  {n:'4', text:'Calcule la charge électrique du noyau de magnésium, puis celle de l\'ion Mg<sup>2+</sup>.',
+   items:[{t:'num', pts:0.75, label:'Charge du noyau :', val:1.92e-18, unit:'C', cs:[3], trap:[[2, 'Les neutrons ne portent pas de charge.']]}, {t:'num', pts:0.75, label:'Charge de l\'ion :', val:3.20e-19, unit:'C', cs:[3], trap:[[6, 'Tu as calculé la charge du noyau : pense aux électrons.']]}],
+   hint:'Chaque proton porte +e, chaque électron −e, les neutrons ne sont pas chargés.',
+   corr:'Noyau : 12 × e = 12 × ' + p10('1,60', -19) + ' = ' + p10('1,92', -18) + ' C.<br>Ion : 12 protons et 10 électrons, soit 12e − 10e = 2e = 2 × ' + p10('1,60', -19) + ' = ' + p10('3,20', -19) + ' C.'},
+  {n:'5', text:'Un élève affirme : « L\'ion Mg<sup>2+</sup> est nettement plus léger que l\'atome de magnésium, puisqu\'il a perdu 2 électrons. » Calcule la masse approchée de l\'atome, puis la masse des 2 électrons perdus, et conclus.',
+   items:[{t:'num', pts:0.75, label:'Masse de l\'atome :', val:4.01e-26, unit:'kg', cs:[3], trap:[[0.5, 'La masse vient de tous les nucléons, pas seulement des protons.']]}, {t:'num', pts:0.5, label:'Masse des 2 électrons :', val:1.822e-30, unit:'kg', cs:[3]},
+          {t:'choice', pts:0.5, label:'Conclusion :', opts:['Il a tort : la masse perdue est négligeable, elle est environ 20 000 fois plus petite que celle de l\'atome','Il a raison : l\'ion est environ deux fois plus léger que l\'atome de magnésium','Il a tort : l\'ion est plus lourd que l\'atome, car sa charge est positive'], ans:0}],
+   hint:'La masse d\'un atome est proche de celle de son noyau : A × <i>m</i><sub>nucléon</sub>.',
+   corr:'Atome : 24 × ' + p10('1,67', -27) + ' = ' + p10('4,01', -26) + ' kg. Électrons : 2 × ' + p10('9,11', -31) + ' = ' + p10('1,82', -30) + ' kg. Quotient : ' + p10('4,01', -26) + ' / ' + p10('1,82', -30) + ' ≈ ' + p10('2,2', 4) + '. La masse perdue est négligeable : l\'ion et l\'atome ont pratiquement la même masse.'},
+  {n:'6', ouv:true, text:'Le magnésium métallique est un solide gris qui brûle avec une lumière éblouissante. Le « magnésium » de la boisson se boit sans danger. Est-ce le même élément chimique ? Est-ce la même entité ?',
+   items:[{t:'self', pts:1}],
+   hint:'Compare le nombre de protons, puis le nombre d\'électrons, dans le métal et dans la boisson.',
+   corr:'C\'est le même élément chimique : l\'atome Mg et l\'ion Mg<sup>2+</sup> ont tous les deux 12 protons. Ce n\'est pas la même entité : l\'ion a 2 électrons de moins. Des entités différentes du même élément peuvent avoir des propriétés très différentes.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. La boîte de pigments',
+ ctx:'Nouria fabrique sa peinture à partir de poudres colorées, les pigments. Plusieurs sont des solides ioniques : le vert de chrome, le blanc de zinc et le blanc de titane.',
+ data:['Ions présents dans ces pigments : Cr<sup>3+</sup> ; Zn<sup>2+</sup> ; Ti<sup>4+</sup> ; O<sup>2−</sup>.', 'Numéros atomiques : Z(Ti) = 22 ; Z(Cr) = 24 ; Z(Fe) = 26 ; Z(Cu) = 29.'],
+ qs:[
+  {n:'1', text:'Voici la composition de cinq entités. Lesquelles correspondent au même élément chimique ? L\'une d\'elles est un ion : écris sa formule.' + tab(['Entité','Protons','Neutrons','Électrons'], [['A',24,28,24],['B',24,28,21],['C',24,29,24],['D',22,26,22],['E',26,28,26]]),
+   items:[{t:'choice', multi:true, pts:1, label:'Même élément chimique :', opts:['Entité A','Entité B','Entité C','Entité D','Entité E'], ans:[0,1,2]}, {t:'fields', pts:0.5, f:[form('Formule de l\'ion', 'Cr3+')]}],
+   hint:'Un élément chimique est caractérisé par un seul nombre. Lequel ?',
+   corr:'A, B et C ont le même nombre de protons, Z = 24 : c\'est l\'élément chrome. E a autant de neutrons que A, mais Z = 26 : c\'est du fer. L\'ion est B : 24 protons et 21 électrons, donc 3 charges positives, Cr<sup>3+</sup>.'},
+  {n:'2', text:'Entité chimique ou espèce chimique ?',
+   items:[{t:'fields', pts:1, f:[sel('Un ion Cr<sup>3+</sup>', 'entité chimique', ECH), sel('La poudre de blanc de zinc', 'espèce chimique', ECH), sel('Une molécule d\'eau', 'entité chimique', ECH), sel('L\'eau pure du pot à pinceaux', 'espèce chimique', ECH)]}],
+   hint:'L\'entité est à l\'échelle microscopique. L\'espèce est ce que l\'on peut voir et manipuler.',
+   corr:'L\'ion Cr<sup>3+</sup> et la molécule d\'eau sont des entités, à l\'échelle microscopique. La poudre et l\'eau pure sont des espèces chimiques : des collections d\'un très grand nombre d\'entités identiques (ou d\'ensembles d\'ions identiques).'},
+  {n:'3', text:'Écris la formule de chaque pigment, constitué du cation indiqué et d\'ions oxyde O<sup>2−</sup>.',
+   items:[{t:'fields', pts:1.5, f:[form('Blanc de zinc (Zn<sup>2+</sup>)', 'ZnO'), form('Blanc de titane (Ti<sup>4+</sup>)', 'TiO2'), form('Vert de chrome (Cr<sup>3+</sup>)', 'Cr2O3')]}],
+   hint:'La matière est électriquement neutre : cherche combien d\'ions de chaque sorte il faut au minimum pour que les charges se compensent. Le cation s\'écrit en premier.',
+   corr:'Zn<sup>2+</sup> et O<sup>2−</sup> se compensent un pour un : ZnO. Il faut deux O<sup>2−</sup> pour un Ti<sup>4+</sup> : TiO<sub>2</sub>. Pour Cr<sup>3+</sup> et O<sup>2−</sup>, on arrive à 6 charges de chaque signe avec deux Cr<sup>3+</sup> et trois O<sup>2−</sup> : Cr<sub>2</sub>O<sub>3</sub>.'},
+  {n:'4', text:'Montre que le vert de chrome Cr<sub>2</sub>O<sub>3</sub> est bien électriquement neutre, en exprimant les charges en fonction de e.',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['La formule indique 2 ions Cr<sup>3+</sup> pour 3 ions O<sup>2−</sup>.','La charge totale des cations est 2 × (+3e) = +6e et celle des anions est 3 × (−2e) = −6e.','La somme des charges est +6e − 6e = 0.','Le vert de chrome est donc électriquement neutre.']}],
+   hint:'Lis d\'abord la formule, puis calcule les charges, puis additionne, puis conclus.',
+   corr:'2 ions Cr<sup>3+</sup> portent 2 × 3e = 6e. 3 ions O<sup>2−</sup> portent 3 × (−2e) = −6e. La somme est nulle : le solide est électriquement neutre.'},
+  {n:'5', text:'Avec le cuivre et l\'oxygène, on obtient deux poudres : l\'une rouge, Cu<sub>2</sub>O, l\'autre noire, CuO. Les deux contiennent des ions oxyde O<sup>2−</sup>. Trouve la formule de l\'ion cuivre dans chaque poudre.',
+   items:[{t:'fields', pts:1, f:[form('Ion cuivre dans Cu<sub>2</sub>O', 'Cu+'), form('Ion cuivre dans CuO', 'Cu2+')]},
+          {t:'choice', pts:0.5, label:'Ces deux ions correspondent-ils au même élément chimique ?', opts:['Oui, ils ont tous les deux 29 protons','Non, ils n\'ont pas la même charge','Non, ils n\'ont pas le même nombre d\'électrons'], ans:0}],
+   hint:'Un ion oxyde apporte 2 charges négatives. Combien d\'ions cuivre se partagent les 2 charges positives ?',
+   corr:'Dans Cu<sub>2</sub>O, deux ions cuivre compensent un O<sup>2−</sup> : chacun porte une charge positive, Cu<sup>+</sup>. Dans CuO, un seul ion cuivre compense O<sup>2−</sup> : Cu<sup>2+</sup>. Les deux ont 29 protons : c\'est le même élément, le cuivre.'},
+  {n:'6', text:'Généralisation : un solide est formé de <i>x</i> cations de charge +<i>p</i>e et de <i>y</i> anions de charge −<i>n</i>e. Quelle relation traduit sa neutralité électrique ?',
+   items:[{t:'choice', pts:1, opts:['<i>x</i> × <i>p</i> = <i>y</i> × <i>n</i>','<i>x</i> × <i>n</i> = <i>y</i> × <i>p</i>','<i>x</i> + <i>p</i> = <i>y</i> + <i>n</i>','<i>x</i> = <i>y</i>'], ans:0}],
+   hint:'Teste chaque relation avec le vert de chrome : <i>x</i> = 2, <i>p</i> = 3, <i>y</i> = 3, <i>n</i> = 2.',
+   corr:'Charge totale des cations : <i>x</i> × <i>p</i>e. Charge totale des anions : −<i>y</i> × <i>n</i>e. La somme est nulle si <i>x</i> × <i>p</i> = <i>y</i> × <i>n</i>. Vérification avec Cr<sub>2</sub>O<sub>3</sub> : 2 × 3 = 3 × 2.'},
+  {n:'7', ouv:true, text:'Pour identifier un élément chimique, on compte ses protons. Pourquoi ne choisit-on pas plutôt le nombre de neutrons ou le nombre d\'électrons ? Sers-toi du tableau de la question 1.',
+   items:[{t:'self', pts:1}],
+   hint:'Compare les entités A et B, puis A et C, puis A et E.',
+   corr:'Le nombre d\'électrons change quand un atome devient un ion : A et B sont toutes les deux du chrome. Le nombre de neutrons peut varier d\'un atome à l\'autre du même élément (A et C), et deux éléments différents peuvent avoir le même nombre de neutrons (A et E). Seul le nombre de protons est commun à toutes les entités d\'un élément et à elles seules.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. Des atomes dans ton téléphone',
+ ctx:'La puce d\'un téléphone est gravée dans un morceau de silicium très pur. Elle contient des milliards de minuscules interrupteurs, les transistors. Malak se demande si l\'on pourra toujours en fabriquer de plus petits.',
+ data:['Noyau de silicium : ' + N(28, 14, 'Si') + ', de rayon <i>r</i><sub>noyau</sub> = ' + p10('3,6', -15) + ' m. Rayon d\'un atome de silicium : <i>r</i><sub>atome</sub> = 111 pm.', 'Masse de la puce : 0,17 g. Largeur de la partie la plus fine d\'un transistor : 6,0 nm.', '1 pm = 10<sup>−12</sup> m ; 1 nm = 10<sup>−9</sup> m.', MN, 'Volume d\'une boule de rayon <i>r</i> : V = <span class="frac"><span>4</span><span>3</span></span> × π × <i>r</i><sup>3</sup>.', 'Numéros atomiques : Z(Ga) = 31 ; Z(Ge) = 32 ; Z(As) = 33 ; Z(Se) = 34.'],
+ qs:[
+  {n:'1', text:'Convertis le rayon de l\'atome de silicium en mètre et écris-le en notation scientifique. Donne son ordre de grandeur.',
+   items:[{t:'num', pts:0.5, label:'<i>r</i><sub>atome</sub> =', val:1.11e-10, unit:'m', strict:true, cs:[3]}, {t:'choice', pts:0.5, label:'Ordre de grandeur :', opts:['10<sup>−10</sup> m','10<sup>−9</sup> m','10<sup>−12</sup> m','10<sup>−15</sup> m'], ans:0}],
+   hint:'111 = 1,11 × 10<sup>2</sup>. Remplace ensuite « pm » par 10<sup>−12</sup> m.',
+   corr:'111 pm = 111 × 10<sup>−12</sup> m = 1,11 × 10<sup>2</sup> × 10<sup>−12</sup> m = ' + p10('1,11', -10) + ' m. L\'ordre de grandeur est 10<sup>−10</sup> m, comme pour tous les atomes.'},
+  {n:'2', text:'Combien de fois le rayon de l\'atome est-il plus grand que celui de son noyau ? Si le noyau était une bille de 1,0 cm de diamètre, quel serait le diamètre de l\'atome ?',
+   items:[{t:'num', pts:0.75, label:'<i>r</i><sub>atome</sub> / <i>r</i><sub>noyau</sub> =', val:3.083e4, unit:'sans unité', cs:[2], trap:[[1/(3.083e4*3.083e4), 'Tu as fait le quotient à l\'envers.'], [1e12, 'As-tu converti les picomètres en mètres ?']]}, {t:'num', pts:0.75, label:'Diamètre de l\'atome :', val:308, unit:'m', cs:[2], trap:[[100, 'As-tu converti les centimètres en mètres ?']]}],
+   hint:'Calcule le quotient des deux rayons, dans la même unité. L\'atome de la maquette est agrandi du même facteur que son noyau.',
+   corr:p10('1,11', -10) + ' / ' + p10('3,6', -15) + ' = ' + p10('3,1', 4) + '. L\'atome est environ 31 000 fois plus grand que son noyau. Maquette : ' + p10('3,1', 4) + ' × ' + p10('1,0', -2) + ' m = ' + p10('3,1', 2) + ' m. Une bille de 1 cm au centre d\'une sphère presque aussi grande que la tour Eiffel, et du vide entre les deux : c\'est la structure lacunaire.'},
+  {n:'3', text:'Calcule la masse approchée d\'un atome de silicium, puis le nombre d\'atomes de silicium contenus dans la puce.',
+   items:[{t:'num', pts:0.75, label:'Masse d\'un atome :', val:4.676e-26, unit:'kg', cs:[3], trap:[[0.5, 'La masse vient de tous les nucléons, pas seulement des protons.']]}, {t:'num', pts:0.75, label:'Nombre d\'atomes :', val:3.64e21, unit:'sans unité', cs:[2], trap:[[1000, 'As-tu converti les grammes en kilogrammes ?']]}],
+   hint:'<i>m</i><sub>atome</sub> ≈ A × <i>m</i><sub>nucléon</sub>. Le nombre d\'atomes est la masse de la puce divisée par la masse d\'un atome, dans la même unité.',
+   corr:'<i>m</i><sub>atome</sub> = 28 × ' + p10('1,67', -27) + ' = ' + p10('4,68', -26) + ' kg.<br>N = ' + p10('1,7', -4) + ' / ' + p10('4,68', -26) + ' = ' + p10('3,6', 21) + ' atomes.'},
+  {n:'4', text:'Combien d\'atomes de silicium pourrait-on aligner côte à côte sur la largeur de la partie la plus fine d\'un transistor ?',
+   items:[{t:'num', pts:1, label:'Nombre d\'atomes :', val:27.03, unit:'sans unité', cs:[2], trap:[[2, 'La place occupée par un atome est son diamètre, pas son rayon.']]}],
+   hint:'Un atome occupe une longueur égale à son diamètre, 2 × <i>r</i><sub>atome</sub>.',
+   corr:'Diamètre : 2 × ' + p10('1,11', -10) + ' = ' + p10('2,22', -10) + ' m. Nombre d\'atomes : ' + p10('6,0', -9) + ' / ' + p10('2,22', -10) + ' ≈ 27. Il n\'y a qu\'une trentaine d\'atomes dans cette largeur.'},
+  {n:'5', text:'Le premier transistor, en 1947, n\'était pas en silicium. Un atome du matériau utilisé a une masse de ' + p10('1,20', -25) + ' kg et possède 40 neutrons. Calcule son nombre de nucléons A, puis établis l\'écriture conventionnelle de son noyau.',
+   items:[{t:'fields', pts:0.75, f:[int('Nombre de nucléons A', 72)]}, noyau(72, 32, 'Ge', 0.75)],
+   hint:'Pars de <i>m</i> = A × <i>m</i><sub>nucléon</sub> et isole A. A est un nombre entier : arrondis.',
+   corr:'A = <i>m</i> / <i>m</i><sub>nucléon</sub> = ' + p10('1,20', -25) + ' / ' + p10('1,67', -27) + ' = 71,9, soit 72 nucléons. Z = 72 − 40 = 32 : c\'est le germanium, ' + N(72, 32, 'Ge') + '.'},
+  {n:'6', text:'On modélise l\'atome et son noyau par des boules. Montre que le quotient de leurs volumes est V<sub>noyau</sub> / V<sub>atome</sub> = (<i>r</i><sub>noyau</sub> / <i>r</i><sub>atome</sub>)<sup>3</sup>, puis calcule-le.',
+   items:[{t:'order', pts:0.75, label:'Remets les étapes dans l\'ordre :', steps:['On écrit les deux volumes : V<sub>noyau</sub> = 4/3 × π × <i>r</i><sub>noyau</sub><sup>3</sup> et V<sub>atome</sub> = 4/3 × π × <i>r</i><sub>atome</sub><sup>3</sup>.','On fait leur quotient : V<sub>noyau</sub> / V<sub>atome</sub> = (4/3 × π × <i>r</i><sub>noyau</sub><sup>3</sup>) / (4/3 × π × <i>r</i><sub>atome</sub><sup>3</sup>).','Le facteur 4/3 × π se simplifie : V<sub>noyau</sub> / V<sub>atome</sub> = <i>r</i><sub>noyau</sub><sup>3</sup> / <i>r</i><sub>atome</sub><sup>3</sup>.','Un quotient de cubes est le cube du quotient : V<sub>noyau</sub> / V<sub>atome</sub> = (<i>r</i><sub>noyau</sub> / <i>r</i><sub>atome</sub>)<sup>3</sup>.']},
+          {t:'num', pts:0.75, label:'V<sub>noyau</sub> / V<sub>atome</sub> =', val:3.41e-14, unit:'sans unité', cs:[2], tol:0.05, trap:[[3.243e-5/3.41e-14, 'Tu as oublié de mettre le quotient au cube.']]}],
+   hint:'Écris les deux volumes avec la formule des données, puis simplifie ce qui est commun.',
+   corr:'Le facteur 4/3 × π est commun aux deux volumes et se simplifie, d\'où la relation. (' + p10('3,6', -15) + ' / ' + p10('1,11', -10) + ')<sup>3</sup> = ' + p10('3,4', -14) + '. Le noyau contient presque toute la masse de l\'atome, mais n\'occupe qu\'une part infime de son volume.'},
+  {n:'7', ouv:true, text:'Malak affirme que l\'on ne pourra pas réduire indéfiniment la taille des transistors en silicium. Qu\'en penses-tu ?',
+   items:[{t:'self', pts:1}],
+   hint:'Reprends le résultat de la question 4. Quelle est la plus petite épaisseur de silicium que l\'on puisse imaginer ?',
+   corr:'Malak a raison. La matière est constituée d\'atomes : on ne peut pas graver un motif de silicium plus fin qu\'un atome, soit environ 0,2 nm. Avec 27 atomes environ sur 6,0 nm, on approche déjà de cette limite.'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. Qu\'est-ce qui fait tenir l\'atome ? Vers la première spécialité',
+ ctx:'On a vu que les électrons se trouvent autour du noyau, dans le vide. Mais qu\'est-ce qui les retient ? On étudie le plus simple des atomes, l\'hydrogène ' + N(1, 1, 'H') + ', dont le noyau et l\'électron sont séparés de <i>d</i> = ' + p10('5,3', -11) + ' m. La loi de Coulomb est au programme de première spécialité : elle est donnée ici, il suffit de savoir s\'en servir.',
+ data:['<b>Loi de Coulomb.</b> Deux objets A et B, de charges <i>q</i><sub>A</sub> et <i>q</i><sub>B</sub>, distants de <i>d</i>, exercent l\'un sur l\'autre une force électrostatique. Elle est attractive si les charges sont de signes opposés, répulsive si elles sont de même signe. Sa valeur, calculée avec les charges sans leur signe, est :<br><span class="loi"><i>F</i><sub>e</sub> = <i>k</i> × <span class="frac"><span><i>q</i><sub>A</sub> × <i>q</i><sub>B</sub></span><span><i>d</i><sup>2</sup></span></span></span> avec <i>k</i> = ' + p10('9,0', 9) + ' N·m<sup>2</sup>·C<sup>−2</sup>.', 'Rappel du chapitre 5, valeur de la force gravitationnelle : <i>F</i><sub>g</sub> = <i>G</i> × <span class="frac"><span><i>m</i><sub>A</sub> × <i>m</i><sub>B</sub></span><span><i>d</i><sup>2</sup></span></span>, avec <i>G</i> = ' + p10('6,67', -11) + ' N·m<sup>2</sup>·kg<sup>−2</sup>.', 'e = ' + p10('1,60', -19) + ' C ; masse d\'un proton : <i>m</i><sub>p</sub> = ' + p10('1,67', -27) + ' kg ; masse d\'un électron : <i>m</i><sub>e</sub> = ' + p10('9,11', -31) + ' kg.'],
+ qs:[
+  {n:'1', text:'Donne la composition de l\'atome d\'hydrogène ' + N(1, 1, 'H') + '.',
+   items:[{t:'fields', pts:0.5, f:[int('Protons', 1), int('Neutrons', 0), int('Électrons', 1)]}],
+   hint:'A = 1 et Z = 1.', corr:'1 proton, 1 − 1 = 0 neutron, 1 électron. Le noyau est un simple proton.'},
+  {n:'2', text:'La force électrostatique entre le noyau et l\'électron est-elle attractive ou répulsive ? Compare la force exercée par le noyau sur l\'électron et celle exercée par l\'électron sur le noyau.',
+   items:[{t:'choice', pts:0.5, label:'La force est :', opts:['attractive, car les charges sont de signes opposés','répulsive, car les charges sont de signes opposés','attractive, car les deux particules ont une masse'], ans:0}, {t:'choice', pts:0.5, label:'Les deux forces ont :', opts:['la même valeur et des sens opposés','la même valeur et le même sens','des valeurs différentes : celle du noyau, plus lourd, est plus grande'], ans:0}],
+   hint:'Pense au principe des actions réciproques, vu au chapitre 5.',
+   corr:'Le noyau est chargé +e, l\'électron −e : ils s\'attirent. D\'après le principe des actions réciproques, les deux forces ont la même direction, la même valeur et des sens opposés.'},
+  {n:'3', text:'Calcule la valeur <i>F</i><sub>e</sub> de la force électrostatique.',
+   items:[{t:'num', pts:1.5, label:'<i>F</i><sub>e</sub> =', val:8.2e-8, unit:'N', cs:[2], trap:[[5.3e-11, 'As-tu mis la distance au carré ?'], [1/1.6e-19, 'As-tu bien multiplié par les deux charges ?']]}],
+   hint:'Les deux charges, sans leur signe, valent e. N\'oublie pas le carré sur la distance.',
+   corr:'<i>F</i><sub>e</sub> = <i>k</i> × e<sup>2</sup> / <i>d</i><sup>2</sup> = ' + p10('9,0', 9) + ' × (' + p10('1,60', -19) + ')<sup>2</sup> / (' + p10('5,3', -11) + ')<sup>2</sup> = ' + p10('8,2', -8) + ' N.'},
+  {n:'4', text:'Calcule la valeur <i>F</i><sub>g</sub> de la force gravitationnelle entre le noyau et l\'électron.',
+   items:[{t:'num', pts:1, label:'<i>F</i><sub>g</sub> =', val:3.61e-47, unit:'N', cs:[2], trap:[[5.3e-11, 'As-tu mis la distance au carré ?']]}],
+   hint:'Même méthode qu\'au chapitre 5, avec la masse du proton et celle de l\'électron.',
+   corr:'<i>F</i><sub>g</sub> = ' + p10('6,67', -11) + ' × ' + p10('1,67', -27) + ' × ' + p10('9,11', -31) + ' / (' + p10('5,3', -11) + ')<sup>2</sup> = ' + p10('3,6', -47) + ' N.'},
+  {n:'5', text:'Montre que le quotient <i>F</i><sub>e</sub> / <i>F</i><sub>g</sub> ne dépend pas de la distance <i>d</i>. Calcule-le, puis conclus : quelle interaction fait tenir l\'atome ?',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['Les deux charges valent e sans leur signe, donc <i>F</i><sub>e</sub> = <i>k</i> × e<sup>2</sup> / <i>d</i><sup>2</sup>. De plus, <i>F</i><sub>g</sub> = <i>G</i> × <i>m</i><sub>p</sub> × <i>m</i><sub>e</sub> / <i>d</i><sup>2</sup>.','Diviser par <i>F</i><sub>g</sub> revient à multiplier par son inverse : <i>F</i><sub>e</sub> / <i>F</i><sub>g</sub> = (<i>k</i> × e<sup>2</sup> / <i>d</i><sup>2</sup>) × <i>d</i><sup>2</sup> / (<i>G</i> × <i>m</i><sub>p</sub> × <i>m</i><sub>e</sub>).','On simplifie par <i>d</i><sup>2</sup> : <i>F</i><sub>e</sub> / <i>F</i><sub>g</sub> = <i>k</i> × e<sup>2</sup> / (<i>G</i> × <i>m</i><sub>p</sub> × <i>m</i><sub>e</sub>).','La distance n\'apparaît plus : le quotient ne dépend pas de <i>d</i>.']},
+          {t:'num', pts:0.5, label:'<i>F</i><sub>e</sub> / <i>F</i><sub>g</sub> =', val:2.27e39, unit:'sans unité', cs:[2]},
+          {t:'choice', pts:0.5, label:'Conclusion :', opts:['L\'interaction électrostatique : à cette échelle, la gravitation est négligeable','L\'interaction gravitationnelle, comme pour la Lune autour de la Terre','Les deux interactions, à parts égales'], ans:0}],
+   hint:'Écris les deux expressions littérales, puis divise la première par la seconde.',
+   corr:'<i>F</i><sub>e</sub> / <i>F</i><sub>g</sub> = <i>k</i> × e<sup>2</sup> / (<i>G</i> × <i>m</i><sub>p</sub> × <i>m</i><sub>e</sub>) = ' + p10('2,3', 39) + '. La force électrostatique est environ 10<sup>39</sup> fois plus grande : c\'est elle qui retient l\'électron. La gravitation est négligeable dans l\'atome.'},
+  {n:'6', text:'Si l\'électron se trouvait deux fois plus loin du noyau, que deviendrait la valeur de la force électrostatique ?',
+   items:[{t:'choice', pts:0.5, opts:['Elle serait divisée par 4','Elle serait divisée par 2','Elle serait multipliée par 4','Elle ne changerait pas'], ans:0}],
+   hint:'Remplace <i>d</i> par 2<i>d</i> dans la loi de Coulomb : (2<i>d</i>)<sup>2</sup> = ?',
+   corr:'(2<i>d</i>)<sup>2</sup> = 4<i>d</i><sup>2</sup> : la valeur de la force est divisée par 4, comme pour la gravitation.'},
+  {n:'7', text:'La loi de Coulomb explique aussi la solidité des cristaux ioniques. Dans le sel de cuisine NaCl, un ion Na<sup>+</sup> et un ion Cl<sup>−</sup> voisins sont distants de ' + p10('2,8', -10) + ' m. Dans la magnésie MgO, un ion Mg<sup>2+</sup> et un ion O<sup>2−</sup> voisins sont distants de ' + p10('2,1', -10) + ' m. Calcule la valeur de la force entre deux ions voisins dans chaque solide. L\'un fond à 801 °C, l\'autre vers 2 800 °C : lequel est la magnésie ?',
+   items:[{t:'num', pts:0.75, label:'Dans NaCl :', val:2.94e-9, unit:'N', cs:[2]}, {t:'num', pts:0.75, label:'Dans MgO :', val:2.09e-8, unit:'N', cs:[2], trap:[[0.25, 'Les ions Mg²⁺ et O²⁻ portent chacun une charge 2e.'], [0.5, 'Les deux ions portent une charge 2e, pas un seul.']]},
+          {t:'choice', pts:0.5, label:'La magnésie est le solide qui fond :', opts:['vers 2 800 °C, car ses ions s\'attirent plus fortement : il est plus difficile de les séparer','à 801 °C, car ses ions s\'attirent plus fortement : le solide est moins stable','à 801 °C, car ses ions sont plus proches les uns des autres'], ans:0}],
+   hint:'Les ions Na<sup>+</sup> et Cl<sup>−</sup> portent une charge e, les ions Mg<sup>2+</sup> et O<sup>2−</sup> une charge 2e (sans leur signe).',
+   corr:'NaCl : ' + p10('9,0', 9) + ' × (' + p10('1,60', -19) + ')<sup>2</sup> / (' + p10('2,8', -10) + ')<sup>2</sup> = ' + p10('2,9', -9) + ' N.<br>MgO : ' + p10('9,0', 9) + ' × (2 × ' + p10('1,60', -19) + ')<sup>2</sup> / (' + p10('2,1', -10) + ')<sup>2</sup> = ' + p10('2,1', -8) + ' N, environ 7 fois plus. Les ions de la magnésie sont plus difficiles à séparer : c\'est elle qui fond vers 2 800 °C.'},
+  {n:'8', ouv:true, text:'Dans le noyau d\'hélium ' + N(4, 2, 'He') + ', deux protons sont distants d\'environ ' + p10('2,0', -15) + ' m. Calcule la valeur de la force électrostatique entre eux. Pourquoi l\'existence même de ce noyau est-elle étonnante ? Que peut-on en déduire ?',
+   items:[{t:'num', pts:0.5, label:'<i>F</i><sub>e</sub> =', val:57.6, unit:'N', cs:[2]}, {t:'self', pts:1, label:'Rédige l\'explication sur ta feuille, puis ouvre la correction pour te noter.'}],
+   hint:'Les deux protons ont des charges de même signe. Dans quel sens agit la force ?',
+   corr:'<i>F</i><sub>e</sub> = ' + p10('9,0', 9) + ' × (' + p10('1,60', -19) + ')<sup>2</sup> / (' + p10('2,0', -15) + ')<sup>2</sup> ≈ 58 N : c\'est à peu près le poids d\'un objet de 6 kg, exercé sur un seul proton ! Cette force est répulsive : le noyau devrait éclater. Comme il existe, il faut qu\'une autre interaction, attractive et encore plus intense, retienne les nucléons ensemble. On l\'appelle l\'interaction forte.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ta démonstration apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = R.it.noy ? 'noy' : 'champs';
+    R.it.f.forEach(f => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span>' + (f.k === 'sel' ? '<select><option value="">choisir…</option>' + f.o.map(o => '<option>' + o + '</option>').join('') + '</select>' :
+        '<input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>'));
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input,select')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  }
+};
+
+/* ---- Lecture des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v){
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 4,5e-26 ou 4,5×10^-26.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {N:[1,'F'], C:[1,'Q'], kg:[1,'M'], g:[1e-3,'M'], m:[1,'L'], nm:[1e-9,'L'], pm:[1e-12,'L'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val, tol = 0.04; let m = 'Valeur incorrecte.';
+      (it.trap || []).concat([[-1, 'Vérifie le signe.']]).forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'sel') return v !== f.a;
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (it.noy && +R.ins[0].value === it.f[1].a && +R.ins[1].value === it.f[0].a) msgs.push('Tu as inversé A et Z : le nombre de nucléons s\'écrit en haut.');
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Démonstration dans le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-atome-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>
