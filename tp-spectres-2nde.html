@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP analyser une lumière (2nde)</title>
+<!-- Page autonome : spectre de six lampes, vu au spectroscope ou au spectrophotomètre, avec un repère à déplacer.
+     La longueur d'onde du repère n'est volontairement PAS affichée : la lecture est le travail des élèves.
+     Spectres reconstitués à partir des longueurs d'onde réelles ; hauteurs des pics arbitraires. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+@font-face{ font-family:LMRoman; font-weight:400; font-style:normal; font-display:swap; src:url(fonts/lmroman10-regular.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:700; font-style:normal; font-display:swap; src:url(fonts/lmroman10-bold.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:400; font-style:italic; font-display:swap; src:url(fonts/lmroman10-italic.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:700; font-style:italic; font-display:swap; src:url(fonts/lmroman10-bolditalic.woff2) format('woff2'); }
+@font-face{ font-family:LMRoman; font-weight:400; font-display:swap; src:url(fonts/lm-math-symboles.woff2) format('woff2'); unicode-range:U+3B1,U+3B2,U+3B3,U+3B4,U+3B5,U+3B6,U+3B7,U+3B8,U+3B9,U+3BA,U+3BB,U+3BC,U+3BD,U+3BE,U+3BF,U+3C0,U+3C1,U+3C2,U+3C3,U+3C4,U+3C5,U+3C6,U+3C7,U+3C8,U+3C9,U+3D1,U+3D5,U+3D6,U+3F0,U+3F1,U+3F4,U+3F5,U+2113,U+211D,U+2194,U+2195,U+2196,U+2197,U+2198,U+2199,U+219A,U+219B,U+219E,U+219F,U+21A0,U+21A1,U+21A2,U+21A3,U+21A4,U+21A5,U+21A6,U+21A7,U+21A9,U+21AA,U+21AB,U+21AC,U+21AD,U+21AE,U+21B0,U+21B1,U+21B2,U+21B3,U+21B4,U+21B5,U+21B6,U+21B7,U+21BA,U+21BB,U+21BC,U+21BD,U+21BE,U+21BF,U+21C0,U+21C1,U+21C2,U+21C3,U+21C4,U+21C5,U+21C6,U+21C7,U+21C8,U+21C9,U+21CA,U+21CB,U+21CC,U+21CD,U+21CE,U+21CF,U+21D0,U+21D1,U+21D2,U+21D3,U+21D4,U+21D5,U+21D6,U+21D7,U+21D8,U+21D9,U+21DA,U+21DB,U+21DC,U+21DD,U+21E6,U+21E7,U+21E8,U+21E9,U+21F3,U+21F5,U+21F6,U+2200,U+2201,U+2202,U+2203,U+2204,U+2205,U+2206,U+2207,U+2208,U+2209,U+220A,U+220B,U+220C,U+220D,U+220E,U+220F,U+2210,U+2211,U+2213,U+2214,U+2216,U+2218,U+2219,U+221D,U+221F,U+2220,U+2221,U+2223,U+2224,U+2225,U+2226,U+2227,U+2228,U+2229,U+222A,U+222B,U+222C,U+222D,U+222E,U+222F,U+2230,U+2231,U+2232,U+2233,U+2234,U+2235,U+2236,U+2237,U+2238,U+2239,U+223A,U+223B,U+223C,U+223D,U+223E,U+223F,U+2240,U+2241,U+2242,U+2243,U+2244,U+2245,U+2246,U+2247,U+2248,U+2249,U+224A,U+224B,U+224C,U+224D,U+224E,U+224F,U+2250,U+2251,U+2252,U+2253,U+2254,U+2255,U+2256,U+2257,U+2258,U+2259,U+225A,U+225B,U+225C,U+225D,U+225E,U+225F,U+2260,U+2261,U+2262,U+2263,U+2264,U+2265,U+2266,U+2267,U+2268,U+2269,U+226A,U+226B,U+226C,U+226D,U+226E,U+226F,U+2270,U+2271,U+2272,U+2273,U+2274,U+2275,U+2276,U+2277,U+2278,U+2279,U+227A,U+227B,U+227C,U+227D,U+227E,U+227F,U+2280,U+2281,U+2282,U+2283,U+2284,U+2285,U+2286,U+2287,U+2288,U+2289,U+228A,U+228B,U+228C,U+228D,U+228E,U+228F,U+2290,U+2291,U+2292,U+2293,U+2294,U+2295,U+2296,U+2297,U+2298,U+2299,U+229A,U+229B,U+229C,U+229D,U+229E,U+229F,U+22A0,U+22A1,U+22A2,U+22A3,U+22A4,U+22A5,U+22A6,U+22A7,U+22A8,U+22A9,U+22AA,U+22AB,U+22AC,U+22AD,U+22AE,U+22AF,U+22B2,U+22B3,U+22B4,U+22B5,U+22B6,U+22B7,U+22B8,U+22B9,U+22BA,U+22BB,U+22BC,U+22BD,U+22BE,U+22BF,U+22C0,U+22C1,U+22C2,U+22C3,U+22C4,U+22C5,U+22C6,U+22C7,U+22C8,U+22C9,U+22CA,U+22CB,U+22CC,U+22CD,U+22CE,U+22CF,U+22D0,U+22D1,U+22D2,U+22D3,U+22D5,U+22D6,U+22D7,U+22D8,U+22D9,U+22DA,U+22DB,U+22DC,U+22DD,U+22DE,U+22DF,U+22E0,U+22E1,U+22E2,U+22E3,U+22E4,U+22E5,U+22E6,U+22E7,U+22E8,U+22E9,U+22EA,U+22EB,U+22EC,U+22ED,U+22EE,U+22EF,U+22F0,U+22F1; }
+@font-face{ font-family:LMRoman; font-weight:700; font-display:swap; src:url(fonts/lm-math-symboles.woff2) format('woff2'); unicode-range:U+3B1,U+3B2,U+3B3,U+3B4,U+3B5,U+3B6,U+3B7,U+3B8,U+3B9,U+3BA,U+3BB,U+3BC,U+3BD,U+3BE,U+3BF,U+3C0,U+3C1,U+3C2,U+3C3,U+3C4,U+3C5,U+3C6,U+3C7,U+3C8,U+3C9,U+3D1,U+3D5,U+3D6,U+3F0,U+3F1,U+3F4,U+3F5,U+2113,U+211D,U+2194,U+2195,U+2196,U+2197,U+2198,U+2199,U+219A,U+219B,U+219E,U+219F,U+21A0,U+21A1,U+21A2,U+21A3,U+21A4,U+21A5,U+21A6,U+21A7,U+21A9,U+21AA,U+21AB,U+21AC,U+21AD,U+21AE,U+21B0,U+21B1,U+21B2,U+21B3,U+21B4,U+21B5,U+21B6,U+21B7,U+21BA,U+21BB,U+21BC,U+21BD,U+21BE,U+21BF,U+21C0,U+21C1,U+21C2,U+21C3,U+21C4,U+21C5,U+21C6,U+21C7,U+21C8,U+21C9,U+21CA,U+21CB,U+21CC,U+21CD,U+21CE,U+21CF,U+21D0,U+21D1,U+21D2,U+21D3,U+21D4,U+21D5,U+21D6,U+21D7,U+21D8,U+21D9,U+21DA,U+21DB,U+21DC,U+21DD,U+21E6,U+21E7,U+21E8,U+21E9,U+21F3,U+21F5,U+21F6,U+2200,U+2201,U+2202,U+2203,U+2204,U+2205,U+2206,U+2207,U+2208,U+2209,U+220A,U+220B,U+220C,U+220D,U+220E,U+220F,U+2210,U+2211,U+2213,U+2214,U+2216,U+2218,U+2219,U+221D,U+221F,U+2220,U+2221,U+2223,U+2224,U+2225,U+2226,U+2227,U+2228,U+2229,U+222A,U+222B,U+222C,U+222D,U+222E,U+222F,U+2230,U+2231,U+2232,U+2233,U+2234,U+2235,U+2236,U+2237,U+2238,U+2239,U+223A,U+223B,U+223C,U+223D,U+223E,U+223F,U+2240,U+2241,U+2242,U+2243,U+2244,U+2245,U+2246,U+2247,U+2248,U+2249,U+224A,U+224B,U+224C,U+224D,U+224E,U+224F,U+2250,U+2251,U+2252,U+2253,U+2254,U+2255,U+2256,U+2257,U+2258,U+2259,U+225A,U+225B,U+225C,U+225D,U+225E,U+225F,U+2260,U+2261,U+2262,U+2263,U+2264,U+2265,U+2266,U+2267,U+2268,U+2269,U+226A,U+226B,U+226C,U+226D,U+226E,U+226F,U+2270,U+2271,U+2272,U+2273,U+2274,U+2275,U+2276,U+2277,U+2278,U+2279,U+227A,U+227B,U+227C,U+227D,U+227E,U+227F,U+2280,U+2281,U+2282,U+2283,U+2284,U+2285,U+2286,U+2287,U+2288,U+2289,U+228A,U+228B,U+228C,U+228D,U+228E,U+228F,U+2290,U+2291,U+2292,U+2293,U+2294,U+2295,U+2296,U+2297,U+2298,U+2299,U+229A,U+229B,U+229C,U+229D,U+229E,U+229F,U+22A0,U+22A1,U+22A2,U+22A3,U+22A4,U+22A5,U+22A6,U+22A7,U+22A8,U+22A9,U+22AA,U+22AB,U+22AC,U+22AD,U+22AE,U+22AF,U+22B2,U+22B3,U+22B4,U+22B5,U+22B6,U+22B7,U+22B8,U+22B9,U+22BA,U+22BB,U+22BC,U+22BD,U+22BE,U+22BF,U+22C0,U+22C1,U+22C2,U+22C3,U+22C4,U+22C5,U+22C6,U+22C7,U+22C8,U+22C9,U+22CA,U+22CB,U+22CC,U+22CD,U+22CE,U+22CF,U+22D0,U+22D1,U+22D2,U+22D3,U+22D5,U+22D6,U+22D7,U+22D8,U+22D9,U+22DA,U+22DB,U+22DC,U+22DD,U+22DE,U+22DF,U+22E0,U+22E1,U+22E2,U+22E3,U+22E4,U+22E5,U+22E6,U+22E7,U+22E8,U+22E9,U+22EA,U+22EB,U+22EC,U+22ED,U+22EE,U+22EF,U+22F0,U+22F1; }
+
+/* ---------------------------------------------------------------
+   1. COULEURS ET POLICES : les mêmes variables que styles.css,
+      recopiées ici pour que la page reste autonome.
+   --------------------------------------------------------------- */
+:root {
+  --board: #16261f;
+  --board-2: #1d3229;
+  --chalk: #f2ede1;
+  --chalk-dim: #c9c2b0;
+  --yellow: #e8c468;
+  --teal: #6bbfab;
+  --coral: #d97a63;
+  --line: rgba(242,237,225,0.14);
+  --font-display: LMRoman,Georgia,serif;
+  --font-body: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --rayon: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; background: var(--board); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 42px 42px; color: var(--chalk); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+header { border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; background: var(--board); }
+h1 { font-family: var(--font-display); font-size: 26px; margin: 0; }
+header a { color: var(--teal); }
+main { display: flex; gap: 16px; padding: 14px 16px; align-items: flex-start; }
+aside { width: 320px; flex-shrink: 0; }
+.carte { background: var(--board-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+h2 { font-family: var(--font-display); font-size: 20px; margin: 0 0 8px; color: var(--teal); }
+p { margin: 6px 0; }
+.aide { color: var(--chalk-dim); font-size: 14px; }
+#scene { flex: 1; min-width: 0; }
+button { font: inherit; font-weight: 600; color: var(--chalk); background: transparent; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 14px; min-height: 42px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--yellow); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, canvas:focus-visible, summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+button.fort { background: var(--yellow); border-color: var(--yellow); color: var(--board); width: 100%; font-size: 18px; min-height: 50px; }
+button.fort.rec { background: var(--coral); border-color: var(--coral); }
+.lampes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+button.on { border-color: var(--yellow); color: var(--yellow); }
+.pile { display: flex; flex-direction: column; gap: 8px; }
+.pile button { text-align: left; }
+canvas { display: block; width: 100%; height: 400px; border-radius: 10px; background: #0f1c17; touch-action: none; cursor: ew-resize; }
+@media (max-width: 860px) { main { flex-direction: column; align-items: stretch; } aside { width: auto; } canvas { height: 320px; } }
+</style>
+</head>
+<body>
+<header><h1>TP : analyser une lumière</h1><a href="chapitre10-2nde.html">Retour au chapitre 10</a></header>
+<main>
+  <aside>
+    <div class="carte"><h2>1. Choisir la lampe</h2><div class="lampes" id="lampes"></div><p class="aide">Prends le numéro de ton groupe.</p></div>
+    <div class="carte"><h2>2. Choisir l'appareil</h2><div class="pile"><button data-vue="0">Spectroscope : raies</button><button data-vue="1">Spectrophotomètre : pics</button></div></div>
+    <div class="carte"><h2>3. Régler le zoom</h2><div class="pile"><button data-zone="0">De 400 à 700 nm</button><button data-zone="1">De 400 à 500 nm</button><button data-zone="2">De 500 à 600 nm</button><button data-zone="3">De 600 à 700 nm</button></div></div>
+  </aside>
+  <section id="scene">
+    <div class="carte">
+      <h2 id="titre">Spectre</h2>
+      <canvas id="c" tabindex="0" aria-label="Spectre de la lampe, avec un repère vertical à déplacer"></canvas>
+      <p class="aide">Fais glisser le repère jaune sur une raie, puis lis la longueur d'onde sur l'axe. Réglage fin : clique sur le spectre, puis utilise les flèches ← et → du clavier. Ici, chaque petite graduation vaut <b id="grad"></b>.</p>
+      <p class="aide">Ces spectres sont reconstitués à partir des longueurs d'onde réelles des entités. La hauteur des pics est arbitraire.</p>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id), css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const L = [[410, 434, 468, 480, 486, 508, 643, 656], [405, 436, 447, 501, 546, 579, 588, 668], [410, 434, 460, 486, 497, 610, 656, 671], [405, 436, 468, 480, 508, 546, 579, 643], [410, 434, 447, 486, 501, 588, 656, 668], [405, 436, 460, 497, 546, 579, 610, 671]];
+const HAUT = { 405: .45, 410: .3, 434: .5, 436: .8, 447: .5, 460: .55, 468: .6, 480: .75, 486: .7, 497: .45, 501: .55, 508: .9, 546: 1, 579: .65, 588: 1, 610: .8, 643: .85, 656: 1, 668: .7, 671: .95 };
+const ZONES = [[400, 700, 10, 50], [400, 500, 2, 10], [500, 600, 2, 10], [600, 700, 2, 10]];
+let lampe = 0, vue = 0, zone = 0, rep = 550;
+function coul(l) {
+  let r = 0, g = 0, b = 0;
+  if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; }
+  else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1;
+  const k = l < 420 ? 0.5 + 0.5 * (l - 380) / 40 : 1;
+  return 'rgb(' + [r, g, b].map(x => Math.round(255 * Math.pow(x * k, 0.8))).join(',') + ')';
+}
+const cv = $('c'), G = { g: 34, d: 34, h: 26, b: 58 };
+const X = (l, W) => G.g + (l - ZONES[zone][0]) / (ZONES[zone][1] - ZONES[zone][0]) * (W - G.g - G.d);
+const inv = (x, W) => ZONES[zone][0] + (x - G.g) / (W - G.g - G.d) * (ZONES[zone][1] - ZONES[zone][0]);
+function dessine() {
+  const r = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W) return; cv.width = W * r; cv.height = H * r;
+  const g = cv.getContext('2d'), [a, b, pas, lab] = ZONES[zone], bas = H - G.b, larg = W - G.g - G.d; g.scale(r, r);
+  g.fillStyle = '#0f1c17'; g.fillRect(0, 0, W, H); g.font = '15px "Space Grotesk", sans-serif'; g.textAlign = 'center';
+  $('titre').textContent = 'Lampe ' + (lampe + 1) + (vue ? ' : spectrophotomètre' : ' : spectroscope'); $('grad').textContent = pas + ' nm';
+  if (!vue) {
+    g.fillStyle = '#000'; g.fillRect(G.g, G.h, larg, bas - G.h);
+    L[lampe].forEach(l => { if (l < a || l > b) return; g.fillStyle = coul(l); g.fillRect(X(l, W) - 1.25, G.h, 2.5, bas - G.h); });
+  } else {
+    for (let l = a; l <= b; l += pas) { g.strokeStyle = 'rgba(242,237,225,' + (l % lab ? '0.09' : '0.25') + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(l, W), G.h); g.lineTo(X(l, W), bas); g.stroke(); }
+    g.strokeStyle = css('--teal'); g.lineWidth = 2; g.beginPath();
+    for (let x = 0; x <= larg; x += 0.5) { const l = inv(G.g + x, W); let y = 0.01; L[lampe].forEach(m => { y += HAUT[m] * Math.exp(-(l - m) * (l - m) / 2); }); const Y = bas - Math.min(y, 1.05) * (bas - G.h) * 0.93; x ? g.lineTo(G.g + x, Y) : g.moveTo(G.g, Y); }
+    g.stroke(); g.fillStyle = css('--chalk'); g.textAlign = 'left'; g.fillText('Intensité lumineuse', G.g, 17); g.textAlign = 'center';
+  }
+  g.strokeStyle = g.fillStyle = css('--chalk'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(G.g, bas + 5); g.lineTo(W - G.d + 14, bas + 5); g.stroke();
+  for (let l = a; l <= b; l += pas) { g.lineWidth = l % lab ? 1 : 1.8; g.beginPath(); g.moveTo(X(l, W), bas + 5); g.lineTo(X(l, W), bas + (l % lab ? 11 : 16)); g.stroke(); if (l % lab === 0) g.fillText(l, X(l, W), bas + 32); }
+  g.textAlign = 'right'; g.fillText('Longueur d\'onde λ (nm)', W - G.d + 14, H - 7);
+  const x = X(rep, W); g.strokeStyle = g.fillStyle = css('--yellow'); g.lineWidth = 1.2; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x, G.h - 8); g.lineTo(x, bas + 16); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(x, G.h - 9, 8, 0, 7); g.fill();
+  document.querySelectorAll('[data-lampe],[data-vue],[data-zone]').forEach(e => { const on = e.dataset.lampe ? +e.dataset.lampe === lampe : e.dataset.vue ? +e.dataset.vue === vue : +e.dataset.zone === zone; e.classList.toggle('on', on); e.setAttribute('aria-pressed', on); });
+}
+const place = l => { rep = Math.max(ZONES[zone][0], Math.min(ZONES[zone][1], l)); dessine(); };
+L.forEach((_, i) => { const e = document.createElement('button'); e.textContent = 'Lampe ' + (i + 1); e.dataset.lampe = i; $('lampes').append(e); });
+document.querySelectorAll('[data-lampe]').forEach(e => { e.onclick = () => { lampe = +e.dataset.lampe; dessine(); }; });
+document.querySelectorAll('[data-vue]').forEach(e => { e.onclick = () => { vue = +e.dataset.vue; dessine(); }; });
+document.querySelectorAll('[data-zone]').forEach(e => { e.onclick = () => { zone = +e.dataset.zone; place((ZONES[zone][0] + ZONES[zone][1]) / 2); }; });
+let tire = false; const suit = e => place(inv(e.clientX - cv.getBoundingClientRect().left, cv.clientWidth));
+cv.addEventListener('pointerdown', e => { tire = true; cv.setPointerCapture(e.pointerId); suit(e); });
+cv.addEventListener('pointermove', e => { if (tire) suit(e); }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { tire = false; }));
+cv.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s) return; e.preventDefault(); place(rep + s * (zone ? 0.25 : 0.5) * (e.shiftKey ? 10 : 1)); });
+window.addEventListener('resize', dessine); if (document.fonts) document.fonts.ready.then(dessine); dessine();
+})();
+</script>
+</body>
+</html>

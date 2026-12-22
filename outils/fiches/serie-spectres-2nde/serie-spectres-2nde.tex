@@ -1,0 +1,83 @@
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'exercices}{270f}{À faire à la maison, puis se corriger en ligne.}{}{Spectres d'émission}
+\begin{consignes}
+Répondre sur copie. Le corrigé est disponible dans la version en ligne de cette série (même numérotation, même barème). Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire, l'exercice 4 demande plus de réflexion, l'exercice 5 donne un avant-goût de la spécialité de première. Les questions « hors programme, pas évaluable » ne seront pas à l'évaluation. Donner chaque résultat dans une phrase, avec son unité et un nombre de chiffres significatifs adapté. La valeur de la vitesse de la lumière est à connaître.
+\end{consignes}
+\begin{centre}\small\begin{tabular}{|c|c|c|c|c|c|}\hline \textbf{Exercice 1} & \textbf{Exercice 2} & \textbf{Exercice 3} & \textbf{Exercice 4} & \textbf{Exercice 5} & \textbf{Total} \\ \hline / 7,5 & / 7,5 & / 8 & / 8 & / 8,5 & / 39,5 \\ \hline\end{tabular}\end{centre}
+
+\fpartie{1}{L'essentiel des spectres}{7,5 points}
+\q{1.}{Vrai ou faux ? Corriger les affirmations fausses.}{1,5 pts}
+\sousq{a.}{La lumière met un certain temps pour aller du Soleil à la Terre.}{}
+\sousq{b.}{La lumière d'un laser est polychromatique.}{}
+\sousq{c.}{Le spectre de la lumière émise par un corps chaud est continu.}{}
+\sousq{d.}{Un gaz excité émet une lumière dont le spectre est continu.}{}
+\sousq{e.}{Un prisme sépare des radiations déjà présentes dans la lumière blanche.}{}
+\q{2.}{Décrire le spectre que l'on obtient avec de la lave en fusion, avec une lampe à vapeur de mercure, puis avec un laser vert.}{1,5 pts}
+\q{3.}{L'œil humain peut-il voir ces radiations ? 250 nm ; 450 nm ; 700 nm ; 1 200 nm.}{1 pt}
+\q{4.}{Convertir 589 nm en mètre, puis \pdix{4{,}50}{-7} m en nanomètre.}{1,5 pts}
+\q{5.}{Mars est située à \pdix{2{,}28}{11} m du Soleil. Calculer la durée que met la lumière du Soleil pour arriver sur Mars.}{1 pt}
+\q{6.}{\ouv La surface d'un CD, couverte de sillons très fins, renvoie des reflets multicolores sous une lampe blanche. Éclairée par un laser rouge, elle ne renvoie que des reflets rouges. Proposer une explication.}{1 pt}
+
+\fpartie{2}{Une nuit à l'observatoire}{7,5 points}
+Le club d'astronomie d'Ambre passe une nuit à l'observatoire. Un spectrophotomètre est relié au télescope : il enregistre le spectre de deux étoiles, A et B, représentés à la même échelle.
+\begin{center}
+\begin{tikzpicture}[baseline]\begin{axis}[spec,width=8.7cm,height=5.4cm,xmin=350,xmax=900,ymin=0,ymax=1.1,xtick={400,500,600,700,800,900},minor x tick num=9,title={Spectres des étoiles A et B}]
+\addplot[black,line width=1pt,domain=350:900,samples=120,smooth]{\planck{4900}/0.0070317};\addplot[black,line width=1pt,dashed,domain=350:900,samples=120,smooth]{\planck{5796}/0.0070317};
+\node[font=\small\bfseries] at(axis cs:760,0.44){A};\node[font=\small\bfseries] at(axis cs:610,0.99){B};\end{axis}\end{tikzpicture}\hfill\wien{8.7cm}{5.4cm}
+\end{center}
+\begin{donnees}
+Une année-lumière est la distance parcourue par la lumière dans le vide en une année.\\ 1 an = \pdix{3{,}16}{7}~s
+\end{donnees}
+\q{1.}{Quel est le type de ces deux spectres ? Justifier.}{1 pt}
+\q{2.}{Relever la longueur d'onde $\lambda_{\text{max}}$ de la radiation émise avec le maximum d'intensité par chaque étoile.}{1 pt}
+\q{3.}{Déterminer la température de surface de chaque étoile avec le second graphique.}{1 pt}
+\q{4.}{Sans utiliser le second graphique, donner deux arguments montrant que l'étoile B est la plus chaude.}{1 pt}
+\q{5.}{L'étoile B est située à \pdix{3{,}00}{17} m. Calculer la durée du trajet de sa lumière en seconde, puis en années.}{1,5 pts}
+\q{6.}{Montrer qu'une année-lumière est voisine de \pdix{9{,}5}{15} m.}{1 pt}
+\q{7.}{\ouv Pour se réchauffer, le club allume un feu. Une braise rouge sombre devient orange vif quand on souffle dessus. Que peut-on en déduire ?}{1 pt}
+
+\fpartie{3}{Les enseignes du vieux cinéma}{8 points}
+Marceau restaure les enseignes d'un vieux cinéma. Ce sont des tubes de verre remplis de gaz, qui émettent de la lumière quand ils sont traversés par un courant électrique. Avant de les remplacer, il doit savoir quel gaz contient chaque tube.
+\begin{center}
+\leg{\raies{7.6}{400}{700}{585,614,640,693}}{Tube A, observé avec un spectroscope}\hfill\leg{\blanche{7.6}{400}{800}}{Spectre de la lumière blanche}
+
+\begin{minipage}[c]{9.6cm}\profil{9.6cm}{4.6cm}{400}{700}{\pk{405}{0.35}\pk{436}{0.8}\pk{546}{1}\pk{579}{0.5}}\end{minipage}\hfill
+\begin{minipage}[c]{7.6cm}\centering\small\begin{tabular}{|l|c|}\hline Gaz & $\lambda$ (nm) \\\hline Hélium & 447 ; 501 ; 588 ; 668 \\\hline Mercure & 405 ; 436 ; 546 ; 579 \\\hline Néon & 585 ; 614 ; 640 ; 693 \\\hline Sodium & 589 \\\hline\end{tabular}\\[5pt]À gauche : tube B, étudié avec un spectrophotomètre\end{minipage}
+\end{center}
+\q{1.}{Quel est le type du spectre du tube A ? Combien de radiations visibles contient-il ?}{1 pt}
+\q{2.}{Relever la plus petite et la plus grande longueur d'onde du tube A, puis identifier le gaz.}{1,5 pts}
+\q{3.}{Que représente chaque pic du spectre du tube B ? Relever la longueur d'onde de la radiation la plus intense et identifier le gaz.}{1,5 pts}
+\q{4.}{La lumière du tube B est-elle monochromatique ? Justifier.}{1 pt}
+\q{5.}{Pour aligner les tubes, Marceau utilise un laser. L'étiquette indique $\lambda$ = \pdix{5{,}32}{-7} m. Exprimer cette longueur d'onde en nanomètre et donner la couleur du laser.}{1 pt}
+\q{6.}{Un tube C contient un ou plusieurs gaz du tableau. On relève : 405 nm, 436 nm, 546 nm, 579 nm et 589 nm. Que contient-il ? Justifier.}{1 pt}
+\q{7.}{\ouv Un fournisseur propose à Marceau une enseigne rouge moderne « au néon véritable ». Marceau pense que ce sont des DEL rouges. Proposer une expérience pour le savoir.}{1 pt}
+
+\fpartie{4}{Un ping d'avance}{8 points}
+Swann joue en ligne. Entre son ordinateur et le serveur du jeu, l'information voyage sous forme de lumière dans une fibre optique. Le « ping » affiché à l'écran est la durée d'un aller-retour entre l'ordinateur et le serveur.
+\begin{donnees}
+Vitesse de la lumière dans la fibre : $v = \pdix{2{,}00}{8}$ \ms\\Longueur de la fibre jusqu'au serveur : \pdix{6{,}00}{3} km\\
+Un jeu est agréable si le ping est inférieur à 100 ms.
+\end{donnees}
+\q{1.}{Calculer le quotient $c / v$. Que signifie-t-il ?}{1 pt}
+\q{2.}{On note $d$ la longueur de la fibre. Montrer que la durée d'un aller-retour est $\Delta t = 2d / v$.}{1 pt}
+\q{3.}{Calculer la durée de l'aller-retour de la lumière entre Swann et le serveur.}{1 pt}
+\q{4.}{L'écran affiche un ping de 85 ms. Quel pourcentage de cette durée est dû au trajet de la lumière ?}{1 pt}
+\q{5.}{En voyage, Swann utilise une connexion par satellite. L'information se propage dans l'air et le vide : elle monte au satellite, situé à \pdix{3{,}60}{7} m, redescend au serveur, puis fait le trajet inverse. Calculer la durée totale. Le jeu est-il agréable ?}{1,5 pts}
+\q{6.}{Pour une compétition, le trajet de la lumière dans la fibre ne doit pas dépasser 20 ms aller-retour. Exprimer $d$ en fonction de $v$ et $\Delta t$, puis calculer la longueur maximale de la fibre.}{1,5 pts}
+\q{7.}{\ouv Un fournisseur promet à Swann un ping de 5 ms avec le même serveur, « grâce à une technologie révolutionnaire ». Que lui répondre ? S'appuyer sur un calcul.}{1 pt}
+
+\fpartie{5}{Du DVD au Blu-ray. Vers la première spécialité}{8,5 points}
+Les disques de jeux et de films sont lus par un laser, qui éclaire des creux minuscules gravés à la surface. Entre le DVD et le Blu-ray, la longueur d'onde du laser a changé : $\lambda_{\text{D}}$ = 650 nm pour le DVD, $\lambda_{\text{B}}$ = 405 nm pour le Blu-ray. Pourquoi ?
+\begin{docu}{Document (programme de première spécialité)}
+La lumière est une onde. Comme pour le son, sa fréquence et sa période sont reliées par $f = 1/T$. Pendant une période $T$, la lumière avance d'une longueur d'onde : $\lambda = c \times T$.\\
+La lumière transporte son énergie par petits paquets, les photons. L'énergie d'un photon est $E = h \times f$, avec $h = \pdix{6{,}63}{-34}$ J·s, $f$ en hertz et $E$ en joule (J).
+\end{docu}
+\q{1.}{Donner la couleur de chaque laser, à l'aide du spectre de la lumière blanche de l'exercice 3.}{1 pt}
+\q{2.}{\hp Montrer que la fréquence s'écrit $f = c / \lambda$.}{1 pt}
+\q{3.}{\hp Calculer la fréquence $f_{\text{B}}$ de la lumière du laser du Blu-ray.}{1,5 pts}
+\q{4.}{\hp Sans calcul, indiquer lequel des deux lasers émet la lumière de plus grande fréquence. Justifier.}{1 pt}
+\q{5.}{\hp Calculer l'énergie d'un photon du laser du Blu-ray. Un photon du laser du DVD transporte-t-il plus ou moins d'énergie ?}{1,5 pts}
+\q{6.}{On admet que le laser forme sur le disque une tache carrée dont le côté est proportionnel à $\lambda$. Montrer que la surface de la tache du DVD est environ 2,6 fois plus grande que celle du Blu-ray.}{1,5 pts}
+\q{7.}{\ouv Sur une couche, un DVD contient 4,7 Go de données et un Blu-ray 25 Go. Le changement de longueur d'onde suffit-il à expliquer cette différence ?}{1 pt}
+\end{document}
