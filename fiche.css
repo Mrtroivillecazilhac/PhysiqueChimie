@@ -1,0 +1,38 @@
+/* Fiches à imprimer : la feuille reprend la mise en page des PDF LaTeX */
+main.fiche{ display:block; max-width:900px; box-sizing:border-box; margin:0 auto; padding:44px 56px 50px; background:#fff; color:#161616; border-radius:6px; box-shadow:0 18px 50px rgba(0,0,0,.35);
+  font-family:LMRoman,Georgia,serif; font-size:1.13rem; line-height:1.5;
+  --or:#c9661a; --orF:#fff3e8; --co:#b84a33; }
+.fiche p{ margin:7px 0; text-wrap:pretty; }
+.fiche .entete{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 30px; border-bottom:1.5px solid #e07b22; padding-bottom:8px; }
+.fiche .entete p{ margin:2px 0; } .fiche .duree{ flex-basis:100%; font-style:italic; font-size:1rem; }
+.fiche .trait{ display:inline-block; width:130px; border-bottom:1.5px dotted #777; margin-right:8px; } .fiche .trait.court{ width:54px; }
+.fiche .titre{ text-align:center; font-size:1.75rem; line-height:1.25; margin:22px 0 14px; color:#161616; font-family:inherit; text-wrap:balance; }
+.fiche .partie{ display:flex; align-items:baseline; gap:12px; margin:28px 0 10px; padding-bottom:5px; border-bottom:1.5px solid #e07b22; font-size:1.27rem; line-height:1.3; color:#161616; font-family:inherit; font-weight:700; }
+.fiche .partie .num{ background:#d9721c; color:#fff; padding:1px 10px; border-radius:3px; } .fiche .partie .pts{ margin-left:auto; }
+.fiche .pts{ color:var(--co); font-weight:700; font-size:1rem; white-space:nowrap; }
+.fiche .q, .fiche .subq{ position:relative; padding-left:2.5em; } .fiche .subq{ padding-left:4.2em; }
+.fiche .qn{ position:absolute; left:0; font-weight:700; color:var(--or); } .fiche .subq .qn{ left:2.5em; }
+.fiche .q .pts, .fiche .subq .pts{ margin-left:.6em; }
+.fiche .consigne{ font-style:italic; font-size:1.02rem; } .fiche .legende{ font-style:italic; font-size:1rem; text-align:center; }
+.fiche .v{ font-style:italic; } .fiche .vec{ font-style:italic; } .fiche .vec.pt{ font-style:normal; } .fiche .consigne .v, .fiche em .v{ font-style:italic; }
+.fiche .boite{ border-left:4px solid var(--b); background:var(--f); border-radius:3px; padding:10px 18px 12px; margin:14px 0; } .fiche .boite .lab{ font-weight:700; color:var(--b); margin:0 0 4px; }
+.fiche .donnees, .fiche .reponse{ --b:#2f7a5e; --f:#e6f4ee; } .fiche .doc{ --b:#3e6fa8; --f:#eaf1fa; } .fiche .retenir{ --b:#94690a; --f:#fdf5dc; } .fiche .bar{ --b:#b84a33; --f:#fbeae5; }
+.fiche .bar ul{ margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:2px 22px; }
+.fiche .qc .boite{ margin:8px 0 8px 2.5em; } .fiche .qc{ margin-bottom:22px; }
+.fiche .boite ul{ margin:4px 0; padding-left:1.2em; } .fiche .boite li{ margin:3px 0; }
+.fiche .bar li{ margin:0; }
+.fiche .code{ font-family:Consolas,Menlo,monospace; font-size:.95rem; padding-left:1.5em; } .fiche .code .v{ font-style:normal; }
+.fiche table{ border-collapse:collapse; margin:12px auto; font-size:1.02rem; } .fiche th, .fiche td{ border:1px solid #444; padding:5px 12px; text-align:center; } .fiche th, .fiche .tab tr:first-child td{ background:var(--orF); font-weight:700; }
+.fiche .tab{ width:100%; background:#fff; } .fiche .tab p{ margin:0; }
+.fiche .figure{ text-align:center; margin:16px 0; } .fiche svg{ max-width:100%; height:auto; } .fiche .cote{ float:right; margin:4px 0 10px 26px; max-width:45%; } .fiche .partie{ clear:both; }
+.fiche .vec{ position:relative; display:inline-block; padding-top:.3em; line-height:1.1; }
+.fiche .vec::before{ content:""; position:absolute; top:.12em; left:.08em; right:0; border-top:1.2px solid currentColor; }
+.fiche .vec::after{ content:""; position:absolute; top:-.02em; right:-1px; border-style:solid; border-width:2.8px 0 2.8px 4.6px; border-color:transparent transparent transparent currentColor; }
+.fiche .vw{ white-space:nowrap; }
+.fiche .nuc{ display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .fiche .nuc .az{ display:inline-flex; flex-direction:column; align-items:flex-end; font-size:.7em; line-height:1; margin-right:.08em; }
+.fiche sub, .fiche sup{ line-height:0; font-size:.72em; }
+.fiche details.corrige{ margin-top:34px; border:1.5px solid #2f7a5e; border-radius:6px; padding:4px 22px; } .fiche details[open].corrige{ padding-bottom:16px; }
+.fiche summary{ cursor:pointer; font-weight:700; font-size:1.15rem; padding:9px 0; color:#2f7a5e; }
+@media (max-width:700px){ .fiche .pts{ white-space:normal; } .fiche p, .fiche li{ overflow-wrap:anywhere; } .fiche .trait{ width:90px; } .fiche .tab th, .fiche .tab td{ min-width:62px; } .fiche .figure svg{ width:100%; } main.fiche{ margin:0 10px; padding:24px 18px 30px; font-size:1.06rem; } .fiche .q{ padding-left:2.1em; } .fiche .subq{ padding-left:3.4em; } .fiche .subq .qn{ left:2.1em; } .fiche .qc .boite{ margin-left:0; }
+  .fiche table{ display:block; overflow-x:auto; box-sizing:border-box; font-size:.92rem; width:fit-content; max-width:100%; } .fiche th, .fiche td{ padding:4px 7px; } .fiche .partie{ font-size:1.13rem; } .fiche .cote{ float:none; max-width:100%; margin:12px 0; text-align:center; } }
+@media print{ nav.topbar, header.page-head, .ressources, details.corrige:not([open]){ display:none !important; } body{ background:#fff !important; padding:0; } main.fiche{ box-shadow:none; max-width:none; padding:0; font-size:11pt; } .fiche svg{ max-width:none; } @page{ size:A4; margin:13mm; } }

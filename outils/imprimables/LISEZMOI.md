@@ -6,3 +6,9 @@ Les PDF du dossier `imprimables/` sont générés à partir du panneau « Cours 
 - `preambule.tex` : mise en page commune (couleurs pastel, emojis, en-tête, pied de page).
 - `build.sh page.html …` : convertit et compile avec XeLaTeX.
 - `chapitre1-1ere-manuel.tex` : version faite à la main du chapitre 1 de 1ère spé (avec exemples), modèle de référence.
+
+## Fiches, séries et évaluations d'entraînement
+
+- `outils/fiches/imprime.py page.html …` : fiche, série ou évaluation d'entraînement -> PDF (sujet, et corrigé s'il est dans la page). Sans argument : toutes.
+- `outils/fiches/figures.py` : figures à l'échelle, en SVG. `outils/fiches/maths.py` : grandeurs en italique, espaces insécables.
+- `fiche.css` : mise en page de la feuille affichée sur le site.

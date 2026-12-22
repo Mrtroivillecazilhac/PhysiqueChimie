@@ -30,7 +30,7 @@ if __name__ == '__main__':
         for m in L:
             u = re.search(r'href="([^"]*)"', m[1])[1]; g, k, ic, a, b = fiche(u, m[2]); G[g].append(ligne(m[1], u, k, ic, a, b))
         G['cours'].sort(key=lambda x: 'res-pdf' in x)
-        N = {'classe': 'En classe, avec le professeur', 'maison': 'À la maison, en autonomie', 'cours': 'Pour suivre le cours'}; seul = sum(bool(v) for v in G.values()) == 1
+        N = {'classe': 'En classe', 'maison': 'À la maison, en autonomie', 'cours': 'Pour suivre le cours'}; seul = sum(bool(v) for v in G.values()) == 1
         nav = '\n<nav class="ressources%s" aria-label="Ressources du chapitre">\n' % (' seul' if seul else '')
         for g in G:
             if G[g]: nav += f'  <div class="res-groupe" data-g="{g}">\n    <p class="res-titre">{N[g]}</p>\n' + '\n'.join(G[g]) + '\n  </div>\n'

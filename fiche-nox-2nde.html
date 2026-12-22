@@ -3,38 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fiche d'exercices : le saut impossible de Nox (chapitre 4) | 2nde</title>
-<link rel="stylesheet" href="styles.css?v=latex3">
-<style>
-  body { background:#fff; background-image:none; color:#111; padding-bottom:30px; }
-  nav.topbar { background:var(--board); margin-bottom:18px; }
-  .f-bar { max-width:820px; margin:0 auto 14px; padding:0 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-family:Arial, sans-serif; }
-  .f-bar button { font-size:1rem; padding:8px 16px; border-radius:8px; border:1.5px solid #111; background:#fff; cursor:pointer; }
-  .f-bar a { color:#0a6; }
-  main.fiche { display:block; gap:0; }
-  .fiche { max-width:820px; margin:0 auto; padding:0 20px; font-family:Arial, sans-serif; line-height:1.5; font-size:0.97rem; }
-  .fiche p { margin:6px 0; text-align:justify; }
-  .fiche table { border-collapse:collapse; width:100%; margin:10px 0; }
-  .fiche td, .fiche th { border:1px solid #333; padding:6px 10px; vertical-align:top; }
-  .fiche table.f-head td:first-child p:first-child { font-size:1.05rem; }
-  .fiche td p { margin:3px 0; text-align:left; }
-  .fiche blockquote { margin:2px 0 2px 28px; padding:0; border:none; }
-  .fiche img { display:block; margin:10px auto; max-width:100%; height:auto; }
-  .fiche pre, .fiche code { font-family:Consolas, monospace; }
-  .note-scale { font-size:0.82rem; color:#555; font-style:italic; }
-  .vec { position:relative; display:inline-block; padding-top:0.42em; }
-  .vec::before { content:""; position:absolute; top:0.06em; left:0; right:3px; border-top:1.3px solid currentColor; }
-  .vec::after { content:""; position:absolute; top:-0.09em; right:-1px; width:0; height:0; border-style:solid; border-width:2.6px 0 2.6px 4.2px; border-color:transparent transparent transparent currentColor; }
-  .vw { white-space:nowrap; }
-  footer { color:#444; }
-  @media print {
-    nav.topbar, .no-print { display:none !important; }
-    body { padding:0; }
-    .fiche { padding:0; max-width:none; font-size:10.5pt; }
-    .fiche img { max-width:none; }
-    @page { size:A4; margin:12mm; }
-  }
-</style>
+<title>Fiche d’activité : Bug report : le saut impossible du niveau 3 (chapitre 4) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<link rel="stylesheet" href="fiche.css?v=1">
 </head>
 <body>
 <nav class="topbar">
@@ -44,90 +15,56 @@
   <a href="1ere.html">1ère spé PC</a>
   <a href="terminale.html">Terminale ES</a>
 </nav>
-<div class="f-bar no-print">
-  <button onclick="window.print()">🖨️ Imprimer la fiche</button>
-  <a href="chapitre4-2nde.html">← Retour au cours du chapitre 4</a>
-  <span class="note-scale">Les figures sont à l'échelle : imprimer en taille réelle (100 %) pour tracer dessus.</span>
+<header class="page-head">
+  <div class="badge-inline physique">Physique</div>
+  <h1><span class="ch-num">Fiche d’activité, chapitre 4</span> Bug report : le saut impossible du niveau 3</h1>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la fiche">
+  <a class="res res-pdf" href="imprimables/fiche-nox-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la fiche</b><span>PDF, à imprimer à 100 %</span></span></a>
+  <a class="res res-slides" href="chapitre4-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 4</b><span>Description des mouvements</span></span></a>
+</nav>
+<main class="fiche" data-type="Fiche d’activité" data-chapitre="Chapitre 4 · Description des mouvements">
+<div class="entete"><p><strong>Physique-Chimie, Seconde</strong><br>Fiche d’activité, chapitre 4</p><p class="nom">Nom : <span class="trait"></span> Classe : <span class="trait court"></span></p></div>
+<h2 class="titre">Bug report : le saut impossible du niveau 3</h2>
+<p>Le petit studio indépendant <em>Pixelune</em> termine <em>Nox</em>, un jeu de plateforme en 2D dont le héros est un petit robot du même nom. Depuis la sortie de la version bêta, le même message revient sans cesse sur le forum : « Sur console, tout marche. Sur mon PC gamer, impossible de finir le niveau 3 : Nox saute par-dessus la plateforme et tombe dans le vide ! »</p>
+<p>Vous êtes stagiaire dans l’équipe de test. <strong>Votre mission :</strong> analyser le mouvement de Nox, trouver l’origine du bug et rédiger le rapport destiné au développeur.</p>
+<p class="consigne">Tout résultat numérique est donné dans une phrase, avec son unité et un nombre de chiffres significatifs adapté.</p>
+<div class="boite doc"><p class="lab">Document 1. Comment le moteur physique du jeu décrit Nox</p>
+<ul><li>Le moteur repère chaque objet du niveau par ses coordonnées (<i class="v">x</i> ; <i class="v">y</i>), en mètres, à partir d’une origine O fixée au bord de la falaise. L’axe (Ox) est horizontal, orienté vers la droite ; l’axe (Oy) est vertical, orienté vers le haut.</li><li>Le temps du jeu avance d’une image à la suivante : la console affiche 60 images par seconde.</li><li>Pour les calculs de mouvement, Nox est modélisé par un point G, centre de sa « boîte de collision » (rectangle de 0,60 m de large et 0,80 m de haut). Le niveau 3 mesure 1,2 km de long.</li><li>La caméra suit Nox horizontalement : quand Nox court, il reste au centre de l’écran et c’est le décor qui défile.</li></ul>
 </div>
-<main class="fiche">
-<table class="f-head">
-
-<tbody>
-<tr class="odd">
-<td><p><strong>Physique-Chimie, Seconde</strong></p>
-<p>Chapitre 4 : Description des mouvements · Fiche d'exercices</p></td>
-<td><p>Nom :</p>
-<p>Classe :</p></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Bug report : le saut impossible du niveau 3</strong></p>
-<p>Le petit studio indépendant <em>Pixelune</em> termine <em>Nox</em>, un jeu de plateforme en 2D dont le héros est un petit robot du même nom. Depuis la sortie de la version bêta, le même message revient sans cesse sur le forum : « Sur console, tout marche. Sur mon PC gamer, impossible de finir le niveau 3 : Nox saute par-dessus la plateforme et tombe dans le vide ! »</p>
-<p>Vous êtes stagiaire dans l'équipe de test. <strong>Votre mission :</strong> analyser le mouvement de Nox, trouver l'origine du bug et rédiger le rapport destiné au développeur.</p>
-<p><em>Tout résultat numérique est donné dans une phrase, avec son unité et un nombre de chiffres significatifs adapté.</em></p>
-<table>
-
-<tbody>
-<tr class="odd">
-<td><p><strong>Document 1. Comment le moteur physique du jeu décrit Nox</strong></p>
-<p>• Le moteur repère chaque objet du niveau par ses coordonnées (x ; y), en mètres, à partir d'une origine O fixée au bord de la falaise. L'axe (Ox) est horizontal, orienté vers la droite ; l'axe (Oy) est vertical, orienté vers le haut.</p>
-<p>• Le temps du jeu avance d'une image à la suivante : la console affiche 60 images par seconde.</p>
-<p>• Pour les calculs de mouvement, Nox est modélisé par un point G, centre de sa « boîte de collision » (rectangle de 0,60 m de large et 0,80 m de haut). Le niveau 3 mesure 1,2 km de long.</p>
-<p>• La caméra suit Nox horizontalement : quand Nox court, il reste au centre de l'écran et c'est le décor qui défile.</p></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Partie 1. Poser le cadre de l'étude</strong></p>
-<p><strong>1.1</strong> Préciser le système étudié et le référentiel utilisé par le moteur physique. Indiquer ce qui joue, dans le jeu, le rôle du repère et le rôle de l'horloge.</p>
-<p><strong>1.2</strong> Deux testeurs regardent Nox courir. Lina : « Nox est immobile, il ne quitte pas le milieu de l'écran. » Hugo : « Nox avance à 6 m·s<sup>−1</sup>. » Expliquer pourquoi ces deux affirmations peuvent être justes en même temps. Décrire ensuite le mouvement d'un arbre du décor dans le référentiel de l'écran.</p>
-<p><strong>1.3</strong> a. Justifier que le modèle du point est adapté pour situer Nox dans le niveau 3.</p>
-<blockquote>
-<p>b. Le niveau contient un tunnel dont le plafond est à 0,70 m du sol. Le moteur, qui ne connaît que la position de G, laisse Nox entrer dans le tunnel. Expliquer pourquoi le modèle du point n'est plus adapté ici.</p>
-</blockquote>
-<p><strong>1.4</strong> Proposer des unités de longueur et de durée adaptées pour décrire d'une part un saut de Nox, d'autre part sa progression sur l'ensemble du niveau 3 (environ 7 minutes de jeu).</p>
-<p><strong>Partie 2. Le saut enregistré sur console</strong></p>
-<p><strong>Document 2.</strong> L'outil de débogage a enregistré la position de G toutes les τ = 0,10 s (soit toutes les 6 images) pendant un saut réussi sur console. Nox s'élance du bord de la falaise en M<sub>0</sub> et atterrit sur la plateforme en M<sub>8</sub>. Le document est à l'échelle indiquée par le segment « 1 m ».</p>
-<p><img src="images/fiches/fiche-nox-2nde-46ce2cb4.png" alt="Figure" style="width:15.00cm"></p>
-<p><strong>2.1</strong> Décrire la trajectoire de G entre M<sub>0</sub> et M<sub>8</sub> dans le référentiel du décor.</p>
-<p><strong>2.2</strong> a. Tracer sur le document 2 le vecteur déplacement <span class="vw"><span class="vec">M<sub>0</sub>M<sub>8</sub></span></span>, puis déterminer sa valeur.</p>
-<blockquote>
-<p>b. Un joueur écrit sur le forum : « Pendant le saut, Nox parcourt 4,8 m. » Discuter cette affirmation.</p>
-</blockquote>
-<p><strong>2.3</strong> Déterminer les caractéristiques (direction, sens, valeur) du vecteur vitesse moyenne de G entre M<sub>0</sub> et M<sub>8</sub>.</p>
-<p><strong>2.4</strong> a. Déterminer la valeur v<sub>1</sub> de la vitesse de G en M<sub>1</sub>, en détaillant chaque étape (mesure, conversion, calcul).</p>
-<blockquote>
-<p>b. Déterminer de même la valeur v<sub>7</sub> de la vitesse de G en M<sub>7</sub>.</p>
-<p>c. On donne v<sub>4</sub> = 6,2 m·s<sup>−1</sup>. Tracer sur le document 2 les vecteurs vitesse <span class="vw"><span class="vec">v<sub>1</sub></span></span>, <span class="vw"><span class="vec">v<sub>4</sub></span></span> et <span class="vw"><span class="vec">v<sub>7</sub></span></span> avec l'échelle : 1 cm ↔ 6 m·s<sup>−1</sup>.</p>
-</blockquote>
-<p><strong>2.5</strong> À l'aide des vecteurs tracés, préciser la nature du mouvement de G entre M<sub>0</sub> et M<sub>4</sub>, puis entre M<sub>4</sub> et M<sub>8</sub>. Justifier.</p>
-<p><strong>2.6</strong> La vitesse moyenne calculée en 2.3 permet-elle de décrire le mouvement de Nox à chaque instant du saut ? Argumenter en s'appuyant sur les résultats précédents.</p>
-<p><strong>2.7</strong> Les vecteurs tracés en 2.4 ne sont que des approximations des vecteurs vitesse en M<sub>1</sub>, M<sub>4</sub> et M<sub>7</sub>. Expliquer pourquoi, puis proposer un réglage de l'outil de débogage qui améliorerait ces approximations. Préciser la meilleure valeur possible de τ sur console.</p>
-<p><strong>Partie 3. La chasse au bug</strong></p>
-<table>
-
-<tbody>
-<tr class="odd">
-<td><p><strong>Document 3. Extrait du code du moteur physique (déplacement horizontal)</strong></p>
-<blockquote>
-<p>À chaque nouvelle image affichée :</p>
-<p>x ← x + 0,10 # x en mètres</p>
-</blockquote>
-<p>Le mouvement vertical est, lui, correctement programmé : un saut dure 0,80 s sur toutes les machines. Les PC des joueurs qui se plaignent affichent 120 images par seconde. La plateforme du niveau 3 s'étend de x = 3,0 m à x = 6,0 m.</p></td>
-</tr>
-</tbody>
-</table>
-<p><strong>3.1</strong> Calculer la durée Δt qui sépare deux images successives sur console.</p>
-<p><strong>3.2</strong> Montrer que, sur console, la vitesse horizontale de G vaut 6,0 m·s<sup>−1</sup>. Vérifier que ce résultat est cohérent avec le document 2.</p>
-<p><strong>3.3</strong> Montrer que, sur un PC à 120 images par seconde, la vitesse horizontale de G est deux fois plus grande que sur console.</p>
-<p><strong>3.4</strong> En déduire l'abscisse du point où Nox retombe sur PC, puis expliquer le message des joueurs.</p>
-<p><strong>3.5</strong> Le développeur veut que la vitesse horizontale de Nox soit v = 6,0 m·s<sup>−1</sup> sur toutes les machines.</p>
-<blockquote>
-<p>a. Calculer la distance dont x doit augmenter à chaque image sur un PC à 120 images par seconde.</p>
-<p>b. Proposer une ligne de code corrigée, valable quelle que soit la machine, faisant intervenir v et Δt.</p>
-</blockquote>
-<p><strong>3.6 Verdict.</strong> Rédiger en cinq lignes maximum le rapport de bug destiné au développeur : symptôme observé, cause, correction proposée.</p>
-<p><strong>3.7</strong> <em>Pour aller plus loin.</em> Dans le référentiel de l'écran, Nox reste immobile sur PC comme sur console. Comment un joueur peut-il malgré tout voir, à l'écran, que Nox court trop vite sur PC ?</p>
-
+<h3 class="partie"><span class="num">1</span> Poser le cadre de l’étude</h3>
+<p class="q"><span class="qn">1.1</span> Préciser le système étudié et le référentiel utilisé par le moteur physique. Indiquer ce qui joue, dans le jeu, le rôle du repère et le rôle de l’horloge.</p>
+<p class="q"><span class="qn">1.2</span> Deux testeurs regardent Nox courir. Lina : « Nox est immobile, il ne quitte pas le milieu de l’écran. » Hugo : « Nox avance à 6 m·s<sup>−1</sup>. » Expliquer pourquoi ces deux affirmations peuvent être justes en même temps. Décrire ensuite le mouvement d’un arbre du décor dans le référentiel de l’écran.</p>
+<p class="q"><span class="qn">1.3</span> a. Justifier que le modèle du point est adapté pour situer Nox dans le niveau 3.</p>
+<p class="subq"><span class="qn">b.</span> Le niveau contient un tunnel dont le plafond est à 0,70 m du sol. Le moteur, qui ne connaît que la position de G, laisse Nox entrer dans le tunnel. Expliquer pourquoi le modèle du point n’est plus adapté ici.</p>
+<p class="q"><span class="qn">1.4</span> Proposer des unités de longueur et de durée adaptées pour décrire d’une part un saut de Nox, d’autre part sa progression sur l’ensemble du niveau 3 (environ 7 minutes de jeu).</p>
+<h3 class="partie"><span class="num">2</span> Le saut enregistré sur console</h3>
+<p><strong>Document 2.</strong> L’outil de débogage a enregistré la position de G toutes les <i class="v">τ</i> = 0,10 s (soit toutes les 6 images) pendant un saut réussi sur console. Nox s’élance du bord de la falaise en M<sub>0</sub> et atterrit sur la plateforme en M<sub>8</sub>. Le document est à l’échelle indiquée par le segment « 1 m ».</p>
+<div class="figure"><svg aria-label="Positions successives de Nox pendant le saut" class="fig" font-family="LMRoman,'Latin Modern Roman',serif" role="img" viewBox="0 0 1771 897" width="14.99cm" xmlns="http://www.w3.org/2000/svg"><text fill="#000" font-size="38" font-weight="400" text-anchor="start" x="24" y="78">Console, 60 images/s</text><text fill="#000" font-size="38" font-weight="400" text-anchor="start" x="425" y="78"><tspan font-style="italic">τ</tspan> = 0,10 s</text><path d="M1323.5 59L1559.5 59" fill="none" stroke="#000" stroke-linejoin="miter" stroke-width="4.2"></path><path d="M1323.5 40L1323.5 78" fill="none" stroke="#000" stroke-linejoin="miter" stroke-width="4.2"></path><path d="M1559.5 40L1559.5 78" fill="none" stroke="#000" stroke-linejoin="miter" stroke-width="4.2"></path><text fill="#000" font-size="38" font-weight="400" text-anchor="middle" x="1441" y="33">1 m</text><path d="M0 779H236V896H0Z" fill="#d9d9d9" stroke="#8c8c8c" stroke-width="2.4"></path><path d="M0 838H236M59.0 779V896M118.1 779V896M177.1 779V896" fill="none" stroke="#8c8c8c" stroke-width="2.4"></path><path d="M945 779H1653.5V896H945Z" fill="#d9d9d9" stroke="#8c8c8c" stroke-width="2.4"></path><path d="M945 838H1653.5M1004.0 779V896M1063.1 779V896M1122.1 779V896M1181.2 779V896M1240.2 779V896M1299.3 779V896M1358.3 779V896M1417.4 779V896M1476.4 779V896M1535.5 779V896M1594.5 779V896" fill="none" stroke="#8c8c8c" stroke-width="2.4"></path><path d="M165.5 590.5L307.5 590.5L307.5 779.5L165.5 779.5Z" fill="none" stroke="#999" stroke-dasharray="13 5" stroke-linejoin="miter" stroke-width="3"></path><text fill="#666" font-size="34" font-weight="400" text-anchor="middle" x="134" y="556">Nox</text><text fill="#666" font-size="38" font-style="italic" font-weight="400" text-anchor="middle" x="591" y="850">vide</text><rect fill="#d9d9d9" height="44" width="174" x="1212" y="817"></rect><text fill="#404040" font-size="34" font-weight="400" text-anchor="middle" x="1299" y="850">plateforme</text><path d="M221 684H251M236 669V699" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M363 436H393M378 421V451" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M505 259H535M520 244V274" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M646 153H676M661 138V168" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M788 117H818M803 102V132" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M930 153H960M945 138V168" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M1072 259H1102M1087 244V274" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M1213 436H1243M1228 421V451" fill="none" stroke="#000" stroke-width="4.2"></path><path d="M1355 684H1385M1370 669V699" fill="none" stroke="#000" stroke-width="4.2"></path><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="189" y="756">M<tspan dy="8" font-size="27">0</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="335" y="404">M<tspan dy="8" font-size="27">1</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="477" y="227">M<tspan dy="8" font-size="27">2</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="619" y="121">M<tspan dy="8" font-size="27">3</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="803" y="78">M<tspan dy="8" font-size="27">4</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="987" y="121">M<tspan dy="8" font-size="27">5</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="1129" y="227">M<tspan dy="8" font-size="27">6</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="1271" y="404">M<tspan dy="8" font-size="27">7</tspan></text><text fill="#000" font-size="40" font-weight="400" text-anchor="middle" x="1417" y="756">M<tspan dy="8" font-size="27">8</tspan></text></svg></div>
+<p class="q"><span class="qn">2.1</span> Décrire la trajectoire de G entre M<sub>0</sub> et M<sub>8</sub> dans le référentiel du décor.</p>
+<p class="q"><span class="qn">2.2</span> a. Tracer sur le document 2 le vecteur déplacement <span class="vw"><span class="vec pt">M<sub>0</sub>M<sub>8</sub></span></span>, puis déterminer sa valeur.</p>
+<p class="subq"><span class="qn">b.</span> Un joueur écrit sur le forum : « Pendant le saut, Nox parcourt 4,8 m. » Discuter cette affirmation.</p>
+<p class="q"><span class="qn">2.3</span> Déterminer les caractéristiques (direction, sens, valeur) du vecteur vitesse moyenne de G entre M<sub>0</sub> et M<sub>8</sub>.</p>
+<p class="q"><span class="qn">2.4</span> a. Déterminer la valeur <i class="v">v</i><sub>1</sub> de la vitesse de G en M<sub>1</sub>, en détaillant chaque étape (mesure, conversion, calcul).</p>
+<p class="subq"><span class="qn">b.</span> Déterminer de même la valeur <i class="v">v</i><sub>7</sub> de la vitesse de G en M<sub>7</sub>.</p>
+<p class="subq"><span class="qn">c.</span> On donne <i class="v">v</i><sub>4</sub> = 6,2 m·s<sup>−1</sup>. Tracer sur le document 2 les vecteurs vitesse <span class="vw"><span class="vec">v<sub>1</sub></span></span>, <span class="vw"><span class="vec">v<sub>4</sub></span></span> et <span class="vw"><span class="vec">v<sub>7</sub></span></span> avec l’échelle : 1 cm ↔ 6 m·s<sup>−1</sup>.</p>
+<p class="q"><span class="qn">2.5</span> À l’aide des vecteurs tracés, préciser la nature du mouvement de G entre M<sub>0</sub> et M<sub>4</sub>, puis entre M<sub>4</sub> et M<sub>8</sub>. Justifier.</p>
+<p class="q"><span class="qn">2.6</span> La vitesse moyenne calculée en 2.3 permet-elle de décrire le mouvement de Nox à chaque instant du saut ? Argumenter en s’appuyant sur les résultats précédents.</p>
+<p class="q"><span class="qn">2.7</span> Les vecteurs tracés en 2.4 ne sont que des approximations des vecteurs vitesse en M<sub>1</sub>, M<sub>4</sub> et M<sub>7</sub>. Expliquer pourquoi, puis proposer un réglage de l’outil de débogage qui améliorerait ces approximations. Préciser la meilleure valeur possible de <i class="v">τ</i> sur console.</p>
+<h3 class="partie"><span class="num">3</span> La chasse au bug</h3>
+<div class="boite doc"><p class="lab">Document 3. Extrait du code du moteur physique (déplacement horizontal)</p>
+<p>À chaque nouvelle image affichée :</p>
+<p><i class="v">x</i> ← <i class="v">x</i> + 0,10 # <i class="v">x</i> en mètres</p>
+<p>Le mouvement vertical est, lui, correctement programmé : un saut dure 0,80 s sur toutes les machines. Les PC des joueurs qui se plaignent affichent 120 images par seconde. La plateforme du niveau 3 s’étend de <i class="v">x</i> = 3,0 m à <i class="v">x</i> = 6,0 m.</p></div>
+<p class="q"><span class="qn">3.1</span> Calculer la durée Δ<i class="v">t</i> qui sépare deux images successives sur console.</p>
+<p class="q"><span class="qn">3.2</span> Montrer que, sur console, la vitesse horizontale de G vaut 6,0 m·s<sup>−1</sup>. Vérifier que ce résultat est cohérent avec le document 2.</p>
+<p class="q"><span class="qn">3.3</span> Montrer que, sur un PC à 120 images par seconde, la vitesse horizontale de G est deux fois plus grande que sur console.</p>
+<p class="q"><span class="qn">3.4</span> En déduire l’abscisse du point où Nox retombe sur PC, puis expliquer le message des joueurs.</p>
+<p class="q"><span class="qn">3.5</span> Le développeur veut que la vitesse horizontale de Nox soit <i class="v">v</i> = 6,0 m·s<sup>−1</sup> sur toutes les machines.</p>
+<p class="subq"><span class="qn">a.</span> Calculer la distance dont <i class="v">x</i> doit augmenter à chaque image sur un PC à 120 images par seconde.</p>
+<p class="subq"><span class="qn">b.</span> Proposer une ligne de code corrigée, valable quelle que soit la machine, faisant intervenir <i class="v">v</i> et Δ<i class="v">t</i>.</p>
+<p class="q"><span class="qn">3.6</span><strong> Verdict.</strong> Rédiger en cinq lignes maximum le rapport de bug destiné au développeur : symptôme observé, cause, correction proposée.</p>
+<p class="q"><span class="qn">3.7</span> <em>Pour aller plus loin.</em> Dans le référentiel de l’écran, Nox reste immobile sur PC comme sur console. Comment un joueur peut-il malgré tout voir, à l’écran, que Nox court trop vite sur PC ?</p>
 </main>
 <footer>M. Troiville, professeur de physique-chimie</footer>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Série d'entraînement : le principe d'inertie (chapitre 6) | 2nde</title>
-<link rel="stylesheet" href="styles.css?v=latex3">
+<link rel="stylesheet" href="styles.css?v=latex4">
 <style>
   .vec { position: relative; display: inline-block; padding-top: 0.42em; }
   .vec::before { content: ""; position: absolute; top: 0.06em; left: 0; right: 3px; border-top: 1.3px solid currentColor; }
@@ -121,10 +121,13 @@
 
 <header class="page-head">
   <div class="badge-inline physique">Physique</div>
-  <h1>Série d'entraînement : le principe d'inertie</h1>
+  <h1><span class="ch-num">Série d’exercices, chapitre 6</span> Le principe d’inertie</h1>
   <p class="sub">Chapitre 6, Principe d'inertie. Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
-  <a class="back-link" href="?papier">🖨️ Version papier à imprimer</a> · <a class="back-link" href="chapitre6-2nde.html">← Retour au cours du chapitre 6</a>
 </header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-inertie-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, à imprimer à 100 %</span></span></a>
+  <a class="res res-slides" href="chapitre6-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 6</b><span>Principe d’inertie</span></span></a>
+</nav>
 
 <main>
 
@@ -204,7 +207,7 @@ for (let k = 1; k <= 4; k++) {
   const a = -Math.PI / 2 + k * dA;
   robPts['M' + (4 + k)] = [RC[0] + RR * Math.cos(a), RC[1] + RR * Math.sin(a), -0.62 * Math.cos(a), -0.62 * Math.sin(a)];
 }
-const robDeco = [{t:'text', x:0.5, y:0.45, s:'sens du déplacement →'}];
+const robDeco = [{t:'text', x:0.5, y:0.12, s:'sens du déplacement →'}];
 const chord = 2 * RR * Math.sin(dA / 2); // en cm sur le schéma
 const ang6 = Math.atan2(robPts.M7[1] - robPts.M6[1], robPts.M7[0] - robPts.M6[0]) * 180 / Math.PI;
 
