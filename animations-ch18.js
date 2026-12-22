@@ -590,7 +590,7 @@ function initCh18Source(cfg) {
     for (let u = 0; u <= 12; u += 3) s += c18line(854, Y(u), 866, Y(u), W, 3) + c18t(842, Y(u) + 10, u, { size: 28, anchor: "end" });
     s += c18line(X(0), Y(c.E), X(3), Y(c.E), CH18.t, 4, "14 12") + c18t(X(3), Y(c.E) - 16, "source idéale : U = E", { size: 30, fill: CH18.t, anchor: "end" });
     s += c18line(X(0), Y(c.E), X(3), Y(c.E - 3 * c.R), CH18.c, 7);
-    if (c.R > 0.1) s += c18t(X(3), Math.min(484, Y(c.E - 3 * c.R) + 46), "source réelle : U = E − r × I", { size: 30, fill: CH18.c, anchor: "end" });
+    if (c.R > 0.1) { const yl = Math.min(446, Y(c.E - 3 * c.R) + 44); s += c18t(X(3), yl, "source réelle :", { size: 30, fill: CH18.c, anchor: "end" }) + c18t(X(3), yl + 38, "U = E − r × I", { size: 30, fill: CH18.c, anchor: "end" }); }
     s += c18line(X(c.I), Y(U), X(c.I), 500, CH18.y, 3, "8 8") + c18line(860, Y(U), X(c.I), Y(U), CH18.y, 3, "8 8") + c18dot(X(c.I), Y(U), 14, CH18.y);
     svg.innerHTML = s;
   }
@@ -657,15 +657,20 @@ function initCh18Balance(cfg) {
   function frame(now) {
     eta += (D[k][2] - eta) * 0.12;
     if (Math.abs(D[k][2] - eta) < 0.002) eta = D[k][2];
-    const H = 200, Y = 150, hu = H * eta, hd = H - hu, X = 470, xe = 1030;
-    let s = '<path d="M60 ' + Y + " H" + X + " V" + (Y + H) + " H60 L110 " + (Y + H / 2) + 'Z" fill="' + CH18.y + '" opacity="0.9"/>';
-    s += '<path d="M' + X + " " + Y + " H" + (xe - 60) + " L" + xe + " " + c18f(Y + hu / 2) + " L" + (xe - 60) + " " + c18f(Y + hu) + " H" + X + 'Z" fill="' + CH18.t + '"/>';
-    const r = 40, xb = X + r + hd;
-    s += '<path d="M' + X + " " + c18f(Y + hu) + " H" + (X + r) + " Q" + c18f(xb) + " " + c18f(Y + hu) + " " + c18f(xb) + " " + c18f(Y + hu + hd + r * 0) + " V480 L" + c18f(xb - hd / 2) + " 524 L" + (X + r) + " 480 V" + (Y + H) + " H" + X + 'Z" fill="' + CH18.c + '"/>';
-    s += '<rect x="' + (X - 120) + '" y="' + (Y - 26) + '" width="160" height="' + (H + 52) + '" rx="18" fill="#16261f" stroke="' + CH18.chalk + '" stroke-width="5"/>' + c18t(X - 40, Y + H / 2 + 12, k === 0 ? "moteur" : "lampe", { size: 38, fill: CH18.chalk, anchor: "middle" });
-    s += c18t(210, Y + H / 2 + 2, "électrique", { size: 32, fill: "#16261f", anchor: "middle" }) + c18t(210, Y + H / 2 + 46, V.P + " W", { size: 40, fill: "#16261f", anchor: "middle" });
-    s += c18t(210, 100, "puissance d'entrée", { size: 32, fill: CH18.y, anchor: "middle" }) + c18t(790, 100, "puissance exploitable : " + D[k][1], { size: 32, fill: CH18.t, anchor: "middle" });
-    s += c18t(Math.max(700, xb + 24), 440, "puissance dégradée :", { size: 32, fill: CH18.c }) + c18t(Math.max(700, xb + 24), 482, "thermique", { size: 32, fill: CH18.c });
+    // Diagramme de flux : la largeur de chaque flèche est proportionnelle à la puissance.
+    const H = 170, Y = 170, hu = H * eta, hd = H - hu, X = 510, xe = 1050, w = 20, r = 40;
+    const hl = 44 + hu * 0.28, ye = 520, xi = X + r, xo = xi + hd, dl = 34 + hd * 0.2, U0 = V.P * D[k][2];
+    let s = '<defs><linearGradient id="' + cfg.svgId + 'In" x1="0" x2="1"><stop offset="0" stop-color="' + CH18.y + '" stop-opacity="0"/><stop offset="0.35" stop-color="' + CH18.y + '"/></linearGradient></defs>';
+    s += '<rect x="40" y="' + Y + '" width="' + (X - 130) + '" height="' + H + '" fill="url(#' + cfg.svgId + 'In)"/>';
+    // puissance dégradée : virage régulier, puis pointe à épaulements
+    s += '<path d="M' + (X - 20) + " " + c18f(Y + hu) + " H" + xi + " A" + c18f(hd) + " " + c18f(hd) + " 0 0 1 " + c18f(xo) + " " + (Y + H) + " V" + c18f(ye - dl) + " H" + c18f(xo + w) + " L" + c18f((xi + xo) / 2) + " " + ye + " L" + (xi - w) + " " + c18f(ye - dl) + " H" + xi + " V" + (Y + H + r) + " A" + r + " " + r + " 0 0 0 " + X + " " + (Y + H) + " H" + (X - 20) + 'Z" fill="' + CH18.c + '" stroke="' + CH18.c + '" stroke-width="3" stroke-linejoin="round"/>';
+    // puissance exploitable
+    s += '<path d="M' + (X - 20) + " " + Y + " H" + c18f(xe - hl) + " V" + (Y - w) + " L" + xe + " " + c18f(Y + hu / 2) + " L" + c18f(xe - hl) + " " + c18f(Y + hu + w) + " V" + c18f(Y + hu) + " H" + (X - 20) + 'Z" fill="' + CH18.t + '" stroke="' + CH18.t + '" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<rect x="' + (X - 180) + '" y="' + (Y - 28) + '" width="180" height="' + (H + 56) + '" rx="22" fill="#16261f" stroke="' + CH18.chalk + '" stroke-width="4"/>' + c18t(X - 90, Y + H / 2 + 13, k === 0 ? "moteur" : "lampe", { size: 40, fill: CH18.chalk, anchor: "middle" });
+    s += c18t(228, Y + H / 2 + 15, V.P + " W", { size: 44, fill: "#16261f", anchor: "middle" });
+    if (hu > 52) s += c18t((X + xe - hl) / 2 + 20, Y + hu / 2 + 15, c18nb(U0, U0 % 1 ? 1 : 0) + " W", { size: 44, fill: "#16261f", anchor: "middle" });
+    s += c18t(40, 118, "entrée : électrique", { size: 32, fill: CH18.y }) + c18t(X + 30, 118, "exploitable : " + D[k][1], { size: 32, fill: CH18.t });
+    s += c18t(xo + w + 26, 440, "dégradée :", { size: 32, fill: CH18.c }) + c18t(xo + w + 26, 480, "thermique, " + c18nb(V.P - U0, U0 % 1 ? 1 : 0) + " W", { size: 32, fill: CH18.c });
     const U = V.P * D[k][2];
     s += c18panel() + c18t(1165, 76, "Bilan : la puissance se conserve", { size: 32 }) + c18row(136, "entrée", V.P + " W", CH18.y, 38) + c18row(192, "exploitable", c18nb(U, U % 1 ? 1 : 0) + " W", CH18.t, 38) + c18row(248, "dégradée", c18nb(V.P - U, U % 1 ? 1 : 0) + " W", CH18.c, 38) + c18sep(284);
     s += c18t(1445, 356, "η = " + c18nb(U, U % 1 ? 1 : 0) + " / " + V.P, { size: 44, fill: CH18.chalk, anchor: "middle" }) + c18t(1445, 456, "η = " + c18nb(D[k][2], 2), { size: 76, fill: CH18.y, anchor: "middle" }) + c18t(1445, 536, "soit " + c18nb(D[k][2] * 100) + " %", { size: 40, anchor: "middle" });
