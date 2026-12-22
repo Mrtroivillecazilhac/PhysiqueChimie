@@ -419,7 +419,7 @@ def convert(fname):
     badge = soup.find(class_="badge-inline")
     theme = badge.get_text(strip=True) if badge else ""
     bc = classes(badge) if badge else []
-    em = "2697" if "chimie" in bc else ("269b" if "physique" in bc else "1f4d6")
+    em = "2697" if "chimie" in bc or "mixte" in bc else ("269b" if "physique" in bc else "1f4d6")
     clean(panel)
     body = "".join(block(k, base) for k in panel.children)
     body = re.sub(r"\n{3,}", "\n\n", body)

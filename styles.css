@@ -240,6 +240,7 @@ a.spin-btn{ display:inline-block; text-decoration:none; }
 }
 .badge-chimie{ background:var(--coral); color:var(--board); }
 .badge-physique{ background:var(--teal); color:var(--board); }
+.badge-mixte{ background:linear-gradient(90deg, var(--teal) 54%, var(--coral) 54%); color:var(--board); white-space:nowrap; }
 
 /* --- Utilitaire pour cacher/montrer du contenu (chapitres, activités...) ---
    Ajoute class="hidden" à N'IMPORTE QUEL élément (une carte, une section
@@ -309,6 +310,7 @@ footer{
 }
 .badge-inline.chimie{ background:var(--coral); }
 .badge-inline.physique{ background:var(--teal); }
+.badge-inline.mixte{ background:linear-gradient(90deg, var(--teal) 54%, var(--coral) 54%); }
 
 .course-text{ line-height:2; font-size:0.98rem; }
 .course-text h3{ font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin:26px 0 10px; }
