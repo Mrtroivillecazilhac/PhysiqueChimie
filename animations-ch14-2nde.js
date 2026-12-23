@@ -163,7 +163,7 @@ function initRayVocab(cfg) {
 var C14_MEDIA = [
   { name: "eau", n: 1.33 },
   { name: "verre", n: 1.50 },
-  { name: "diamant", n: 2.52 }
+  { name: "diamant", n: 2.42 }
 ];
 function initSnellRefraction(cfg) {
   var svg = c14El(cfg.svgId), readout = c14El(cfg.readoutId), range = c14El(cfg.rangeId), out = c14El(cfg.outId);
@@ -237,7 +237,7 @@ function initPrismDispersion(cfg) {
     s += c14Line([P[0] - 18 * nOutL[0], P[1] - 18 * nOutL[1]], [P[0] + 18 * nOutL[0], P[1] + 18 * nOutL[1]], C14.chalk, 0.6, "2 1.6", 0.6);
     var col0 = mode === 0 ? C14.chalk : C14_SPECTRUM[ks[0]].c;
     s += c14Ray(S, P, col0, mode === 0 ? 1.8 : 1.5);
-    s += c14Text(6, 128, mode === 0 ? "lumière blanche" : "lumière " + C14_SPECTRUM[ks[0]].name, col0, 6, null, true, 700);
+    s += c14Text(6, 64, mode === 0 ? "lumière blanche" : "lumière " + C14_SPECTRUM[ks[0]].name, col0, 6, null, true, 700);
     ks.forEach(function (k) {
       var tr = trace(k), c = C14_SPECTRUM[k].c;
       if (!tr.Q) return;
