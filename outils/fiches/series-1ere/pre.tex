@@ -162,3 +162,21 @@ Une phrase qui annonce ce que l'on calcule ; l'expression littérale, avant tout
 \newcommand{\domaines}{\draw[densely dotted,line width=0.7pt](axis cs:500,0)--(axis cs:500,1)(axis cs:600,0)--(axis cs:600,1);\node[font=\scriptsize,anchor=south,inner sep=2pt]at(axis cs:450,1){bleu};\node[font=\scriptsize,anchor=south,inner sep=2pt]at(axis cs:550,1){vert};\node[font=\scriptsize,anchor=south,inner sep=2pt]at(axis cs:675,1){rouge};}
 \newcommand{\defcolor}[2]{\draw[fill=#1,line width=0.6pt](\i,-\j)rectangle++(1,-1);\node[font=\footnotesize\bfseries]at(\i+0.5,-\j-0.5){#2};}
 \lineskiplimit=1.5pt\lineskip=2.5pt
+% ---- Schémas de Lewis : \at{nom}{(x,y)}{symbole}, \nl{nom}{angles des doublets non liants}, \li \ld \lt {a}{b}, \ch{nom}{angle}{+ ou -}
+\tikzset{lewis/.style={x=1cm,y=1cm,baseline=(current bounding box.center),line width=0.9pt},atl/.style={inner sep=1.5pt,minimum size=0.42cm,font=\normalsize}}
+\newcommand{\at}[3]{\node[atl](#1)at#2{#3};}
+\newcommand{\nl}[2]{\foreach\ang in{#2}{\draw(#1.center)++(\ang:0.29)++(\ang+90:0.15)--++(\ang-90:0.3);}}
+\newcommand{\li}[2]{\draw(#1)--(#2);}
+\newcommand{\ld}[2]{\draw[double,double distance=2.4pt](#1)--(#2);}
+\newcommand{\lt}[2]{\draw(#1)--(#2);\draw[transform canvas={yshift=2.7pt}](#1)--(#2);\draw[transform canvas={yshift=-2.7pt}](#1)--(#2);}
+\newcommand{\chg}[3]{\node[draw,circle,line width=0.5pt,inner sep=0.3pt,font=\tiny]at($(#1.center)+(#2:0.42)$){\ensuremath{#3}};}
+\usetikzlibrary{calc}
+\newcommand{\nomL}[2]{\begin{tabular}[c]{c}#1\\[3pt]{\footnotesize #2}\end{tabular}}
+\newcommand{\cl}{\ensuremath{\mathrm{C}\ell}}
+\newcommand{\muv}[1]{\ensuremath{\vec{\mu}_{\mathrm{#1}}}}
+\newcommand{\mun}[1]{\ensuremath{\mu_{\mathrm{#1}}}}
+\newcommand{\initia}{\textit{Le candidat est invité à prendre des initiatives et à présenter la démarche suivie, même si elle n'a pas abouti.}}
+\newenvironment{barre}{\begin{tcolorbox}[enhanced,colback=white,colframe=white,boxrule=0pt,left=0pt,right=0pt,top=0pt,bottom=0pt,before skip=3pt,after skip=3pt,borderline west={1.6pt}{-7pt}{black}]\setlength{\parskip}{2.6pt}}{\end{tcolorbox}}
+\newcommand{\spart}[1]{\par\Needspace{4\baselineskip}\vspace{3pt}{\bfseries\color{orange!80!black}#1}\par}
+% Encadrés jamais coupés entre deux pages
+\renewenvironment{docu}[1]{\begin{tcolorbox}[enhanced,colback=bleuF,colframe=bleu,boxrule=0pt,leftrule=3pt,arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=5pt,after skip=5pt,title={\twemoji{1f4c4}\; #1},fonttitle=\bfseries\color{bleu},coltitle=bleu,colbacktitle=bleuF,attach title to upper,after title={\par\smallskip}]}{\end{tcolorbox}}
