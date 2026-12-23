@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualiseur de molécules (chapitre 9) | 1ère spé PC</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+  main { min-width:0; } main > section { min-width:0; }
+  .choix { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .choix p { flex-basis:100%; margin:6px 0 0; font-size:.88rem; color:var(--chalk-dim); }
+  .mbtn { font-family:var(--font-body); font-size:.95rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:7px 14px; min-height:40px; cursor:pointer; }
+  .mbtn:hover { border-color:var(--chalk-dim); }
+  .mbtn[aria-pressed="true"] { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .mbtn:focus-visible, canvas:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  .vues { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+  .vues.deux { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+  .vue { border:1.5px solid var(--line); border-radius:14px; background:radial-gradient(circle at 50% 42%,#35544a,#1b2e27 75%); position:relative; overflow:hidden; }
+  .vue.active { border-color:var(--yellow); }
+  .vue canvas { display:block; width:100%; height:400px; touch-action:none; cursor:grab; }
+  .vues.deux .vue canvas { height:330px; }
+  .vue canvas:active { cursor:grabbing; }
+  .vue .nom { position:absolute; left:14px; top:10px; right:14px; pointer-events:none; font-family:var(--font-display); font-size:1.25rem; color:var(--yellow); }
+  .vue .nom small { font-family:var(--font-body); color:var(--chalk); font-size:.9rem; margin-left:8px; }
+  .vue .info { min-height:1.5em; padding:8px 14px 10px; font-size:.95rem; line-height:1.45; border-top:1px solid var(--line); background:rgba(0,0,0,.22); }
+  .vue sup { font-size:.7em; } .vue .info b { color:var(--yellow); }
+  .outils { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+  .legende { display:flex; flex-wrap:wrap; gap:6px 16px; margin:14px 0 0; font-size:.92rem; color:var(--chalk-dim); }
+  .legende span { display:inline-flex; align-items:center; gap:6px; } .legende i { width:15px; height:15px; border-radius:50%; border:1px solid rgba(255,255,255,.45); }
+  .aide { font-size:.92rem; color:var(--chalk-dim); line-height:1.55; margin:12px 0 0; }
+  .mission ol { padding-left:0; list-style:none; margin:10px 0 0; } .mission li { border-top:1px dashed var(--line); padding:12px 0; line-height:1.6; }
+  .mission li > b:first-child { font-family:var(--font-display); color:var(--teal); margin-right:6px; }
+  .voir { font-size:.88rem; padding:5px 12px; min-height:34px; margin:6px 6px 0 0; }
+  .defile { overflow-x:auto; } .tb { border-collapse:collapse; margin:10px 0 0; font-size:.93rem; } .tb th,.tb td { border:1px solid var(--line); padding:6px 12px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html">2nde</a>
+  <a href="1ere.html" class="current">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1><span class="ch-num">Outil du chapitre 9</span> Visualiseur de molécules</h1>
+  <p class="sub">Fais tourner les molécules, mesure leurs angles et vérifie tes prévisions de géométrie et de polarité.</p>
+</header>
+<nav class="ressources ligne" aria-label="Liens">
+  <a class="res res-slides" href="chapitre9-1ere.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 9</b><span>De la structure à la polarité</span></span></a>
+</nav>
+
+<main>
+<section id="outil">
+  <h2>L'outil</h2>
+  <div class="choix" id="choix"></div>
+  <div class="vues" id="vues"></div>
+  <div class="outils" role="group" aria-label="Affichage">
+    <button class="mbtn" data-c="dnl" aria-pressed="false">Doublets non liants</button>
+    <button class="mbtn" data-c="q" aria-pressed="false">Charges partielles</button>
+    <button class="mbtn" data-c="g" aria-pressed="false">Positions moyennes des charges</button>
+    <button class="mbtn" data-c="rot" aria-pressed="false">Rotation automatique</button>
+    <button class="mbtn" data-c="duo" aria-pressed="false">Comparer deux molécules</button>
+    <button class="mbtn" id="reset">Vue de départ</button>
+  </div>
+  <div class="legende" id="legende"></div>
+  <p class="aide"><b>Tourner :</b> glisse la souris ou le doigt sur la molécule. <b>Mesurer un angle :</b> clique trois atomes l'un après l'autre ; le deuxième est le sommet de l'angle. <b>Comparer :</b> clique dans une vue pour la choisir, puis sélectionne sa molécule.</p>
+</section>
+
+<section class="mission">
+  <h2>Mission 1. La géométrie</h2>
+  <p>Réponds sur ta copie. À chaque fois, <b>prévois d'abord</b>, puis vérifie avec l'outil.</p>
+  <ol>
+    <li><b>1.</b> Établis les schémas de Lewis de CH₄, NH₃, H₂O, CO₂ et CH₂O. Recopie le tableau et complète-le, puis vérifie tes prévisions en faisant tourner chaque molécule.
+      <div class="defile"><table class="tb"><tr><th>Molécule</th><th>Atomes liés à l'atome central</th><th>Doublets non liants de l'atome central</th><th>Géométrie prévue</th></tr><tr><td>CH₄</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table></div></li>
+    <li><b>2.</b> Mesure les angles HCH dans le méthane, HNH dans l'ammoniac et HOH dans l'eau. Affiche les doublets non liants, puis propose une explication à l'évolution de cet angle.</li>
+    <li><b>3.</b> Compare l'ammoniac et l'ion ammonium. Que devient le doublet non liant de l'azote quand la molécule se lie à un ion H⁺ ? Quelle est la conséquence sur la géométrie ?<br><button class="mbtn voir" data-duo="NH3,NH4">Afficher NH₃ et NH₄⁺</button></li>
+    <li><b>4.</b> Détermine la géométrie de l'acrylonitrile autour de chacun de ses trois atomes de carbone. Tous les atomes de la molécule sont-ils dans un même plan ?<br><button class="mbtn voir" data-un="ACN">Afficher l'acrylonitrile</button></li>
+  </ol>
+</section>
+
+<section class="mission">
+  <h2>Mission 2. Les molécules mystères</h2>
+  <p>Deux molécules ont perdu leur étiquette.</p>
+  <ol>
+    <li><b>5.</b> Pour chacune, donne la formule brute et établis le schéma de Lewis.<br><button class="mbtn voir" data-un="MA">Molécule A</button><button class="mbtn voir" data-un="MB">Molécule B</button></li>
+    <li><b>6.</b> Donne la géométrie autour de chaque atome d'oxygène de la molécule A, puis autour de l'atome d'azote de la molécule B. Justifie avec les schémas de Lewis.</li>
+    <li><b>7.</b> Un schéma de Lewis dessiné sur une feuille suffit-il pour savoir si la molécule A est plane ? Que montre l'outil ?</li>
+  </ol>
+</section>
+
+<section class="mission">
+  <h2>Mission 3. La polarité</h2>
+  <p>Électronégativités : H 2,20 ; B 2,04 ; C 2,55 ; N 3,04 ; O 3,44 ; F 3,98 ; Cl 3,16. On considère que les liaisons C–H ne sont pas polarisées.</p>
+  <ol>
+    <li><b>8.</b> Pour chaque paire, repère les liaisons polarisées et prévois si chaque molécule est polaire ou apolaire. Vérifie ensuite avec les charges partielles et leurs positions moyennes.<br><button class="mbtn voir" data-duo="CO2,H2O">CO₂ et H₂O</button><button class="mbtn voir" data-duo="BF3,NH3">BF₃ et NH₃</button><button class="mbtn voir" data-duo="CCl4,CHCl3">CCl₄ et CHCl₃</button></li>
+    <li><b>9.</b> Les deux molécules suivantes ont la même formule brute, C₂H₂Cl₂. Ont-elles la même polarité ? Justifie.<br><button class="mbtn voir" data-duo="DZ,DE">Afficher les deux molécules</button></li>
+    <li><b>10.</b> À l'aide de tes observations, rédige une méthode en trois étapes pour prévoir si une molécule est polaire.</li>
+  </ol>
+</section>
+
+<section class="mission">
+  <h2>Mission 4. Les limites du modèle</h2>
+  <ol>
+    <li><b>11.</b> Cet outil est un modèle : il simplifie la réalité. Cite deux choses qu'il représente mal ou ne montre pas.</li>
+  </ol>
+</section>
+</main>
+<footer>Visualiseur de molécules, chapitre 9 (1ère spé PC). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Petite algèbre ---------- */
+const R = Math.PI / 180, add = (a, b) => a.map((v, i) => v + b[i]), sub = (a, b) => a.map((v, i) => v - b[i]), mul = (a, k) => a.map(v => v * k),
+  dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2], nor = a => Math.hypot(...a), uni = a => mul(a, 1 / (nor(a) || 1)),
+  cro = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], pol = (t, d) => [d*Math.cos(t*R), d*Math.sin(t*R), 0];
+/* Trois liaisons vers le bas, d'angle mutuel a (degrés) */
+function pyr(a, d){ const s = Math.sin(a/2*R) * 2 / Math.sqrt(3), c = Math.sqrt(1 - s*s); return [0,120,240].map((p, i) => { const l = Array.isArray(d) ? d[i] : d; return [l*s*Math.cos((p+90)*R), -l*c, l*s*Math.sin((p+90)*R)]; }); }
+const tetra = d => [[0, d, 0], ...pyr(109.4712, d)];
+
+/* ---------- Éléments et molécules ---------- */
+const EL = { H:['#f4f1ea',.30,2.20,'hydrogène'], C:['#565b62',.42,2.55,'carbone'], N:['#3f6fe0',.42,3.04,'azote'], O:['#e0402f',.42,3.44,'oxygène'], F:['#8fe3d0',.40,3.98,'fluor'], Cl:['#3fb54a',.52,3.16,'chlore'], B:['#f0a3a0',.42,2.04,'bore'] };
+const O0 = [0,0,0];
+/* atomes [symbole, position, doublets non liants], liaisons [i, j, ordre] */
+const etoile = (c, n, L) => ({ at:[[c, O0, n], ...L.map(l => [l[0], l[1], l[2] || 0])], li:L.map((l, i) => [0, i + 1, l[3] || 1]) });
+const M = {
+  CH4:{ f:'CH₄', n:'méthane', ...etoile('C', 0, tetra(1.09).map(p => ['H', p])) },
+  NH3:{ f:'NH₃', n:'ammoniac', ...etoile('N', 1, pyr(107, 1.01).map(p => ['H', p])) },
+  H2O:{ f:'H₂O', n:'eau', ...etoile('O', 2, [['H', pol(-90-52.25, .96)], ['H', pol(-90+52.25, .96)]]) },
+  CO2:{ f:'CO₂', n:'dioxyde de carbone', ...etoile('C', 0, [['O', [-1.16,0,0], 2, 2], ['O', [1.16,0,0], 2, 2]]) },
+  CH2O:{ f:'CH₂O', n:'méthanal', ...etoile('C', 0, [['O', pol(90, 1.21), 2, 2], ['H', pol(-90-58.2, 1.11)], ['H', pol(-90+58.2, 1.11)]]) },
+  HCN:{ f:'HCN', n:'cyanure d\'hydrogène', ...etoile('C', 0, [['H', [-1.07,0,0]], ['N', [1.16,0,0], 1, 3]]) },
+  BF3:{ f:'BF₃', n:'trifluorure de bore', ...etoile('B', 0, [90,210,330].map(t => ['F', pol(t, 1.31), 3])) },
+  NF3:{ f:'NF₃', n:'trifluorure d\'azote', ...etoile('N', 1, pyr(102.2, 1.37).map(p => ['F', p, 3])) },
+  CCl4:{ f:'CCl₄', n:'tétrachlorométhane', ...etoile('C', 0, tetra(1.77).map(p => ['Cl', p, 3])) },
+  CHCl3:{ f:'CHCl₃', n:'trichlorométhane', ...etoile('C', 0, [['H', [0,1.09,0]], ...pyr(110.9, 1.76).map(p => ['Cl', p, 3])]) },
+  NH4:{ f:'NH₄⁺', n:'ion ammonium', ion:1, ...etoile('N', 0, tetra(1.03).map(p => ['H', p])) },
+  H3O:{ f:'H₃O⁺', n:'ion oxonium', ion:1, ...etoile('O', 1, pyr(111, .98).map(p => ['H', p])) },
+  DZ:{ f:'C₂H₂Cl₂', n:'molécule (a)', ...ethene(1, 124, 120) },
+  DE:{ f:'C₂H₂Cl₂', n:'molécule (b)', ...ethene(-1, 121, 122) },
+  ACN:{ f:'C₃H₃N', n:'acrylonitrile', ...(() => { const c2 = [.67,0,0], c1 = [-.67,0,0], d = pol(-57.4, 1), c3 = add(c2, mul(d, 1.43)), n = add(c3, mul(d, 1.16));
+    return { at:[['C', c1, 0], ['C', c2, 0], ['C', c3, 0], ['N', n, 1], ['H', add(c1, pol(120, 1.09)), 0], ['H', add(c1, pol(240, 1.09)), 0], ['H', add(c2, pol(60, 1.09)), 0]], li:[[0,1,2],[1,2,1],[2,3,3],[0,4,1],[0,5,1],[1,6,1]] }; })() },
+  MA:{ f:'Molécule A', n:'', ...(() => { const o1 = [-.735,0,0], o2 = [.735,0,0], s = Math.sin(80*R)*.97, c = Math.cos(80*R)*.97, w = 55.5*R;
+    return { at:[['O', o1, 2], ['O', o2, 2], ['H', add(o1, [-c, s*Math.cos(w), s*Math.sin(w)]), 0], ['H', add(o2, [c, s*Math.cos(w), -s*Math.sin(w)]), 0]], li:[[0,1,1],[0,2,1],[1,3,1]] }; })() },
+  MB:{ f:'Molécule B', n:'', ...(() => { const p = pyr(105, [1.02, 1.02, 1.75]); return etoile('N', 1, [['H', p[0]], ['H', p[1]], ['Cl', p[2], 3]]); })() }
+};
+function ethene(s, acl, ah){ const a = [-.665,0,0], b = [.665,0,0];
+  return { at:[['C', a, 0], ['C', b, 0], ['Cl', add(a, pol(180 - acl, 1.72)), 3], ['H', add(a, pol(180 + ah, 1.09)), 0], ['Cl', add(b, pol(s * acl, 1.72)), 3], ['H', add(b, pol(-s * ah, 1.09)), 0]].map((x, i) => i === 2 ? ['Cl', add(a, [-1.72*Math.cos((180-acl)*R), 1.72*Math.sin((180-acl)*R), 0]), 3] : i === 3 ? ['H', add(a, [-1.09*Math.cos((180-ah)*R), -1.09*Math.sin((180-ah)*R), 0]), 0] : i === 4 ? ['Cl', add(b, [1.72*Math.cos((180-acl)*R), s*1.72*Math.sin((180-acl)*R), 0]), 3] : i === 5 ? ['H', add(b, [1.09*Math.cos((180-ah)*R), -s*1.09*Math.sin((180-ah)*R), 0]), 0] : x), li:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]] }; }
+
+/* Préparation : centrage, doublets non liants, charges */
+Object.values(M).forEach(m => {
+  const c = mul(m.at.reduce((s, a) => add(s, a[1]), O0), 1 / m.at.length); m.at.forEach(a => { a[1] = sub(a[1], c); });
+  m.ray = Math.max(...m.at.map(a => nor(a[1]) + EL[a[0]][1])) + .12;
+  m.dnl = []; m.q = m.at.map(() => 0);
+  m.at.forEach((a, i) => {
+    if (!a[2]) return;
+    const v = m.li.filter(l => l[0] === i || l[1] === i).map(l => ({ d:uni(sub(m.at[l[0] === i ? l[1] : l[0]][1], a[1])), o:l[2], j:l[0] === i ? l[1] : l[0] })), n = a[2], b = v[0].d;
+    let D;
+    if (n === 1) D = [uni(mul(v.reduce((s, x) => add(s, x.d), O0), -1))];
+    else if (v.length === 2) { const e = uni(mul(add(v[0].d, v[1].d), -1)), p = uni(cro(v[0].d, v[1].d)); D = [1, -1].map(s => add(mul(e, Math.cos(57*R)), mul(p, s*Math.sin(57*R)))); }
+    else { /* un seul voisin : plan ou cône autour de la liaison */
+      const w = m.li.filter(l => (l[0] === v[0].j || l[1] === v[0].j) && l[0] !== i && l[1] !== i).map(l => uni(sub(m.at[l[0] === v[0].j ? l[1] : l[0]][1], m.at[v[0].j][1])));
+      let p = w.length ? sub(w[0], mul(b, dot(w[0], b))) : O0; if (nor(p) < .1) p = Math.abs(b[1]) < .9 ? sub([0,1,0], mul(b, b[1])) : [1,0,0]; p = uni(p); const r = cro(b, p), t = n === 2 ? 120 : 109.5;
+      D = (n === 2 ? [0, 180] : [60, 180, 300]).map(f => add(mul(b, Math.cos(t*R)), add(mul(p, Math.sin(t*R)*Math.cos(f*R)), mul(r, Math.sin(t*R)*Math.sin(f*R))))); }
+    D.forEach(d => m.dnl.push([i, d]));
+  });
+  m.ray2 = Math.max(m.ray, ...m.dnl.map(([i, d]) => nor(add(m.at[i][1], mul(d, EL[m.at[i][0]][1] + .5))) + .1));
+  m.li.forEach(([i, j]) => { const a = m.at[i][0], b = m.at[j][0]; if (a === b || (a + b === 'CH') || (a + b === 'HC')) return; const s = EL[a][2] > EL[b][2] ? -1 : 1; m.q[i] += s; m.q[j] -= s; });
+  const G = s => { let p = O0, t = 0; m.q.forEach((q, i) => { if (q * s > 0) { p = add(p, mul(m.at[i][1], Math.abs(q))); t += Math.abs(q); } }); return t ? mul(p, 1 / t) : null; };
+  m.gp = G(1); m.gm = G(-1);
+});
+
+/* ---------- Vues ---------- */
+const et = { dnl:false, q:false, g:false, rot:false, duo:false };
+const vues = document.getElementById('vues'), V = []; let act = 0;
+const DEP = { a:-.55, b:.32 };
+function mat(v){ const ca = Math.cos(v.a), sa = Math.sin(v.a), cb = Math.cos(v.b), sb = Math.sin(v.b); return p => { const x = p[0]*ca + p[2]*sa, z = -p[0]*sa + p[2]*ca; return [x, p[1]*cb - z*sb, p[1]*sb + z*cb]; }; }
+function creer(k){
+  const d = document.createElement('div'); d.className = 'vue';
+  d.innerHTML = '<div class="nom"></div><canvas tabindex="0" role="img"></canvas><div class="info" aria-live="polite"></div>'; vues.appendChild(d);
+  const v = { d, c:d.querySelector('canvas'), nom:d.querySelector('.nom'), info:d.querySelector('.info'), k, ...DEP, sel:[], i:V.length }; V.push(v);
+  let g = null;
+  v.c.addEventListener('pointerdown', e => { activer(v.i); g = { x:e.clientX, y:e.clientY, a:v.a, b:v.b, m:0 }; try { v.c.setPointerCapture(e.pointerId); } catch (_) {} });
+  v.c.addEventListener('pointermove', e => { if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; g.m = Math.max(g.m, Math.hypot(dx, dy)); if (g.m < 5) return; v.a = g.a + dx * .01; v.b = Math.max(-1.55, Math.min(1.55, g.b + dy * .01)); dessiner(v); });
+  v.c.addEventListener('pointerup', e => { if (g && g.m < 5) toucher(v, e); g = null; });
+  v.c.addEventListener('pointercancel', () => { g = null; });
+  v.c.addEventListener('keydown', e => { const t = { ArrowLeft:[-.12,0], ArrowRight:[.12,0], ArrowUp:[0,-.12], ArrowDown:[0,.12] }[e.key]; if (!t) return; e.preventDefault(); v.a += t[0]; v.b = Math.max(-1.55, Math.min(1.55, v.b + t[1])); dessiner(v); });
+  return v;
+}
+function activer(i){ act = i; maj(false); }
+function toucher(v, e){
+  const r = v.c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let b = null;
+  (v.pr || []).forEach(p => { if (Math.hypot(p.x - x, p.y - y) < p.r + 5 && (!b || p.z > b.z)) b = p; });
+  if (!b) v.sel = []; else { if (v.sel.length === 3) v.sel = []; if (v.sel.includes(b.i)) v.sel = v.sel.filter(i => i !== b.i); else v.sel.push(b.i); }
+  dire(v); dessiner(v);
+}
+const fr = (x, n) => x.toFixed(n).replace('.', ',');
+function dire(v){
+  const m = M[v.k], s = v.sel, S = i => m.at[i][0], lies = (i, j) => m.li.some(l => (l[0] === i && l[1] === j) || (l[0] === j && l[1] === i)); let t = [];
+  if (s.length === 3) {
+    if (lies(s[0], s[1]) && lies(s[1], s[2])) { const a = uni(sub(m.at[s[0]][1], m.at[s[1]][1])), b = uni(sub(m.at[s[2]][1], m.at[s[1]][1])); t.push('Angle ' + s.map(S).join('–') + ' = <b>' + fr(Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) / R, 1) + '°</b>'); }
+    else t.push('Pour mesurer un angle, choisis trois atomes liés qui se suivent, avec le sommet en deuxième.');
+  } else if (s.length) t.push('Atome' + (s.length > 1 ? 's' : '') + ' choisi' + (s.length > 1 ? 's' : '') + ' : ' + s.map(S).join(', ') + '. Encore ' + (3 - s.length) + ' à cliquer.');
+  if (et.q || et.g) {
+    if (m.ion) t.push('Entité chargée : la notion de molécule polaire ou apolaire ne s\'applique pas ici.');
+    else if (et.g) t.push('<b>G+</b> et <b>G−</b> : positions moyennes des charges partielles positives et négatives.');
+  }
+  v.info.innerHTML = t.join('<br>') || 'Clique trois atomes pour mesurer un angle.';
+}
+function dessiner(v){
+  const m = M[v.k], W = v.c.clientWidth, H = v.c.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2); if (!W) return;
+  if (v.c.width !== Math.round(W*dpr) || v.c.height !== Math.round(H*dpr)) { v.c.width = Math.round(W*dpr); v.c.height = Math.round(H*dpr); }
+  const x = v.c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); x.lineCap = 'round';
+  const T = mat(v), e = Math.min(W * .44, H * .41) / (et.dnl ? m.ray2 : m.ray), F = 9, cy = H * .53;
+  const P = p => { const q = T(p), k = F / (F - q[2]); return { x:W/2 + q[0]*e*k, y:cy - q[1]*e*k, z:q[2], k }; };
+  const A = m.at.map((a, i) => { const p = P(a[1]); return { ...p, i, s:a[0], r:EL[a[0]][1]*e*p.k }; }); v.pr = A;
+  const L = []; /* éléments à peindre, du fond vers l'avant */
+  const flou = !!et.g && !m.ion;
+  m.li.forEach(([i, j, o]) => { const a = m.at[i][1], b = m.at[j][1], mi = mul(add(a, b), .5);
+    [[i, a], [j, b]].forEach(([n, p]) => { const u = uni(sub(mi, p)), d = add(p, mul(u, EL[m.at[n][0]][1]*.8)), p1 = P(d), p2 = P(mi);
+      L.push({ z:(p1.z + p2.z)/2 - .05, f(){ const A1 = A[i], A2 = A[j], dx = A2.x - A1.x, dy = A2.y - A1.y, l = Math.hypot(dx, dy) || 1, nx = -dy/l, ny = dx/l, ep = e * (o === 1 ? .15 : o === 2 ? .11 : .085), ec = e * (o === 2 ? .19 : .18);
+        (o === 1 ? [0] : o === 2 ? [-.5, .5] : [-1, 0, 1]).forEach(t => { const q = [p1.x + nx*ec*t, p1.y + ny*ec*t, p2.x + nx*ec*t, p2.y + ny*ec*t];
+          x.lineWidth = ep*p1.k + 2; x.strokeStyle = 'rgba(8,16,13,.75)'; x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(q[2], q[3]); x.stroke();
+          x.lineWidth = ep*p1.k; x.strokeStyle = EL[m.at[n][0]][0]; x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(q[2], q[3]); x.stroke(); }); } }); }); });
+  A.forEach(a => L.push({ z:a.z, f(){ const g = x.createRadialGradient(a.x - a.r*.35, a.y - a.r*.4, a.r*.08, a.x, a.y, a.r), c = EL[a.s][0]; g.addColorStop(0, '#fff'); g.addColorStop(.28, c); g.addColorStop(1, mele(c)); x.fillStyle = g; x.beginPath(); x.arc(a.x, a.y, a.r, 0, 7); x.fill(); x.lineWidth = 1; x.strokeStyle = 'rgba(8,16,13,.8)'; x.stroke();
+    const k = v.sel.indexOf(a.i); if (k >= 0) { x.lineWidth = 3.5; x.strokeStyle = '#ffd866'; x.beginPath(); x.arc(a.x, a.y, a.r + 4, 0, 7); x.stroke(); }
+    x.fillStyle = a.s === 'H' || a.s === 'F' || a.s === 'B' ? '#16261f' : '#fff'; x.font = '700 ' + Math.max(12, a.r*.75) + 'px Inter, "Segoe UI", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(a.s, a.x, a.y + 1); } }));
+  if (et.dnl) m.dnl.forEach(([i, d]) => { const c = m.at[i][1], r = EL[m.at[i][0]][1], p0 = P(add(c, mul(d, r*.7))), p1 = P(add(c, mul(d, r + .5))), pm = P(add(c, mul(d, r + .24)));
+    L.push({ z:pm.z, f(){ const t = Math.atan2(p1.y - p0.y, p1.x - p0.x), l = Math.max(Math.hypot(p1.x - p0.x, p1.y - p0.y)/2, e*.17*pm.k); x.save(); x.translate((p0.x + p1.x)/2, (p0.y + p1.y)/2); x.rotate(t); x.fillStyle = 'rgba(240,176,92,.62)'; x.strokeStyle = 'rgba(255,214,150,.95)'; x.lineWidth = 1.5; x.beginPath(); x.ellipse(0, 0, l, e*.17*pm.k, 0, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = '#16261f'; [-1, 1].forEach(s => { x.beginPath(); x.arc(l*.25, s*e*.065*pm.k, Math.max(2, e*.032*pm.k), 0, 7); x.fill(); }); x.restore(); } }); });
+  x.globalAlpha = flou ? .5 : 1; L.sort((a, b) => a.z - b.z).forEach(l => l.f()); x.globalAlpha = 1;
+  if (v.sel.length > 1) { x.strokeStyle = '#ffd866'; x.lineWidth = 2.5; x.setLineDash([6, 5]); x.beginPath(); v.sel.forEach((i, n) => n ? x.lineTo(A[i].x, A[i].y) : x.moveTo(A[i].x, A[i].y)); x.stroke(); x.setLineDash([]); }
+  const eti = (t, X, Y, c, z) => { x.font = '700 ' + (z || 17) + 'px Inter, "Segoe UI", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 5; x.strokeStyle = 'rgba(10,20,16,.92)'; x.lineJoin = 'round'; x.strokeText(t, X, Y); x.fillStyle = c; x.fillText(t, X, Y); };
+  if (et.q && !m.ion) A.forEach(a => { const q = m.q[a.i]; if (!q) return; const n = Math.abs(q); let ux = a.x - W/2, uy = a.y - cy; const h = Math.hypot(ux, uy); if (h < e*.45) { ux = .75; uy = -.66; } else { ux /= h; uy /= h; } eti((q > 0 ? '+' : '−') + (n > 1 ? n : '') + 'q', a.x + ux*(a.r + 17), a.y + uy*(a.r + 13), q > 0 ? '#ff9d86' : '#7fd8ff'); });
+  if (flou) { const p = P(m.gp), n = P(m.gm), conf = nor(sub(m.gp, m.gm)) < .02, croix = (q, c, s) => { x.lineWidth = 6; x.strokeStyle = 'rgba(10,20,16,.9)'; const tr = () => { x.beginPath(); if (s) { x.arc(q.x, q.y, 10, 0, 7); } else { x.moveTo(q.x-8, q.y-8); x.lineTo(q.x+8, q.y+8); x.moveTo(q.x-8, q.y+8); x.lineTo(q.x+8, q.y-8); } x.stroke(); }; tr(); x.lineWidth = 3; x.strokeStyle = c; tr(); };
+    croix(n, '#7fd8ff', true); croix(p, '#ff9d86', false);
+    if (conf) eti('G+ et G−', p.x, p.y + 27, '#ffe08a'); else { const ec = Math.hypot(p.x-n.x, p.y-n.y) < 34; eti('G+', p.x - 27, p.y + (ec ? (p.y >= n.y ? 14 : -14) : 0), '#ff9d86'); eti('G−', n.x - 27, n.y + (ec ? (n.y > p.y ? 14 : -14) : 0), '#7fd8ff'); } }
+}
+function mele(h){ const n = parseInt(h.slice(1), 16); return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v*.45)).join(',') + ')'; }
+
+/* ---------- Commandes ---------- */
+const GR = [['Molécules', ['CH4','NH3','H2O','CO2','CH2O','HCN','BF3','NF3','CCl4','CHCl3','DZ','DE','ACN']], ['Ions', ['NH4','H3O']], ['Mystères', ['MA','MB']]];
+const choix = document.getElementById('choix');
+GR.forEach(([t, l]) => { const p = document.createElement('p'); p.textContent = t; choix.appendChild(p); l.forEach(k => { const b = document.createElement('button'); b.className = 'mbtn'; b.dataset.k = k; b.textContent = M[k].f + (k === 'DZ' ? ' (a)' : k === 'DE' ? ' (b)' : k === 'ACN' ? ' acrylonitrile' : ''); b.onclick = () => montrer(act, k); choix.appendChild(b); }); });
+document.getElementById('legende').innerHTML = Object.entries(EL).map(([s, e]) => '<span><i style="background:' + e[0] + '"></i>' + e[3] + ' ' + s + '</span>').join('');
+function montrer(i, k){ const v = V[i]; v.k = k; v.sel = []; v.a = DEP.a; v.b = DEP.b; maj(true); }
+function maj(){
+  vues.classList.toggle('deux', et.duo); V[1].d.style.display = et.duo ? '' : 'none'; if (!et.duo) act = 0;
+  V.forEach((v, i) => { v.d.classList.toggle('active', et.duo && i === act); const m = M[v.k]; v.nom.innerHTML = m.f.replace('⁺', '<sup>+</sup>') + (m.n ? '<small>' + m.n + '</small>' : ''); v.c.setAttribute('aria-label', 'Modèle 3D : ' + m.f + ' ' + m.n + '. Flèches du clavier pour tourner.'); dire(v); dessiner(v); });
+  choix.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === V[act].k));
+  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', et[b.dataset.c]));
+}
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { et[b.dataset.c] = !et[b.dataset.c]; if (b.dataset.c === 'duo' && et.duo) act = 1; maj(); if (et.rot) boucle(); });
+document.getElementById('reset').onclick = () => { V.forEach(v => { v.a = DEP.a; v.b = DEP.b; v.sel = []; }); maj(); };
+/* Les boutons des missions masquent les charges : on prévoit d'abord, on vérifie ensuite */
+const aller = () => { et.q = et.g = false; };
+document.querySelectorAll('[data-un]').forEach(b => b.onclick = () => { et.duo = false; aller(); montrer(0, b.dataset.un); haut(); });
+document.querySelectorAll('[data-duo]').forEach(b => b.onclick = () => { const [p, q] = b.dataset.duo.split(','); et.duo = true; aller(); montrer(0, p); montrer(1, q); haut(); });
+const haut = () => vues.scrollIntoView({ block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+let raf = 0; function boucle(){ cancelAnimationFrame(raf); if (!et.rot) return; V.forEach(v => { if (v.d.style.display !== 'none') { v.a += .008; dessiner(v); } }); raf = requestAnimationFrame(boucle); }
+creer('CH4'); creer('H2O'); maj(); window.addEventListener('resize', () => V.forEach(dessiner));
+window.__mol = { M, V, et };
+})();
+</script>
+</body>
+</html>
