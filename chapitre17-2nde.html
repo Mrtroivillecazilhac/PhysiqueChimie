@@ -6,7 +6,7 @@
 <title>Chapitre 17. Lois de l'électricité (2nde)</title>
 <link rel="stylesheet" href="styles.css?v=latex4">
 <script src="animations-common.js"></script>
-<script src="animations-ch17-2nde.js?v=latex1"></script>
+<script src="animations-ch17-2nde.js?v=2"></script>
 <script src="modules-common.js"></script>
 <style>
   .slides-link{
@@ -17,6 +17,7 @@
   }
   .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
   .formula{ font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); text-align:center; margin:12px 0; }
+  .mode-panel > section{ min-width:0; }
   .slider-row{ display:flex; flex-direction:column; gap:4px; margin-bottom:8px; }
   .meter{ display:flex; flex-wrap:wrap; gap:4px 16px; margin:6px 0; }
 </style>
@@ -111,10 +112,15 @@
       <span class="box-label">📌 À retenir</span>
       <strong>Loi des nœuds :</strong> la somme des intensités des courants qui arrivent à un nœud est égale à la somme des intensités des courants qui en repartent. Exemple : <em>I</em> = <em>I</em><sub>1</sub> + <em>I</em><sub>2</sub>.
     </div>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier les réglages : vérifie la loi des nœuds au point A et l'égalité des tensions dans les deux branches.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier les réglages : vérifie la loi des nœuds au point A, puis choisis une maille pour vérifier la loi des mailles.</p>
+    <div class="toggle-row">
+      <button class="toggle-btn" id="ciV0Cours">Loi des nœuds</button>
+      <button class="toggle-btn" id="ciV1Cours">Maille avec R₁</button>
+      <button class="toggle-btn" id="ciV2Cours">Maille avec R₂</button>
+    </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:340px;">
-        <svg id="ciSvgCours" viewBox="0 0 240 150"></svg>
+      <div class="anim-wrap" style="width:100%; max-width:500px;">
+        <svg id="ciSvgCours" viewBox="0 0 384 240"></svg>
       </div>
       <div class="anim-controls">
         <div class="slider-row"><label>Tension du générateur : <span id="ciEOutCours"></span></label><input type="range" id="ciECours" min="1.5" max="12" value="6" step="0.5"></div>
@@ -146,15 +152,15 @@
       <span class="box-label">📌 À retenir</span>
       On peut modéliser la caractéristique d'un conducteur ohmique par une <strong>droite passant par l'origine</strong>, d'équation <em>U</em><sub>AB</sub> = <em>R</em> × <em>I</em>. La résistance <em>R</em> est le <strong>coefficient directeur</strong> de la droite.
     </div>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis un conducteur, règle l'intensité et mesure au moins deux points.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis un conducteur, règle l'intensité et mesure au moins deux points. Change ensuite de conducteur pour comparer les pentes.</p>
     <div class="toggle-row">
       <button class="toggle-btn" id="ohR0Cours">Conducteur ①</button>
       <button class="toggle-btn" id="ohR1Cours">Conducteur ②</button>
       <button class="toggle-btn" id="ohR2Cours">Conducteur ③</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:340px;">
-        <svg id="ohSvgCours" viewBox="0 0 240 150"></svg>
+      <div class="anim-wrap" style="width:100%; max-width:400px;">
+        <svg id="ohSvgCours" viewBox="0 0 280 312"></svg>
       </div>
       <div class="anim-controls">
         <div class="slider-row"><label>Intensité I : <span id="ohIOutCours"></span></label><input type="range" id="ohICours" min="0" max="50" value="20" step="1"></div>
@@ -192,8 +198,8 @@
     </div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem; margin-top:14px;">👉 Fais varier la température et lis la résistance sur la courbe d'étalonnage.</p>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:340px;">
-        <svg id="thSvgCours" viewBox="0 0 240 150"></svg>
+      <div class="anim-wrap" style="width:100%; max-width:400px;">
+        <svg id="thSvgCours" viewBox="0 0 280 312"></svg>
       </div>
       <div class="anim-controls">
         <div class="slider-row"><label>Température : <span id="thTOutCours"></span></label><input type="range" id="thTCours" min="0" max="80" value="20" step="1"></div>
@@ -229,9 +235,14 @@
 
   <section>
     <h2>Loi des mailles et loi des nœuds</h2>
+    <div class="toggle-row">
+      <button class="toggle-btn" id="ciV0">Loi des nœuds</button>
+      <button class="toggle-btn" id="ciV1">Maille avec R₁</button>
+      <button class="toggle-btn" id="ciV2">Maille avec R₂</button>
+    </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:340px;">
-        <svg id="ciSvg" viewBox="0 0 240 150"></svg>
+      <div class="anim-wrap" style="width:100%; max-width:500px;">
+        <svg id="ciSvg" viewBox="0 0 384 240"></svg>
       </div>
       <div class="anim-controls">
         <div class="slider-row"><label>Tension du générateur : <span id="ciEOut"></span></label><input type="range" id="ciE" min="1.5" max="12" value="6" step="0.5"></div>
@@ -252,8 +263,8 @@
       <button class="toggle-btn" id="ohR2">Conducteur ③</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:340px;">
-        <svg id="ohSvg" viewBox="0 0 240 150"></svg>
+      <div class="anim-wrap" style="width:100%; max-width:400px;">
+        <svg id="ohSvg" viewBox="0 0 280 312"></svg>
       </div>
       <div class="anim-controls">
         <div class="slider-row"><label>Intensité I : <span id="ohIOut"></span></label><input type="range" id="ohI" min="0" max="50" value="20" step="1"></div>
@@ -340,11 +351,11 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 });
 
 /* Animations — Cours */
-initBranches({ svgId: "ciSvgCours", readoutId: "ciReadoutCours", eId: "ciECours", r1Id: "ciR1Cours", r2Id: "ciR2Cours", eOutId: "ciEOutCours", r1OutId: "ciR1OutCours", r2OutId: "ciR2OutCours", scale: 0.5 });
+initBranches({ svgId: "ciSvgCours", viewIds: ["ciV0Cours","ciV1Cours","ciV2Cours"], readoutId: "ciReadoutCours", eId: "ciECours", r1Id: "ciR1Cours", r2Id: "ciR2Cours", eOutId: "ciEOutCours", r1OutId: "ciR1OutCours", r2OutId: "ciR2OutCours", scale: 0.5 });
 initOhm({ svgId: "ohSvgCours", readoutId: "ohReadoutCours", iId: "ohICours", iOutId: "ohIOutCours", meterId: "ohMeterCours", resIds: ["ohR0Cours","ohR1Cours","ohR2Cours"], measureId: "ohMCours", clearId: "ohCCours", scale: 0.5 });
 initThermistor({ svgId: "thSvgCours", readoutId: "thReadoutCours", tId: "thTCours", tOutId: "thTOutCours", scale: 0.5 });
 /* Animations — Entraînement */
-initBranches({ svgId: "ciSvg", readoutId: "ciReadout", eId: "ciE", r1Id: "ciR1", r2Id: "ciR2", eOutId: "ciEOut", r1OutId: "ciR1Out", r2OutId: "ciR2Out", scale: 0.5 });
+initBranches({ svgId: "ciSvg", viewIds: ["ciV0","ciV1","ciV2"], readoutId: "ciReadout", eId: "ciE", r1Id: "ciR1", r2Id: "ciR2", eOutId: "ciEOut", r1OutId: "ciR1Out", r2OutId: "ciR2Out", scale: 0.5 });
 initOhm({ svgId: "ohSvg", readoutId: "ohReadout", iId: "ohI", iOutId: "ohIOut", meterId: "ohMeter", resIds: ["ohR0","ohR1","ohR2"], measureId: "ohM", clearId: "ohC", scale: 0.5 });
 
 /* Activités */
