@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : lentilles minces convergentes (chapitre 15) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-int input.num { width:100px; }
+  .champ input.faux, .champ select.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .noy { display:inline-grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; } .noy .champ:nth-child(1) { grid-area:1/1; } .noy .champ:nth-child(2) { grid-area:2/1; } .noy .champ:nth-child(3) { grid-area:1/2/3/2; } .noy .apercu { display:none; }
+  .nuc { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .nuc .az { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; } .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 4px; } .frac > span:last-child { padding:0 4px; }
+  .loi { display:inline-block; margin:8px 0; font-size:1.1rem; }
+  table.tb { border-collapse:collapse; margin:12px auto 4px; } .tb td, .tb th { border:1px solid var(--chalk-dim); padding:5px 14px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline physique">Physique</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 15</span> Lentilles minces convergentes</h1>
+  <p class="sub">Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-lentilles-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 3 pages</span></span></a>
+  <a class="res res-slides" href="chapitre15-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 15</b><span>Lentilles minces convergentes</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Prépare une <b>règle graduée</b> et du papier quadrillé : certaines réponses se lisent sur un schéma à l'échelle.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>4,5e-3</b> ou <b>4,5×10^-3</b>. Pense à l'unité et aux chiffres significatifs.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">Par où commencer ?</h3>
+    <ul>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 demande plus de réflexion.</li>
+      <li>L'exercice 5 donne un avant-goût de la spécialité : les notions nouvelles sont données dans l'énoncé.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 15 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-lentilles-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Contenu ============ */
+const UNITS = ['µm', 'mm', 'cm', 'm', 'km', 'sans unité'];
+const p10 = (m, e) => (m ? m + ' × ' : '') + '10<sup>' + String(e).replace('-', '−') + '</sup>';
+const sel = (l, a, o) => ({l, k:'sel', a, o});
+const FP = '<i>f</i>′', G = '|γ|';
+const fr = (a, b) => '<span class="frac"><span>' + a + '</span><span>' + b + '</span></span>';
+/* ---- Schémas de lentilles ---- */
+const tx = (x, y, s, c, a, z) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '" font-size="' + (z || 13) + '" fill="' + (c || 'currentColor') + '">' + s + '</text>';
+const svg = (w, h, lab, s, W) => '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + lab + '" style="display:block;width:' + (W || 440) + 'px;max-width:100%;height:auto;margin:10px auto 0;">' + s + '</svg>';
+const ln = (x1, y1, x2, y2, c, w, d) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (c || 'currentColor') + '" stroke-width="' + (w || 1.5) + '"' + (d ? ' stroke-dasharray="' + d + '"' : '') + '/>';
+const tete = (x, y, r, c) => '<polygon points="0,0 -9,-4.5 -9,4.5" transform="translate(' + x + ' ' + y + ') rotate(' + r + ')" fill="' + (c || 'currentColor') + '"/>';
+const ray = (x1, y1, x2, y2, c) => ln(x1, y1, x2, y2, c, 1.8) + tete(x1 + .55 * (x2 - x1), y1 + .55 * (y2 - y1), Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, c);
+const fleche = (x, y0, y1, c) => ln(x, y0, x, y1 + (y1 < y0 ? 6 : -6), c, 2.4) + tete(x, y1, y1 < y0 ? -90 : 90, c);
+/* Lentille en X, axe en Y, kx et ky en pixels par cm ; image : { d, h } ; r : tracer les trois rayons */
+function lentille(o){
+  const { w, h, X, Y, kx, ky, f, oa, ab, im, r, lab, gx, gy, ech } = o; let s = '';
+  if (gx) { for (let x = X % (gx * kx); x <= w; x += gx * kx) s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + h + '" stroke="currentColor" stroke-opacity="0.14"/>';
+    for (let y = Y % (gy * ky); y <= h; y += gy * ky) s += '<line x1="0" y1="' + y + '" x2="' + w + '" y2="' + y + '" stroke="currentColor" stroke-opacity="0.14"/>'; }
+  s += ln(0, Y, w, Y, '#c9c2b0', 1.2, '7 4') + ln(X, 12, X, h - 12, '#f2ede1', 2) + tete(X, 4, -90, '#f2ede1') + tete(X, h - 4, 90, '#f2ede1');
+  const F = X - f * kx, F2 = X + f * kx, xa = X - oa * kx, yb = Y - ab * ky;
+  s += ln(F, Y - 5, F, Y + 5, '#f2ede1', 2) + ln(F2, Y - 5, F2, Y + 5, '#f2ede1', 2) + tx(F, Y + 19, 'F') + tx(F2 + 3, Y - 9, 'F′') + tx(X - 9, Y + 17, 'O') + tx(w - 6, Y - 7, 'Δ', null, 'end');
+  const xi = X + (im ? im.d : 0) * kx, yi = Y + (im ? im.h : 0) * ky;
+  if (r) { const p = (x1, y1, x2, y2, x) => y1 + (y2 - y1) * (x - x1) / (x2 - x1), xe = Math.min(w, xi + 30);
+    s += ray(xa, yb, X, yb, '#6bbfab') + ray(X, yb, xe, p(X, yb, xi, yi, xe), '#6bbfab') + ray(xa, yb, X, Y, '#9fd3e6') + ray(X, Y, xe, p(X, Y, xi, yi, xe), '#9fd3e6') + ray(xa, yb, X, yi, '#d97a63') + ray(X, yi, xe, yi, '#d97a63'); }
+  s += fleche(xa, Y, yb, '#e8c468') + tx(xa, Y + 18, 'A', '#e8c468') + tx(xa - 6, yb - 5, 'B', '#e8c468');
+  if (im) s += fleche(xi, Y, yi, '#e8c468') + tx(xi + 5, Y - 8, 'A′', '#e8c468', 'start') + tx(xi + (r ? -4 : 5), yi + (r ? 18 : 16), 'B′', '#e8c468', r ? 'end' : 'start');
+  return svg(w, h, lab, s + (ech || ''), o.W);
+}
+const num = (x, y, n) => '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#16261f" stroke="#e8c468" stroke-width="1.5"/>' + tx(x, y + 4.5, n, '#e8c468');
+const FIG1 = svg(340, 190, 'Une lentille convergente, son axe et trois points ; quatre éléments sont numérotés', ln(0, 95, 340, 95, '#c9c2b0', 1.2, '7 4') + ln(170, 14, 170, 176, '#f2ede1', 2) + tete(170, 6, -90, '#f2ede1') + tete(170, 184, 90, '#f2ede1') + ln(90, 89, 90, 101, '#f2ede1', 2) + ln(250, 89, 250, 101, '#f2ede1', 2) + '<circle cx="170" cy="95" r="3.5" fill="#f2ede1"/>' +
+  num(24, 74, 1) + num(90, 116, 2) + num(188, 116, 3) + num(250, 116, 4) + tx(8, 22, 'sens de la lumière', null, 'start', 12) + ln(8, 34, 92, 34, null, 1.5) + tete(100, 34, 0));
+const ECH = ln(14, 176, 34, 176, null, 2) + tx(40, 180, '2,0 cm', null, 'start', 12) + ln(200, 170, 200, 190, null, 2) + tx(207, 184, '1,0 cm', null, 'start', 12);
+const base2 = { w:330, h:200, X:150, Y:80, kx:10, ky:20, f:4, ab:3, gx:2, gy:1 };
+const FIG2 = lentille({ ...base2, oa:12, ech:ECH, lab:'Schéma à l\'échelle : objet AB de 3 cm à 12 cm de la lentille, foyers à 4 cm' });
+const COR2 = lentille({ ...base2, oa:12, im:{ d:6, h:1.5 }, r:true, lab:'Construction : l\'image se forme à 6 cm de la lentille et mesure 1,5 cm' });
+const COR2B = lentille({ ...base2, h:220, oa:6, im:{ d:12, h:6 }, r:true, lab:'Construction : l\'image se forme à 12 cm de la lentille et mesure 6 cm' });
+const FIG5 = lentille({ w:420, h:200, X:220, Y:85, kx:10, ky:10, f:7, oa:20, ab:6, im:{ d:10.77, h:3.23 }, r:false, lab:'Objet AB, lentille, foyer F\', image A\'B\' et point K de la lentille', W:470,
+  ech: ln(20, 25, 220, 25, '#6bbfab', 1.6) + ln(220, 25, 220 + 107.7, 85 + 32.3, '#6bbfab', 1.6) + ln(20, 25, 220 + 107.7, 85 + 32.3, '#9fd3e6', 1.6) + tx(230, 22, 'K') });
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e5-3', 'e5-4']);
+const LEG = ['axe optique', 'centre optique O', 'foyer objet F', 'foyer image F′', 'image A′B′'];
+const EMR = ['n\'est pas dévié', 'passe par F′', 'passe par F', 'est parallèle à l\'axe optique'];
+const EX = [
+{
+ id:'e1', title:'Exercice 1. L\'essentiel, au marché aux puces',
+ ctx:'Sacha a trouvé dans une brocante une boîte de vieilles lentilles en verre, sans aucune étiquette. Avant de s\'en servir, il révise le cours.',
+ data:['Schéma d\'une lentille mince convergente :' + FIG1],
+ qs:[
+  {n:'1', text:'Parmi ces affirmations, lesquelles sont vraies ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['Une lentille convergente est plus épaisse au centre qu\'aux bords.', 'La distance focale est la distance entre les deux foyers F et F′.', 'Une image réelle peut être observée sur un écran.', 'L\'image réelle d\'un objet est dans le même sens que lui.', 'La valeur absolue du grandissement n\'a pas d\'unité.'], ans:[0,2,4]}],
+   hint:'Entre quels points mesure-t-on ' + FP + ' ? Que devient un objet projeté sur un écran par une lentille ?',
+   corr:'Vraies : la 1<sup>re</sup>, la 3<sup>e</sup> et la 5<sup>e</sup>. La 2<sup>e</sup> est fausse : ' + FP + ' = OF = OF′, la distance entre le <b>centre optique</b> et un foyer. La 4<sup>e</sup> est fausse : l\'image réelle est <b>renversée</b>.'},
+  {n:'2', text:'Nomme les quatre éléments numérotés sur le schéma.',
+   items:[{t:'fields', pts:2, f:[sel('Élément 1', 'axe optique', LEG), sel('Élément 2', 'foyer objet F', LEG), sel('Élément 3', 'centre optique O', LEG), sel('Élément 4', 'foyer image F′', LEG)]}],
+   hint:'Regarde le sens de la lumière : le foyer image est du côté où la lumière sort.',
+   corr:'1 : axe optique. 2 : foyer objet F, avant la lentille. 3 : centre optique O. 4 : foyer image F′, après la lentille.'},
+  {n:'3', text:'Que devient chaque rayon après avoir traversé la lentille ?',
+   items:[{t:'fields', pts:1.5, f:[sel('Le rayon passant par O', EMR[0], EMR), sel('Le rayon parallèle à l\'axe', EMR[1], EMR), sel('Le rayon passant par F', EMR[3], EMR)]}],
+   hint:'Ce sont les trois rayons particuliers du cours.',
+   corr:'Par O : le rayon n\'est pas dévié. Parallèle à l\'axe optique : il émerge en passant par F′. Par F : il émerge parallèlement à l\'axe optique.'},
+  {n:'4', text:'La lumière venant d\'un clocher très éloigné arrive en rayons parallèles entre eux. Sacha obtient une image nette du clocher sur un carton placé à 12,5 cm de la lentille. Donne la distance focale, puis la distance entre les deux foyers.',
+   items:[{t:'num', pts:0.5, label:FP + ' =', val:0.125, unit:'m', cs:[3], tol:0.005, trap:[[0.5, 'La distance focale va de O à F′ : ne divise pas par 2.']]}, {t:'num', pts:0.5, label:'FF′ =', val:0.25, unit:'m', cs:[3], tol:0.005, trap:[[0.5, 'F et F′ sont de part et d\'autre de O.']]}],
+   hint:'Où se croisent des rayons qui arrivent parallèles à l\'axe optique ?',
+   corr:'Des rayons parallèles à l\'axe convergent en F′ : l\'image se forme au foyer image, donc ' + FP + ' = OF′ = 12,5 cm. O est le milieu de [FF′] : FF′ = 2 × 12,5 = 25,0 cm.'},
+  {n:'5', text:'Avec cette lentille, Sacha place une bougie à 8,0 cm. Peut-il obtenir son image sur un écran ?',
+   items:[{t:'choice', pts:0.5, opts:['Non, car la bougie est trop près : OA est inférieure à ' + FP + '.', 'Oui, car toute lentille convergente donne une image réelle.', 'Oui, à condition d\'éloigner beaucoup l\'écran.', 'Non, car une bougie n\'est pas assez lumineuse.'], ans:0}],
+   hint:'Compare la distance de l\'objet et la distance focale.',
+   corr:'OA = 8,0 cm est inférieure à ' + FP + ' = 12,5 cm : il ne se forme pas d\'image réelle, quelle que soit la position de l\'écran.'},
+  {n:'6', ouv:true, text:'Deux lentilles de la boîte ont le même diamètre et sont faites du même verre. L\'une est très bombée, l\'autre presque plate. Laquelle a la plus petite distance focale ? Explique.',
+   items:[{t:'self', pts:1}],
+   hint:'Laquelle dévie le plus la lumière ? Pense à une vitre plane.',
+   corr:'La lentille très bombée dévie davantage les rayons : ils se croisent plus près d\'elle, donc F′ est plus proche de O et ' + FP + ' est plus petite. À la limite, une vitre plane ne fait pas converger la lumière du tout.'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. Une chenille en gros plan',
+ ctx:'Une réalisatrice de documentaires filme une chenille dressée sur une tige. On modélise l\'objectif de sa caméra par une lentille mince convergente. L\'image doit se former sur le capteur, qui joue le rôle d\'écran.',
+ data:['Distance focale : ' + FP + ' = 4,0 cm.', 'La chenille AB mesure 3,0 cm et se trouve à OA = 12,0 cm de la lentille.', 'Schéma à reproduire, 1 carreau = 2,0 cm horizontalement et 1,0 cm verticalement :' + FIG2],
+ qs:[
+  {n:'1', text:'Reproduis le schéma sur ta feuille et construis l\'image A′B′ de la chenille. Mesure sa position et sa taille, en tenant compte de l\'échelle.',
+   items:[{t:'num', pts:1, label:'OA′ =', val:0.06, unit:'m', cs:[2], tol:0.07, trap:[[0.5, 'Pense à l\'échelle : un carreau vaut 2,0 cm horizontalement.']]}, {t:'num', pts:1, label:'A′B′ =', val:0.015, unit:'m', cs:[2], tol:0.14, trap:[[2, 'Attention : l\'échelle verticale est de 1,0 cm par carreau.']]}],
+   hint:'Trace deux rayons issus de B : l\'un par O, l\'autre parallèle à l\'axe optique. B′ est à leur intersection.',
+   corr:'Les rayons issus de B se coupent en B′. On projette B′ sur l\'axe pour obtenir A′. On lit OA′ = 6,0 cm et A′B′ = 1,5 cm. (Un écart de quelques millimètres est normal sur un tracé.)' + COR2},
+  {n:'2', text:'Décris l\'image obtenue.',
+   items:[{t:'fields', pts:1, f:[sel('Sens', 'renversée', ['droite', 'renversée']), sel('Taille', 'plus petite que l\'objet', ['plus grande que l\'objet', 'de même taille', 'plus petite que l\'objet'])]}],
+   hint:'Compare les flèches AB et A′B′.',
+   corr:'L\'image est réelle, renversée et plus petite que l\'objet.'},
+  {n:'3', text:'Calcule la valeur absolue du grandissement de deux façons : avec les tailles, puis avec les distances.',
+   items:[{t:'num', pts:0.75, label:G + ' avec les tailles =', val:0.5, unit:'sans unité', cs:[2], tol:0.01, trap:[[4, 'Tu as inversé : on divise la taille de l\'image par celle de l\'objet.']]}, {t:'num', pts:0.75, label:G + ' avec les distances =', val:0.5, unit:'sans unité', cs:[2], tol:0.01, trap:[[4, 'Tu as inversé : on divise OA′ par OA.']]}],
+   hint:G + ' = A′B′ / AB = OA′ / OA.',
+   corr:G + ' = A′B′ / AB = 1,5 / 3,0 = 0,50 et ' + G + ' = OA′ / OA = 6,0 / 12,0 = 0,50. Les deux calculs donnent le même résultat.'},
+  {n:'4', text:'La réalisatrice s\'approche : la chenille est maintenant à 6,0 cm de la lentille. Refais une construction.',
+   items:[{t:'num', pts:0.75, label:'OA′ =', val:0.12, unit:'m', cs:[2,3], tol:0.08}, {t:'num', pts:0.75, label:'A′B′ =', val:0.06, unit:'m', cs:[2], tol:0.1}],
+   hint:'F et F′ n\'ont pas bougé. Prévois de la place à droite et en bas de la feuille.',
+   corr:'On lit OA′ = 12 cm et A′B′ = 6,0 cm : l\'image est maintenant deux fois plus grande que la chenille.' + COR2B},
+  {n:'5', text:'Elle s\'est approchée sans toucher aux réglages : le capteur est resté à 6,0 cm de la lentille. Que voit-elle ?',
+   items:[{t:'choice', pts:0.5, opts:['Une image floue, car l\'image nette se forme plus loin que le capteur.', 'Une image nette et plus grande.', 'Une image nette, mais à l\'endroit.', 'Rien du tout : la lumière n\'atteint plus le capteur.'], ans:0}],
+   hint:'Où se forme maintenant l\'image nette ?',
+   corr:'L\'image nette se forme à 12 cm de la lentille. À 6,0 cm, les rayons issus d\'un même point ne se sont pas encore rejoints : ils forment une tache. L\'image est floue.'},
+  {n:'6', ouv:true, text:'La chenille devient un papillon de 9 cm d\'envergure. La réalisatrice veut que son image tienne entière sur le capteur, haut de 1,5 cm. Doit-elle s\'approcher ou s\'éloigner ? Que doit-elle aussi régler ?',
+   items:[{t:'self', pts:1}],
+   hint:'Comment la taille et la position de l\'image changent-elles quand l\'objet s\'éloigne ?',
+   corr:'Il faut une image six fois plus petite que le papillon (1,5 / 9 = 0,17), alors qu\'à 12 cm elle est seulement deux fois plus petite : la réalisatrice doit s\'éloigner. L\'image se rapproche alors de la lentille : il faut aussi rapprocher le capteur de la lentille. C\'est la mise au point.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. La fresque de l\'immeuble',
+ ctx:'Une artiste veut peindre un oiseau géant sur un mur. La nuit, elle projette son dessin sur le mur avec une lentille mince convergente, puis elle en suit les contours au pinceau.',
+ data:['Hauteur du dessin : AB = 4,0 cm.', 'Distance entre le dessin et la lentille : OA = 25 cm.', 'Distance entre la lentille et le mur : OA′ = 5,0 m.', 'L\'image est nette sur le mur.'],
+ qs:[
+  {n:'1', text:'Calcule la valeur absolue du grandissement.',
+   items:[{t:'num', pts:1.5, label:G + ' =', val:20, unit:'sans unité', cs:[2], tol:0.01, trap:[[0.01, 'Les deux longueurs doivent être dans la même unité.'], [0.0025, 'Tu as inversé : on divise OA′ par OA.']]}],
+   hint:'Convertis d\'abord 5,0 m en cm.',
+   corr:'OA′ = 5,0 m = ' + p10('5,0', 2) + ' cm. ' + G + ' = OA′ / OA = 500 / 25 = 20.'},
+  {n:'2', text:'Que signifie cette valeur ?',
+   items:[{t:'choice', pts:0.5, opts:['L\'image est 20 fois plus grande que le dessin.', 'L\'image est 20 fois plus petite que le dessin.', 'L\'image mesure 20 cm.', 'L\'image est à 20 cm de la lentille.'], ans:0}],
+   hint:G + ' compare la taille de l\'image à celle de l\'objet.',
+   corr:G + ' = A′B′ / AB = 20 : l\'image est 20 fois plus grande que le dessin.'},
+  {n:'3', text:'Calcule la hauteur de l\'oiseau sur le mur.',
+   items:[{t:'num', pts:1, label:'A′B′ =', val:0.8, unit:'m', cs:[2], tol:0.01, trap:[[1/400, 'Tu as divisé par le grandissement au lieu de multiplier.']]}],
+   hint:'Isole A′B′ dans ' + G + ' = A′B′ / AB.',
+   corr:'A′B′ = ' + G + ' × AB = 20 × 4,0 = 80 cm, soit 0,80 m.'},
+  {n:'4', text:'Sur le dessin, l\'œil de l\'oiseau a un diamètre de 2,0 mm. Quel est son diamètre sur le mur ?',
+   items:[{t:'num', pts:1, label:'Diamètre =', val:0.04, unit:'m', cs:[2], tol:0.01}],
+   hint:'Toutes les longueurs du dessin sont multipliées par le même nombre.',
+   corr:'20 × 2,0 = 40 mm, soit 4,0 cm.'},
+  {n:'5', text:'Dans quel sens faut-il placer le dessin pour que l\'oiseau soit à l\'endroit sur le mur ?',
+   items:[{t:'choice', pts:1, opts:['Tête en bas, car l\'image réelle est renversée.', 'Tête en haut, car l\'image réelle est droite.', 'Peu importe : la lentille remet l\'image à l\'endroit.', 'Couché sur le côté, car l\'image tourne de 90°.'], ans:0}],
+   hint:'Quel est le sens d\'une image réelle ?',
+   corr:'L\'image réelle est renversée par rapport à l\'objet : il faut placer le dessin tête en bas.'},
+  {n:'6', text:'Elle veut maintenant un oiseau de 1,2 m. Elle change de lentille et garde le dessin à 25 cm d\'elle. Montre que la lentille doit être placée à environ 7,5 m du mur.',
+   items:[{t:'num', pts:0.5, label:G + ' =', val:30, unit:'sans unité', cs:[2], tol:0.01, trap:[[0.01, 'Convertis les deux tailles dans la même unité.']]}, {t:'num', pts:1, label:'OA′ =', val:7.5, unit:'m', cs:[2], tol:0.01}],
+   hint:'Calcule d\'abord le nouveau grandissement avec les tailles.',
+   corr:G + ' = A′B′ / AB = 120 / 4,0 = 30. Or ' + G + ' = OA′ / OA, donc OA′ = ' + G + ' × OA = 30 × 25 = 750 cm, soit 7,5 m.'},
+  {n:'7', ouv:true, text:'Quand l\'image est plus grande, elle est aussi moins lumineuse. Propose une explication.',
+   items:[{t:'self', pts:1}],
+   hint:'La quantité de lumière qui traverse la lentille est-elle plus grande ? Sur quelle surface arrive-t-elle ?',
+   corr:'La lumière qui traverse la lentille se répartit sur une surface plus grande : chaque partie du mur en reçoit moins. Avec une image 20 fois plus haute et 20 fois plus large, la surface est 400 fois plus grande que celle du dessin.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. L\'œil de la violoniste',
+ ctx:'Pendant un concert, Jeanne regarde tantôt sa partition, posée devant elle, tantôt la cheffe d\'orchestre, au loin. On utilise le modèle de l\'œil réduit.',
+ data:['Distance entre le cristallin et la rétine : 17 mm.', 'La cheffe mesure 1,70 m et se trouve à 10 m de Jeanne.', 'Pour qu\'un détail soit bien vu, son image sur la rétine doit mesurer au moins 0,010 mm (ordre de grandeur).', 'Œil myope : au repos, il forme l\'image d\'un objet éloigné en avant de la rétine.'],
+ qs:[
+  {n:'1', text:'Dans le modèle de l\'œil réduit, par quoi sont représentés ces éléments ?',
+   items:[{t:'fields', pts:1, f:[sel('Iris', 'diaphragme', ['écran', 'lentille convergente', 'diaphragme']), sel('Milieux transparents', 'lentille convergente', ['écran', 'lentille convergente', 'diaphragme']), sel('Rétine', 'écran', ['écran', 'lentille convergente', 'diaphragme'])]}],
+   hint:'Quel élément laisse passer plus ou moins de lumière ? Sur quel élément se forme l\'image ?',
+   corr:'Iris : diaphragme. Milieux transparents : lentille mince convergente. Rétine : écran.'},
+  {n:'2', text:'Calcule la taille de l\'image de la cheffe sur la rétine de Jeanne.',
+   items:[{t:'num', pts:1.5, label:'A′B′ =', val:2.89e-3, unit:'m', cs:[2], tol:0.02, trap:[[1000, 'Les distances OA et OA′ doivent être dans la même unité.']]}],
+   hint:'OA′ est la distance entre le cristallin et la rétine.',
+   corr:'A′B′ / AB = OA′ / OA, donc A′B′ = AB × OA′ / OA = 1,70 × ' + p10('17', -3) + ' / 10 = ' + p10('2,9', -3) + ' m, soit 2,9 mm.'},
+  {n:'3', text:'Une note de la partition a un diamètre de 2,0 mm. Jusqu\'à quelle distance Jeanne peut-elle bien la voir ?',
+   items:[{t:'num', pts:1.5, label:'Distance maximale =', val:3.4, unit:'m', cs:[2], tol:0.02, trap:[[0.001, 'Vérifie l\'unité : tes longueurs sont en mm.']]}],
+   hint:'À la distance maximale, l\'image de la note mesure 0,010 mm. Isole OA.',
+   corr:'A′B′ / AB = OA′ / OA, donc OA = AB × OA′ / A′B′ = 2,0 × 17 / 0,010 = ' + p10('3,4', 3) + ' mm, soit 3,4 m.'},
+  {n:'4', text:'Le regard de Jeanne passe de la cheffe à la partition. Que se passe-t-il dans son œil ?',
+   items:[{t:'fields', pts:1.5, f:[sel('La distance cristallin-rétine', 'ne change pas', ['augmente', 'diminue', 'ne change pas']), sel('La distance focale', 'diminue', ['augmente', 'diminue', 'ne change pas']), sel('On dit que l\'œil', 'accommode', ['est au repos', 'accommode', 'est myope'])]}],
+   hint:'L\'image doit rester sur la rétine, qui ne bouge pas. Un objet plus proche demande une lentille qui dévie davantage.',
+   corr:'La distance cristallin-rétine est fixe. Le cristallin se déforme, sa distance focale diminue et l\'image de la partition se forme sur la rétine : l\'œil accommode.'},
+  {n:'5', text:'Le voisin de Jeanne est myope. Sans lunettes, il voit la cheffe floue. Comparée à celle d\'un œil normal au repos, la distance focale de son œil est (pour deux yeux de même longueur) :',
+   items:[{t:'choice', pts:1, opts:['plus petite : les rayons se croisent avant la rétine', 'plus grande : les rayons se croisent derrière la rétine', 'la même : seul l\'iris est différent', 'nulle : la lumière ne converge pas'], ans:0}],
+   hint:'Pour un objet éloigné, l\'image se forme au foyer image.',
+   corr:'L\'image d\'un objet éloigné se forme en F′. Ici F′ est en avant de la rétine : la distance focale est inférieure à 17 mm. Cet œil est trop convergent.'},
+  {n:'6', ouv:true, text:'Quand la salle s\'éteint, Jeanne voit d\'abord très mal, puis un peu mieux. Quel élément de son œil peut l\'expliquer, au moins en partie ? Compare avec un appareil photo.',
+   items:[{t:'self', pts:1}],
+   hint:'Quel élément règle la quantité de lumière qui entre dans l\'œil ?',
+   corr:'L\'iris s\'ouvre dans l\'obscurité : la pupille s\'agrandit et laisse entrer plus de lumière. C\'est le rôle du diaphragme d\'un appareil photo. (La rétine devient aussi plus sensible, en plusieurs minutes.)'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. Photographier la Terre depuis l\'espace. Vers la spécialité',
+ ctx:'Un satellite d\'observation photographie le sol. On modélise son système optique par une seule lentille mince convergente. L\'image se forme sur un capteur composé de petits carrés sensibles à la lumière : les pixels.',
+ data:['Altitude du satellite : 500 km.', 'Distance focale : ' + FP + ' = 2,00 m. Le sol est si loin que l\'image se forme pratiquement au foyer image : OA′ = 2,00 m.', 'Côté d\'un pixel : 5,0 µm.', '<b>Schéma pour la démonstration</b> (sans échelle), avec K le point où le rayon issu de B parallèle à l\'axe atteint la lentille :' + FIG5],
+ qs:[
+  {n:'1', text:'Calcule la valeur absolue du grandissement.',
+   items:[{t:'num', pts:1.5, label:G + ' =', val:4e-6, unit:'sans unité', cs:[3], tol:0.01, trap:[[1000, 'Convertis l\'altitude en mètres.'], [6.25e10, 'Tu as inversé : on divise OA′ par OA.']]}],
+   hint:'500 km = ' + p10('5,00', 5) + ' m.',
+   corr:G + ' = OA′ / OA = 2,00 / (' + p10('5,00', 5) + ') = ' + p10('4,00', -6) + '.'},
+  {n:'2', text:'Un terrain de football mesure 105 m de long. Quelle est la taille de son image sur le capteur ?',
+   items:[{t:'num', pts:1, label:'A′B′ =', val:4.2e-4, unit:'m', cs:[3], tol:0.01}],
+   hint:'Isole A′B′ dans la définition du grandissement.',
+   corr:'A′B′ = ' + G + ' × AB = ' + p10('4,00', -6) + ' × 105 = ' + p10('4,20', -4) + ' m, soit 0,420 mm.'},
+  {n:'3', text:'Un détail au sol n\'est visible que si son image est au moins aussi grande qu\'un pixel. Calcule la taille du plus petit détail visible, puis conclus.',
+   items:[{t:'num', pts:1, label:'Taille au sol =', val:1.25, unit:'m', cs:[2], tol:0.05, trap:[[1e6, 'Convertis les micromètres en mètres : 1 µm = 10<sup>−6</sup> m.']]}, {t:'choice', pts:0.5, opts:['On repère une voiture, mais on ne reconnaît pas une personne.', 'On peut lire une plaque d\'immatriculation.', 'On ne distingue même pas un immeuble.', 'On reconnaît le visage d\'un passant.'], ans:0}],
+   hint:'Cette fois, on connaît A′B′ et on cherche AB.',
+   corr:'AB = A′B′ / ' + G + ' = ' + p10('5,0', -6) + ' / (' + p10('4,00', -6) + ') = 1,3 m. Une voiture de 4 m occupe environ trois pixels : on la repère. Une personne vue du dessus occupe moins d\'un pixel.'},
+  {n:'4', text:'Remets dans l\'ordre la démonstration de la relation qui donne la position d\'une image réelle.',
+   items:[{t:'order', pts:1.5, steps:['(AB) et (A′B′) sont parallèles. Le théorème de Thalès, avec les droites sécantes en O, donne : A′B′ / AB = OA′ / OA.', 'Le rayon parallèle à l\'axe atteint la lentille en K, avec OK = AB, puis passe par F′.', 'Le théorème de Thalès, avec les droites sécantes en F′, donne : A′B′ / OK = F′A′ / OF′ = (OA′ − ' + FP + ') / ' + FP + '.', 'Comme OK = AB, les deux rapports sont égaux : OA′ / OA = OA′ / ' + FP + ' − 1.', 'On divise chaque terme par OA′ : 1 / OA = 1 / ' + FP + ' − 1 / OA′, donc 1 / OA + 1 / OA′ = 1 / ' + FP + '.']}],
+   hint:'On utilise deux fois Thalès : d\'abord autour de O, ensuite autour de F′.',
+   corr:'<ol><li>Thalès en O : A′B′ / AB = OA′ / OA.</li><li>Le rayon parallèle à l\'axe donne OK = AB.</li><li>Thalès en F′ : A′B′ / OK = (OA′ − ' + FP + ') / ' + FP + '.</li><li>On égale les deux rapports : OA′ / OA = OA′ / ' + FP + ' − 1.</li><li>On divise par OA′ : 1 / OA + 1 / OA′ = 1 / ' + FP + '.</li></ol>'},
+  {n:'5', text:'Avant le lancement, on teste l\'appareil sur une mire placée à 20,0 m. Avec la relation 1 / OA + 1 / OA′ = 1 / ' + FP + ', calcule la distance OA′ à laquelle se forme l\'image.',
+   items:[{t:'num', pts:1, label:'OA′ =', val:2.222, unit:'m', cs:[3], tol:0.006, trap:[[0.45/2.222, 'Tu as calculé 1 / OA′ : il reste à prendre l\'inverse.'], [1.818/2.222, 'Vérifie le signe : 1 / OA′ = 1 / <i>f</i>′ − 1 / OA.']]}],
+   hint:'Isole 1 / OA′, calcule sa valeur, puis prends l\'inverse.',
+   corr:'1 / OA′ = 1 / 2,00 − 1 / 20,0 = 0,450 m<sup>−1</sup>, donc OA′ = 1 / 0,450 = 2,22 m. L\'image se forme 22 cm derrière le foyer. Pour le sol, à 500 km, 1 / OA est négligeable : OA′ est pratiquement égale à ' + FP + '.'},
+  {n:'6', ouv:true, text:'Un autre satellite, avec le même appareil, tourne à 1 000 km d\'altitude. Que perd-on et que gagne-t-on par rapport au premier ?',
+   items:[{t:'self', pts:1}],
+   hint:'Que devient le grandissement ? Quelle surface du sol le capteur voit-il ?',
+   corr:'La distance OA double, donc le grandissement est divisé par deux. On perd en précision : le plus petit détail visible mesure 2,5 m. Mais la zone photographiée est deux fois plus large et deux fois plus longue : on couvre plus de terrain en une seule image, ce qui est utile pour la météo ou les forêts, par exemple.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ta démonstration apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = R.it.noy ? 'noy' : 'champs';
+    R.it.f.forEach(f => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span>' + (f.k === 'sel' ? '<select><option value="">choisir…</option>' + f.o.map(o => '<option>' + o + '</option>').join('') + '</select>' :
+        '<input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>'));
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input,select')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  }
+};
+
+/* ---- Lecture des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v){
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 4,5e-3 ou 4,5×10^-3.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {'µm':[1e-6,'L'], mm:[1e-3,'L'], cm:[1e-2,'L'], m:[1,'L'], km:[1e3,'L'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val, tol = 0.01; let m = 'Valeur incorrecte.';
+      (it.trap || []).concat([[-1, 'Vérifie le signe.']]).forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'sel') return v !== f.a;
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (it.noy && +R.ins[0].value === it.f[1].a && +R.ins[1].value === it.f[0].a) msgs.push('Tu as inversé A et Z : le nombre de nucléons s\'écrit en haut.');
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ C\'est le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-lentilles-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>

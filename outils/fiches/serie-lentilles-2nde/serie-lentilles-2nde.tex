@@ -1,0 +1,91 @@
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'exercices}{270f}{À faire à la maison, puis se corriger en ligne.}{}{Lentilles minces convergentes}
+\begin{consignes}
+Répondre sur copie. Le corrigé est disponible dans la version en ligne de cette série (même numérotation, même barème). Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire, l'exercice 4 demande plus de réflexion, l'exercice 5 donne un avant-goût de la spécialité. Les questions « hors programme, pas évaluable » ne seront pas à l'évaluation. Donner chaque résultat dans une phrase, avec un nombre de chiffres significatifs adapté. Tracer les rayons à la règle et les flécher.
+\end{consignes}
+\begin{centre}\small\begin{tabular}{|c|c|c|c|c|c|}\hline \textbf{Exercice 1} & \textbf{Exercice 2} & \textbf{Exercice 3} & \textbf{Exercice 4} & \textbf{Exercice 5} & \textbf{Total} \\ \hline / 7,5 & / 7,5 & / 7,5 & / 7,5 & / 7,5 & / 37,5 \\ \hline\end{tabular}\end{centre}
+
+\fpartie{1}{L'essentiel, au marché aux puces}{7,5 points}
+\begin{minipage}[c]{0.6\linewidth}
+Sacha a trouvé dans une brocante une boîte de vieilles lentilles en verre, sans aucune étiquette. Avant de s'en servir, il révise le cours.
+\q{1.}{Vrai ou faux ? Corriger les affirmations fausses.}{1,5 pt}
+\sousq{a.}{Une lentille convergente est plus épaisse au centre qu'aux bords.}{}
+\sousq{b.}{La distance focale est la distance entre les deux foyers F et F$^{\prime}$.}{}
+\sousq{c.}{Une image réelle peut être observée sur un écran.}{}
+\sousq{d.}{L'image réelle d'un objet est dans le même sens que lui.}{}
+\sousq{e.}{La valeur absolue du grandissement n'a pas d'unité.}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}\draw[densely dashed,line width=0.7pt](-3,0)--(3,0);\draw[flech](0,-1.6)--(0,1.6);\fill(0,0)circle(1.8pt);\draw[line width=0.9pt](-1.5,-0.09)--(-1.5,0.09)(1.5,-0.09)--(1.5,0.09);
+\foreach\x/\y/\n in{-2.75/0.4/1,-1.5/-0.4/2,0.35/-0.4/3,1.5/-0.4/4}{\node[draw,circle,inner sep=1.3pt,font=\small,fill=white]at(\x,\y){\n};}\sensl{-2.9}{1.2}\end{tikzpicture}
+\end{minipage}
+\q{2.}{Nommer les quatre éléments numérotés sur le schéma.}{2 pts}
+\q{3.}{Que devient, après la lentille, un rayon qui passe par O ? un rayon parallèle à l'axe optique ? un rayon qui passe par F ?}{1,5 pt}
+\q{4.}{La lumière venant d'un clocher très éloigné arrive en rayons parallèles entre eux. Sacha obtient une image nette du clocher sur un carton placé à 12,5 cm de la lentille. Donner la distance focale, puis la distance entre les deux foyers.}{1 pt}
+\q{5.}{Avec cette lentille, Sacha place une bougie à 8,0 cm. Peut-il obtenir son image sur un écran ? Justifier.}{0,5 pt}
+\q{6.}{\ouv Deux lentilles de la boîte ont le même diamètre et sont faites du même verre. L'une est très bombée, l'autre presque plate. Laquelle a la plus petite distance focale ? Expliquer.}{1 pt}
+
+\fpartie{2}{Une chenille en gros plan}{7,5 points}
+\begin{minipage}[c]{0.44\linewidth}
+Une réalisatrice de documentaires filme une chenille dressée sur une tige. On modélise l'objectif de sa caméra par une lentille mince convergente. L'image doit se former sur le capteur, qui joue le rôle d'écran.
+\begin{donnees}
+Distance focale : \fp{} = 4,0 cm.\\ Chenille : AB = 3,0 cm.\\ Distance à la lentille : OA = 12,0 cm.
+\end{donnees}
+\end{minipage}\hfill\begin{minipage}[c]{0.53\linewidth}\centering
+\begin{tikzpicture}[x=0.29cm,y=0.58cm]\draw[gray!45,line width=0.3pt,xstep=0.58cm,ystep=0.58cm](-16,-3)grid(14,4);\lentille{-16}{14}{3}{4}\objetAB{12}{3}
+\draw[line width=1.2pt](6,3)--(8,3);\node[font=\scriptsize,anchor=west]at(8.2,3){2,0 cm};\draw[line width=1.2pt](7,1.5)--(7,2.5);\node[font=\scriptsize,anchor=west]at(8.2,2){1,0 cm};\sensl{-15}{-2.5}\end{tikzpicture}
+\end{minipage}
+\q{1.}{Reproduire le schéma et construire l'image A$^{\prime}$B$^{\prime}$ de la chenille. Donner sa position et sa taille, en tenant compte de l'échelle.}{2 pts}
+\q{2.}{Décrire l'image obtenue (sens, taille par rapport à l'objet).}{1 pt}
+\q{3.}{Calculer la valeur absolue du grandissement de deux façons : avec les tailles, puis avec les distances.}{1,5 pt}
+\q{4.}{La réalisatrice s'approche : la chenille est maintenant à 6,0 cm de la lentille. Faire une nouvelle construction et donner la position et la taille de l'image.}{1,5 pt}
+\q{5.}{Elle s'est approchée sans toucher aux réglages : le capteur est resté à 6,0 cm de la lentille. L'image qu'elle voit est-elle nette ? Justifier.}{0,5 pt}
+\q{6.}{\ouv La chenille devient un papillon de 9 cm d'envergure. La réalisatrice veut que son image tienne entière sur le capteur, haut de 1,5 cm. Doit-elle s'approcher ou s'éloigner ? Que doit-elle aussi régler ?}{1 pt}
+
+\fpartie{3}{La fresque de l'immeuble}{7,5 points}
+Une artiste veut peindre un oiseau géant sur un mur. La nuit, elle projette son dessin sur le mur avec une lentille mince convergente, puis elle en suit les contours au pinceau. L'image est nette sur le mur.
+\begin{donnees}
+Hauteur du dessin : AB = 4,0 cm. Distance entre le dessin et la lentille : OA = 25 cm. Distance entre la lentille et le mur : OA$^{\prime}$ = 5,0 m.
+\end{donnees}
+\q{1.}{Calculer la valeur absolue du grandissement.}{1,5 pt}
+\q{2.}{Que signifie cette valeur ?}{0,5 pt}
+\q{3.}{Calculer la hauteur de l'oiseau sur le mur.}{1 pt}
+\q{4.}{Sur le dessin, l'œil de l'oiseau a un diamètre de 2,0 mm. Quel est son diamètre sur le mur ?}{1 pt}
+\q{5.}{Dans quel sens faut-il placer le dessin pour que l'oiseau soit à l'endroit sur le mur ? Justifier.}{1 pt}
+\q{6.}{Elle veut maintenant un oiseau de 1,2 m. Elle change de lentille et garde le dessin à 25 cm d'elle. Montrer que la lentille doit être placée à environ 7,5 m du mur.}{1,5 pt}
+\q{7.}{\ouv Quand l'image est plus grande, elle est aussi moins lumineuse. Proposer une explication.}{1 pt}
+
+\fpartie{4}{L'œil de la violoniste}{7,5 points}
+Pendant un concert, Jeanne regarde tantôt sa partition, posée devant elle, tantôt la cheffe d'orchestre, au loin. On utilise le modèle de l'œil réduit.
+\begin{donnees}
+Distance entre le cristallin et la rétine : 17 mm.\\
+La cheffe mesure 1,70 m et se trouve à 10 m de Jeanne.\\
+Pour qu'un détail soit bien vu, son image sur la rétine doit mesurer au moins 0,010 mm (ordre de grandeur).\\
+Œil myope : au repos, il forme l'image d'un objet éloigné en avant de la rétine.
+\end{donnees}
+\q{1.}{Dans le modèle de l'œil réduit, par quoi sont représentés l'iris, les milieux transparents et la rétine ?}{1 pt}
+\q{2.}{Calculer la taille de l'image de la cheffe sur la rétine de Jeanne.}{1,5 pt}
+\q{3.}{Une note de la partition a un diamètre de 2,0 mm. Jusqu'à quelle distance Jeanne peut-elle bien la voir ?}{1,5 pt}
+\q{4.}{Le regard de Jeanne passe de la cheffe à la partition. Que deviennent la distance cristallin-rétine et la distance focale de l'œil ? Nommer ce phénomène.}{1,5 pt}
+\q{5.}{Le voisin de Jeanne est myope. Sans lunettes, il voit la cheffe floue. Sa distance focale est-elle plus petite ou plus grande que celle d'un œil normal au repos, pour deux yeux de même longueur ? Justifier.}{1 pt}
+\q{6.}{\ouv Quand la salle s'éteint, Jeanne voit d'abord très mal, puis un peu mieux. Quel élément de son œil peut l'expliquer, au moins en partie ? Comparer avec un appareil photo.}{1 pt}
+
+\clearpage
+\fpartie{5}{Photographier la Terre depuis l'espace. Vers la spécialité}{7,5 points}
+Un satellite d'observation photographie le sol. On modélise son système optique par une seule lentille mince convergente. L'image se forme sur un capteur composé de petits carrés sensibles à la lumière : les pixels.
+\begin{donnees}
+Altitude du satellite : 500 km. Distance focale : \fp{} = 2,00 m. Côté d'un pixel : 5,0 µm.\\
+Le sol est si loin que l'image se forme pratiquement au foyer image : OA$^{\prime}$ = 2,00 m.
+\end{donnees}
+\q{1.}{Calculer la valeur absolue du grandissement.}{1,5 pt}
+\q{2.}{Un terrain de football mesure 105 m de long. Quelle est la taille de son image sur le capteur ?}{1 pt}
+\q{3.}{Un détail au sol n'est visible que si son image est au moins aussi grande qu'un pixel. Calculer la taille du plus petit détail visible. Peut-on repérer une voiture ? reconnaître une personne ?}{1,5 pt}
+\begin{minipage}[c]{0.6\linewidth}
+\q{4.}{\hp Sur le schéma ci-contre (sans échelle), appliquer deux fois le théorème de Thalès, avec les droites sécantes en O puis en F$^{\prime}$, et remarquer que OK = AB. Montrer alors que :}{1,5 pt}
+\begin{centre}$\displaystyle\frac{1}{\text{OA}} + \frac{1}{\text{OA}^{\prime}} = \frac{1}{\fp}$\end{centre}
+\end{minipage}\hfill\begin{minipage}[c]{0.38\linewidth}\centering
+\begin{tikzpicture}[x=0.17cm,y=0.19cm]\lentille{-22}{17}{8}{7}\objetAB{20}{6}\imageAB{10.77}{3.23}\draw[rayon](-20,6)--(0,6);\draw[line width=1pt](0,6)--(10.77,-3.23);\draw[line width=1pt](-20,6)--(10.77,-3.23);\node[font=\small,anchor=south west,inner sep=2pt]at(0,6){K};\end{tikzpicture}
+\end{minipage}
+\q{5.}{\hp Avant le lancement, on teste l'appareil sur une mire placée à 20,0 m. Avec la relation précédente, calculer la distance OA$^{\prime}$ à laquelle se forme l'image.}{1 pt}
+\q{6.}{\ouv Un autre satellite, avec le même appareil, tourne à 1 000 km d'altitude. Que perd-on et que gagne-t-on par rapport au premier ?}{1 pt}
+\end{document}

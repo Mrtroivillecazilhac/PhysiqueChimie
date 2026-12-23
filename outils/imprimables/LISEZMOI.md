@@ -17,4 +17,5 @@ Les PDF du dossier `imprimables/` sont générés à partir du panneau « Cours 
 - `outils/fiches/serie-transformation-2nde/` : même principe pour la série du chapitre 12.
 - `outils/fiches/serie-changements-etat-2nde/` : même principe pour la série du chapitre 13.
 - `outils/fiches/serie-refraction-2nde/` : même principe pour la série du chapitre 14.
+- `outils/fiches/serie-lentilles-2nde/` : même principe pour la série du chapitre 15.
 - `chapitre13-2nde.pdf` : pour tenir sur 2 pages, ajouter dans le .tex généré, juste avant le titre de la partie 2b, `\enlargethispage{2\baselineskip}\renewcommand{\Needspace}[1]{}`.
