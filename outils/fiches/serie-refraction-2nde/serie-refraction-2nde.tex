@@ -1,0 +1,101 @@
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'exercices}{270f}{À faire à la maison, puis se corriger en ligne.}{}{Réfraction et réflexion de la lumière}
+\begin{consignes}
+Répondre sur copie. Le corrigé est disponible dans la version en ligne de cette série (même numérotation, même barème). Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire, l'exercice 4 demande plus de réflexion, l'exercice 5 donne un avant-goût de la spécialité. Les questions « hors programme, pas évaluable » ne seront pas à l'évaluation. Donner chaque résultat dans une phrase, avec un nombre de chiffres significatifs adapté. Régler la calculatrice en degrés.
+\end{consignes}
+\begin{centre}\small\begin{tabular}{|c|c|c|c|c|c|}\hline \textbf{Exercice 1} & \textbf{Exercice 2} & \textbf{Exercice 3} & \textbf{Exercice 4} & \textbf{Exercice 5} & \textbf{Total} \\ \hline / 7,5 & / 7,5 & / 7,5 & / 7,5 & / 7,5 & / 37,5 \\ \hline\end{tabular}\end{centre}
+
+\fpartie{1}{L'essentiel, devant une vitrine}{7,5 points}
+\begin{minipage}[c]{0.62\linewidth}
+Noé s'arrête devant la vitrine d'une pâtisserie. Dans la vitre, il voit à la fois les gâteaux exposés à l'intérieur et son propre reflet. Le schéma représente un rayon lumineux qui arrive sur la vitre.
+\q{1.}{Vrai ou faux ? Corriger les affirmations fausses.}{1,5 pt}
+\sousq{a.}{La réfraction est le changement de direction d'un rayon lumineux qui passe d'un milieu à un autre.}{}
+\sousq{b.}{L'angle d'incidence se mesure entre le rayon incident et la surface de séparation.}{}
+\sousq{c.}{L'indice de réfraction n'a pas d'unité.}{}
+\sousq{d.}{L'indice de réfraction de l'air vaut 1,33.}{}
+\sousq{e.}{Le rayon incident, le rayon réfléchi et la normale sont dans un même plan.}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.34\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]\fill[bleu!10](-2.6,-1.9)rectangle(2.6,0);\draw[bleu,line width=0.9pt](-2.6,0)--(2.6,0);\draw[normale](0,-1.9)--(0,1.7);
+\draw[rayon](140:2.1)--(0,0);\draw[rayon](0,0)--(40:2.1);\draw[rayon](0,0)--(-59.3:2);
+\foreach\p/\n in{140:2.4/1,90:1.95/2,40:2.4/3}{\node[draw,circle,inner sep=1.3pt,font=\small,fill=white]at(\p){\n};}\node[draw,circle,inner sep=1.3pt,font=\small,fill=white]at(1.4,-1.5){4};
+\node[font=\small,anchor=west]at(-2.6,0.2){air};\node[font=\small,anchor=west]at(-2.6,-0.25){verre};\end{tikzpicture}
+\end{minipage}
+\q{2.}{Quel phénomène la lumière venant des gâteaux subit-elle à la surface de la vitre ? Et celle qui forme le reflet de Noé ?}{1 pt}
+\q{3.}{Nommer les quatre éléments numérotés sur le schéma.}{2 pts}
+\q{4.}{Un autre rayon arrive en faisant un angle de 25° avec la \textbf{surface} de la vitre. Donner l'angle d'incidence, puis l'angle de réflexion.}{1 pt}
+\q{5.}{Un rayon arrive perpendiculairement à la vitre. Que fait le rayon réfracté ? Justifier.}{1 pt}
+\q{6.}{\ouv Le soir, la rue est éclairée et la boutique est éteinte. Noé voit très bien son reflet mais presque plus les gâteaux. Expliquer.}{1 pt}
+
+\fpartie{2}{Les verres mélangés}{7,5 points}
+Une opticienne a mélangé ses échantillons de verres de lunettes. Pour identifier l'un d'eux, taillé en demi-cylindre, elle envoie un rayon laser de l'air vers le matériau et mesure l'angle de réfraction pour plusieurs angles d'incidence.
+\begin{donnees}
+\begin{centre}\begin{tabular}{|l|c|c|c|c|c|c|}\hline $i_1$ (°) & 20 & 30 & 40 & 50 & 60 & 70 \\\hline $i_2$ (°) & 12,0 & 17,5 & 22,5 & 27,5 & 31,0 & 34,0 \\\hline\end{tabular}\\[5pt]
+\begin{tabular}{|l|c|c|c|c|}\hline Matériau & verre minéral & polycarbonate & plastique HI & plastique THI \\\hline Indice & 1,50 & 1,59 & 1,67 & 1,74 \\\hline\end{tabular}\end{centre}
+Indice de l'air : $n_1$ = 1,00.
+\end{donnees}
+\q{1.}{Calculer $\sin i_1$ et $\sin i_2$ pour la mesure à $i_1$ = 40°, avec trois chiffres significatifs.}{1 pt}
+\q{2.}{Faire les mêmes calculs pour toutes les mesures et tracer $\sin i_1$ en fonction de $\sin i_2$. Que constate-t-on ?}{1,5 pt}
+\q{3.}{D'après la loi de Snell-Descartes, à quoi est égal le coefficient directeur de cette droite ?}{1 pt}
+\q{4.}{La droite tracée passe par l'origine et par le point (0,500 ; 0,835). Calculer l'indice $n_2$ de l'échantillon.}{1,5 pt}
+\q{5.}{Identifier l'échantillon.}{0,5 pt}
+\q{6.}{Avant Snell et Descartes, on pensait que les angles eux-mêmes étaient proportionnels. Calculer $i_1 / i_2$ pour les mesures à 20° et à 70°, puis conclure.}{1 pt}
+\q{7.}{\ouv Pour une forte correction, on conseille un verre à haut indice : il est plus mince. Proposer une explication.}{1 pt}
+
+\fpartie{3}{Le poisson qui vise juste}{7,5 points}
+\begin{minipage}[c]{0.56\linewidth}
+Le poisson archer chasse en crachant un jet d'eau sur les insectes posés au-dessus de la surface. Son œil est dans l'eau, l'insecte est dans l'air : il doit tenir compte de la réfraction.
+\begin{donnees}
+Indices de réfraction : air 1,00 ; eau 1,33.
+\end{donnees}
+\end{minipage}\hfill\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]\fill[bleu!10](-3,-1.9)rectangle(3,0);\draw[bleu,line width=0.9pt](-3,0)--(3,0);\draw[normale](0,-1.9)--(0,1.7);
+\draw[rayon](140:2.3)--(0,0);\draw[rayon](0,0)--(-54.8:1.8);\draw(90:0.7)arc(90:140:0.7);\node[font=\small]at(114:0.98){$i_1$};\draw(-90:0.7)arc(-90:-54.8:0.7);\node[font=\small]at(-72:1){$i_2$};
+\fill(140:2.38)ellipse[x radius=0.13,y radius=0.08];\draw(140:2.38)++(-0.03,0.05)--++(-0.12,0.16);\draw(140:2.38)++(0.05,0.05)--++(0.1,0.16);\node[font=\small,anchor=east]at(-1.95,1.35){insecte};
+\begin{scope}[shift={(1.36,-1.55)}]\fill[black!65](0,0)ellipse[x radius=0.33,y radius=0.15];\fill[black!65](0.27,0)--(0.55,0.17)--(0.55,-0.17)--cycle;\fill[white](-0.18,0.04)circle(0.03);\end{scope}\node[font=\small,anchor=east]at(0.95,-1.6){};\node[font=\small,anchor=west]at(1.6,-1.1){poisson};
+\node[font=\small,anchor=west]at(-3,0.22){air};\node[font=\small,anchor=west]at(-3,-0.22){eau};\end{tikzpicture}
+\end{minipage}
+\q{1.}{La lumière va de l'insecte au poisson. Préciser quel est le milieu 1 et quel est le milieu 2.}{1 pt}
+\q{2.}{L'angle d'incidence est $i_1$ = 50,0°. Calculer $\sin i_2$, puis l'angle de réfraction $i_2$.}{2 pts}
+\q{3.}{L'œil croit que la lumière a voyagé en ligne droite : le poisson voit l'insecte dans la direction du rayon qui lui parvient. Le voit-il plus haut ou plus bas qu'il n'est ? Justifier.}{1,5 pt}
+\q{4.}{Un second insecte est vu par le poisson dans une direction qui fait 28,0° avec la verticale. Montrer que l'angle d'incidence dans l'air est voisin de 39°.}{1,5 pt}
+\q{5.}{Où le poisson peut-il se placer pour voir l'insecte dans sa vraie direction ?}{0,5 pt}
+\q{6.}{\ouv Un héron, lui, est dans l'air et chasse un poisson dans l'eau. Doit-il viser au-dessus ou au-dessous de l'endroit où il voit le poisson ? Faire un schéma.}{1 pt}
+
+\fpartie{4}{Le lustre du château}{7,5 points}
+Dans un vieux château, le Soleil éclaire un lustre garni de prismes en cristal. Des taches de toutes les couleurs apparaissent sur le mur.
+\begin{donnees}
+Indices du cristal : \nx{violet} = 1,650 pour la radiation violette ; \nx{rouge} = 1,610 pour la radiation rouge.\\
+Indice de l'air : 1,000 pour toutes les radiations.\\
+Angle d'incidence de la lumière du Soleil sur une face d'un prisme : $i_1$ = 50,0°.
+\end{donnees}
+\q{1.}{La lumière du Soleil est-elle monochromatique ou polychromatique ? Justifier que le cristal est un milieu dispersif.}{1 pt}
+\q{2.}{Calculer l'angle de réfraction dans le cristal pour chaque radiation.}{2 pts}
+\q{3.}{La déviation est l'angle entre la direction du rayon incident et celle du rayon réfracté. Quelle radiation est la plus déviée ? Calculer sa déviation.}{1 pt}
+\q{4.}{Expliquer pourquoi les couleurs se séparent en entrant dans le cristal.}{1 pt}
+\q{5.}{La lumière ressort par une autre face. On suppose que les deux radiations y arrivent avec le même angle d'incidence, 25,0°, dans le cristal. Calculer l'angle de réfraction dans l'air pour chacune.}{1,5 pt}
+\q{6.}{\ouv Le verre des fenêtres est aussi un milieu dispersif. Pourquoi ne voit-on pas de couleurs quand le Soleil traverse une vitre ?}{1 pt}
+
+\clearpage
+\fpartie{5}{Voir à l'intérieur du corps. Vers la spécialité}{7,5 points}
+Pour examiner l'estomac d'un patient, un médecin utilise un endoscope : un tube souple qui contient des fibres optiques. La lumière entre dans le cœur de la fibre et y reste enfermée, car elle se réfléchit sur la gaine qui l'entoure.
+\begin{donnees}
+\begin{minipage}[c]{0.6\linewidth}
+Indice du cœur : $n_1$ = 1,62. Indice de la gaine : $n_2$ = 1,52.\\
+Longueur de la fibre : 1,20 m.\\
+Vitesse de la lumière dans le vide : $c$ = \pdix{3{,}00}{8} \ms.
+\end{minipage}\hfill\begin{minipage}[c]{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]\fill[black!14](0,-0.85)rectangle(6,0.85);\fill[white](0,-0.5)rectangle(6,0.5);\draw(0,-0.85)--(6,-0.85)(0,0.85)--(6,0.85)(0,0.5)--(6,0.5)(0,-0.5)--(6,-0.5);
+\draw[rayon](0,-0.1)--(1.2,0.5);\draw[rayon](1.2,0.5)--(3.2,-0.5);\draw[rayon](3.2,-0.5)--(5.2,0.5);\draw[line width=1pt](5.2,0.5)--(6,0.1);\node[font=\scriptsize,anchor=south]at(3.2,0.84){gaine};\node[font=\footnotesize]at(3.4,0.2){cœur};\end{tikzpicture}\end{minipage}
+\end{donnees}
+\begin{docu}{Document}
+L'indice d'un milieu est le rapport de la vitesse de la lumière dans le vide $c$ et de sa vitesse $v$ dans ce milieu : $n = c / v$. Quand la lumière arrive sur un milieu d'indice plus petit, le rayon réfracté s'éloigne de la normale. À partir d'un certain angle d'incidence, l'\textit{angle limite}, il n'y a plus de rayon réfracté : c'est la \textit{réflexion totale}.
+\end{docu}
+\q{1.}{À l'aide du document, calculer la vitesse de la lumière dans le cœur de la fibre.}{1 pt}
+\q{2.}{Un rayon arrive sur la gaine avec un angle d'incidence de 60,0°. Calculer l'angle de réfraction dans la gaine.}{1,5 pt}
+\q{3.}{\hp Faire le même calcul pour un angle d'incidence de 75,0°. Que vaudrait $\sin i_2$ ? Conclure.}{1 pt}
+\q{4.}{\hp À l'angle limite \ix{lim}, le rayon réfracté longe la surface : $i_2$ = 90°. Montrer que $\sin \ix{lim} = n_2 / n_1$, puis calculer \ix{lim}.}{1,5 pt}
+\q{5.}{Quel est l'angle de réflexion du rayon arrivé à 75,0° ?}{0,5 pt}
+\q{6.}{Calculer la durée minimale mise par la lumière pour traverser la fibre.}{1 pt}
+\q{7.}{\ouv Pourquoi le médecin doit-il éviter de plier trop fortement l'endoscope, même si la fibre ne casse pas ?}{1 pt}
+\end{document}

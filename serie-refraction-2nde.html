@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : réfraction et réflexion de la lumière (chapitre 14) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-int input.num { width:100px; }
+  .champ input.faux, .champ select.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .noy { display:inline-grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; } .noy .champ:nth-child(1) { grid-area:1/1; } .noy .champ:nth-child(2) { grid-area:2/1; } .noy .champ:nth-child(3) { grid-area:1/2/3/2; } .noy .apercu { display:none; }
+  .nuc { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .nuc .az { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; } .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 4px; } .frac > span:last-child { padding:0 4px; }
+  .loi { display:inline-block; margin:8px 0; font-size:1.1rem; }
+  table.tb { border-collapse:collapse; margin:12px auto 4px; } .tb td, .tb th { border:1px solid var(--chalk-dim); padding:5px 14px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline physique">Physique</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 14</span> Réfraction et réflexion de la lumière</h1>
+  <p class="sub">Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-refraction-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 3 pages</span></span></a>
+  <a class="res res-slides" href="chapitre14-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 14</b><span>Réfraction et réflexion de la lumière</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Avant de commencer, règle ta calculatrice en <b>degrés</b> : sin 30° doit donner 0,5.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>4,5e-3</b> ou <b>4,5×10^-3</b>. Pense à l'unité et aux chiffres significatifs.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">Par où commencer ?</h3>
+    <ul>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 demande plus de réflexion.</li>
+      <li>L'exercice 5 donne un avant-goût de la spécialité : les notions nouvelles sont données dans l'énoncé.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 14 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-refraction-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Contenu ============ */
+const UNITS = ['°', 'm', 's', 'm·s⁻¹', 'km·s⁻¹', 'g', 'sans unité'];
+const p10 = (m, e) => (m ? m + ' × ' : '') + '10<sup>' + String(e).replace('-', '−') + '</sup>';
+const sel = (l, a, o) => ({l, k:'sel', a, o});
+const tab = (h, rows) => '<div class="scroll"><table class="tb"><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+const I = x => '<i>i</i><sub>' + x + '</sub>', N = x => '<i>n</i><sub>' + x + '</sub>', SI = x => 'sin ' + I(x);
+const LOI = N(1) + ' × ' + SI(1) + ' = ' + N(2) + ' × ' + SI(2);
+/* Schémas : rayon tracé avec une flèche au milieu */
+const PT = (cx, cy, r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+const ray = (a, b, c, w) => { const x = a[0] + .55 * (b[0] - a[0]), y = a[1] + .55 * (b[1] - a[1]), t = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + (c || '#f2ede1') + '" stroke-width="' + (w || 2) + '"/><polygon points="6,0 -5,-5 -5,5" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + t.toFixed(1) + ')" fill="' + (c || '#f2ede1') + '"/>'; };
+const tx = (x, y, s, c, a, z) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '" font-size="' + (z || 13) + '" fill="' + (c || 'currentColor') + '">' + s + '</text>';
+const num = (x, y, n) => '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#16261f" stroke="#e8c468" stroke-width="1.5"/>' + tx(x, y + 4.5, n, '#e8c468');
+const svg = (w, h, lab, s, W) => '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + lab + '" style="display:block;width:' + (W || 420) + 'px;max-width:100%;height:auto;margin:10px auto 0;">' + s + '</svg>';
+const O = [150, 95];
+const FIG1 = svg(300, 190, 'Un rayon lumineux arrive sur une surface de séparation ; quatre éléments sont numérotés', '<rect x="0" y="95" width="300" height="95" fill="rgba(107,191,171,0.15)"/><line x1="0" y1="95" x2="300" y2="95" stroke="#6bbfab" stroke-width="1.5"/><line x1="150" y1="6" x2="150" y2="186" stroke="#c9c2b0" stroke-dasharray="5 4"/>' +
+  ray(PT(150, 95, 100, -50), O) + ray(O, PT(150, 95, 100, 50)) + ray(O, PT(150, 95, 98, 180 - 30.7)) + num(52, 40, 1) + num(150, 12, 2) + num(248, 40, 3) + num(216, 172, 4) + tx(8, 88, 'air', null, 'start') + tx(8, 112, 'verre', null, 'start'));
+const FIG3 = svg(320, 200, 'Un insecte au-dessus de l\'eau, un poisson dans l\'eau, un rayon lumineux de l\'insecte au poisson', '<rect x="0" y="105" width="320" height="95" fill="rgba(107,191,171,0.18)"/><line x1="0" y1="105" x2="320" y2="105" stroke="#6bbfab" stroke-width="1.5"/><line x1="170" y1="18" x2="170" y2="192" stroke="#c9c2b0" stroke-dasharray="5 4"/>' +
+  ray(PT(170, 105, 110, -50), [170, 105], '#e8c468') + ray([170, 105], PT(170, 105, 88, 180 - 35.2), '#e8c468') +
+  '<ellipse cx="82" cy="31" rx="6" ry="4" fill="#d97a63"/><path d="M80 27 l-6 -8 M84 27 l5 -8" stroke="#d97a63" stroke-width="1.6"/><ellipse cx="236" cy="180" rx="17" ry="8" fill="#e8c468"/><polygon points="251,180 264,172 264,188" fill="#e8c468"/><circle cx="226" cy="178" r="1.7" fill="#16261f"/>' +
+  tx(62, 48, 'insecte', null, 'end') + tx(8, 98, 'air', null, 'start') + tx(8, 122, 'eau', null, 'start') + tx(152, 70, '<tspan font-style="italic">i</tspan>₁') + tx(181, 142, '<tspan font-style="italic">i</tspan>₂') + tx(208, 186, 'poisson', null, 'end'), 440);
+/* Graphique de l'exercice 2 */
+const A1 = [20, 30, 40, 50, 60, 70], A2 = [12.0, 17.5, 22.5, 27.5, 31.0, 34.0], sn = a => Math.sin(a * Math.PI / 180), v = (x, d) => x.toFixed(d).replace('.', ',');
+const GX = x => 50 + x * 400, GY = y => 222 - y * 200;
+let g2 = ''; for (let k = 0; k <= 6; k++) g2 += '<line x1="' + GX(k / 10) + '" y1="22" x2="' + GX(k / 10) + '" y2="222" stroke="currentColor" stroke-opacity="0.2"/>' + tx(GX(k / 10), 238, v(k / 10, 1), null, null, 12);
+for (let k = 0; k <= 5; k++) g2 += '<line x1="50" y1="' + GY(k / 5) + '" x2="290" y2="' + GY(k / 5) + '" stroke="currentColor" stroke-opacity="0.2"/>' + tx(44, GY(k / 5) + 4, v(k / 5, 1), null, 'end', 12);
+const GRAPHE = svg(330, 262, 'sin i1 en fonction de sin i2 : les points sont alignés avec l\'origine', g2 + '<line x1="' + GX(0) + '" y1="' + GY(0) + '" x2="' + GX(0.595) + '" y2="' + GY(0.595 * 1.67) + '" stroke="#e8c468" stroke-width="2"/>' + A1.map((a, k) => { const x = GX(sn(A2[k])), y = GY(sn(a)); return '<path d="M' + (x - 4) + ' ' + y + 'h8M' + x + ' ' + (y - 4) + 'v8" stroke="#6bbfab" stroke-width="2.2"/>'; }).join('') + tx(54, 14, 'sin <tspan font-style="italic">i</tspan>₁', null, 'start') + tx(290, 256, 'sin <tspan font-style="italic">i</tspan>₂', null, 'end'), 440);
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e5-2', 'e5-3']);
+const PH = ['réfraction', 'réflexion', 'dispersion'];
+const LEG = ['rayon incident', 'rayon réfléchi', 'rayon réfracté', 'normale', 'surface de séparation'];
+const EX = [
+{
+ id:'e1', title:'Exercice 1. L\'essentiel, devant une vitrine',
+ ctx:'Noé s\'arrête devant la vitrine d\'une pâtisserie. Dans la vitre, il voit à la fois les gâteaux exposés à l\'intérieur et son propre reflet.',
+ data:['Un rayon lumineux arrive sur la vitre :' + FIG1],
+ qs:[
+  {n:'1', text:'Parmi ces affirmations, lesquelles sont vraies ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['La réfraction est le changement de direction d\'un rayon lumineux qui passe d\'un milieu à un autre.', 'L\'angle d\'incidence se mesure entre le rayon incident et la surface de séparation.', 'L\'indice de réfraction n\'a pas d\'unité.', 'L\'indice de réfraction de l\'air vaut 1,33.', 'Le rayon incident, le rayon réfléchi et la normale sont dans un même plan.'], ans:[0,2,4]}],
+   hint:'Par rapport à quoi mesure-t-on les angles ? À quel milieu correspond l\'indice 1,33 ?',
+   corr:'Vraies : la 1<sup>re</sup>, la 3<sup>e</sup> et la 5<sup>e</sup>. La 2<sup>e</sup> est fausse : l\'angle se mesure entre le rayon incident et la <b>normale</b>. La 4<sup>e</sup> est fausse : 1,33 est l\'indice de l\'eau, celui de l\'air vaut 1,00.'},
+  {n:'2', text:'Quel phénomène la lumière subit-elle à la surface de la vitre dans chaque cas ?',
+   items:[{t:'fields', pts:1, f:[sel('Lumière venant des gâteaux', 'réfraction', PH), sel('Lumière formant le reflet de Noé', 'réflexion', PH)]}],
+   hint:'La lumière traverse-t-elle la vitre, ou repart-elle dans le même milieu ?',
+   corr:'La lumière venant des gâteaux change de milieu (air, verre, puis air) : elle est réfractée. Celle qui forme le reflet repart dans l\'air : elle est réfléchie.'},
+  {n:'3', text:'Nomme les quatre éléments numérotés sur le schéma.',
+   items:[{t:'fields', pts:2, f:[sel('Élément 1', 'rayon incident', LEG), sel('Élément 2', 'normale', LEG), sel('Élément 3', 'rayon réfléchi', LEG), sel('Élément 4', 'rayon réfracté', LEG)]}],
+   hint:'Suis le sens des flèches : quel rayon arrive ? Lequel reste dans l\'air ?',
+   corr:'1 : rayon incident. 2 : normale. 3 : rayon réfléchi, il reste dans l\'air. 4 : rayon réfracté, il entre dans le verre.'},
+  {n:'4', text:'Un autre rayon arrive en faisant un angle de 25° avec la <b>surface</b> de la vitre. Donne l\'angle d\'incidence, puis l\'angle de réflexion.',
+   items:[{t:'num', pts:0.5, label:I(1) + ' =', val:65, unit:'°', cs:[2], tol:0.005, trap:[[25/65, 'Attention : l\'angle d\'incidence se mesure par rapport à la normale.']]}, {t:'num', pts:0.5, label:I('R') + ' =', val:65, unit:'°', cs:[2], tol:0.005, trap:[[25/65, 'Attention : l\'angle de réflexion se mesure par rapport à la normale.']]}],
+   hint:'La normale est perpendiculaire à la surface.',
+   corr:I(1) + ' = 90 − 25 = 65°. D\'après la loi de la réflexion, ' + I('R') + ' = ' + I(1) + ' = 65°.'},
+  {n:'5', text:'Un rayon arrive perpendiculairement à la vitre. Que fait le rayon réfracté ?',
+   items:[{t:'choice', pts:1, opts:['Il continue tout droit, sans être dévié.', 'Il est dévié de 90°.', 'Il se rapproche de la surface de séparation.', 'Il n\'existe pas : toute la lumière est réfléchie.'], ans:0}],
+   hint:'Que vaut alors ' + I(1) + ' ? Et son sinus ?',
+   corr:'Le rayon arrive selon la normale : ' + I(1) + ' = 0°, donc ' + SI(1) + ' = 0. La loi donne ' + SI(2) + ' = 0 et ' + I(2) + ' = 0° : le rayon n\'est pas dévié.'},
+  {n:'6', ouv:true, text:'Le soir, la rue est éclairée et la boutique est éteinte. Noé voit très bien son reflet mais presque plus les gâteaux. Explique.',
+   items:[{t:'self', pts:1}],
+   hint:'D\'où vient la lumière qui arrive dans l\'œil de Noé dans chaque cas ?',
+   corr:'La vitre réfléchit toujours une petite partie de la lumière de la rue. En journée, beaucoup de lumière vient aussi de la boutique : le reflet se remarque peu. Quand la boutique est éteinte, presque aucune lumière ne vient des gâteaux : l\'œil reçoit surtout la lumière réfléchie, donc le reflet.'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. Les verres mélangés',
+ ctx:'Une opticienne a mélangé ses échantillons de verres de lunettes. Pour identifier l\'un d\'eux, taillé en demi-cylindre, elle envoie un rayon laser de l\'air vers le matériau et mesure l\'angle de réfraction pour plusieurs angles d\'incidence.',
+ data:['Mesures :' + tab([I(1) + ' (°)'].concat(A1), [[I(2) + ' (°)'].concat(A2.map(x => v(x, 1)))]), 'Indice de l\'air : ' + N(1) + ' = 1,00.', 'Indices des échantillons :' + tab(['Matériau', 'verre minéral', 'polycarbonate', 'plastique HI', 'plastique THI'], [['Indice', '1,50', '1,59', '1,67', '1,74']])],
+ qs:[
+  {n:'1', text:'Calcule ' + SI(1) + ' et ' + SI(2) + ' pour la mesure à ' + I(1) + ' = 40°, avec trois chiffres significatifs.',
+   items:[{t:'num', pts:0.5, label:SI(1) + ' =', val:0.6428, unit:'sans unité', cs:[3], tol:0.003, trap:[[0.7451/0.6428, 'Ta calculatrice est en radians : passe en degrés.']]}, {t:'num', pts:0.5, label:SI(2) + ' =', val:0.3827, unit:'sans unité', cs:[3], tol:0.003, trap:[[-0.4872/0.3827, 'Ta calculatrice est en radians : passe en degrés.']]}],
+   hint:'La calculatrice doit être en mode degré.',
+   corr:'sin 40° = 0,643 et sin 22,5° = 0,383. Un sinus n\'a pas d\'unité.'},
+  {n:'2', text:'Fais les mêmes calculs pour toutes les mesures et trace sur ta feuille ' + SI(1) + ' en fonction de ' + SI(2) + '. (La correction montre le graphique attendu.) Que constates-tu ?',
+   items:[{t:'choice', pts:1.5, opts:['Les points sont presque alignés avec l\'origine : ' + SI(1) + ' et ' + SI(2) + ' sont proportionnels.', 'Les points sont alignés, mais la droite ne passe pas par l\'origine.', 'Les points forment une courbe : il n\'y a pas de proportionnalité.', 'Les points sont placés au hasard.'], ans:0}],
+   hint:'Place ' + SI(2) + ' en abscisse et ' + SI(1) + ' en ordonnée. N\'oublie pas que 0° donne le point (0 ; 0).',
+   corr:'Les valeurs de ' + SI(2) + ' sont ' + A2.map(a => v(sn(a), 3)).join(' ; ') + ' et celles de ' + SI(1) + ' sont ' + A1.map(a => v(sn(a), 3)).join(' ; ') + '. Les points sont presque alignés avec l\'origine : les deux grandeurs sont proportionnelles.' + GRAPHE},
+  {n:'3', text:'Selon la loi de Snell-Descartes, à quoi est égal le coefficient directeur de cette droite ?',
+   items:[{t:'choice', pts:1, opts:[N(2) + ' / ' + N(1), N(1) + ' / ' + N(2), N(1) + ' × ' + N(2), I(1) + ' / ' + I(2)], ans:0}],
+   hint:'Isole ' + SI(1) + ' dans la relation ' + LOI + '.',
+   corr:LOI + ', donc ' + SI(1) + ' = (' + N(2) + ' / ' + N(1) + ') × ' + SI(2) + '. C\'est bien une relation de proportionnalité : la loi est en accord avec les mesures, et le coefficient directeur vaut ' + N(2) + ' / ' + N(1) + '.'},
+  {n:'4', text:'La droite tracée passe par l\'origine et par le point (0,500 ; 0,835). Calcule l\'indice ' + N(2) + ' de l\'échantillon.',
+   items:[{t:'num', pts:1.5, label:N(2) + ' =', val:1.67, unit:'sans unité', cs:[3], tol:0.01, trap:[[0.5988/1.67, 'Tu as inversé la division : l\'ordonnée se divise par l\'abscisse.']]}],
+   hint:'Coefficient directeur = ordonnée / abscisse, puisque la droite passe par l\'origine.',
+   corr:'Le coefficient directeur est 0,835 / 0,500 = 1,67. Il est égal à ' + N(2) + ' / ' + N(1) + ' avec ' + N(1) + ' = 1,00, donc ' + N(2) + ' = 1,67.'},
+  {n:'5', text:'Identifie l\'échantillon.',
+   items:[{t:'fields', pts:0.5, f:[sel('Matériau', 'plastique HI', ['verre minéral', 'polycarbonate', 'plastique HI', 'plastique THI'])]}],
+   hint:'Compare l\'indice trouvé aux données.',
+   corr:'Un indice de 1,67 correspond au plastique HI (haut indice).'},
+  {n:'6', text:'Avant Snell et Descartes, on pensait que les angles eux-mêmes étaient proportionnels. Calcule ' + I(1) + ' / ' + I(2) + ' pour les mesures à 20° et à 70°, puis conclus.',
+   items:[{t:'num', pts:0.25, label:'À 20° :', val:1.667, unit:'sans unité', cs:[3,2], tol:0.02}, {t:'num', pts:0.25, label:'À 70° :', val:2.059, unit:'sans unité', cs:[3,2], tol:0.02}, {t:'choice', pts:0.5, opts:['Les angles ne sont pas proportionnels.', 'Les angles sont proportionnels.'], ans:0}],
+   hint:'Deux grandeurs sont proportionnelles si leur rapport reste le même.',
+   corr:'20 / 12,0 = 1,67 et 70 / 34,0 = 2,06. Le rapport change beaucoup : les angles ne sont pas proportionnels, seuls leurs sinus le sont.'},
+  {n:'7', ouv:true, text:'Pour une forte correction, on conseille un verre à haut indice : il est plus mince. Propose une explication.',
+   items:[{t:'self', pts:1}],
+   hint:'Pour un même angle d\'incidence, comment change la déviation du rayon quand l\'indice augmente ?',
+   corr:'Plus l\'indice est grand, plus la lumière est déviée pour un même angle d\'incidence. Pour obtenir la même déviation, donc la même correction, il faut des surfaces moins bombées : le verre est plus mince.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. Le poisson qui vise juste',
+ ctx:'Le poisson archer chasse en crachant un jet d\'eau sur les insectes posés au-dessus de la surface. Son œil est dans l\'eau, l\'insecte est dans l\'air : il doit tenir compte de la réfraction.',
+ data:['Situation :' + FIG3, 'Indices : air 1,00 ; eau 1,33.'],
+ qs:[
+  {n:'1', text:'La lumière va de l\'insecte au poisson. Précise les deux milieux.',
+   items:[{t:'fields', pts:1, f:[sel('Milieu 1', 'air', ['air', 'eau']), sel('Milieu 2', 'eau', ['air', 'eau'])]}],
+   hint:'Le milieu 1 est celui du rayon incident.',
+   corr:'La lumière part de l\'insecte : le milieu 1 est l\'air, le milieu 2 est l\'eau.'},
+  {n:'2', text:'L\'angle d\'incidence est ' + I(1) + ' = 50,0°. Calcule ' + SI(2) + ', puis l\'angle de réfraction ' + I(2) + '.',
+   items:[{t:'num', pts:1, label:SI(2) + ' =', val:0.576, unit:'sans unité', cs:[3], tol:0.004, trap:[[1.0188/0.576, 'Tu as multiplié par 1,33 au lieu de diviser.']]}, {t:'num', pts:1, label:I(2) + ' =', val:35.17, unit:'°', cs:[3], tol:0.006, trap:[[0.6138/35.17, 'Ta calculatrice est en radians : passe en degrés.'], [37.59/35.17, 'On divise le sinus par l\'indice, pas l\'angle.']]}],
+   hint:'Isole ' + SI(2) + ' dans ' + LOI + ', puis utilise la touche sin<sup>−1</sup>.',
+   corr:SI(2) + ' = ' + N(1) + ' × ' + SI(1) + ' / ' + N(2) + ' = 1,00 × sin 50,0° / 1,33 = 0,576, donc ' + I(2) + ' = 35,2°.'},
+  {n:'3', text:'L\'œil croit que la lumière a voyagé en ligne droite : le poisson voit l\'insecte dans la direction du rayon qui lui parvient. Compare avec la position réelle.',
+   items:[{t:'fields', pts:0.5, f:[sel('En entrant dans l\'eau, le rayon', 'se rapproche de la normale', ['se rapproche de la normale', 's\'éloigne de la normale'])]}, {t:'fields', pts:1, f:[sel('Le poisson voit l\'insecte', 'plus haut qu\'il n\'est', ['plus haut qu\'il n\'est', 'plus bas qu\'il n\'est', 'à sa vraie place'])]}],
+   hint:'Prolonge en pointillés, au-dessus de l\'eau, le rayon réfracté.',
+   corr:I(2) + ' est plus petit que ' + I(1) + ' : le rayon se rapproche de la normale, donc de la verticale. En le prolongeant dans l\'air, on passe au-dessus de l\'insecte : le poisson le voit plus haut qu\'il n\'est.'},
+  {n:'4', text:'Un second insecte est vu par le poisson dans une direction qui fait 28,0° avec la verticale. Montre que l\'angle d\'incidence dans l\'air est voisin de 39°.',
+   items:[{t:'num', pts:1.5, label:I(1) + ' =', val:38.64, unit:'°', cs:[3], tol:0.006, trap:[[20.67/38.64, 'Ici on connaît l\'angle dans l\'eau : c\'est ' + I(2) + '. On cherche ' + I(1) + '.'], [37.24/38.64, 'C\'est le sinus qu\'il faut multiplier par 1,33, pas l\'angle.']]}],
+   hint:'Cette fois on connaît ' + I(2) + '. Isole ' + SI(1) + '.',
+   corr:SI(1) + ' = ' + N(2) + ' × ' + SI(2) + ' / ' + N(1) + ' = 1,33 × sin 28,0° / 1,00 = 0,624, donc ' + I(1) + ' = 38,6°, soit environ 39°.'},
+  {n:'5', text:'Où le poisson peut-il se placer pour voir l\'insecte dans sa vraie direction ?',
+   items:[{t:'choice', pts:0.5, opts:['Juste en dessous de l\'insecte', 'Le plus loin possible de l\'insecte', 'Au fond de l\'eau, n\'importe où', 'C\'est impossible'], ans:0}],
+   hint:'Pour quel angle d\'incidence le rayon n\'est-il pas dévié ?',
+   corr:'Juste en dessous : le rayon arrive selon la normale, ' + I(1) + ' = 0° et ' + I(2) + ' = 0°. Il n\'est pas dévié.'},
+  {n:'6', ouv:true, text:'Un héron, lui, est dans l\'air et chasse un poisson dans l\'eau. Doit-il viser au-dessus ou au-dessous de l\'endroit où il voit le poisson ? Fais un schéma.',
+   items:[{t:'self', pts:1}],
+   hint:'La lumière va maintenant de l\'eau vers l\'air. Le rayon se rapproche-t-il de la normale ?',
+   corr:'La lumière passe de l\'eau à l\'air : ' + SI(2) + ' = 1,33 × ' + SI(1) + ' / 1,00, donc ' + I(2) + ' > ' + I(1) + ' et le rayon s\'éloigne de la normale. En prolongeant dans l\'eau le rayon reçu, on passe au-dessus du poisson : le héron le voit plus haut qu\'il n\'est. Il doit viser au-dessous.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. Le lustre du château',
+ ctx:'Dans un vieux château, le Soleil éclaire un lustre garni de prismes en cristal. Des taches de toutes les couleurs apparaissent sur le mur.',
+ data:['Indices du cristal : ' + N('violet') + ' = 1,650 pour la radiation violette ; ' + N('rouge') + ' = 1,610 pour la radiation rouge.', 'Indice de l\'air : 1,000 pour toutes les radiations.', 'Angle d\'incidence de la lumière du Soleil sur une face d\'un prisme : ' + I(1) + ' = 50,0°.'],
+ qs:[
+  {n:'1', text:'Complète.',
+   items:[{t:'fields', pts:1, f:[sel('La lumière du Soleil est', 'polychromatique', ['monochromatique', 'polychromatique']), sel('Le cristal est', 'dispersif', ['dispersif', 'non dispersif']), sel('car son indice dépend', 'de la longueur d\'onde', ['de la longueur d\'onde', 'de l\'angle d\'incidence', 'de la température du lustre'])]}],
+   hint:'Compare les deux indices donnés.',
+   corr:'La lumière du Soleil contient de nombreuses radiations : elle est polychromatique. L\'indice du cristal n\'est pas le même pour le violet et pour le rouge : il dépend de la longueur d\'onde, le cristal est un milieu dispersif.'},
+  {n:'2', text:'Calcule l\'angle de réfraction dans le cristal pour chaque radiation.',
+   items:[{t:'num', pts:1, label:I('2, violet') + ' =', val:27.66, unit:'°', cs:[3], tol:0.006}, {t:'num', pts:1, label:I('2, rouge') + ' =', val:28.41, unit:'°', cs:[3], tol:0.006}],
+   hint:'Même calcul deux fois : seul l\'indice ' + N(2) + ' change.',
+   corr:'Violet : ' + SI(2) + ' = 1,000 × sin 50,0° / 1,650 = 0,464, donc ' + I(2) + ' = 27,7°. Rouge : ' + SI(2) + ' = 1,000 × sin 50,0° / 1,610 = 0,476, donc ' + I(2) + ' = 28,4°.'},
+  {n:'3', text:'Quelle radiation est la plus déviée ? La déviation est l\'angle entre la direction du rayon incident et celle du rayon réfracté : calcule-la pour cette radiation.',
+   items:[{t:'fields', pts:0.5, f:[sel('Radiation la plus déviée', 'violette', ['violette', 'rouge'])]}, {t:'num', pts:0.5, label:'Déviation :', val:22.34, unit:'°', cs:[3], tol:0.012}],
+   hint:'Sans déviation, l\'angle dans le cristal vaudrait 50,0°.',
+   corr:'Déviation du violet : 50,0 − 27,7 = 22,3°. Déviation du rouge : 50,0 − 28,4 = 21,6°. La radiation violette est la plus déviée.'},
+  {n:'4', text:'Explique pourquoi les couleurs se séparent en entrant dans le cristal.',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['Toutes les radiations arrivent sur le prisme avec le même angle d\'incidence.', 'L\'indice du cristal est différent pour chaque radiation.', 'D\'après la loi de Snell-Descartes, leurs angles de réfraction sont donc différents.', 'Les radiations se propagent dans des directions différentes : elles sont séparées.']}],
+   hint:'Pars de ce qui est commun à toutes les radiations, puis de ce qui les distingue.',
+   corr:'Même angle d\'incidence, indices différents, donc angles de réfraction différents d\'après ' + LOI + ' : les radiations sont séparées. C\'est la dispersion.'},
+  {n:'5', text:'La lumière ressort par une autre face. On suppose que les deux radiations y arrivent avec le même angle d\'incidence, 25,0°, dans le cristal. Calcule l\'angle de réfraction dans l\'air pour chacune.',
+   items:[{t:'num', pts:0.75, label:'Rouge :', val:42.88, unit:'°', cs:[3], tol:0.006, trap:[[15.22/42.88, 'Attention : le milieu 1 est maintenant le cristal.']]}, {t:'num', pts:0.75, label:'Violet :', val:44.21, unit:'°', cs:[3], tol:0.006, trap:[[14.84/44.21, 'Attention : le milieu 1 est maintenant le cristal.']]}],
+   hint:'Le milieu 1 est maintenant le cristal, le milieu 2 est l\'air.',
+   corr:'Rouge : ' + SI(2) + ' = 1,610 × sin 25,0° / 1,000 = 0,680, donc ' + I(2) + ' = 42,9°. Violet : ' + SI(2) + ' = 1,650 × sin 25,0° / 1,000 = 0,697, donc ' + I(2) + ' = 44,2°. La seconde réfraction écarte encore les couleurs : 1,3° entre le rouge et le violet, au lieu de 0,7° à l\'entrée.'},
+  {n:'6', ouv:true, text:'Le verre des fenêtres est aussi un milieu dispersif. Pourquoi ne voit-on pas de couleurs quand le Soleil traverse une vitre ?',
+   items:[{t:'self', pts:1}],
+   hint:'Les deux faces d\'une vitre sont parallèles, pas celles d\'un prisme.',
+   corr:'Les deux faces sont parallèles. À la sortie, chaque radiation est déviée d\'autant qu\'à l\'entrée, mais dans l\'autre sens : toutes repartent dans la même direction que la lumière incidente. Elles sont seulement décalées d\'une fraction de millimètre, elles se superposent et on voit du blanc.'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. Voir à l\'intérieur du corps. Vers la spécialité',
+ ctx:'Pour examiner l\'estomac d\'un patient, un médecin utilise un endoscope : un tube souple qui contient des fibres optiques. La lumière entre dans le cœur de la fibre et y reste enfermée, car elle se réfléchit sur la gaine qui l\'entoure.',
+ data:['Indice du cœur : ' + N(1) + ' = 1,62. Indice de la gaine : ' + N(2) + ' = 1,52.', 'Longueur de la fibre : 1,20 m.', 'Vitesse de la lumière dans le vide : <i>c</i> = ' + p10('3,00', 8) + ' m·s<sup>−1</sup>.', '<b>Document.</b> L\'indice d\'un milieu est le rapport de la vitesse de la lumière dans le vide <i>c</i> et de sa vitesse <i>v</i> dans ce milieu : <i>n</i> = <i>c</i> / <i>v</i>. Quand la lumière arrive sur un milieu d\'indice plus petit, le rayon réfracté s\'éloigne de la normale. À partir d\'un certain angle d\'incidence, l\'<i>angle limite</i>, il n\'y a plus de rayon réfracté : c\'est la <i>réflexion totale</i>.'],
+ qs:[
+  {n:'1', text:'À l\'aide du document, calcule la vitesse de la lumière dans le cœur de la fibre.',
+   items:[{t:'num', pts:1, label:'<i>v</i> =', val:1.8519e8, unit:'m·s⁻¹', cs:[3], tol:0.01, trap:[[1.62*1.62, 'Vérifie la relation : la lumière ne peut pas aller plus vite que dans le vide.']]}],
+   hint:'Isole <i>v</i> dans <i>n</i> = <i>c</i> / <i>v</i>.',
+   corr:'<i>v</i> = <i>c</i> / ' + N(1) + ' = ' + p10('3,00', 8) + ' / 1,62 = ' + p10('1,85', 8) + ' m·s<sup>−1</sup>.'},
+  {n:'2', text:'Un rayon arrive sur la gaine avec un angle d\'incidence de 60,0°. Calcule l\'angle de réfraction dans la gaine.',
+   items:[{t:'num', pts:1.5, label:I(2) + ' =', val:67.37, unit:'°', cs:[3], tol:0.007, trap:[[54.35/67.37, 'Tu as inversé les deux indices : le milieu 1 est le cœur.']]}],
+   hint:SI(2) + ' = ' + N(1) + ' × ' + SI(1) + ' / ' + N(2) + '.',
+   corr:SI(2) + ' = 1,62 × sin 60,0° / 1,52 = 0,923, donc ' + I(2) + ' = 67,4°. Le rayon s\'éloigne de la normale et une partie de la lumière sort du cœur : elle est perdue.'},
+  {n:'3', text:'Fais le même calcul pour un angle d\'incidence de 75,0°. Que vaudrait ' + SI(2) + ' ? Conclus.',
+   items:[{t:'num', pts:0.5, label:SI(2) + ' =', val:1.0295, unit:'sans unité', cs:[3], tol:0.004}, {t:'choice', pts:0.5, opts:['Un sinus ne dépasse jamais 1 : il n\'y a pas de rayon réfracté, toute la lumière est réfléchie.', 'L\'angle de réfraction vaut 90°.', 'La loi de Snell-Descartes est fausse dans une fibre.', 'Toute la lumière passe dans la gaine.'], ans:0}],
+   hint:'La calculatrice affiche une erreur quand on demande l\'angle. Pourquoi ?',
+   corr:SI(2) + ' = 1,62 × sin 75,0° / 1,52 = 1,03. Aucun angle n\'a un sinus supérieur à 1 : il n\'y a pas de rayon réfracté. D\'après le document, c\'est une réflexion totale : la lumière reste dans le cœur.'},
+  {n:'4', text:'À l\'angle limite ' + I('lim') + ', le rayon réfracté longe la surface : ' + I(2) + ' = 90°. Montre que sin ' + I('lim') + ' = ' + N(2) + ' / ' + N(1) + ', puis calcule ' + I('lim') + '.',
+   items:[{t:'num', pts:1.5, label:I('lim') + ' =', val:69.76, unit:'°', cs:[3], tol:0.006}],
+   hint:'Remplace ' + I(2) + ' par 90° dans la loi de Snell-Descartes. Que vaut sin 90° ?',
+   corr:'La loi s\'écrit ' + N(1) + ' × sin ' + I('lim') + ' = ' + N(2) + ' × sin 90°. Or sin 90° = 1, donc sin ' + I('lim') + ' = ' + N(2) + ' / ' + N(1) + ' = 1,52 / 1,62 = 0,938 et ' + I('lim') + ' = 69,8°. C\'est cohérent : à 60,0° une partie de la lumière sort, à 75,0° plus rien ne sort.'},
+  {n:'5', text:'Quel est l\'angle de réflexion du rayon arrivé à 75,0° ?',
+   items:[{t:'num', pts:0.5, label:I('R') + ' =', val:75, unit:'°', cs:[3], tol:0.004, trap:[[15/75, 'L\'angle se mesure par rapport à la normale.']]}],
+   hint:'La loi de la réflexion est toujours valable.',
+   corr:I('R') + ' = ' + I(1) + ' = 75,0°. Le rayon repart vers l\'autre côté du cœur, où il est de nouveau réfléchi, et ainsi de suite.'},
+  {n:'6', text:'Calcule la durée minimale mise par la lumière pour traverser la fibre.',
+   items:[{t:'num', pts:1, label:'Δ<i>t</i> =', val:6.48e-9, unit:'s', cs:[3], tol:0.01, trap:[[4e-9/6.48e-9, 'Utilise la vitesse dans le cœur de la fibre, pas dans le vide.']]}],
+   hint:'La durée est minimale si la lumière va en ligne droite.',
+   corr:'<i>v</i> = <i>d</i> / Δ<i>t</i>, donc Δ<i>t</i> = <i>d</i> / <i>v</i> = 1,20 / (' + p10('1,85', 8) + ') = ' + p10('6,48', -9) + ' s. Un rayon qui se réfléchit en zigzag parcourt une distance un peu plus grande : il met un peu plus longtemps.'},
+  {n:'7', ouv:true, text:'Pourquoi le médecin doit-il éviter de plier trop fortement l\'endoscope, même si la fibre ne casse pas ?',
+   items:[{t:'self', pts:1}],
+   hint:'Dans un virage serré, comment change l\'angle d\'incidence du rayon sur la gaine ?',
+   corr:'Dans un virage serré, le rayon arrive sur la gaine avec un angle d\'incidence plus petit. S\'il passe sous l\'angle limite (69,8°), une partie de la lumière est réfractée et sort du cœur : l\'image devient plus sombre.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ta démonstration apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = R.it.noy ? 'noy' : 'champs';
+    R.it.f.forEach(f => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span>' + (f.k === 'sel' ? '<select><option value="">choisir…</option>' + f.o.map(o => '<option>' + o + '</option>').join('') + '</select>' :
+        '<input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>'));
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input,select')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  }
+};
+
+/* ---- Lecture des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v){
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 4,5e-3 ou 4,5×10^-3.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {'°':[1,'A'], m:[1,'L'], s:[1,'t'], 'm·s⁻¹':[1,'v'], 'km·s⁻¹':[1e3,'v'], g:[1,'M'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val, tol = 0.01; let m = 'Valeur incorrecte.';
+      (it.trap || []).concat([[-1, 'Vérifie le signe.']]).forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'sel') return v !== f.a;
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (it.noy && +R.ins[0].value === it.f[1].a && +R.ins[1].value === it.f[0].a) msgs.push('Tu as inversé A et Z : le nombre de nucléons s\'écrit en haut.');
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ C\'est le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-refraction-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>
