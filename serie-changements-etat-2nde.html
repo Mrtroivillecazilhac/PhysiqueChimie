@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : la transformation physique (chapitre 13) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-int input.num { width:100px; }
+  .champ input.faux, .champ select.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .noy { display:inline-grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; } .noy .champ:nth-child(1) { grid-area:1/1; } .noy .champ:nth-child(2) { grid-area:2/1; } .noy .champ:nth-child(3) { grid-area:1/2/3/2; } .noy .apercu { display:none; }
+  .nuc { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .nuc .az { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; } .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 4px; } .frac > span:last-child { padding:0 4px; }
+  .loi { display:inline-block; margin:8px 0; font-size:1.1rem; }
+  table.tb { border-collapse:collapse; margin:12px auto 4px; } .tb td, .tb th { border:1px solid var(--chalk-dim); padding:5px 14px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 13</span> La transformation physique</h1>
+  <p class="sub">Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-changements-etat-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 3 pages</span></span></a>
+  <a class="res res-slides" href="chapitre13-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 13</b><span>La transformation physique</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>4,5e-3</b> ou <b>4,5×10^-3</b>. Pense à l'unité et aux chiffres significatifs.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">Par où commencer ?</h3>
+    <ul>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 demande plus de réflexion.</li>
+      <li>L'exercice 5 donne un avant-goût de la spécialité de première : les notions nouvelles sont données dans l'énoncé.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 13 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-changements-etat-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Contenu ============ */
+const UNITS = ['°C', 'min', 'g', 'kg', 'L', 'm³', 'J', 'kJ', 'kJ·kg⁻¹', 'J·kg⁻¹', '%', 'sans unité'];
+const p10 = (m, e) => (m ? m + ' × ' : '') + '10<sup>' + String(e).replace('-', '−') + '</sup>';
+const sel = (l, a, o) => ({l, k:'sel', a, o});
+const tab = (h, rows) => '<div class="scroll"><table class="tb"><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+const Q = i => '<i>Q</i>' + (i ? '<sub>' + i + '</sub>' : ''), Lx = i => '<i>L</i><sub>' + i + '</sub>', m_ = i => '<i>m</i>' + (i ? '<sub>' + i + '</sub>' : ''), KK = ' kJ·kg<sup>−1</sup>';
+const NOMS = ['fusion', 'solidification', 'vaporisation', 'liquéfaction', 'sublimation', 'condensation'];
+const EE = ['endothermique', 'exothermique'];
+const ETATS = ['liquide', 'solide', 'liquide et solide'];
+const GX = t => 46 + t * 21, GY = T => 206 - (T - 40) * 3.8;
+const courbe = (p, dash) => '<polyline points="' + p.map((T, i) => GX(2 * i) + ',' + GY(T).toFixed(1)).join(' ') + '" fill="none" stroke="' + (dash ? '#6bbfab' : '#e8c468') + '" stroke-width="2.4"' + (dash ? ' stroke-dasharray="6 4"' : '') + '/>' + p.map((T, i) => '<circle cx="' + GX(2 * i) + '" cy="' + GY(T).toFixed(1) + '" r="3.2" fill="' + (dash ? '#6bbfab' : '#e8c468') + '"/>').join('');
+const CA = [85, 76, 69, 69, 69, 61, 52], CB = [85, 77, 70, 65, 60, 54, 47];
+let grille = ''; for (let t = 0; t <= 12; t += 2) grille += '<line x1="' + GX(t) + '" y1="16" x2="' + GX(t) + '" y2="206" stroke="currentColor" stroke-opacity="0.2"/><text x="' + GX(t) + '" y="222" text-anchor="middle" font-size="12" fill="currentColor">' + t + '</text>';
+for (let T = 40; T <= 90; T += 10) grille += '<line x1="46" y1="' + GY(T) + '" x2="298" y2="' + GY(T) + '" stroke="currentColor" stroke-opacity="0.2"/><text x="40" y="' + (GY(T) + 4) + '" text-anchor="end" font-size="12" fill="currentColor">' + T + '</text>';
+const GRAPHE = '<svg viewBox="0 0 330 242" role="img" aria-label="Température des cires A et B au cours du refroidissement" style="display:block;width:440px;max-width:100%;height:auto;margin:10px auto 0;">' + grille + courbe(CA) + courbe(CB, true) + '<text x="304" y="' + (GY(52) + 4) + '" font-size="14" font-weight="700" fill="#e8c468">A</text><text x="304" y="' + (GY(47) + 6) + '" font-size="14" font-weight="700" fill="#6bbfab">B</text><text x="50" y="11" font-size="12" fill="currentColor">Température (°C)</text><text x="298" y="238" text-anchor="end" font-size="12" fill="currentColor">Durée (min)</text></svg>';
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e5-5']);
+const EX = [
+{
+ id:'e1', title:'Exercice 1. L\'essentiel, un matin d\'hiver',
+ ctx:'Il a fait très froid cette nuit. En sortant de chez elle, Louise observe : une couche de givre sur le pare-brise, une flaque d\'eau gelée, un bonhomme de neige qui coule au soleil et, sur la fenêtre de la cuisine, de la buée.',
+ data:['Le givre est de la glace formée directement à partir de la vapeur d\'eau de l\'air.'],
+ qs:[
+  {n:'1', text:'Parmi ces affirmations, lesquelles sont vraies ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['Lors d\'une transformation physique, l\'espèce chimique ne change pas.', 'Un corps pur qui change d\'état garde une température constante, à pression donnée.', 'Dans un gaz, les molécules sont serrées et ordonnées.', 'L\'évaporation est une vaporisation.', 'Une transformation endothermique réchauffe le milieu extérieur.'], ans:[0,1,3]}],
+   hint:'Revois les trois états à l\'échelle microscopique, puis la définition d\'endothermique.',
+   corr:'Vraies : la 1<sup>re</sup>, la 2<sup>e</sup> et la 4<sup>e</sup>. La 3<sup>e</sup> est fausse : dans un gaz, les molécules sont dispersées et désordonnées. La 5<sup>e</sup> est fausse : l\'espèce reçoit de l\'énergie du milieu extérieur, qui se refroidit.'},
+  {n:'2', text:'Nomme le changement d\'état de l\'eau dans chaque situation.',
+   items:[{t:'fields', pts:2, f:[sel('Formation du givre', 'condensation', NOMS), sel('Flaque qui gèle', 'solidification', NOMS), sel('Bonhomme de neige qui coule', 'fusion', NOMS), sel('Formation de la buée', 'liquéfaction', NOMS)]}],
+   hint:'Pour chaque cas, écris l\'état de départ et l\'état d\'arrivée.',
+   corr:'Givre : gaz → solide, condensation. Flaque : liquide → solide, solidification. Bonhomme de neige : solide → liquide, fusion. Buée : gaz → liquide, liquéfaction.'},
+  {n:'3', text:'Quelle équation modélise la formation du givre ?',
+   items:[{t:'choice', pts:1, opts:['H₂O (g) → H₂O (s)', 'H₂O (ℓ) → H₂O (s)', 'H₂O (s) → H₂O (g)', '2 H₂ (g) + O₂ (g) → 2 H₂O (s)'], ans:0}],
+   hint:'Même formule des deux côtés, états physiques différents.',
+   corr:'H₂O (g) → H₂O (s). L\'espèce est la même avant et après : seul son état physique change.'},
+  {n:'4', text:'Ces transformations sont-elles endothermiques ou exothermiques ?',
+   items:[{t:'fields', pts:1, f:[sel('Bonhomme de neige qui coule', 'endothermique', EE), sel('Formation de la buée', 'exothermique', EE)]}],
+   hint:'Passer à un état moins condensé demande de l\'énergie.',
+   corr:'La fusion demande de l\'énergie : elle est endothermique. La liquéfaction libère de l\'énergie : elle est exothermique.'},
+  {n:'5', text:'Louise prépare un chocolat chaud : elle chauffe un carré de chocolat dans une casserole vide, puis elle met du sucre dans du lait chaud. Que se passe-t-il ?',
+   items:[{t:'fields', pts:1, f:[sel('Le chocolat', 'fond', ['fond', 'se dissout']), sel('Le sucre', 'se dissout', ['fond', 'se dissout'])]}],
+   hint:'Pour une fusion, une seule espèce suffit. Pour une dissolution, il faut un solvant.',
+   corr:'Le chocolat passe de l\'état solide à l\'état liquide sous l\'effet de la chaleur : il fond. Le sucre se disperse dans l\'eau du lait : il se dissout.'},
+  {n:'6', ouv:true, text:'Du linge mouillé est étendu dehors par −5 °C. Il devient tout raide, et pourtant il finit par sécher. Explique.',
+   items:[{t:'self', pts:1}],
+   hint:'Il y a deux changements d\'état successifs, et le second ne passe pas par l\'état liquide.',
+   corr:'À −5 °C, l\'eau du linge se solidifie : le linge devient raide. La glace passe ensuite peu à peu directement à l\'état gazeux dans l\'air sec : c\'est une sublimation. Le linge sèche sans que la glace ait fondu.'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. Deux cires pour une bougie',
+ ctx:'Un artisan compare deux cires, A et B, pour fabriquer des bougies. L\'une des deux est un corps pur, l\'acide stéarique C₁₈H₃₆O₂ ; l\'autre est un mélange. Il les fait fondre, puis relève leur température pendant qu\'elles refroidissent.',
+ data:['Relevés :' + tab(['Durée (min)', '0', '2', '4', '6', '8', '10', '12'], [['Cire A (°C)'].concat(CA), ['Cire B (°C)'].concat(CB)]), 'À la fin des mesures, les deux cires sont entièrement solides.'],
+ qs:[
+  {n:'1', text:'Trace sur ta feuille les courbes donnant la température en fonction de la durée. (La correction montre le graphique attendu.) Quelle cire est l\'acide stéarique ?',
+   items:[{t:'choice', pts:1.5, opts:['La cire A, car sa température reste constante pendant la solidification', 'La cire B, car sa température diminue tout le temps', 'La cire A, car sa température finale est plus élevée', 'On ne peut pas le savoir'], ans:0}],
+   hint:'Comment évolue la température d\'un corps pur pendant un changement d\'état ?',
+   corr:'La courbe de A présente un palier : la température reste constante pendant la solidification, c\'est un corps pur. Celle de B n\'en a pas : c\'est un mélange.' + GRAPHE},
+  {n:'2', text:'Quelle est la température de solidification de l\'acide stéarique ?',
+   items:[{t:'num', pts:1, label:'<i>θ</i> =', val:69, unit:'°C', cs:[2], tol:0.005}],
+   hint:'C\'est la température du palier.',
+   corr:'Le palier est à 69 °C. C\'est aussi sa température de fusion.'},
+  {n:'3', text:'Dans quel état physique la cire A est-elle à chaque date ?',
+   items:[{t:'fields', pts:1.5, f:[sel('À 1 min', 'liquide', ETATS), sel('À 6 min', 'liquide et solide', ETATS), sel('À 11 min', 'solide', ETATS)]}],
+   hint:'Avant le palier, pendant, après.',
+   corr:'Avant le palier, la cire est liquide. Pendant le palier, les deux états coexistent. Après le palier, elle est solide.'},
+  {n:'4', text:'Quelle équation modélise ce changement d\'état ?',
+   items:[{t:'choice', pts:1, opts:['C₁₈H₃₆O₂ (ℓ) → C₁₈H₃₆O₂ (s)', 'C₁₈H₃₆O₂ (s) → C₁₈H₃₆O₂ (ℓ)', 'C₁₈H₃₆O₂ (ℓ) → 18 C (s) + 18 H₂ (g) + O₂ (g)', 'C₁₈H₃₆O₂ (ℓ) → C₁₈H₃₆O₂ (aq)'], ans:0}],
+   hint:'L\'espèce ne change pas.',
+   corr:'C₁₈H₃₆O₂ (ℓ) → C₁₈H₃₆O₂ (s) : c\'est une solidification.'},
+  {n:'5', text:'Que se passe-t-il pendant le palier ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['La cire cède de l\'énergie à l\'air.', 'La cire n\'échange plus d\'énergie, puisque sa température est constante.', 'Les molécules s\'ordonnent peu à peu.', 'La transformation est exothermique.', 'Les molécules de cire sont détruites.'], ans:[0,2,3]}],
+   hint:'La température est constante, mais la cire change d\'état. Que faut-il pour cela ?',
+   corr:'La solidification est exothermique : la cire cède de l\'énergie à l\'air, même si sa température ne change pas. Les molécules passent d\'un état désordonné à un état ordonné, sans être modifiées.'},
+  {n:'6', ouv:true, text:'L\'artisan plonge le moule contenant la cire A dans de l\'eau froide. Le palier sera-t-il à une autre température ? Durera-t-il aussi longtemps ?',
+   items:[{t:'self', pts:1}],
+   hint:'La masse de cire est la même. Qu\'est-ce qui change ?',
+   corr:'La température du palier ne dépend que de l\'espèce et de la pression : elle reste égale à 69 °C. L\'énergie à céder est la même, <i>Q</i> = <i>m</i> × <i>L</i>, mais elle part plus vite dans l\'eau froide : le palier est plus court.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. Un coup de vapeur au sauna',
+ ctx:'Dans un sauna, on verse une louche d\'eau sur des pierres brûlantes. L\'eau se transforme en vapeur, qui remplit la cabine. Une sensation de chaleur intense arrive quelques secondes plus tard. On étudie seulement les changements d\'état, à 100 °C.',
+ data:['Volume de la louche : 0,200 L. Masse volumique de l\'eau : 1,00 kg·L<sup>−1</sup>.', 'Énergies massiques de l\'eau : ' + Lx('vapo') + ' = ' + p10('2,26', 3) + KK + ' ; ' + Lx('fus') + ' = 334' + KK + '.'],
+ qs:[
+  {n:'1', text:'Quel est le changement d\'état de l\'eau sur les pierres, et quel est son équation ?',
+   items:[{t:'fields', pts:0.5, f:[sel('Nom', 'vaporisation', NOMS)]}, {t:'choice', pts:0.5, opts:['H₂O (ℓ) → H₂O (g)', 'H₂O (g) → H₂O (ℓ)', 'H₂O (ℓ) → H₂ (g) + O₂ (g)'], ans:0}],
+   hint:'L\'eau liquide devient un gaz.',
+   corr:'C\'est une vaporisation : H₂O (ℓ) → H₂O (g).'},
+  {n:'2', text:'Calcule l\'énergie transférée lors de la vaporisation de toute la louche.',
+   items:[{t:'num', pts:0.5, label:'Masse d\'eau :', val:0.200, unit:'kg', cs:[3]}, {t:'num', pts:1, label:Q() + ' =', val:452, unit:'kJ', cs:[3], trap:[[1000, 'Vérifie que la masse est en kg.'], [25, 'Tu as divisé au lieu de multiplier.']]}],
+   hint:'<i>Q</i> = <i>m</i> × ' + Lx('vapo') + ', avec <i>m</i> en kg.',
+   corr:'<i>m</i> = 1,00 × 0,200 = 0,200 kg. <i>Q</i> = <i>m</i> × ' + Lx('vapo') + ' = 0,200 × ' + p10('2,26', 3) + ' = 452 kJ.'},
+  {n:'3', text:'Qui fournit cette énergie, et avec quelle conséquence ?',
+   items:[{t:'choice', pts:1, opts:['Les pierres, qui se refroidissent', 'Les pierres, qui se réchauffent', 'L\'eau, qui se refroidit', 'Personne : la vaporisation libère de l\'énergie'], ans:0}],
+   hint:'La vaporisation est endothermique.',
+   corr:'L\'eau reçoit de l\'énergie des pierres : elles sont ici le milieu extérieur, donc elles se refroidissent.'},
+  {n:'4', text:'Une partie de la vapeur redevient liquide sur la peau. Donne la valeur de l\'énergie massique ' + Lx('liquéf') + ', puis calcule l\'énergie transférée pour 5,0 g de vapeur.',
+   items:[{t:'num', pts:0.5, label:Lx('liquéf') + ' =', val:-2260, unit:'kJ·kg⁻¹', cs:[3], trap:[[-1, 'Réfléchis au signe : la liquéfaction est-elle endothermique ou exothermique ?']]}, {t:'num', pts:1, label:Q() + ' =', val:-11.3, unit:'kJ', cs:[2], trap:[[-1, 'Vérifie le signe : l\'eau cède de l\'énergie.'], [1000, 'Convertis la masse en kg.'], [-1000, 'Convertis la masse en kg, et vérifie le signe.']]}],
+   hint:'Liquéfaction et vaporisation sont deux changements d\'état inverses. Pour écrire une valeur négative, commence par « − ».',
+   corr:Lx('liquéf') + ' = −' + Lx('vapo') + ' = −' + p10('2,26', 3) + KK + '. <i>Q</i> = ' + p10('5,0', -3) + ' × (−' + p10('2,26', 3) + ') = −11 kJ. Le signe négatif signifie que l\'eau cède de l\'énergie, à la peau.'},
+  {n:'5', text:'Avec l\'énergie calculée à la question 2, on pourrait faire fondre de la glace à 0 °C. Montre que la masse de glace serait voisine de 1,4 kg.',
+   items:[{t:'num', pts:1.5, label:m_() + ' =', val:1.353, unit:'kg', cs:[3], trap:[[0.739, 'Tu as inversé la division.']]}],
+   hint:'Pars de <i>Q</i> = <i>m</i> × <i>L</i> et isole <i>m</i>.',
+   corr:'<i>Q</i> = <i>m</i> × ' + Lx('fus') + ', donc <i>m</i> = <i>Q</i> / ' + Lx('fus') + ' = 452 / 334 = 1,35 kg. Une petite louche d\'eau vaporisée correspond à près de sept fois sa masse de glace fondue.'},
+  {n:'6', ouv:true, text:'Pourquoi une brûlure par de la vapeur à 100 °C est-elle plus grave qu\'une brûlure par la même masse d\'eau liquide à 100 °C ?',
+   items:[{t:'self', pts:1}],
+   hint:'Que fait la vapeur en arrivant sur la peau, en plus de se refroidir ?',
+   corr:'La vapeur se liquéfie d\'abord sur la peau : cette transformation est exothermique et cède beaucoup d\'énergie (2 260 kJ par kg). Ensuite, l\'eau liquide formée, à 100 °C, se refroidit et cède la même énergie que l\'eau liquide de départ. La peau reçoit donc beaucoup plus d\'énergie avec la vapeur.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. La bouteille de gaz qui givre',
+ ctx:'Dans un food truck, la plaque à crêpes fonctionne avec une bouteille de propane C₃H₈. Le propane y est stocké à l\'état liquide ; il devient gazeux avant de sortir. Après plusieurs heures de service, du givre apparaît sur la bouteille, alors qu\'il fait 12 °C dehors.',
+ data:['Masse de la bouteille au cours du service :' + tab(['Durée', '0 h', '1 h', '2 h', '3 h'], [['Masse (kg)', '22,60', '21,80', '21,00', '20,20']]), 'Énergie massique de vaporisation du propane : 380' + KK + '.', 'Énergie massique de condensation de l\'eau (gaz → solide) : −' + p10('2,83', 3) + KK + '.', 'Masse de givre formée en 3 h : 65 g.'],
+ qs:[
+  {n:'1', text:'Le propane subit deux transformations : une dans la bouteille, une sous la plaque, où il brûle. Quelle est la nature de chacune ?',
+   items:[{t:'fields', pts:1, f:[sel('Dans la bouteille', 'physique', ['physique', 'chimique']), sel('Sous la plaque', 'chimique', ['physique', 'chimique'])]}],
+   hint:'L\'espèce change-t-elle ?',
+   corr:'Dans la bouteille, le propane reste du propane : C₃H₈ (ℓ) → C₃H₈ (g), transformation physique. Sous la plaque, il réagit avec le dioxygène et forme de nouvelles espèces : transformation chimique.'},
+  {n:'2', text:'Montre que la bouteille perd la même masse chaque heure, puis calcule la masse de propane vaporisée en 3 h.',
+   items:[{t:'num', pts:1, label:m_() + ' =', val:2.40, unit:'kg', cs:[3]}],
+   hint:'La masse perdue est celle du propane sorti à l\'état gazeux.',
+   corr:'22,60 − 21,80 = 0,80 kg ; 21,80 − 21,00 = 0,80 kg ; 21,00 − 20,20 = 0,80 kg : la perte est la même chaque heure. En 3 h : 22,60 − 20,20 = 2,40 kg.'},
+  {n:'3', text:'Calcule l\'énergie ' + Q(1) + ' transférée lors de la vaporisation de ce propane.',
+   items:[{t:'num', pts:1, label:Q(1) + ' =', val:912, unit:'kJ', cs:[3]}],
+   hint:'<i>Q</i> = <i>m</i> × <i>L</i>.',
+   corr:Q(1) + ' = 2,40 × 380 = 912 kJ.'},
+  {n:'4', text:'Explique pourquoi la bouteille se refroidit.',
+   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['Le propane liquide se vaporise pour sortir de la bouteille.', 'Cette vaporisation est endothermique : le propane reçoit de l\'énergie.', 'Il prend cette énergie autour de lui, donc à la bouteille et au liquide restant : leur température diminue.']}],
+   hint:'Pars de la transformation, puis cherche le sens du transfert.',
+   corr:'La vaporisation est endothermique. Le milieu extérieur, ici la bouteille et le liquide restant, cède de l\'énergie : il se refroidit.'},
+  {n:'5', text:'D\'où vient le givre ? Nomme le changement d\'état et donne sa nature.',
+   items:[{t:'fields', pts:1, f:[sel('Espèce', 'eau de l\'air', ['eau de l\'air', 'propane', 'dioxygène de l\'air']), sel('Changement d\'état', 'condensation', NOMS), sel('Nature', 'exothermique', EE)]}],
+   hint:'L\'air contient toujours un peu de vapeur d\'eau.',
+   corr:'La vapeur d\'eau de l\'air devient solide au contact de la paroi très froide : c\'est une condensation, exothermique.'},
+  {n:'6', text:'Calcule l\'énergie ' + Q(2) + ' transférée lors de la formation du givre. Montre que le givre apporte environ un cinquième de l\'énergie nécessaire au propane.',
+   items:[{t:'num', pts:1, label:Q(2) + ' =', val:-183.95, unit:'kJ', cs:[2], trap:[[-1, 'Vérifie le signe : l\'eau cède de l\'énergie.'], [1000, 'Convertis la masse en kg.']]}, {t:'num', pts:0.5, label:'Part apportée par le givre :', val:20.2, unit:'%', cs:[2], trap:[[0.01, 'Multiplie par 100 pour obtenir un pourcentage.']]}],
+   hint:'Attention à la masse : 65 g. Compare ensuite les énergies sans leur signe.',
+   corr:Q(2) + ' = 0,065 × (−' + p10('2,83', 3) + ') = −' + p10('1,8', 2) + ' kJ. La part est 184 / 912 = 0,20, soit 20 % : environ un cinquième.'},
+  {n:'7', ouv:true, text:'En fin de soirée, la flamme devient plus faible alors qu\'il reste du propane. Propose une explication. Pourquoi ne faut-il surtout pas chauffer la bouteille avec une flamme ?',
+   items:[{t:'self', pts:1}],
+   hint:'La bouteille est devenue très froide. Que faut-il au propane pour se vaporiser ?',
+   corr:'La bouteille est froide et reçoit peu d\'énergie de l\'air : le propane se vaporise moins vite et moins de gaz arrive à la plaque. Chauffer la bouteille avec une flamme vaporiserait beaucoup de propane d\'un coup : la pression augmenterait et la bouteille pourrait exploser. On peut plutôt utiliser deux bouteilles, qui se refroidissent moins.'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. Une glace à l\'azote liquide. Vers la première spécialité',
+ ctx:'Une cheffe prépare une glace en quelques secondes : elle verse de l\'azote liquide, du diazote N₂ à −196 °C, sur une crème qu\'elle mélange. Le diazote se vaporise dans un grand nuage blanc et la crème gèle. On néglige les échanges d\'énergie avec l\'air et le récipient.',
+ data:['Énergie transférée à la crème pour la faire geler : ' + Q('crème') + ' = −120 kJ.', 'Énergie massique de vaporisation : 199' + KK + ' pour le diazote et ' + p10('2,26', 3) + KK + ' pour l\'eau.', 'Masse d\'une molécule : ' + p10('4,65', -26) + ' kg pour N₂ et ' + p10('2,99', -26) + ' kg pour H₂O.', 'Masse volumique du diazote gazeux à 20 °C : 1,2 kg·m<sup>−3</sup>.', '<b>Document (programme de première spécialité).</b> Une molécule peut être <i>polaire</i> (un côté un peu négatif, l\'autre un peu positif), comme H₂O, ou <i>apolaire</i>, comme N₂. Dans un liquide, les molécules polaires s\'attirent plus fortement. Certaines, comme H₂O, forment en plus entre elles des <i>liaisons hydrogène</i>. Pour vaporiser un liquide, il faut vaincre ces attractions.'],
+ qs:[
+  {n:'1', text:'Écris l\'équation du changement d\'état du diazote.',
+   items:[{t:'choice', pts:0.5, opts:['N₂ (ℓ) → N₂ (g)', 'N₂ (g) → N₂ (ℓ)', 'N₂ (ℓ) → 2 N (g)', 'N₂ (s) → N₂ (ℓ)'], ans:0}],
+   hint:'Le diazote est liquide au départ.',
+   corr:'N₂ (ℓ) → N₂ (g) : c\'est une vaporisation.'},
+  {n:'2', text:'Que vaut l\'énergie ' + Q(1) + ' transférée au diazote ?',
+   items:[{t:'num', pts:1, label:Q(1) + ' =', val:120, unit:'kJ', cs:[3], trap:[[-1, 'La somme des énergies doit être nulle : le diazote reçoit ce que la crème cède.']]}],
+   hint:'Système isolé : la somme des énergies transférées est nulle.',
+   corr:Q(1) + ' + ' + Q('crème') + ' = 0, donc ' + Q(1) + ' = −(−120) = 120 kJ. Le diazote reçoit de l\'énergie : la vaporisation est bien endothermique.'},
+  {n:'3', text:'Montre qu\'il faut environ 0,60 kg d\'azote liquide.',
+   items:[{t:'num', pts:1.5, label:m_() + ' =', val:0.603, unit:'kg', cs:[3], trap:[[2.75, 'Tu as inversé la division.']]}],
+   hint:'Isole <i>m</i> dans <i>Q</i> = <i>m</i> × <i>L</i>.',
+   corr:'<i>m</i> = ' + Q(1) + ' / ' + Lx('vapo') + ' = 120 / 199 = 0,603 kg.'},
+  {n:'4', text:'Quel volume occupe ce diazote une fois gazeux, à 20 °C ? Utilise <i>m</i> = 0,60 kg.',
+   items:[{t:'num', pts:1, label:'<i>V</i> =', val:0.50, unit:'m³', cs:[2], trap:[[1.44, 'La masse volumique est une masse divisée par un volume : <i>V</i> = <i>m</i> / <i>ρ</i>.']]}],
+   hint:'<i>ρ</i> = <i>m</i> / <i>V</i>.',
+   corr:'<i>V</i> = <i>m</i> / <i>ρ</i> = 0,60 / 1,2 = 0,50 m³, soit 500 L de gaz.'},
+  {n:'5', text:'Calcule l\'énergie nécessaire pour vaporiser une seule molécule de N₂, puis une seule molécule de H₂O. Combien de fois la seconde est-elle plus grande que la première ?',
+   items:[{t:'num', pts:0.5, label:'Pour N₂ :', val:9.2535e-21, unit:'J', cs:[3], trap:[[0.001, 'Convertis les kJ en J.']]}, {t:'num', pts:0.5, label:'Pour H₂O :', val:6.7574e-20, unit:'J', cs:[3], trap:[[0.001, 'Convertis les kJ en J.']]}, {t:'num', pts:0.5, label:'Rapport :', val:7.30, unit:'sans unité', cs:[3,2]}],
+   hint:'<i>Q</i> = <i>m</i> × <i>L</i> marche aussi pour une seule molécule. 199 kJ = ' + p10('1,99', 5) + ' J.',
+   corr:'N₂ : ' + p10('4,65', -26) + ' × ' + p10('1,99', 5) + ' = ' + p10('9,25', -21) + ' J. H₂O : ' + p10('2,99', -26) + ' × ' + p10('2,26', 6) + ' = ' + p10('6,76', -20) + ' J. Rapport : ' + p10('6,76', -20) + ' / (' + p10('9,25', -21) + ') = 7,3.'},
+  {n:'6', text:'À l\'aide du document, explique cette différence.',
+   items:[{t:'self', pts:1}],
+   hint:'Compare les attractions entre molécules dans l\'eau liquide et dans l\'azote liquide.',
+   corr:'Les molécules N₂ sont apolaires : elles s\'attirent peu, il faut peu d\'énergie pour les séparer. Les molécules H₂O sont polaires et forment des liaisons hydrogène : elles s\'attirent beaucoup plus fortement, il faut donc plus d\'énergie pour passer à l\'état gazeux.'},
+  {n:'7', ouv:true, text:'La cheffe veut faire une démonstration dans une petite cave sans fenêtre. Pourquoi est-ce dangereux, alors que l\'air contient déjà 78 % de diazote ?',
+   items:[{t:'self', pts:1}],
+   hint:'Pense au volume de gaz formé et à ce qu\'il remplace.',
+   corr:'Chaque préparation libère environ 500 L de diazote. Dans une petite pièce fermée, ce gaz prend la place de l\'air : la proportion de dioxygène diminue et on risque l\'asphyxie, sans odeur pour prévenir. Il faut une pièce très bien ventilée. L\'azote liquide, à −196 °C, peut aussi provoquer de graves brûlures par le froid.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ta démonstration apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = R.it.noy ? 'noy' : 'champs';
+    R.it.f.forEach(f => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span>' + (f.k === 'sel' ? '<select><option value="">choisir…</option>' + f.o.map(o => '<option>' + o + '</option>').join('') + '</select>' :
+        '<input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>'));
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input,select')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  }
+};
+
+/* ---- Lecture des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v){
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 4,5e-3 ou 4,5×10^-3.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {kg:[1,'M'], g:[1e-3,'M'], '°C':[1,'T'], min:[1,'t'], L:[1e-3,'V'], 'm³':[1,'V'], J:[1,'E'], kJ:[1e3,'E'], 'kJ·kg⁻¹':[1e3,'K'], 'J·kg⁻¹':[1,'K'], '%':[1e-2,'0'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val, tol = 0.04; let m = 'Valeur incorrecte.';
+      (it.trap || []).concat([[-1, 'Vérifie le signe.']]).forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'sel') return v !== f.a;
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (it.noy && +R.ins[0].value === it.f[1].a && +R.ins[1].value === it.f[0].a) msgs.push('Tu as inversé A et Z : le nombre de nucléons s\'écrit en haut.');
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ C\'est le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-changements-etat-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>

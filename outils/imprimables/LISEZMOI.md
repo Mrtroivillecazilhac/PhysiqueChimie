@@ -15,3 +15,5 @@ Les PDF du dossier `imprimables/` sont générés à partir du panneau « Cours 
 - `outils/fiches/serie-entites-2nde/` : source LaTeX du PDF de la série du chapitre 8 (`xelatex serie-entites-2nde.tex`, deux fois). Ce PDF n'est pas généré par `imprime.py` : si on change la page, modifier aussi le .tex.
 - `outils/fiches/serie-atome-2nde/` : même principe pour la série du chapitre 7.
 - `outils/fiches/serie-transformation-2nde/` : même principe pour la série du chapitre 12.
+- `outils/fiches/serie-changements-etat-2nde/` : même principe pour la série du chapitre 13.
+- `chapitre13-2nde.pdf` : pour tenir sur 2 pages, ajouter dans le .tex généré, juste avant le titre de la partie 2b, `\enlargethispage{2\baselineskip}\renewcommand{\Needspace}[1]{}`.

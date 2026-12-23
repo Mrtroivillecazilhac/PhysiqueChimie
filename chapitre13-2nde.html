@@ -16,6 +16,7 @@
     color:var(--teal); border:1px solid var(--teal); border-radius:999px;
     padding:6px 14px; transition:background 0.2s ease, color 0.2s ease;
   }
+  .anim-wrap.wide{ width:100%; max-width:440px; }
   .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
 </style>
 </head>
@@ -34,7 +35,11 @@
   <h1><span class="ch-num">Chapitre 13</span> Transformation physique</h1>
 </header>
 
-<nav class="ressources seul" aria-label="Ressources du chapitre">
+<nav class="ressources" aria-label="Ressources du chapitre">
+  <div class="res-groupe" data-g="maison">
+    <p class="res-titre">À la maison, en autonomie</p>
+    <a class="res res-serie" href="serie-changements-etat-2nde.html"><span class="res-ic" aria-hidden="true">✏️</span><span class="res-tx"><b>Série d'exercices</b><span>Correction automatique</span></span></a>
+  </div>
   <div class="res-groupe" data-g="cours">
     <p class="res-titre">Pour suivre le cours</p>
     <a class="res res-slides" href="slides/ch13-2nde.html" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">📽️</span><span class="res-tx"><b>Slides</b><span>Revoir le cours projeté</span></span></a>
@@ -70,7 +75,8 @@
     <div class="objectifs-box">
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
-        <li>Connaître le nom des 6 changements d'état et savoir écrire leur équation</li>
+        <li>Connaître le nom des 6 changements d'état, citer des exemples et écrire leur équation</li>
+        <li>Distinguer fusion et dissolution</li>
         <li>Savoir si un changement d'état est endothermique ou exothermique</li>
         <li>Savoir calculer une énergie de changement d'état Q = m × L</li>
       </ul>
@@ -86,12 +92,28 @@
     <p class="course-text">
       Des noms sont attribués aux changements d'état : fusion/solidification (solide ↔ liquide), vaporisation/liquéfaction (liquide ↔ gaz), sublimation/condensation (solide ↔ gaz).
     </p>
+    <div class="print-only"><svg width="520" height="190" viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="15"><rect x="20" y="78" width="80" height="34" rx="5" fill="none" stroke="#f2ede1" stroke-width="1.8"/><text x="60" y="100" text-anchor="middle" fill="#f2ede1">Solide</text><rect x="220" y="78" width="80" height="34" rx="5" fill="none" stroke="#f2ede1" stroke-width="1.8"/><text x="260" y="100" text-anchor="middle" fill="#f2ede1">Liquide</text><rect x="420" y="78" width="80" height="34" rx="5" fill="none" stroke="#f2ede1" stroke-width="1.8"/><text x="460" y="100" text-anchor="middle" fill="#f2ede1">Gaz</text><g stroke="#5a96d2" stroke-width="2" fill="none"><line x1="104" y1="87" x2="208" y2="87"/><line x1="304" y1="87" x2="408" y2="87"/><path d="M60 74 Q260 -18 452 68"/></g><g fill="#5a96d2"><polygon points="217,87 206,82 206,92"/><polygon points="417,87 406,82 406,92"/><polygon points="460,75 446,72 453,63"/><text x="160" y="80" text-anchor="middle">fusion</text><text x="360" y="80" text-anchor="middle">vaporisation</text><text x="260" y="22" text-anchor="middle">sublimation</text></g><g stroke="#d97a63" stroke-width="2" fill="none"><line x1="216" y1="104" x2="112" y2="104"/><line x1="416" y1="104" x2="312" y2="104"/><path d="M460 116 Q260 208 68 122"/></g><g fill="#d97a63"><polygon points="103,104 114,99 114,109"/><polygon points="303,104 314,99 314,109"/><polygon points="60,115 74,118 67,127"/><text x="160" y="123" text-anchor="middle">solidification</text><text x="360" y="123" text-anchor="middle">liquéfaction</text><text x="260" y="181" text-anchor="middle">condensation</text></g></svg></div>
+    <div class="recall-box">
+      <span class="box-label">📌 Des exemples autour de nous</span>
+      <ul style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
+        <li><strong>Fusion</strong> : un glacier fond ; <strong>solidification</strong> : un lac gèle</li>
+        <li><strong>Vaporisation</strong> : le linge sèche ; <strong>liquéfaction</strong> : la rosée et la buée se forment</li>
+        <li><strong>Sublimation</strong> : la neige carbonique disparaît sans couler ; <strong>condensation</strong> : le givre se dépose sur un pare-brise</li>
+      </ul>
+      L'<strong>ébullition</strong> et l'<strong>évaporation</strong> sont deux formes de vaporisation.
+    </div>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention à ne pas confondre fusion et dissolution</span>
       Lorsque du sucre est introduit dans de l'eau, il est inexact de dire que « le sucre fond ». Le sucre ne passe pas d'un état solide à un état liquide : il se dissout dans l'eau.
     </div>
     <p class="course-text">
-      Lors d'une transformation physique, l'espèce chimique ne change pas ; seules les interactions entre les molécules sont modifiées. Les changements d'état d'un corps pur s'effectuent à <strong>température constante</strong> sous une pression donnée. Les deux états coexistent lors du changement d'état.
+      Lors d'une transformation physique, l'espèce chimique ne change pas ; seules les interactions entre les molécules sont modifiées. Dans un solide, les molécules sont serrées et ordonnées ; dans un liquide, elles sont serrées et désordonnées ; dans un gaz, elles sont dispersées et désordonnées. Plus la température est élevée, plus elles sont agitées.
+    </p>
+    <div class="anim-zone">
+      <div class="anim-wrap wide" style="width:100%; max-width:520px;"><svg id="miSvgCours" viewBox="0 0 240 112" style="width:100%;height:auto;display:block;"></svg></div>
+    </div>
+    <p class="course-text">
+      Les changements d'état d'un corps pur s'effectuent à <strong>température constante</strong> sous une pression donnée. Les deux états coexistent lors du changement d'état.
     </p>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 6 changements d'état.</p>
@@ -104,8 +126,7 @@
       <button class="toggle-btn" id="scCondCours">Condensation</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="scSvgCours" viewBox="0 0 220 160"></svg>
+      <div class="anim-wrap wide"><svg id="scSvgCours" viewBox="0 0 220 160" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="scReadoutCours"></div>
@@ -118,13 +139,14 @@
       <button class="toggle-btn" id="tpVapoCours">Vaporisation</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="tpSvgCours" viewBox="0 0 260 155"></svg>
+      <div class="anim-wrap wide"><svg id="tpSvgCours" viewBox="0 0 260 155" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="tpReadoutCours"></div>
       </div>
     </div>
+    <div class="print-only"><svg width="440" height="150" viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="15"><g stroke="#f2ede1" stroke-width="1.6"><line x1="60" y1="130" x2="400" y2="130"/><line x1="60" y1="130" x2="60" y2="18"/></g><polygon points="409,130 398,125 398,135" fill="#f2ede1"/><polygon points="60,9 55,20 65,20" fill="#f2ede1"/><text x="70" y="19" fill="#f2ede1">température (°C)</text><text x="408" y="148" text-anchor="end" fill="#f2ede1">temps</text><g stroke="#c9c2b0" stroke-width="1" stroke-dasharray="4 3"><line x1="60" y1="100" x2="110" y2="100"/><line x1="60" y1="52" x2="270" y2="52"/></g><text x="52" y="105" text-anchor="end" fill="#f2ede1">0</text><text x="52" y="57" text-anchor="end" fill="#f2ede1">100</text><path d="M66 122 L110 100 L200 100 L270 52 L350 52 L385 26" fill="none" stroke="#5a96d2" stroke-width="2.6"/><text x="100" y="122" fill="#f2ede1">solide</text><text x="148" y="93" text-anchor="middle" fill="#d97a63">solide + liquide</text><text x="244" y="90" fill="#f2ede1">liquide</text><text x="308" y="44" text-anchor="middle" fill="#d97a63">liquide + gaz</text><text x="380" y="50" fill="#f2ede1">gaz</text></svg></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">Pour un mélange (de l'eau salée, par exemple), la température varie : il n'y a pas de palier.</p>
   </section>
 
   <section>
@@ -134,7 +156,7 @@
       L'<strong>équation d'un changement d'état</strong> est l'écriture symbolique, à l'échelle macroscopique, de la transformation physique d'une espèce.
     </div>
     <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">
-      Exemple : la fusion de l'eau peut être modélisée par l'équation H₂O(s) → H₂O(ℓ).
+      Exemple : la fusion de l'eau est modélisée par l'équation H₂O (s) → H₂O (ℓ). L'espèce ne change pas.
     </p>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre plusieurs équations de changement d'état.</p>
@@ -144,8 +166,7 @@
       <button class="toggle-btn" id="seSublimCours">Sublimation du CO₂</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="seSvgCours" viewBox="0 0 220 100"></svg>
+      <div class="anim-wrap wide"><svg id="seSvgCours" viewBox="0 0 220 100" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="seReadoutCours"></div>
@@ -161,8 +182,23 @@
     </div>
     <div class="formula">Q = m × L</div>
     <p class="course-text">
-      L'énergie transférée lors du changement d'état d'un kilogramme d'une espèce est l'<strong>énergie massique de changement d'état</strong>, notée L (aussi appelée chaleur latente), en J·kg⁻¹.
+      L'énergie transférée lors du changement d'état d'un kilogramme d'une espèce est l'<strong>énergie massique de changement d'état</strong>, notée L (aussi appelée chaleur latente), en J·kg⁻¹. La masse m est en kg et l'énergie Q en J : plus la masse est grande, plus l'énergie transférée est grande.
     </p>
+    <p class="course-text">
+      Changements inverses, signes opposés : L<sub>solid</sub> = −L<sub>fus</sub> ; L<sub>liquéf</sub> = −L<sub>vapo</sub> ; L<sub>cond</sub> = −L<sub>sublim</sub>.
+    </p>
+    <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">
+      Exemple : pour faire fondre 0,50 kg de glace (L<sub>fus</sub> = 334 kJ·kg⁻¹), il faut Q = 0,50 × 334 = 167 kJ. Quand 0,50 kg d'eau liquide gèle, Q = −167 kJ : l'eau cède cette énergie.
+    </p>
+    <div class="recall-box">
+      <span class="box-label">📌 Des applications</span>
+      <ul style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
+        <li><strong>Glacière</strong> : la glace fond et prend de l'énergie aux aliments, qui restent froids</li>
+        <li><strong>Réfrigérateur</strong> : un fluide se vaporise à l'intérieur, qui se refroidit, puis se liquéfie à l'arrière, qui se réchauffe</li>
+        <li><strong>Transpiration</strong> : la sueur s'évapore et prend de l'énergie à la peau</li>
+        <li><strong>Chaufferette de poche</strong> : un liquide se solidifie et cède de l'énergie aux mains</li>
+      </ul>
+    </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle la masse : observe l'énergie Q se calculer.</p>
     <div class="toggle-row">
@@ -170,8 +206,7 @@
       <button class="toggle-btn" id="eeVapoCours">Vaporisation (L = 2257 kJ/kg)</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="eeSvgCours" viewBox="0 0 200 170"></svg>
+      <div class="anim-wrap wide"><svg id="eeSvgCours" viewBox="0 0 200 170" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <label>Masse m (kg)</label>
@@ -184,7 +219,7 @@
   <section>
     <h2>2b. Détermination expérimentale (méthode des mélanges)</h2>
     <p class="course-text">
-      La détermination des énergies massiques de changement d'état peut s'effectuer dans un <strong>calorimètre</strong>, en utilisant la méthode des mélanges. Un calorimètre est thermiquement isolé.
+      La détermination des énergies massiques de changement d'état peut s'effectuer dans un <strong>calorimètre</strong>, thermiquement isolé.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
@@ -193,8 +228,7 @@
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle Q₁ à Q₄ : observe Q₅ se calculer pour que la somme soit nulle.</p>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="mmSvgCours" viewBox="0 0 220 130"></svg>
+      <div class="anim-wrap wide"><svg id="mmSvgCours" viewBox="0 0 220 130" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <label>Q₁ (J)</label>
@@ -229,7 +263,7 @@
         Les changements d'état d'un corps pur s'effectuent à <input class="blank" data-answer="température constante|temperature constante" size="22"> sous une pression donnée.
       </p>
       <p>
-        Lorsque du sucre est introduit dans de l'eau, il se <input class="blank" data-answer="dissout" size="14"> — il ne fond pas.
+        Lorsque du sucre est introduit dans de l'eau, il se <input class="blank" data-answer="dissout" size="14"> : il ne fond pas.
       </p>
 
       <h3>1b. Équation d'un changement d'état</h3>
@@ -272,8 +306,7 @@
       <button class="toggle-btn" id="scCond">Condensation</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="scSvg" viewBox="0 0 220 160"></svg>
+      <div class="anim-wrap wide"><svg id="scSvg" viewBox="0 0 220 160" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="scReadout"></div>
@@ -290,8 +323,7 @@
       <button class="toggle-btn" id="tpVapo">Vaporisation</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="tpSvg" viewBox="0 0 260 155"></svg>
+      <div class="anim-wrap wide"><svg id="tpSvg" viewBox="0 0 260 155" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="tpReadout"></div>
@@ -309,8 +341,7 @@
       <button class="toggle-btn" id="seSublim">Sublimation du CO₂</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="seSvg" viewBox="0 0 220 100"></svg>
+      <div class="anim-wrap wide"><svg id="seSvg" viewBox="0 0 220 100" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="seReadout"></div>
@@ -327,8 +358,7 @@
       <button class="toggle-btn" id="eeVapo">Vaporisation (L = 2257 kJ/kg)</button>
     </div>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="eeSvg" viewBox="0 0 200 170"></svg>
+      <div class="anim-wrap wide"><svg id="eeSvg" viewBox="0 0 200 170" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <label>Masse m (kg)</label>
@@ -343,8 +373,7 @@
     <h2>Méthode des mélanges</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle Q₁ à Q₄ : observe Q₅ se calculer pour que la somme soit nulle.</p>
     <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="mmSvg" viewBox="0 0 220 130"></svg>
+      <div class="anim-wrap wide"><svg id="mmSvg" viewBox="0 0 220 130" style="width:100%;height:auto;display:block;"></svg>
       </div>
       <div class="anim-controls">
         <label>Q₁ (J)</label>
@@ -438,6 +467,7 @@ initStateChanges({
   svgId: "scSvgCours", readoutId: "scReadoutCours",
   buttonIds: ["scFusionCours", "scSolidCours", "scVapoCours", "scLiquefCours", "scSublimCours", "scCondCours"]
 });
+initStatesMicro({ svgId: "miSvgCours" });
 initTemperaturePlateau({ svgId: "tpSvgCours", readoutId: "tpReadoutCours", btnFusionId: "tpFusionCours", btnVapoId: "tpVapoCours" });
 initStateEquation({ svgId: "seSvgCours", readoutId: "seReadoutCours", btnFusionId: "seFusionCours", btnVapoId: "seVapoCours", btnSublimId: "seSublimCours" });
 initStateEnergy({ svgId: "eeSvgCours", mRangeId: "eeMCours", readoutId: "eeReadoutCours", btnFusionId: "eeFusionCours", btnVapoId: "eeVapoCours" });
