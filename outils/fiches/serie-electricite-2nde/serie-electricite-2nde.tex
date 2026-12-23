@@ -1,0 +1,107 @@
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'exercices}{270f}{À faire à la maison, puis se corriger en ligne.}{}{Lois de l'électricité}
+\begin{consignes}
+Répondre sur copie. Le corrigé est disponible dans la version en ligne de cette série (même numérotation, même barème). Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire, l'exercice 4 demande plus de réflexion, l'exercice 5 donne un avant-goût de la spécialité. Les questions « hors programme, pas évaluable » ne seront pas à l'évaluation. Donner chaque résultat dans une phrase, avec un nombre de chiffres significatifs adapté. Prévoir du papier millimétré.
+\end{consignes}
+\begin{centre}\small\begin{tabular}{|c|c|c|c|c|c|}\hline \textbf{Exercice 1} & \textbf{Exercice 2} & \textbf{Exercice 3} & \textbf{Exercice 4} & \textbf{Exercice 5} & \textbf{Total} \\ \hline / 7,5 & / 7,5 & / 7,5 & / 7,5 & / 7,5 & / 37,5 \\ \hline\end{tabular}\end{centre}
+
+\fpartie{1}{L'essentiel, à l'atelier de réparation}{7,5 points}
+\begin{minipage}[c]{0.63\linewidth}
+Une fois par mois, des bénévoles réparent gratuitement les petits appareils du quartier. Avant de les aider, Inès révise les bases.
+\q{1.}{Vrai ou faux ? Corriger les affirmations fausses.}{1,5 pt}
+\sousq{a.}{Un voltmètre se branche en dérivation.}{}
+\sousq{b.}{Un ampèremètre se branche en dérivation.}{}
+\sousq{c.}{Les tensions \U{AB} et \U{BA} sont égales.}{}
+\sousq{d.}{Dans un circuit en série, l'intensité est la même partout.}{}
+\sousq{e.}{La tension aux bornes d'un fil de connexion est considérée comme nulle.}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.34\linewidth}\centering
+\begin{tikzpicture}\draw[fil](0,0)rectangle(4.2,2.6);\draw[fil](2.1,0)--(2.1,2.6);\gene{(0,1.3)}\node[resv]at(2.1,1.3){};\lampe{(4.2,1.3)}
+\foreach\x/\y/\n/\a in{0/2.6/A/south,2.1/2.6/B/south,4.2/2.6/C/south,4.2/0/D/north,2.1/0/E/north,0/0/F/north}{\pt{(\x,\y)}\node[petit,anchor=\a]at(\x,\y){\n};}\end{tikzpicture}
+\end{minipage}
+\q{2.}{Sur le schéma, quels points sont des nœuds ? Nommer toutes les mailles.}{2 pts}
+\q{3.}{Un voltmètre affiche \U{BE} = 4,2 V. Inès échange les fils branchés sur les bornes V et COM. Qu'affiche-t-il maintenant ?}{1 pt}
+\q{4.}{Convertir 35 mA en ampères et 1,5 k\ohm{} en ohms.}{1 pt}
+\q{5.}{De quelle grandeur dépend la résistance d'une thermistance ? celle d'une photorésistance ? Dire lequel de ces dipôles se trouve dans un thermomètre électronique, et lequel dans une veilleuse automatique.}{1 pt}
+\q{6.}{\ouv Dans une maison, tous les appareils sont branchés en dérivation. Donner deux raisons de ne pas les brancher en série.}{1 pt}
+
+\fpartie{2}{La maquette de l'architecte}{7,5 points}
+\begin{minipage}[c]{0.55\linewidth}
+Pour présenter un projet de maison, une architecte installe dans sa maquette une DEL blanche (l'éclairage) et un petit moteur (le ventilateur). Un conducteur ohmique protège la DEL.
+\begin{donnees}
+Tension du générateur : \U{PN} = 6,0 V.\\ Tension aux bornes de la DEL : \U{DB} = 2,7 V.\\
+Intensités : \I{1} = 15 mA dans la branche de la DEL, \I{2} = 120 mA dans la branche du moteur.
+\end{donnees}
+\q{1.}{Quelle est la tension \U{AB} aux bornes du moteur ?}{1 pt}
+\q{2.}{Écrire la loi des mailles dans la maille qui contient le générateur, le conducteur ohmique et la DEL.}{1 pt}
+\end{minipage}\hfill\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}\draw[fil](0,0)rectangle(5,3.9);\draw[fil](2.3,0)--(2.3,3.9);\gene{(0,1.95)}\node[resv]at(2.3,2.95){};\del{(2.3,0.9)}\node[app]at(5,1.95){M};
+\foreach\x/\y/\n/\a in{2.3/3.9/A/south,2.3/0/B/north,2.3/1.95/D/east}{\pt{(\x,\y)}\node[petit,anchor=\a]at(\x,\y){\n};}
+\node[petit]at(-0.24,2.5){P};\node[petit]at(-0.24,1.4){N};\node[petit]at(1.88,2.95){$R$};
+\draw[ten](-0.62,1.3)--(-0.62,2.6)node[midway,left,font=\small,inner sep=2pt]{\U{PN}};\draw[ten](3.05,2.35)--(3.05,3.6)node[midway,right,font=\small,inner sep=2pt]{\U{AD}};\draw[ten](3.05,0.3)--(3.05,1.55)node[midway,right,font=\small,inner sep=2pt]{\U{DB}};
+\courant{(1.1,3.9)}{0}\node[petit,corail,anchor=south]at(1.1,3.95){$I$};\courant{(3.7,3.9)}{0}\node[petit,corail,anchor=south]at(3.7,3.95){\I{2}};\courant{(2.3,3.62)}{-90}\node[petit,corail,anchor=east]at(2.22,3.6){\I{1}};\end{tikzpicture}
+\end{minipage}
+\q{3.}{Calculer la tension aux bornes du conducteur ohmique.}{1 pt}
+\q{4.}{Calculer l'intensité du courant fourni par le générateur.}{1 pt}
+\q{5.}{Montrer que la résistance du conducteur ohmique est voisine de 220 \ohm.}{1,5 pt}
+\q{6.}{L'architecte prend par erreur un conducteur ohmique de 100 \ohm. La tension aux bornes de la DEL ne change presque pas. Que devient l'intensité \I{1} ? La DEL supporte 20 mA au maximum : conclure.}{1 pt}
+\q{7.}{\ouv La DEL grille et sa branche se comporte alors comme un circuit ouvert. Le ventilateur s'arrête-t-il ? L'intensité $I$ fournie par le générateur change-t-elle ?}{1 pt}
+
+\fpartie{3}{Les gants chauffants}{7,5 points}
+Dans des gants de ski chauffants, un fil métallique très fin est cousu dans la doublure. Il chauffe quand il est traversé par un courant. Un fabricant étudie ce fil en laboratoire.
+\begin{donnees}
+\begin{centre}\begin{tabular}{|l|c|c|c|c|c|}\hline $I$ (mA) & \makebox[1cm]{0} & \makebox[1cm]{100} & \makebox[1cm]{200} & \makebox[1cm]{300} & \makebox[1cm]{400} \\\hline $U$ (V) & 0 & 1,2 & 2,4 & 3,5 & 4,8 \\\hline\end{tabular}\end{centre}
+Pour une même tension, un fil chauffe d'autant plus que l'intensité du courant est grande.
+\end{donnees}
+\q{1.}{Tracer la caractéristique $U$ en fonction de $I$ sur papier millimétré. Que peut-on en conclure ?}{1 pt}
+\q{2.}{Déterminer la résistance du fil à l'aide de la droite.}{1,5 pt}
+\q{3.}{Quelle tension faut-il appliquer pour que le fil soit parcouru par un courant de 350 mA ?}{1 pt}
+\q{4.}{La batterie du gant a une tension de 3,7 V. Calculer l'intensité du courant dans le fil.}{1 pt}
+\q{5.}{La caractéristique d'un deuxième fil est plus pentue. On branche les deux fils sur des batteries identiques. Lequel a la plus grande résistance ? Lequel chauffe le plus ? Justifier.}{1 pt}
+\begin{minipage}[c]{0.45\linewidth}
+\q{6.}{Le fabricant utilise ce programme Python pour tracer les points et une droite modèle. Par quoi faut-il remplacer \rnd{1} et \rnd{2} ? Que représente la valeur \texttt{a} affichée à la fin ? La fonction \texttt{polyfit} cherche la droite d'équation $y = ax + b$ la plus proche des points.}{1 pt}
+\end{minipage}\hfill\begin{minipage}[c]{0.52\linewidth}
+\begin{tcolorbox}[colback=black!4,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\ttfamily\small]
+import numpy as np\\ import matplotlib.pyplot as plt\\ I = np.array([0, 0.100, 0.200, 0.300, 0.400])\\ U = np.array([0, 1.2, 2.4, 3.5, 4.8])\\ plt.plot(\rnd{1}, \rnd{2}, "o")\\ a, b = np.polyfit(I, U, 1)\\ plt.plot(I, a*I + b)\\ print(a)\\ plt.show()
+\end{tcolorbox}
+\end{minipage}
+\q{7.}{\ouv On étudie de la même façon une petite lampe : on mesure 1,0 V pour 100 mA, puis 3,5 V pour 200 mA. Est-ce un conducteur ohmique ? Proposer une explication.}{1 pt}
+
+\fpartie{4}{La couveuse automatique}{7,5 points}
+Dans une ferme pédagogique, des œufs de poule sont placés dans une couveuse. Un microcontrôleur surveille la température grâce à une thermistance et commande une lampe chauffante.
+\begin{donnees}
+\begin{minipage}[c]{0.42\linewidth}
+Tension du générateur : $U$ = 5,0 V.\\ Résistance fixe : \R{0} = 1,00 k\ohm.\\ Le microcontrôleur mesure \U{0}. À midi, il lit \U{0} = 2,0 V.
+\begin{centre}\begin{tikzpicture}\draw[fil](0,0)rectangle(2.7,3.3);\gene{(0,1.65)}\node[resv]at(2.7,2.45){};\therv{(2.7,0.85)}
+\draw[ten](-0.6,1)--(-0.6,2.3)node[midway,left,font=\small,inner sep=2pt]{$U$};\draw[ten](3.3,1.9)--(3.3,3)node[midway,right,font=\small,inner sep=2pt]{\U{0}};\draw[ten](3.3,0.3)--(3.3,1.4)node[midway,right,font=\small,inner sep=2pt]{\U{th}};
+\node[petit,anchor=east]at(2.45,2.45){\R{0}};\node[petit,anchor=east]at(2.25,0.85){\R{th}};\courant{(1.3,3.3)}{0}\node[petit,corail,anchor=north]at(1.3,3.2){$I$};\end{tikzpicture}\end{centre}
+\end{minipage}\hfill\begin{minipage}[c]{0.56\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[width=8.6cm,height=6.3cm,xmin=0,xmax=50,ymin=0,ymax=4,xtick distance=10,ytick distance=1,minor x tick num=4,minor y tick num=4,grid=both,major grid style={gray!75,line width=0.5pt},minor grid style={gray!35,line width=0.3pt},xlabel={Température (°C)},ylabel={\R{th} (k\ohm)},label style={font=\small},tick label style={font=\small},title={Courbe d'étalonnage},title style={font=\small\bfseries,yshift=-5pt}]
+\addplot[bleu!80!black,line width=1.2pt,domain=12.6:50,samples=100]{6.48*exp(-0.0385*x)};\end{axis}\end{tikzpicture}\end{minipage}
+\end{donnees}
+\q{1.}{Calculer la tension \U{th} aux bornes de la thermistance à midi.}{1 pt}
+\q{2.}{Calculer l'intensité du courant dans le circuit.}{1,5 pt}
+\q{3.}{En déduire la résistance de la thermistance.}{1 pt}
+\q{4.}{Quelle température règne dans la couveuse à midi ?}{1 pt}
+\q{5.}{La couveuse se refroidit. Comment évoluent la résistance de la thermistance, l'intensité dans le circuit et la tension \U{0} ?}{1 pt}
+\q{6.}{Le microcontrôleur répète sans arrêt cette instruction : « Si \U{0} est \dots{} à 1,9 V, alors \dots{} la lampe, sinon \dots{} la lampe. » La compléter pour que la couveuse reste à la bonne température.}{1 pt}
+\q{7.}{\ouv On remplace la thermistance par un autre modèle, sans modifier le programme. Les œufs risquent-ils d'avoir trop chaud ou trop froid ? Que faut-il faire ?}{1 pt}
+
+\fpartie{5}{Une nuit au refuge. Vers la spécialité}{7,5 points}
+\begin{minipage}[c]{0.45\linewidth}
+Deux randonneurs éclairent leur refuge avec une lanterne branchée sur une pile. Contrairement à un générateur idéal, une pile réelle a une tension qui baisse quand elle fournit du courant.
+\begin{donnees}
+La lanterne se comporte comme un conducteur ohmique de résistance $R$ = 6,0 \ohm.\\
+La caractéristique de la pile a pour équation $U = E - r \times I$, où $E$ est la force électromotrice et $r$ la résistance interne.
+\end{donnees}
+\end{minipage}\hfill\begin{minipage}[c]{0.53\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[width=8.6cm,height=6cm,xmin=0,xmax=1.2,ymin=0,ymax=5,xtick distance=0.2,ytick distance=1,minor x tick num=3,minor y tick num=4,grid=both,major grid style={gray!75,line width=0.5pt},minor grid style={gray!35,line width=0.3pt},xlabel={$I$ (A)},ylabel={$U$ (V)},label style={font=\small},tick label style={font=\small,/pgf/number format/use comma},title={Caractéristique de la pile},title style={font=\small\bfseries,yshift=-5pt}]
+\addplot[corail,line width=1.2pt,domain=0:1.2]{4.5-1.5*x};\end{axis}\end{tikzpicture}\end{minipage}
+\q{1.}{Quelle est la tension aux bornes de la pile quand rien n'est branché ?}{0,5 pt}
+\q{2.}{Reproduire le graphique et ajouter la caractéristique de la lanterne. Donner les coordonnées du point de fonctionnement P.}{1,5 pt}
+\q{3.}{Que signifient ces coordonnées ?}{0,5 pt}
+\q{4.}{\hp Déterminer la résistance interne $r$ de la pile à l'aide du graphique.}{1 pt}
+\q{5.}{\hp Exprimer $U$ de deux façons, avec la pile puis avec la lanterne, et montrer que $I = \dfrac{E}{R + r}$.}{1,5 pt}
+\q{6.}{\hp Les randonneurs branchent à la place une lanterne plus puissante, de résistance 3,0 \ohm. Calculer l'intensité, puis la tension aux bornes de la pile.}{1,5 pt}
+\q{7.}{\ouv Une vieille pile affiche encore 4,5 V au voltmètre, mais la lanterne n'éclaire presque plus. Expliquer.}{1 pt}
+\end{document}
