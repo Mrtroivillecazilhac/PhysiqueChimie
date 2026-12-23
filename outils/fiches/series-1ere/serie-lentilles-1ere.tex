@@ -1,0 +1,103 @@
+\newcommand{\chap}{Chapitre 7 · Lentilles minces convergentes}
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'entraînement}{270f}{À chercher sur copie, pour préparer l'évaluation.}{}{Lentilles minces convergentes et ondes sinusoïdales}
+\methodecalcul
+Les questions « Montrer que… » permettent de poursuivre l'exercice même sans avoir trouvé le résultat. La dernière question de chaque exercice \textit{(ouverture)} est plus exigeante : toute démarche, même non aboutie, sera valorisée. \textbf{Dans les exercices 1 à 4, toutes les abscisses sont repérées sur l'axe optique, orienté dans le sens de propagation de la lumière, avec pour origine le centre optique O de la lentille.}
+\bareme{5}{\textbf{Exercice 1} & \textbf{Exercice 2} & \textbf{Exercice 3} & \textbf{Exercice 4} & \textbf{Exercice 5} & \textbf{Total} \\ \hline / 10 & / 10 & / 10 & / 10 & / 10 & / 50}
+
+\fpartie{1}{Construire et calculer une image}{10 points}
+Un objet lumineux AB, perpendiculaire à l'axe optique, est placé devant une lentille mince convergente. Le point A est sur l'axe optique. La figure 1, à compléter et à rendre avec la copie, est tracée à l'échelle : un carreau représente 1 cm.
+\begin{donnees}\begin{liste}
+\item Distance focale de la lentille : \fp{} = 4,0 cm.
+\item Abscisse de l'objet : \x{A} = −6,0 cm ; taille de l'objet : \y{B} = 1,5 cm.
+\end{liste}\end{donnees}
+\begin{centre}\begin{tikzpicture}[x=0.78cm,y=0.78cm]
+\draw[gray!55,line width=0.4pt,step=0.78cm](-8,-4)grid(14,3);
+\draw[densely dashed,line width=0.8pt](-8,0)--(14,0);\node[font=\small,anchor=south east,inner sep=3pt]at(14,0){$\Delta$};
+\draw[flech,line width=1.4pt](0,-3.8)--(0,2.8);\node[font=\bfseries,anchor=north west,inner sep=3pt]at(0,0){O};
+\draw[objet](-6,0)--(-6,1.5);\node[font=\bfseries,anchor=north,inner sep=4pt]at(-6,0){A};\node[font=\bfseries,anchor=south,inner sep=3pt]at(-6,1.5){B};
+\draw[line width=0.9pt,-{Stealth[length=6pt]}](-7.5,2.3)--(-2.5,2.3);\node[font=\small,anchor=south west,inner sep=2pt,fill=white]at(-7.5,2.4){sens de propagation de la lumière};
+\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},line width=0.8pt](10,-3.5)--(11,-3.5);\node[font=\small,anchor=west,fill=white,inner sep=2pt]at(11.1,-3.5){1 cm};
+\end{tikzpicture}\par\legende{Figure 1. Objet AB et lentille convergente (un carreau représente 1 cm).}\end{centre}
+\q{1.}{Placer sur la figure 1 le foyer objet F et le foyer image F$^{\prime}$ de la lentille.}{1 pt}
+\q{2.}{Construire l'image A$^{\prime}$B$^{\prime}$ de l'objet AB en traçant les trois rayons caractéristiques issus du point B.}{2 pts}
+\q{3.}{Lire sur la figure l'abscisse \xAp{} de l'image et sa taille algébrique \yBp.}{1 pt}
+\q{4.}{À partir de la relation de conjugaison, montrer que l'abscisse de l'image s'écrit $\xAp = \dfrac{\fp \times \x{A}}{\fp + \x{A}}$.}{1,5 pt}
+\q{5.}{Calculer \xAp{} et comparer avec la valeur lue sur la figure.}{1 pt}
+\q{6.}{Calculer le grandissement $\gamma$, puis la taille \yBp{} de l'image. Donner les caractéristiques de l'image : réelle ou virtuelle, droite ou renversée, plus grande ou plus petite que l'objet.}{1,5 pt}
+\q{7.}{\ouv On rapproche l'objet de la lentille jusqu'à l'abscisse \x{A} = −3,0 cm. Calculer \xAp{} et $\gamma$, puis décrire l'image obtenue. Peut-on la recueillir sur un écran ? Comment l'observer ? Que prévoit l'expression de la question 4 lorsque l'objet est placé exactement au foyer objet ? Interpréter.}{2 pts}
+
+\fpartie{2}{Régler un vidéoprojecteur}{10 points}
+Dans un vidéoprojecteur, une petite matrice éclairée affiche l'image à projeter. L'objectif, assimilé à une lentille mince convergente, en donne une image nette sur l'écran de la salle. La matrice joue le rôle d'objet AB et l'écran est perpendiculaire à l'axe optique.\par
+Le vidéoprojecteur est d'abord posé à 3,00 m de l'écran : on admet que la distance entre l'objectif et l'écran vaut 3,00 m.
+\begin{donnees}\begin{liste}
+\item Distance focale de l'objectif : \fp{} = 2,50 cm.
+\item Largeur de la matrice : 1,50 cm.
+\item Largeur de l'écran de la salle : 2,40 m.
+\end{liste}\end{donnees}
+\q{1.}{L'image formée sur l'écran est-elle réelle ou virtuelle ? Justifier.}{1 pt}
+\q{2.}{Sur la matrice, l'image à projeter est affichée « tête en bas ». Expliquer pourquoi.}{1 pt}
+\q{3.}{Montrer que l'abscisse de la matrice s'écrit $\x{A} = \dfrac{\fp \times \xAp}{\fp - \xAp}$, puis que la matrice doit être placée à environ 2,52 cm de l'objectif.}{2 pts}
+\q{4.}{Montrer que le grandissement peut s'écrire $\gamma = 1 - \dfrac{\xAp}{\fp}$.}{1,5 pt}
+\q{5.}{Calculer $\gamma$, puis la largeur de l'image projetée. L'image occupe-t-elle toute la largeur de l'écran ?}{1,5 pt}
+\q{6.}{À quelle distance de l'écran faut-il placer l'objectif pour que l'image occupe exactement toute la largeur de l'écran ?}{1 pt}
+\q{7.}{\ouv Le vidéoprojecteur est reculé jusqu'à la position trouvée à la question 6. Pour refaire la mise au point, on déplace l'objectif par rapport à la matrice. De quelle distance et dans quel sens faut-il le déplacer ? Commenter ce résultat. Expliquer, à l'aide de l'expression de la question 3, pourquoi un vidéoprojecteur réglé une fois pour toutes donne une image presque nette quelle que soit sa distance à l'écran, pourvu qu'elle soit grande.}{2 pts}
+
+\fpartie{3}{L'œil qui accommode}{10 points}
+Dans le modèle réduit de l'œil, le cristallin est assimilé à une lentille mince convergente de distance focale variable, et la rétine à un écran situé à une distance fixe $d$ du cristallin. Pour voir net, l'image doit se former sur la rétine : l'œil modifie pour cela la distance focale de son cristallin, c'est l'accommodation. Au repos, l'œil voit nets les objets très éloignés.
+\begin{donnees}\begin{liste}
+\item Distance cristallin-rétine : $d$ = 17,0 mm.
+\item Distance de lecture d'un livre : 25,0 cm ; hauteur d'une lettre du livre : 3,0 mm.
+\item Hauteur d'une lettre sur un panneau d'autoroute : 40 cm.
+\item Chez une personne presbyte, la distance focale du cristallin ne peut pas descendre en dessous de \mbox{\fp[min] = 16,5 mm}.
+\end{liste}\end{donnees}
+\q{1.}{Comparer la façon dont l'œil et un appareil photographique réalisent la mise au point.}{1 pt}
+\q{2.}{Montrer que la distance focale du cristallin d'un œil au repos vaut $d$.}{1 pt}
+\q{3.}{L'œil regarde un objet d'abscisse \x{A}. Établir l'expression de la distance focale du cristallin qui permet de le voir net : $\fp = \dfrac{d \times \x{A}}{\x{A} - d}$.}{1,5 pt}
+\q{4.}{Montrer que, pour lire un livre, la distance focale du cristallin est voisine de 15,9 mm.}{1 pt}
+\q{5.}{Calculer la taille de l'image d'une lettre du livre sur la rétine. Cette image est-elle droite ou renversée ?}{1,5 pt}
+\q{6.}{Montrer que l'abscisse d'un objet dont l'image sur la rétine a pour taille algébrique \yBp{} s'écrit $\x{A} = d \times \dfrac{\y{B}}{\yBp}$. À quelle distance faut-il se placer d'un panneau d'autoroute pour que l'image d'une de ses lettres sur la rétine ait la même taille que celle d'une lettre du livre ?}{1,5 pt}
+\q{7.}{\ouv Déterminer la distance minimale à laquelle une personne presbyte peut voir un objet net. Expliquer pourquoi les personnes presbytes ont tendance à « tendre les bras » pour lire, et proposer, sans calcul, une solution pour corriger ce défaut.}{2,5 pts}
+
+\fpartie{4}{Retrouver la focale d'une lentille sans notice}{10 points}
+En démontant un vieux projecteur, un élève récupère une lentille convergente dont il ne connaît pas la distance focale \fp. Il fixe un objet lumineux et un écran à une distance $D$ = 1,00 m l'un de l'autre, puis déplace la lentille entre les deux. Il observe une image nette sur l'écran pour deux positions de la lentille seulement (figure 2) : lorsque son centre optique se trouve à 20,0 cm de l'objet, puis à 80,0 cm de l'objet. On note $d$ la distance entre ces deux positions.
+\begin{centre}\begin{tikzpicture}[x=1.15cm,y=1cm]
+\draw[densely dashed,line width=0.7pt](-0.5,0)--(10.7,0);
+\draw[objet,line width=1.7pt](0,0)--(0,0.85);\node[font=\small,anchor=north,inner sep=5pt]at(0,0){objet};
+\draw[flech,line width=1.4pt](2,-1.1)--(2,1.1);\node[font=\small,anchor=south]at(2,1.1){position 1};
+\draw[flech,line width=1.4pt,densely dashed](8,-1.1)--(8,1.1);\node[font=\small,anchor=south]at(8,1.1){position 2};
+\draw[line width=2.6pt](10,-1.45)--(10,1.4);\node[font=\small,anchor=west,inner sep=6pt]at(10,1.1){écran};
+\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},line width=0.8pt](2.08,-0.75)--(7.92,-0.75)node[midway,above,inner sep=2pt]{$d$};
+\draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},line width=0.8pt](0,-1.4)--(9.93,-1.4)node[midway,above,inner sep=2pt]{$D$};\draw[densely dotted](0,-0.5)--(0,-1.5);
+\end{tikzpicture}\par\legende{Figure 2. Les deux positions de la lentille donnant une image nette (schéma sans échelle).}\end{centre}
+\q{1.}{Justifier que $\x{A} < 0$ et $\xAp > 0$, puis que $\xAp - \x{A} = D$.}{1 pt}
+\q{2.}{En notant $x = \x{A}$, montrer que la relation de conjugaison conduit à l'équation $x^2 + D \times x + D \times \fp = 0$.}{2 pts}
+\q{3.}{En déduire qu'il ne peut exister de position de la lentille donnant une image nette que si $D \geq 4\,\fp$.}{1 pt}
+\q{4.}{À l'aide de la première position, montrer que la distance focale de la lentille est voisine de 16 cm.}{1,5 pt}
+\q{5.}{Montrer que $d^2 = D^2 - 4\,D \times \fp$, puis que $\fp = \dfrac{D^2 - d^2}{4\,D}$. Calculer \fp{} par cette méthode.}{2 pts}
+\q{6.}{Calculer le grandissement pour chacune des deux positions. Montrer que le produit des deux grandissements vaut 1.}{1 pt}
+\q{7.}{\ouv La lentille est fixée dans une monture épaisse : on repère sa position grâce à un trait sur la monture, sans savoir exactement où se trouve son centre optique. Expliquer pourquoi la méthode de la question 5 donne malgré tout un résultat fiable, contrairement à celle de la question 4. L'élève veut ensuite mesurer la focale, voisine de 80 cm, d'une lentille de lunette astronomique, mais il ne dispose que d'un couloir de 3 m. Est-ce possible avec cette méthode ?}{1,5 pt}
+
+\fpartie{5}{Les bouchons de pêche (retour sur les ondes)}{10 points}
+Un caillou tombe régulièrement d'un ponton dans un lac calme et crée à la surface de l'eau une onde progressive sinusoïdale. Trois bouchons de pêche B$_1$, B$_2$ et B$_3$ flottent alignés dans la direction de propagation de l'onde, aux distances $x_1$ = 0, $x_2$ = 0,30 m et $x_3$ = 0,60 m du bouchon B$_1$. On enregistre l'élévation $y$ de chaque bouchon au cours du temps (figure 3), sans savoir quelle courbe correspond à quel bouchon.\par
+Le mouvement de chaque bouchon est modélisé par une fonction de la forme $y(t) = A \times \cos\left(\dfrac{2\pi \times t}{T} + \varphi\right)$, où $A$ est l'amplitude, $T$ la période et $\varphi$ la phase à l'origine, en radians. Pour le bouchon B$_1$, la phase est nulle : $y_1(t) = A \times \cos\left(\dfrac{2\pi \times t}{T}\right)$.
+\begin{centre}\begin{tikzpicture}\begin{axis}[papier,width=16.5cm,height=6cm,xmin=0,xmax=4,ymin=-2.5,ymax=2.5,xtick distance=0.5,ytick distance=0.5,minor x tick num=4,minor y tick num=4,xlabel={$t$ (s)},ylabel={$y$ (cm)},legend style={at={(0.5,1.03)},anchor=south,draw=none,legend columns=3,font=\small,/tikz/every even column/.append style={column sep=14pt}},legend image post style={xscale=1.6}]
+\addplot[bleu!80!black,line width=1.3pt,domain=0:4,samples=300]{2*sin(180*x)};\addlegendentry{courbe a}
+\addplot[corail,line width=1.3pt,dashed,domain=0:4,samples=300]{-2*cos(180*x)};\addlegendentry{courbe b}
+\addplot[black,line width=1.5pt,dotted,domain=0:4,samples=300]{2*cos(180*x)};\addlegendentry{courbe c}
+\end{axis}\end{tikzpicture}\par\legende{Figure 3. Élévation $y$ de chacun des trois bouchons en fonction du temps.}\end{centre}
+\begin{donnees}\begin{liste}
+\item Longueur d'onde de l'onde à la surface du lac : $\lambda$ = 1,20 m.
+\item Valeurs utiles (angles en radians) : $\cos(0) = 1$ ; $\cos\left(\dfrac{\pi}{2}\right) = \cos\left(-\dfrac{\pi}{2}\right) = 0$ ; $\cos(\pi) = \cos(-\pi) = -1$.
+\item Pour tout angle $\theta$ : $\cos(\theta + 2\pi) = \cos(\theta)$ et $\cos(\theta - \pi) = -\cos(\theta)$.
+\end{liste}\end{donnees}
+\q{1.}{Lire sur la figure 3 l'amplitude $A$ et la période $T$, communes aux trois courbes.}{0,5 pt}
+\q{2.}{Calculer $y_1(0)$, $y_1\left(\dfrac{T}{4}\right)$ et $y_1\left(\dfrac{T}{2}\right)$. En déduire la courbe qui correspond au bouchon B$_1$. Écrire l'expression de $y_1(t)$ avec les valeurs numériques de $A$ et $T$.}{1,5 pt}
+\q{3.}{Montrer que, quelle que soit la phase $\varphi$, $y(t + T) = y(t)$. Interpréter physiquement ce résultat.}{1 pt}
+\q{4.}{Les phases des bouchons B$_2$ et B$_3$ valent $\varphi_2 = -\dfrac{\pi}{2}$ et $\varphi_3 = -\pi$. Calculer $y_2(0)$, $y_2\left(\dfrac{T}{4}\right)$ et $y_3(0)$, puis attribuer les deux courbes restantes aux bouchons B$_2$ et B$_3$.}{1,5 pt}
+\q{5.}{Montrer qu'à chaque instant $y_3(t) = -y_1(t)$. Comment qualifier les états vibratoires de B$_1$ et B$_3$ ? Relier ce résultat à la distance qui sépare ces deux bouchons.}{1,5 pt}
+\q{6.}{On photographie la surface du lac à l'instant $t = 0$. Au voisinage des bouchons, l'élévation de la surface en fonction de la position $x$ est modélisée par $y(x) = A \times \cos\left(\dfrac{2\pi \times x}{\lambda}\right)$. Calculer l'élévation de la surface aux positions des trois bouchons et vérifier la cohérence avec la figure 3.}{1 pt}
+\q{7.}{Un bouchon situé à la distance $x$ de B$_1$ reproduit le mouvement de B$_1$ avec un retard $\tau = \dfrac{x}{v}$, où $v$ est la célérité de l'onde : $y(t) = y_1(t - \tau)$. Montrer que sa phase s'écrit $\varphi = -\dfrac{2\pi \times x}{\lambda}$, puis vérifier les valeurs de $\varphi_2$ et $\varphi_3$.}{1,5 pt}
+\q{8.}{\ouv Un quatrième bouchon B$_4$ est placé à $x_4$ = 1,50 m de B$_1$. Calculer sa phase, puis montrer que B$_4$ a exactement le même mouvement que l'un des trois autres bouchons. Justifier ce résultat à l'aide de la longueur d'onde. Un pêcheur affirme qu'un bouchon placé à 0,90 m de B$_1$ est « en avance d'un quart de période » sur B$_1$, alors qu'il est plus loin du ponton. A-t-il raison ? Expliquer.}{1,5 pt}
+\end{document}

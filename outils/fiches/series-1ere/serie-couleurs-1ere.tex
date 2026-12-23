@@ -1,0 +1,98 @@
+\newcommand{\chap}{Chapitre 8 · Couleurs}
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'entraînement}{270f}{À chercher sur copie, pour préparer l'évaluation.}{}{Couleurs (et retour sur les lentilles)}
+\begin{consignes}[Méthode attendue]
+\textbf{Pour chaque calcul :} une phrase qui annonce ce que l'on calcule, puis l'expression littérale avant toute valeur numérique ; l'application numérique avec les unités, et le résultat encadré avec unité et un nombre de chiffres significatifs adapté.\par
+\textbf{Pour chaque raisonnement sur les couleurs :} décrire la lumière qui arrive en termes de lumières rouge, verte et bleue ; indiquer pour chacune si elle est transmise, diffusée ou absorbée ; conclure par une phrase sur la couleur perçue.
+\end{consignes}
+Les questions « Montrer que… » permettent de poursuivre l'exercice même sans avoir trouvé le résultat. La dernière question de chaque exercice \textit{(ouverture)} est plus exigeante : toute démarche, même non aboutie, sera valorisée. \textbf{Dans tous les exercices, on découpe le spectre visible en trois domaines : bleu de 400 à 500 nm, vert de 500 à 600 nm, rouge de 600 à 750 nm.}
+\bareme{5}{\textbf{Exercice 1} & \textbf{Exercice 2} & \textbf{Exercice 3} & \textbf{Exercice 4} & \textbf{Exercice 5} & \textbf{Total} \\ \hline / 10 & / 10 & / 10 & / 10 & / 10 & / 50}
+
+\fpartie{1}{Les pixels d'un écran}{10 points}
+En observant l'écran d'un ordinateur à la loupe, on distingue de petits rectangles lumineux, les sous-pixels, regroupés par trois pour former un pixel : un sous-pixel rouge, un vert et un bleu. On considère ici que chaque sous-pixel est soit allumé à pleine intensité, soit éteint.
+\begin{donnees}\begin{liste}
+\item Les trois types de cônes de la rétine humaine ont une sensibilité maximale vers 440 nm, 535 nm et \mbox{565 nm}.
+\item Une lumière jaune monochromatique de longueur d'onde 580 nm excite fortement les cônes de maximum 535 nm et 565 nm, et pratiquement pas ceux de maximum 440 nm.
+\end{liste}\end{donnees}
+\q{1.}{Nommer le type de synthèse des couleurs réalisée par un écran. Justifier.}{1 pt}
+\q{2.}{Recopier et compléter le tableau ci-dessous.}{2 pts}
+\begin{centre}\small\begin{tabular}{|l|*{5}{c|}}\hline \textbf{Sous-pixels allumés} & rouge et vert & vert et bleu & rouge et bleu & rouge, vert et bleu & aucun \\\hline \textbf{Couleur perçue du pixel} & & & & & \\\hline\end{tabular}\end{centre}
+\q{3.}{Donner la couleur complémentaire du bleu et indiquer les sous-pixels à allumer pour l'obtenir. Quelle couleur perçoit-on en superposant cette lumière et une lumière bleue ?}{1,5 pt}
+\q{4.}{La rétine contient deux types de photorécepteurs. Nommer celui qui permet de distinguer les couleurs, et préciser combien il en existe de types.}{1,5 pt}
+\q{5.}{Un pixel affiche du jaune alors qu'aucun sous-pixel n'émet de lumière jaune. Expliquer, à l'aide des données, pourquoi l'œil ne fait pas la différence avec une lumière jaune monochromatique.}{1,5 pt}
+\q{6.}{Dans un pixel défectueux, le sous-pixel vert reste toujours éteint. Quelle couleur ce pixel affiche-t-il lorsque l'ordinateur lui demande d'afficher du blanc ? du jaune ? du cyan ?}{1 pt}
+\q{7.}{\ouv Expliquer pourquoi trois couleurs de sous-pixels suffisent pour reproduire presque toutes les couleurs perçues par l'œil humain. Le chien ne possède que deux types de cônes : combien de couleurs de sous-pixels suffiraient à un écran « pour chien » ? La crevette-mante possède une douzaine de types de photorécepteurs différents : pourrait-elle distinguer un pixel jaune d'un écran d'une vraie lumière jaune monochromatique ? Justifier.}{1,5 pt}
+
+\fpartie{2}{Les filtres du photographe}{10 points}
+Une photographe possède trois filtres colorés F$_1$, F$_2$ et F$_3$ qu'elle visse devant l'objectif de son appareil. Pour chacun, le fabricant fournit la courbe de transmission (figure 1) : la fraction $T$ de la lumière transmise par le filtre, en fonction de la longueur d'onde $\lambda$. Par exemple, $T$ = 0,40 signifie que 40 \% de la lumière reçue est transmise.
+\begin{donnees}\begin{liste}
+\item Lorsque la lumière traverse successivement deux filtres de fractions transmises $T_{\text{a}}$ et $T_{\text{b}}$, la fraction transmise par l'ensemble vaut $T = T_{\text{a}} \times T_{\text{b}}$.
+\item On considère qu'une lumière est pratiquement arrêtée lorsque moins de 10 \% de son intensité est transmise.
+\end{liste}\end{donnees}
+\begin{centre}
+\newcommand{\filtre}[3]{\begin{tikzpicture}[baseline]\begin{axis}[bande,scale only axis,width=4.75cm,height=3.7cm,xtick distance=50,x tick label style={font=\tiny},title={Filtre F$_#1$},#3]\domaines\addplot[black,line width=1.2pt,domain=400:750,samples=250]{#2};\end{axis}\end{tikzpicture}}
+\filtre{1}{0.05+0.85/(1+exp((x-480)/5))}{ylabel={Fraction transmise $T$}}\hfill\filtre{2}{0.05+0.85/(1+exp((520-x)/5))}{}\hfill\filtre{3}{0.05+0.80/(1+exp((x-610)/5))}{}\par
+\legende{Figure 1. Courbes de transmission des trois filtres.}\end{centre}
+\q{1.}{Lire sur la figure 1 la fraction de lumière transmise par le filtre F$_1$ à 450 nm, puis à 650 nm.}{1 pt}
+\q{2.}{Déterminer, en justifiant, la couleur de chacun des trois filtres observés en lumière blanche.}{1,5 pt}
+\q{3.}{Indiquer la ou les lumières absorbées par le filtre F$_2$. Montrer que la couleur de F$_2$ est la couleur complémentaire de la lumière qu'il absorbe.}{1,5 pt}
+\q{4.}{On superpose les filtres F$_2$ et F$_3$ devant une lampe blanche. Déterminer la couleur de la lumière obtenue. Quel type de synthèse est ainsi réalisé ?}{1,5 pt}
+\q{5.}{Montrer que, à 550 nm, l'ensemble des filtres F$_2$ et F$_3$ transmet une fraction de la lumière voisine de~0,77.}{1,5 pt}
+\q{6.}{On superpose maintenant F$_1$ et F$_2$. Calculer la fraction transmise par l'ensemble à 450 nm et à 650 nm. Quelle couleur perçoit-on à travers les deux filtres ? Justifier.}{1,5 pt}
+\q{7.}{\ouv La photographe veut réaliser une photo en noir et blanc d'un ciel bleu parsemé de nuages blancs. Sur ce type de photo, chaque zone est d'autant plus claire qu'elle envoie de lumière vers l'appareil. Elle souhaite que le ciel apparaisse très sombre pour faire ressortir les nuages. Quel filtre doit-elle choisir ? Quel filtre ne doit-elle surtout pas utiliser ? Justifier.}{1,5 pt}
+
+\fpartie{3}{Le professeur Layton et le témoin de la nuit}{10 points}
+Le professeur Layton et son apprenti Luke enquêtent sur un délit de fuite survenu de nuit à Londres, dans une rue éclairée uniquement par d'anciens lampadaires à vapeur de sodium. Le seul témoin est formel : « La voiture qui s'est enfuie était noire. » La police a retrouvé quatre voitures suspectes, de couleurs blanche, rouge, verte et bleue en plein jour, mais aucune voiture noire. La figure 2 donne, pour la peinture de chaque voiture, la fraction de la lumière reçue qui est diffusée, en fonction de la longueur d'onde.
+\begin{donnees}\begin{liste}
+\item Un lampadaire à vapeur de sodium émet une lumière jaune orangé, de longueur d'onde 589 nm.
+\item On considère qu'une surface paraît noire lorsqu'elle diffuse moins de 10 \% de la lumière qu'elle reçoit.
+\item Une LED blanche courante est une LED bleue recouverte d'une substance qui transforme une partie de la lumière bleue en lumière jaune.
+\end{liste}\end{donnees}
+\begin{centre}
+\newcommand{\voiture}[3]{\begin{tikzpicture}[baseline]\begin{axis}[bande,scale only axis,width=3.3cm,height=3.7cm,xtick distance=100,title={Voiture #1},trig format plots=deg,#3]\domaines\draw[densely dashed,line width=0.7pt](axis cs:589,0)--(axis cs:589,1);\node[font=\tiny,rotate=90,anchor=north,inner sep=2pt,fill=white,fill opacity=0.8,text opacity=1]at(axis cs:604,0.27){589 nm};\addplot[black,line width=1.2pt,domain=400:750,samples=250]{#2};\end{axis}\end{tikzpicture}}
+\voiture{blanche}{0.85+0.02*sin(360*(x-400)/380)}{ylabel={Fraction diffusée}}\hfill\voiture{rouge}{0.05+0.75/(1+exp((571-x)/7))}{}\hfill\voiture{verte}{0.04+0.65*exp(-((x-530)/25)^2/2)}{}\hfill\voiture{bleue}{0.04+0.70*exp(-((x-460)/30)^2/2)}{}\par
+\legende{Figure 2. Fraction de la lumière diffusée par la peinture de chacune des voitures suspectes.}\end{centre}
+\q{1.}{La lumière émise par un lampadaire à vapeur de sodium est-elle monochromatique ou polychromatique ? Proposer une expérience permettant de le vérifier.}{1 pt}
+\q{2.}{En plein jour, la voiture verte est éclairée en lumière blanche. À l'aide de la figure 2, indiquer les lumières que sa peinture absorbe et celles qu'elle diffuse, et justifier sa couleur.}{1,5 pt}
+\q{3.}{Lire sur la figure 2 la fraction de lumière diffusée à 589 nm par la peinture de chacune des quatre voitures.}{1,5 pt}
+\q{4.}{Montrer que, sous les lampadaires, deux des quatre voitures paraissent noires.}{1,5 pt}
+\q{5.}{De quelle couleur paraissent les deux autres voitures sous les lampadaires ? Le témoin pourrait-il les distinguer l'une de l'autre ? Justifier.}{1,5 pt}
+\q{6.}{Un policier conclut : « Le témoin ment, puisqu'aucune des voitures suspectes n'est noire. » Le professeur Layton, pour qui toute énigme a une solution, n'est pas d'accord. Rédiger l'argument du professeur et préciser ce que l'on peut réellement déduire du témoignage.}{1 pt}
+\q{7.}{\ouv La ville remplace ses lampadaires au sodium par des lampadaires à LED blanches. Expliquer, à l'aide des données, pourquoi la lumière de ces LED est perçue blanche alors qu'elle n'est formée que de deux couleurs. Si le délit avait eu lieu sous ces nouveaux lampadaires, la voiture verte aurait-elle paru noire ? Justifier.}{2 pts}
+
+\fpartie{4}{Les lunettes 3D anaglyphes}{10 points}
+Pour voir en relief une image imprimée, on utilise des lunettes munies d'un filtre rouge devant l'œil gauche et d'un filtre cyan devant l'œil droit. L'image, imprimée sur une feuille blanche, est formée de deux dessins de la même scène, légèrement décalés : l'un est tracé à l'encre rouge, l'autre à l'encre cyan. Si chaque œil reçoit un dessin différent, le cerveau fusionne les deux et reconstruit le relief. La feuille est éclairée en lumière blanche.
+\begin{donnees}
+Les filtres et les encres sont supposés parfaits : chaque lumière rouge, verte ou bleue est soit totalement transmise (ou diffusée), soit totalement absorbée.
+\end{donnees}
+\q{1.}{Indiquer les lumières transmises par le filtre rouge, puis par le filtre cyan.}{1 pt}
+\q{2.}{Indiquer les lumières diffusées par l'encre cyan éclairée en lumière blanche. Quel type de synthèse est réalisé par une imprimante ?}{1 pt}
+\q{3.}{Montrer qu'à travers le filtre rouge, le papier blanc et le dessin rouge paraissent de la même couleur. Préciser cette couleur.}{1,5 pt}
+\q{4.}{Déterminer la couleur du dessin cyan vu à travers le filtre rouge. En déduire le dessin que voit l'œil gauche.}{1,5 pt}
+\q{5.}{Reprendre le raisonnement pour l'œil droit : quel dessin voit-il, et sur quel fond ?}{1,5 pt}
+\q{6.}{Aux endroits où les deux dessins se superposent, les deux encres sont déposées l'une sur l'autre. Déterminer la couleur de ces zones en lumière blanche, puis la façon dont chaque œil les perçoit.}{1,5 pt}
+\q{7.}{\ouv Au cinéma, on projette la même scène sur un écran blanc dans une salle noire : le dessin destiné à un œil est projeté en lumière rouge, l'autre en lumière cyan. Le reste de l'écran n'est pas éclairé. Déterminer ce que voit chaque œil à travers les mêmes lunettes, sans oublier le fond de l'écran. Comparer avec l'image imprimée et expliquer l'origine de la différence.}{2 pts}
+
+\fpartie{5}{Le capteur d'un smartphone (retour sur les lentilles)}{10 points}
+\begin{minipage}[c]{0.72\linewidth}\setlength{\parskip}{2.6pt}
+Dans l'appareil photo d'un smartphone, l'objectif, assimilé à une lentille mince convergente de centre optique O, forme l'image d'une scène sur un capteur. Ce capteur est une grille de millions de photosites carrés, qui mesurent la quantité de lumière reçue mais pas sa couleur. Pour obtenir une photo en couleur, chaque photosite est recouvert d'un minuscule filtre rouge (R), vert (V) ou bleu (B), disposés selon la matrice de Bayer (figure 3). On photographie une fleur jaune, éclairée en lumière blanche. Les abscisses sont repérées sur l'axe optique, orienté dans le sens de propagation de la lumière, avec pour origine O.
+\end{minipage}\hfill\begin{minipage}[c]{0.25\linewidth}\centering
+\begin{tikzpicture}[x=0.52cm,y=0.52cm]\foreach\i in{0,...,5}{\foreach\j in{0,...,5}{\pgfmathtruncatemacro\k{mod(\i+\j,2)}\pgfmathtruncatemacro\l{mod(\j,2)}
+\ifnum\k=0\defcolor{white}{V}\else\ifnum\l=0\defcolor{black!18}{R}\else\defcolor{black!38}{B}\fi\fi}}\end{tikzpicture}\par\legende{Figure 3. Filtres sur une petite partie du capteur.}
+\end{minipage}
+\begin{donnees}\begin{liste}
+\item Distance focale de l'objectif : \fp{} = 4,00 mm.
+\item Fleur : abscisse \x{A} = −30,0 cm ; hauteur \y{B} = 6,0 cm.
+\item Côté d'un photosite : 1,0 µm.
+\item L'œil humain est beaucoup plus sensible aux lumières de longueur d'onde voisine de 555 nm qu'aux autres.
+\item Le verre de l'objectif n'a pas exactement la même distance focale pour toutes les lumières : \mbox{\fp[bleu] = 3,96 mm} et \mbox{\fp[rouge] = 4,02 mm}.
+\end{liste}\end{donnees}
+\q{1.}{À l'aide de la relation de conjugaison, montrer que le capteur doit être placé à environ 4,05 mm du centre optique pour que l'image de la fleur soit nette.}{1,5 pt}
+\q{2.}{Calculer le grandissement, puis la hauteur de l'image de la fleur sur le capteur. L'image est-elle droite ou renversée ?}{1,5 pt}
+\q{3.}{Estimer le nombre de photosites couverts par l'image de la fleur sur sa hauteur.}{1 pt}
+\q{4.}{Indiquer, en justifiant, quels photosites (R, V ou B) reçoivent de la lumière provenant de la fleur jaune.}{1,5 pt}
+\q{5.}{On photographie la même fleur dans une pièce éclairée uniquement en lumière bleue. Quels photosites reçoivent alors de la lumière provenant de la fleur ? De quelle couleur la fleur apparaît-elle sur la photo ?}{1,5 pt}
+\q{6.}{La matrice de Bayer comporte deux fois plus de photosites verts que de rouges ou de bleus. Proposer, à l'aide des données, une justification de ce choix.}{1 pt}
+\q{7.}{\ouv On photographie un objet blanc très éloigné. Où se forment ses images en lumière bleue et en lumière rouge ? Montrer qu'elles sont séparées d'une distance voisine de 60 µm et comparer à la taille d'un photosite. Le capteur est placé à 4,00 mm de O. Expliquer pourquoi les contours de l'objet présentent alors des liserés colorés sur la photo.}{2 pts}
+\end{document}
