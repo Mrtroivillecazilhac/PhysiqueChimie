@@ -6,30 +6,11 @@
 <title>Chapitre 1. Détermination de la composition d'un système chimique (1ère spé PC)</title>
 <link rel="stylesheet" href="styles.css?v=latex4">
 <script src="animations-common.js"></script>
-<script src="verrerie-svg.js"></script>
-<script src="animations-ch1.js?v=latex1"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-ch11-2nde.js?v=paquets1"></script>
+<script src="animations-ch1.js?v=design3"></script>
 <script src="modules-common.js"></script>
 <style>
-  /* Tableau périodique (repris du chapitre 9) */
-  .ptable-wrap{ overflow-x:auto; padding-bottom:6px; }
-  .ptable-grid{
-    display:grid; grid-template-columns:repeat(18, minmax(26px,1fr));
-    gap:3px; min-width:560px; margin-bottom:10px;
-  }
-  .ptable-cell.empty{ visibility:hidden; }
-  .ptable-slot{
-    aspect-ratio:1/1; border:1.5px dashed var(--line); border-radius:5px;
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-display); font-size:0.95rem; color:var(--chalk-dim);
-    cursor:pointer; transition:all .15s ease;
-  }
-  .ptable-slot:hover{ border-color:var(--yellow); }
-  .ptable-slot.cat-metal{ background:rgba(217,122,99,0.10); }
-  .ptable-slot.cat-nonmetal{ background:rgba(107,191,171,0.10); }
-  .ptable-slot.cat-noble{ background:rgba(232,196,104,0.10); }
-  .ptable-slot.cat-h{ background:rgba(242,237,225,0.06); }
-  .ptable-slot.selected{ border-style:solid; border-color:var(--yellow); background:var(--yellow); color:var(--board); font-weight:700; }
-
   /* ---------- Lien de téléchargement des slides (page-head) ---------- */
   .slides-link{
     display:inline-flex; align-items:center; gap:6px; margin-top:12px;
@@ -105,23 +86,23 @@
       La <strong>quantité de matière</strong> est la grandeur qui permet de compter des entités chimiques (atomes, molécules, ions...). Elle s'exprime en <strong>moles (mol)</strong> et se note <em>n</em>.
     </div>
     <p class="course-text">
-      Compter des atomes un par un serait absurde : dans une seule goutte d'eau, il y a déjà environ 10²¹ molécules. Les chimistes ont donc besoin d'une unité "de paquet" — un peu comme "une douzaine" pour les œufs, qui veut toujours dire 12, quel que soit ce qu'on compte.
+      Compter des atomes un par un serait absurde : dans une seule goutte d'eau, il y a déjà environ 10²¹ molécules. Les chimistes ont donc besoin d'une unité « de paquet », un peu comme « une douzaine » pour les œufs, qui veut toujours dire 12, quel que soit ce qu'on compte.
     </p>
     <p class="course-text">
-      Cette unité, c'est la <strong>mole</strong> : une mole correspond toujours au même nombre d'entités, appelé <strong>constante d'Avogadro</strong>, noté <em>N</em><sub>A</sub>. Depuis 2019, ce nombre est fixé exactement à 6,02 × 10²³ mol⁻¹ — que l'on compte des atomes, des molécules, des ions, ou même (en théorie) des grains de sable.
+      Cette unité, c'est la <strong>mole</strong> : une mole correspond toujours au même nombre d'entités, appelé <strong>constante d'Avogadro</strong>, noté <em>N</em><sub>A</sub>. Depuis 2019, sa valeur est fixée de façon exacte ; on retient <em>N</em><sub>A</sub> = 6,02 × 10²³ mol⁻¹, que l'on compte des atomes, des molécules, des ions, ou même (en théorie) des grains de sable.
     </p>
     <div class="formula">n = <span class="frac"><span class="num">N</span><span class="den">N<sub>A</sub></span></span></div>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      1 mole = 6,02 × 10²³ entités — toujours le même nombre, quelle que soit la nature de l'entité comptée.
+      1 mole = 6,02 × 10²³ entités : toujours le même nombre, quelle que soit la nature de l'entité comptée.
     </div>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention</span>
-      Ne confonds pas <strong>quantité de matière</strong> (<em>n</em>, en mol — un nombre d'entités) et <strong>masse</strong> (<em>m</em>, en g — combien ça pèse). La relation entre les deux arrive juste après.
+      Ne confonds pas <strong>quantité de matière</strong> (<em>n</em>, en mol : un nombre d'entités) et <strong>masse</strong> (<em>m</em>, en g : combien ça pèse). La relation entre les deux arrive juste après.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Explore les 3 échelles : prélève un volume d'eau à l'éprouvette, plonge au cœur de la matière, puis regroupe les molécules en sacs d'une mole.</p>
-    <div id="moleZoomCours" class="mole-zoom-widget"></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis un échantillon, ouvre un paquet d'une mole, puis continue d'ouvrir jusqu'à une seule molécule.</p>
+    <div id="paquetsCours"></div>
   </section>
 
   <section>
@@ -134,20 +115,8 @@
       Chaque élément chimique a sa propre masse molaire atomique : elle dépend de la masse de ses atomes. Ces valeurs ont été mesurées une fois pour toutes et sont rassemblées dans le tableau périodique.
     </p>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Clique sur un élément pour afficher sa masse molaire atomique.</p>
-    <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap;">
-      <div class="ptable-slot cat-nonmetal" style="width:64px; height:64px; flex:none; flex-direction:column; gap:2px; cursor:default;">
-        <span style="font-family:var(--font-display); font-size:1.3rem;">O</span>
-        <span style="font-family:var(--font-body); font-size:0.62rem; color:var(--yellow); font-weight:700;">16,0</span>
-      </div>
-      <div style="font-size:0.85rem; color:var(--chalk-dim); max-width:280px;">
-        Sur un tableau périodique, la masse molaire atomique est écrite <strong style="color:var(--chalk);">sous le symbole</strong> de l'élément — ici, M(O) = 16,0 g/mol.
-      </div>
-    </div>
-    <div class="ptable-wrap">
-      <div class="ptable-grid" id="atomTableCours"></div>
-    </div>
-    <div class="anim-readout" id="atomReadoutCours" style="text-align:center; font-size:1.1rem;"></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Clique sur un élément : où lit-on sa masse molaire atomique, et que pèse une mole de ses atomes ?</p>
+    <div id="atomesCours"></div>
   </section>
 
   <section>
@@ -157,22 +126,8 @@
       La <strong>masse molaire moléculaire</strong> d'une molécule est égale à la <strong>somme</strong> des masses molaires atomiques de tous les atomes qui la composent.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre plusieurs molécules : la masse molaire se recalcule par addition.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="molCO2Cours">CO₂</button>
-      <button class="toggle-btn" id="molCH4Cours">CH₄</button>
-      <button class="toggle-btn" id="molCH3OHCours">CH₃OH</button>
-      <button class="toggle-btn" id="molAl2O3Cours">Al₂O₃</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="molSvgCours" viewBox="0 0 220 150"></svg>
-        <div id="molFormulaCours" style="text-align:center; font-family:var(--font-display); font-size:1.4rem; margin-top:4px;"></div>
-      </div>
-      <div class="anim-controls">
-        <div class="anim-readout" id="molReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis une molécule : chaque atome ajoute sa masse molaire atomique.</p>
+    <div id="moleculesCours"></div>
   </section>
 
   <section>
@@ -183,19 +138,8 @@
       Cette relation est la plus utilisée du chapitre : elle permet de passer d'une grandeur qu'on mesure facilement au laboratoire (la masse, avec une balance) à une grandeur qu'on utilise dans tous les calculs de chimie (la quantité de matière).
     </p>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier n et M (taille/couleur des boules) : observe où va l'aiguille de la balance.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="scaleSvgCours" viewBox="0 0 200 220"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (nombre de boules)</label>
-        <input type="range" id="scaleNCours" min="1" max="10" value="4" step="1">
-        <label>Masse molaire M (g/mol) : masse d'une boule</label>
-        <input type="range" id="scaleMCours" min="10" max="200" value="60" step="1">
-        <div class="anim-readout" id="scaleReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Compare trois échantillons à même quantité de matière, puis à même masse.</p>
+    <div id="balancesCours"></div>
   </section>
 
   <section>
@@ -210,23 +154,8 @@
       Le volume molaire ne dépend pas de la nature du gaz : à conditions égales, 1 mole de dihydrogène occupe le même volume que 1 mole de dioxygène.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis un gaz et fais varier n : le volume ne dépend jamais du gaz choisi, seulement de n.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="gasN2Cours">N₂</button>
-      <button class="toggle-btn" id="gasO2Cours">O₂</button>
-      <button class="toggle-btn" id="gasArCours">Ar</button>
-      <button class="toggle-btn" id="gasCH4Cours">CH₄</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="gasSvgCours" viewBox="0 0 220 190"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (mol)</label>
-        <input type="range" id="gasNCours" min="1" max="30" value="10" step="1">
-        <div class="anim-readout" id="gasReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier n : le volume est le même pour les trois gaz.</p>
+    <div id="gazCours"></div>
   </section>
 
   <section>
@@ -237,19 +166,8 @@
     </div>
     <div class="formula">C = <span class="frac"><span class="num">n</span><span class="den">V<sub>solution</sub></span></span></div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier n et V indépendamment : observe comment la concentration évolue.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="concSvgCours" viewBox="0 0 200 220"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (mol)</label>
-        <input type="range" id="concNCours" min="10" max="300" value="100" step="5">
-        <label>Volume de la solution V (L)</label>
-        <input type="range" id="concVCours" min="10" max="300" value="100" step="5">
-        <div class="anim-readout" id="concReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier n, puis V : que devient la concentration ?</p>
+    <div id="concentrationCours"></div>
   </section>
 
   <section>
@@ -269,34 +187,16 @@
     </div>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention</span>
-      Diluer ne change pas la quantité de matière de soluté présente — seulement sa <strong>concentration</strong>, qui diminue parce que le volume, lui, augmente.
+      Diluer ne change pas la quantité de matière de soluté présente, seulement sa <strong>concentration</strong>, qui diminue parce que le volume, lui, augmente.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis la quantité de matière, puis dilue : le volume augmente, les particules s'éloignent, n ne change pas.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="diluSvgCours" viewBox="0 0 200 220"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (mol) : solution mère V = 1,0 L</label>
-        <input type="range" id="diluNCours" min="10" max="100" value="50" step="5">
-        <div class="actions" style="justify-content:flex-start; margin:10px 0;">
-          <button id="diluLockCours">✅ Sélectionner</button>
-          <button id="diluGoCours" style="display:none;">💧 Diluer !</button>
-          <button id="diluResetCours" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
-        </div>
-        <div id="diluFRowCours" style="display:none;">
-          <label>Facteur de dilution F</label>
-          <input type="range" id="diluFCours" min="10" max="50" value="10" step="1">
-        </div>
-        <div class="anim-readout" id="diluReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis la pipette et la fiole, puis dilue : où passe le soluté prélevé ?</p>
+    <div id="dilutionCours"></div>
   </section>
 
   <section>
     <h2>h. Protocole expérimental de la dilution</h2>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Clique sur les pastilles ou utilise les flèches du clavier pour parcourir les 6 étapes.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Parcours les 6 étapes : observe le geste, puis lis le point de vigilance.</p>
     <div class="print-only">
       <div class="method-box">
         <span class="box-label">🧪 Les 6 étapes de la dilution</span>
@@ -310,7 +210,7 @@
         </ol>
       </div>
     </div>
-    <div id="dilutionProtocoleCours"></div>
+    <div id="protocoleCours"></div>
   </section>
 
 </div>
@@ -389,134 +289,52 @@
   </section>
 
   <section>
-    <h2>Le zoom sur la mole</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:6px;">La mole est une <strong style="color:var(--chalk);">quantité de matière</strong> : un nombre fixe d'entités, tout comme "une douzaine" veut toujours dire 12. Parcours les 3 étapes, du volume d'eau mesuré à l'éprouvette jusqu'aux sacs de molécules.</p>
-    <p style="color:var(--yellow); font-family:var(--font-display); font-size:1.1rem; margin-bottom:14px;">1 mole = 6,02 × 10²³ entités (nombre d'Avogadro)</p>
-    <div id="moleZoom" class="mole-zoom-widget"></div>
-    <p style="color:var(--chalk-dim); font-size:0.78rem; margin-top:10px; text-align:center;">⚠️ Le nuage de molécules et le contenu des sacs sont des représentations symboliques (impossible de dessiner 6,02 × 10²³ molécules) — seul le nombre affiché en texte est exact.</p>
+    <h2>La mole, paquet par paquet</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">La mole est une quantité de matière : un nombre fixe d'entités, comme « une douzaine » veut toujours dire 12. <strong style="color:var(--yellow);">1 mole = 6,02 × 10²³ entités.</strong></p>
+    <div id="paquets"></div>
+    <p style="color:var(--chalk-dim); font-size:0.85rem; margin-top:10px;">Le dessin est exact : il contient 602 cubes, puis 1 000 cubes à chaque ouverture. Les tailles sont arrondies.</p>
     <div class="activity-block"><div id="actMoleBag"></div></div>
   </section>
 
   <section>
     <h2>Masse molaire atomique</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Clique sur un élément pour afficher sa masse molaire atomique.</p>
-    <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap;">
-      <div class="ptable-slot cat-nonmetal" style="width:64px; height:64px; flex:none; flex-direction:column; gap:2px; cursor:default;">
-        <span style="font-family:var(--font-display); font-size:1.3rem;">O</span>
-        <span style="font-family:var(--font-body); font-size:0.62rem; color:var(--yellow); font-weight:700;">16,0</span>
-      </div>
-      <div style="font-size:0.85rem; color:var(--chalk-dim); max-width:280px;">
-        Sur un tableau périodique, la masse molaire atomique est écrite <strong style="color:var(--chalk);">sous le symbole</strong> de l'élément — ici, M(O) = 16,0 g/mol.
-      </div>
-    </div>
-    <div class="ptable-wrap">
-      <div class="ptable-grid" id="atomTable"></div>
-    </div>
-    <div class="anim-readout" id="atomReadout" style="text-align:center; font-size:1.1rem; margin-bottom:14px;"></div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Clique sur un élément pour lire sa masse molaire atomique.</p>
+    <div id="atomes"></div>
     <div class="activity-block"><div id="actAtomicMass"></div></div>
   </section>
 
   <section>
     <h2>Masse molaire moléculaire</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre plusieurs molécules : la masse molaire se recalcule par addition.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="molCO2">CO₂</button>
-      <button class="toggle-btn" id="molCH4">CH₄</button>
-      <button class="toggle-btn" id="molCH3OH">CH₃OH</button>
-      <button class="toggle-btn" id="molAl2O3">Al₂O₃</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="molSvg" viewBox="0 0 220 150"></svg>
-        <div id="molFormula" style="text-align:center; font-family:var(--font-display); font-size:1.4rem; margin-top:4px;"></div>
-      </div>
-      <div class="anim-controls">
-        <div class="anim-readout" id="molReadout"></div>
-      </div>
-    </div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis une molécule : chaque atome ajoute sa masse molaire atomique.</p>
+    <div id="molecules"></div>
     <div class="activity-block"><div id="actMolecularMass"></div></div>
   </section>
 
   <section>
-    <h2>Balance analogique masse ↔ quantité de matière</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais varier le nombre de boules (n) et la masse molaire (M — taille et couleur des boules) : observe où va l'aiguille.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="scaleSvg" viewBox="0 0 200 220"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (nombre de boules)</label>
-        <input type="range" id="scaleN" min="1" max="10" value="4" step="1">
-        <label>Masse molaire M (g/mol) : masse d'un élément (une boule)</label>
-        <input type="range" id="scaleM" min="10" max="200" value="60" step="1">
-        <div class="anim-readout" id="scaleReadout"></div>
-      </div>
-    </div>
+    <h2>Masse et quantité de matière</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Compare trois échantillons à même quantité de matière, puis à même masse.</p>
+    <div id="balances"></div>
     <div class="activity-block"><div id="actScale"></div></div>
   </section>
 
   <section>
     <h2>Quantité de matière d'un gaz</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis un gaz et fais varier n : le volume ne dépend jamais du gaz choisi, seulement de n.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="gasN2">N₂</button>
-      <button class="toggle-btn" id="gasO2">O₂</button>
-      <button class="toggle-btn" id="gasAr">Ar</button>
-      <button class="toggle-btn" id="gasCH4">CH₄</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="gasSvg" viewBox="0 0 220 190"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (mol)</label>
-        <input type="range" id="gasN" min="1" max="30" value="10" step="1">
-        <div class="anim-readout" id="gasReadout"></div>
-      </div>
-    </div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais varier n : le volume est le même pour les trois gaz.</p>
+    <div id="gaz"></div>
     <div class="activity-block"><div id="actGasVolume"></div></div>
   </section>
 
   <section>
     <h2>Concentration en quantité de matière</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais varier n et V indépendamment : observe comment la concentration évolue.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="concSvg" viewBox="0 0 200 220"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (mol)</label>
-        <input type="range" id="concN" min="10" max="300" value="100" step="5">
-        <label>Volume de la solution V (L)</label>
-        <input type="range" id="concV" min="10" max="300" value="100" step="5">
-        <div class="anim-readout" id="concReadout"></div>
-      </div>
-    </div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais varier n, puis V : que devient la concentration ?</p>
+    <div id="concentration"></div>
     <div class="activity-block"><div id="actConcentration"></div></div>
   </section>
 
   <section>
     <h2>La dilution</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis la quantité de matière, puis dilue : le volume augmente, les particules s'éloignent, n ne change pas.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="diluSvg" viewBox="0 0 200 220"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Quantité de matière n (mol) : solution mère V = 1,0 L</label>
-        <input type="range" id="diluN" min="10" max="100" value="50" step="5">
-        <div class="actions" style="justify-content:flex-start; margin:10px 0;">
-          <button id="diluLock">✅ Sélectionner</button>
-          <button id="diluGo" style="display:none;">💧 Diluer !</button>
-          <button id="diluReset" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
-        </div>
-        <div id="diluFRow" style="display:none;">
-          <label>Facteur de dilution F</label>
-          <input type="range" id="diluF" min="10" max="50" value="10" step="1">
-        </div>
-        <div class="anim-readout" id="diluReadout"></div>
-      </div>
-    </div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis la pipette et la fiole, puis dilue : où passe le soluté prélevé ?</p>
+    <div id="dilution"></div>
     <div class="activity-block"><div id="actDilution"></div></div>
   </section>
 
@@ -588,29 +406,29 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
   if (correct === blanks.length) ProgressStore.record("ch1-1ere", "trous-complet", true);
 });
 
-/* ---------- Animations — instance "Cours" (exploration libre) ---------- */
-initMoleZoom({ containerId: "moleZoomCours" });
-initAtomicMolarMass({ tableId: "atomTableCours", readoutId: "atomReadoutCours" });
-initMolecularMolarMass({ svgId: "molSvgCours", formulaId: "molFormulaCours", readoutId: "molReadoutCours", buttonIds: ["molCO2Cours", "molCH4Cours", "molCH3OHCours", "molAl2O3Cours"] });
-initMassScale({ svgId: "scaleSvgCours", nRangeId: "scaleNCours", molarRangeId: "scaleMCours", readoutId: "scaleReadoutCours" });
-initGasMolarVolume({ svgId: "gasSvgCours", nRangeId: "gasNCours", readoutId: "gasReadoutCours", buttonIds: ["gasN2Cours", "gasO2Cours", "gasArCours", "gasCH4Cours"] });
-initConcentration({ svgId: "concSvgCours", nRangeId: "concNCours", vRangeId: "concVCours", readoutId: "concReadoutCours" });
-initDilutionProcess({ svgId: "diluSvgCours", nRangeId: "diluNCours", fRangeId: "diluFCours", lockBtnId: "diluLockCours", diluteBtnId: "diluGoCours", resetBtnId: "diluResetCours", readoutId: "diluReadoutCours", fRowId: "diluFRowCours" });
-initDilutionProtocol({ containerId: "dilutionProtocoleCours" });
+/* ---------- Animations : onglet Cours ---------- */
+initPaquets({ containerId: "paquetsCours" });
+initCh1Atomes({ containerId: "atomesCours" });
+initCh1Molecules({ containerId: "moleculesCours" });
+initCh1Balances({ containerId: "balancesCours" });
+initCh1Gaz({ containerId: "gazCours" });
+initCh1Concentration({ containerId: "concentrationCours" });
+initCh1Dilution({ containerId: "dilutionCours" });
+initCh1Protocole({ containerId: "protocoleCours" });
 
-/* ---------- Animations — instance "Entraînement" (avec activité) ---------- */
-initMoleZoom({ containerId: "moleZoom" });
-initAtomicMolarMass({ tableId: "atomTable", readoutId: "atomReadout" });
-initMolecularMolarMass({ svgId: "molSvg", formulaId: "molFormula", readoutId: "molReadout", buttonIds: ["molCO2", "molCH4", "molCH3OH", "molAl2O3"] });
-initMassScale({ svgId: "scaleSvg", nRangeId: "scaleN", molarRangeId: "scaleM", readoutId: "scaleReadout" });
-initGasMolarVolume({ svgId: "gasSvg", nRangeId: "gasN", readoutId: "gasReadout", buttonIds: ["gasN2", "gasO2", "gasAr", "gasCH4"] });
-initConcentration({ svgId: "concSvg", nRangeId: "concN", vRangeId: "concV", readoutId: "concReadout" });
-initDilutionProcess({ svgId: "diluSvg", nRangeId: "diluN", fRangeId: "diluF", lockBtnId: "diluLock", diluteBtnId: "diluGo", resetBtnId: "diluReset", readoutId: "diluReadout", fRowId: "diluFRow" });
+/* ---------- Animations : onglet Entraînement ---------- */
+initPaquets({ containerId: "paquets" });
+initCh1Atomes({ containerId: "atomes" });
+initCh1Molecules({ containerId: "molecules" });
+initCh1Balances({ containerId: "balances" });
+initCh1Gaz({ containerId: "gaz" });
+initCh1Concentration({ containerId: "concentration" });
+initCh1Dilution({ containerId: "dilution" });
 
 /* ---------- Activités liées à chaque animation ---------- */
 initQCM({
   containerId: "actMoleBag", chapterId: "ch1-1ere", activityId: "qcm-mole-bag",
-  prompt: "Dans le zoom interactif ci-dessus, si tu doubles n (par exemple de 1 à 2 mol), que devient le nombre d'entités N ?",
+  prompt: "Dans l'animation ci-dessus, si tu doubles la quantité de matière n (par exemple de 5 à 10 paquets), que devient le nombre d'entités N ?",
   options: [
     { text: "N double aussi", correct: true },
     { text: "N reste le même", correct: false },
@@ -635,7 +453,7 @@ initEstimation({
 
 initEstimation({
   containerId: "actScale", chapterId: "ch1-1ere", activityId: "est-scale",
-  prompt: "Avec n = 5 mol et une masse molaire M = 40 g/mol, quelle masse (en g) la balance doit-elle indiquer ?",
+  prompt: "Avec n = 5 mol et une masse molaire M = 40 g/mol, quelle masse (en g) une balance doit-elle indiquer ?",
   answer: 200, tolerance: 5, unit: "g",
   explanation: "n = m/M, donc m = n × M = 5 × 40 = 200 g."
 });
@@ -644,7 +462,7 @@ initEstimation({
   containerId: "actGasVolume", chapterId: "ch1-1ere", activityId: "est-gas-volume",
   prompt: "Avec V<sub>m</sub> = 24,0 L/mol, quel volume (en L) occupe n = 2,0 mol de méthane CH₄ ? (même réponse pour n'importe quel autre gaz à cette quantité de matière)",
   answer: 48.0, tolerance: 1, unit: "L",
-  explanation: "V = n × V<sub>m</sub> = 2,0 × 24,0 = 48,0 L — ce volume serait le même pour 2,0 mol de N₂, O₂ ou Ar."
+  explanation: "V = n × V<sub>m</sub> = 2,0 × 24,0 = 48,0 L. Ce volume serait le même pour 2,0 mol de N₂, O₂ ou Ar."
 });
 
 initEstimation({

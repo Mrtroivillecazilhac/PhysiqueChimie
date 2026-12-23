@@ -1,1242 +1,549 @@
-/* Animations du chapitre 1 — 1ère spé PC — "Détermination de la composition d'un système chimique"
-   Une animation par sous-partie (a à g). Version 2 : sac plus lisible, tableau
-   périodique avec exemple de lecture, schémas de Lewis pour les molécules,
-   particules dispersées pour le gaz, lecture n/C mise en valeur pour la dilution. */
+/* ================================================================== */
+/* Chapitre 1 de 1ère spé : composition d'un système chimique          */
+/* Animations illustrées, sur la même paillasse que les chapitres 16   */
+/* (1ère) et 12 (2nde). À charger après animations-common.js et        */
+/* animations-ch16.js (décor et verrerie : LAB, labRoom, labBalance…). */
+/* La mole : initPaquets, dans animations-ch11-2nde.js.                */
+/* Chaque fonction construit tout dans un conteneur :                  */
+/*   initCh1Atomes({ containerId, deck })   deck : true dans les slides */
+/* ================================================================== */
+var C1 = { mere: "#2f7fbd", fille: "#8fc3e6", eau: "#c3dfee", brun: "#b4500f", W: 1780, N: 1190, FX: 1222, FY: 46, FW: 512 };
 
-/* Les 18 éléments des 3 premières périodes, avec masse molaire atomique
-   réelle (g/mol) — mêmes éléments que le tableau périodique du chapitre 9. */
-const CH1_ELEMENTS = [
-  { symbol: "H", period: 1, group: 1, cat: "h", M: 1.0 },
-  { symbol: "He", period: 1, group: 18, cat: "noble", M: 4.0 },
-  { symbol: "Li", period: 2, group: 1, cat: "metal", M: 6.9 },
-  { symbol: "Be", period: 2, group: 2, cat: "metal", M: 9.0 },
-  { symbol: "B", period: 2, group: 13, cat: "nonmetal", M: 10.8 },
-  { symbol: "C", period: 2, group: 14, cat: "nonmetal", M: 12.0 },
-  { symbol: "N", period: 2, group: 15, cat: "nonmetal", M: 14.0 },
-  { symbol: "O", period: 2, group: 16, cat: "nonmetal", M: 16.0 },
-  { symbol: "F", period: 2, group: 17, cat: "nonmetal", M: 19.0 },
-  { symbol: "Ne", period: 2, group: 18, cat: "noble", M: 20.2 },
-  { symbol: "Na", period: 3, group: 1, cat: "metal", M: 23.0 },
-  { symbol: "Mg", period: 3, group: 2, cat: "metal", M: 24.3 },
-  { symbol: "Al", period: 3, group: 13, cat: "metal", M: 27.0 },
-  { symbol: "Si", period: 3, group: 14, cat: "nonmetal", M: 28.1 },
-  { symbol: "P", period: 3, group: 15, cat: "nonmetal", M: 31.0 },
-  { symbol: "S", period: 3, group: 16, cat: "nonmetal", M: 32.1 },
-  { symbol: "Cl", period: 3, group: 17, cat: "nonmetal", M: 35.5 },
-  { symbol: "Ar", period: 3, group: 18, cat: "noble", M: 39.9 }
-];
-const CH1_SLOT_GROUPS = [1, 2, 13, 14, 15, 16, 17, 18];
-function ch1IsValidSlot(period, col) {
-  if (period === 1) return col === 1 || col === 18;
-  return CH1_SLOT_GROUPS.includes(col);
+/* ---------- Outils ---------- */
+function c1nb(v, d) { return c16nb(v, d); }
+/* p chiffres significatifs, écriture décimale */
+function c1cs(v, p) { const e = Math.floor(Math.log10(Math.abs(v)) + 1e-9); return c16nb(v, Math.max(0, p - 1 - e)); }
+/* suite bien répartie entre 0 et 1 : combiner un k pair et un k impair pour un point du plan */
+function c1alea(i, k) { const x = 0.5 + k * 0.37 + i * (k % 2 ? 0.7548777 : 0.5698403); return x - Math.floor(x); }
+function c1tri(x) { const m = ((x % 2) + 2) % 2; return m < 1 ? m : 2 - m; }
+function c1mix(a, b, t) {
+  const h = (c, i) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16);
+  return "#" + [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * c16clamp(t)).toString(16).padStart(2, "0")).join("");
 }
-// code couleur des atomes, réutilisé dans le schéma, la formule brute et le calcul
-const CH1_ATOM_COLOR = { C: "var(--chalk)", H: "var(--yellow)", O: "var(--coral)", Al: "var(--teal)" };
-
-/* ---------- a. Le zoom interactif multiniveau sur la mole ---------- */
-/* Construction inductive : 1) éprouvette graduée (échelle labo)
-   2) nuée de molécules H2O individuelles en forte agitation (échelle atomique)
-   3) sacs à cordon scellés contenant des molécules H2O animées (paquetage en moles).
-   Widget autonome : chaque instance construit toute son interface dans un
-   unique conteneur (cfg.containerId), pour la double instanciation Cours / Entraînement. */
-
-function injectMoleZoomStyles() {
-  if (document.getElementById("moleZoomStyles")) return;
-  const style = document.createElement("style");
-  style.id = "moleZoomStyles";
-  style.textContent = `
-    .mole-zoom-widget{ font-family:var(--font-body); }
-    .mz-stepper{ display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:14px; }
-    .mz-step{ display:flex; flex-direction:column; align-items:center; gap:4px; background:none; border:none; cursor:pointer; padding:4px 6px; }
-    .mz-step-num{ width:30px; height:30px; border-radius:50%; border:2px solid var(--line); color:var(--chalk-dim); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1rem; transition:all .2s ease; }
-    .mz-step-label{ font-size:0.68rem; color:var(--chalk-dim); text-transform:uppercase; letter-spacing:0.03em; }
-    .mz-step.active .mz-step-num{ border-color:var(--yellow); background:var(--yellow); color:var(--board); }
-    .mz-step.active .mz-step-label{ color:var(--yellow); }
-    .mz-step-line{ width:34px; height:2px; background:var(--line); margin-bottom:16px; }
-    .mz-level{ display:none; border:1px solid var(--line); border-radius:12px; padding:16px; background:rgba(255,255,255,0.015); }
-    .mz-level.mz-visible{ display:block; animation:mzFadeIn .35s ease; }
-    @keyframes mzFadeIn{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
-    .mz-level-title{ font-family:var(--font-display); color:var(--yellow); font-size:1rem; margin-bottom:10px; text-align:center; }
-    .mz-level-body{ display:flex; gap:20px; align-items:center; flex-wrap:wrap; justify-content:center; }
-    .mz-svg-wrap{ flex:none; width:190px; }
-    .mz-svg-wrap svg{ width:100%; height:auto; display:block; animation:mzPop .4s ease; }
-    @keyframes mzPop{ from{ opacity:0; transform:scale(0.85);} to{ opacity:1; transform:scale(1);} }
-    .mz-side{ flex:1; min-width:220px; text-align:center; }
-    .mz-control-bar{ text-align:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line); }
-    .mz-readout-n{ font-family:var(--font-display); font-size:1.25rem; color:var(--yellow); margin-bottom:8px; }
-    .mz-range{ width:100%; max-width:280px; }
-    .mz-control-hint{ color:var(--chalk-dim); font-size:0.78rem; margin-top:6px; }
-    .mz-tube-caption{ color:var(--chalk-dim); font-size:0.82rem; margin:10px 0 8px; }
-    .mz-hint{ color:var(--coral); font-size:0.82rem; margin-bottom:14px; line-height:1.4; }
-    .mz-action-btn{ font-family:var(--font-display); font-size:0.95rem; background:var(--yellow); color:var(--board); border:none; border-radius:8px; padding:10px 18px; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; box-shadow:0 2px 0 rgba(0,0,0,0.25); }
-    .mz-action-btn:hover{ transform:translateY(-1px); box-shadow:0 3px 0 rgba(0,0,0,0.3); }
-    .mz-action-btn:active{ transform:translateY(1px); box-shadow:0 1px 0 rgba(0,0,0,0.3); }
-    .mz-micro-count{ font-family:var(--font-display); font-size:1.35rem; color:var(--chalk); margin-bottom:8px; min-height:1.6em; }
-    .mz-count-sci{ font-family:var(--font-display); font-size:1.35rem; }
-    .mz-count-full{ font-family:monospace; font-size:0.68rem; color:var(--chalk-dim); word-break:break-all; line-height:1.5; margin:6px 0 2px; }
-    .mz-count-words{ font-style:italic; color:var(--coral); font-size:0.85rem; margin-top:2px; }
-    .mz-micro-msg{ color:var(--coral); font-size:0.85rem; margin-bottom:14px; min-height:2.6em; line-height:1.4; }
-    .mz-level-3-body{ flex-direction:column; }
-    .mz-sacks-wrap{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-bottom:14px; }
-    .mz-sack{ text-align:center; }
-    .mz-sack svg{ width:100px; height:auto; display:block; animation:mzPackIn .35s ease backwards; }
-    @keyframes mzPackIn{ from{ opacity:0; transform:translateY(8px) scale(0.85);} to{ opacity:1; transform:translateY(0) scale(1);} }
-    .mz-sack-label{ font-family:var(--font-display); color:var(--yellow); font-size:0.88rem; margin-top:2px; }
-    .mz-sack-count{ font-size:0.6rem; color:var(--chalk-dim); }
-    .mz-formula-eq{ text-align:center; font-family:var(--font-display); font-size:1.02rem; color:var(--chalk); border-top:1px solid var(--line); padding-top:12px; }
-    @media (max-width:640px){ .mz-svg-wrap{ width:150px; } .mz-sack svg{ width:82px; } }
-  `;
-  document.head.appendChild(style);
+function c1i(s) { return '<tspan font-style="italic" font-weight="400">' + s + "</tspan>"; }
+function c1frac(x, y, num, den, size, w, fill) {
+  const o = { size: size, anchor: "middle", hand: 1, fill: fill };
+  return labT(x, y - size * 0.42, num, o) + labT(x, y + size * 0.96, den, o) + c16line(x - w / 2, y, x + w / 2, y, fill || LAB.ink, 4);
 }
-
-/* Molécule d'eau H2O stylisée : O corail au centre, 2 H chalk, angle ~104,5°.
-   Réutilisée à l'échelle atomique (grande, isolée) et dans les sacs (petite, en nuée). */
-function mzWaterMolecule(cx, cy, scale, angleDeg) {
-  const bondLen = 6.5 * scale;
-  const half = (52.25 * Math.PI) / 180;
-  const a0 = (angleDeg * Math.PI) / 180;
-  const a1 = a0 - half, a2 = a0 + half;
-  const h1x = cx + Math.cos(a1) * bondLen, h1y = cy + Math.sin(a1) * bondLen;
-  const h2x = cx + Math.cos(a2) * bondLen, h2y = cy + Math.sin(a2) * bondLen;
-  const rO = 3.4 * scale, rH = 1.8 * scale;
-  return `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${h1x.toFixed(1)}" y2="${h1y.toFixed(1)}" stroke="var(--chalk-dim)" stroke-width="${(0.9 * scale).toFixed(2)}"/>` +
-    `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${h2x.toFixed(1)}" y2="${h2y.toFixed(1)}" stroke="var(--chalk-dim)" stroke-width="${(0.9 * scale).toFixed(2)}"/>` +
-    `<circle cx="${h1x.toFixed(1)}" cy="${h1y.toFixed(1)}" r="${rH.toFixed(2)}" fill="var(--chalk)"/>` +
-    `<circle cx="${h2x.toFixed(1)}" cy="${h2y.toFixed(1)}" r="${rH.toFixed(2)}" fill="var(--chalk)"/>` +
-    `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rO.toFixed(2)}" fill="var(--coral)"/>`;
+/* fiche à droite : titre et contenu posé en (0, 0) sous le titre */
+function c1fiche(h, title, body) { return labCard(C1.FX, C1.FY, C1.FW, h, title) + labG(C1.FX, C1.FY + 76, 1, body); }
+function c1loupe(x, y, r, id, inside, fond) {
+  return '<clipPath id="' + id + '"><circle cx="' + x + '" cy="' + y + '" r="' + r + '"/></clipPath>' + c16dot(x + 7, y + 9, r, "rgba(33,52,61,0.16)") + '<g clip-path="url(#' + id + ')"><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fond + '"/>' + inside + "</g>" +
+    '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + LAB.ink + '" stroke-width="9"/>' + labP("M" + (x - r * 0.72) + " " + (y - r * 0.36) + " A" + r * 0.8 + " " + r * 0.8 + " 0 0 1 " + (x - r * 0.3) + " " + (y - r * 0.74), null, "#fff", 8, ' opacity="0.7"');
 }
-
-const MZ_SVG_NS = "http://www.w3.org/2000/svg";
-
-/* Crée un groupe SVG persistant pour une molécule H2O (5 nœuds), à réutiliser
-   d'une frame à l'autre en ne modifiant que ses attributs — évite de reconstruire
-   le HTML (et donc de relancer les animations CSS d'entrée) à chaque frame. */
-function mzCreateMoleculeEl(scale) {
-  const g = document.createElementNS(MZ_SVG_NS, "g");
-  const line1 = document.createElementNS(MZ_SVG_NS, "line");
-  const line2 = document.createElementNS(MZ_SVG_NS, "line");
-  const hC1 = document.createElementNS(MZ_SVG_NS, "circle");
-  const hC2 = document.createElementNS(MZ_SVG_NS, "circle");
-  const oC = document.createElementNS(MZ_SVG_NS, "circle");
-  [line1, line2].forEach(l => { l.setAttribute("stroke", "var(--chalk-dim)"); l.setAttribute("stroke-width", (0.9 * scale).toFixed(2)); });
-  [hC1, hC2].forEach(c => { c.setAttribute("r", (1.8 * scale).toFixed(2)); c.setAttribute("fill", "var(--chalk)"); });
-  oC.setAttribute("r", (3.4 * scale).toFixed(2));
-  oC.setAttribute("fill", "var(--coral)");
-  g.appendChild(line1); g.appendChild(line2); g.appendChild(hC1); g.appendChild(hC2); g.appendChild(oC);
-  return { g, line1, line2, hC1, hC2, oC };
-}
-function mzUpdateMoleculeEl(els, cx, cy, scale, angleDeg) {
-  const bondLen = 6.5 * scale;
-  const half = (52.25 * Math.PI) / 180;
-  const a0 = (angleDeg * Math.PI) / 180;
-  const a1 = a0 - half, a2 = a0 + half;
-  const h1x = cx + Math.cos(a1) * bondLen, h1y = cy + Math.sin(a1) * bondLen;
-  const h2x = cx + Math.cos(a2) * bondLen, h2y = cy + Math.sin(a2) * bondLen;
-  els.line1.setAttribute("x1", cx); els.line1.setAttribute("y1", cy); els.line1.setAttribute("x2", h1x); els.line1.setAttribute("y2", h1y);
-  els.line2.setAttribute("x1", cx); els.line2.setAttribute("y1", cy); els.line2.setAttribute("x2", h2x); els.line2.setAttribute("y2", h2y);
-  els.hC1.setAttribute("cx", h1x); els.hC1.setAttribute("cy", h1y);
-  els.hC2.setAttribute("cx", h2x); els.hC2.setAttribute("cy", h2y);
-  els.oC.setAttribute("cx", cx); els.oC.setAttribute("cy", cy);
-}
-
-/* Décompose un grand nombre en 3 chiffres significatifs (cohérent avec les
-   3 c.s. de N_A = 6,02×10²³) + son exposant. Réutilisé pour l'écriture décimale
-   complète et pour la formulation en toutes lettres. */
-function mzDecompose3SF(N) {
-  let exp = Math.floor(Math.log10(N) + 1e-9);
-  let mantissa = N / Math.pow(10, exp);
-  let digits3 = Math.round(mantissa * 100);
-  if (digits3 >= 1000) { digits3 = Math.round(digits3 / 10); exp += 1; }
-  return { digits3, exp };
-}
-function mzGroupDigits(str) {
-  return str.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
-}
-/* Écriture décimale complète, sans notation scientifique, avec tous les zéros. */
-function mzFullDigitsString(N) {
-  if (N < 1) return "0";
-  const { digits3, exp } = mzDecompose3SF(N);
-  const totalDigits = exp + 1;
-  const zerosToAdd = Math.max(0, totalDigits - 3);
-  const fullDigits = String(digits3) + "0".repeat(zerosToAdd);
-  return mzGroupDigits(fullDigits);
-}
-/* Formulation en toutes lettres par paliers de milliards (échelle familière,
-   plus parlante pour des lycéens que "trilliard" etc.) : ex. "602 000 milliards
-   de milliards de molécules". */
-function mzWordsPhrase(N, unitLabel) {
-  const unit = unitLabel || "molécules";
-  if (N < 1e6) return `${mzGroupDigits(String(Math.round(N)))} ${unit}`;
-  const { digits3, exp } = mzDecompose3SF(N);
-  const k = Math.floor(exp / 9);
-  const r = exp - 9 * k; // reste, 0..8
-  const leftover = Math.round(digits3 * Math.pow(10, r - 2));
-  const leftoverStr = mzGroupDigits(String(leftover));
-  if (k === 0) return `${leftoverStr} ${unit}`;
-  const chain = Array(k).fill("milliards").join(" de ");
-  return `${leftoverStr} ${chain} de ${unit}`;
-}
-
-/* Forme du sac à cordon (pochette scellée), réutilisée pour chaque paquet de mole */
-const MZ_BAG_BODY = "M38 92 Q26 200 55 213 L145 213 Q174 200 162 92 Z";
-const MZ_BAG_NECK_RUFFLE = "M62 92 Q72 74 82 92 Q92 74 100 92 Q108 74 118 92 Q128 74 138 92";
-
-function mzBagShell(half) {
-  const dash = half ? ' stroke-dasharray="5,4"' : "";
-  const bodyOpacity = half ? 0.03 : 0.06;
-  let s = `<path d="${MZ_BAG_BODY}" fill="rgba(107,191,171,${bodyOpacity})" stroke="var(--chalk-dim)" stroke-width="3"${dash}/>`;
-  s += `<path d="${MZ_BAG_NECK_RUFFLE}" fill="none" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-  s += `<path d="M55 88 Q100 78 145 88" fill="none" stroke="var(--yellow)" stroke-width="3"/>`;
-  s += `<path d="M58 96 Q100 87 142 96" fill="none" stroke="var(--yellow)" stroke-width="2.2"/>`;
-  s += `<path d="M92 82 Q78 68 90 60 Q98 68 92 82" fill="none" stroke="var(--yellow)" stroke-width="2.5"/>`;
-  s += `<path d="M108 82 Q122 68 110 60 Q102 68 108 82" fill="none" stroke="var(--yellow)" stroke-width="2.5"/>`;
-  s += `<circle cx="100" cy="80" r="4" fill="var(--yellow)"/>`;
+/* n entités réparties dans un disque (agitation lente) */
+function c1entites(x, y, r, n, now, k, rad, col) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const a = i * 2.39996 + k, d = r * 0.92 * Math.sqrt((i + 0.5) / n);
+    s += c16dot(x + d * Math.cos(a) + 16 * Math.sin(now / 900 + i * 1.7), y + d * Math.sin(a) + 16 * Math.cos(now / 1100 + i * 2.3), rad, col || LAB.or, null, LAB.ink);
+  }
   return s;
 }
+function c1oeil(x, y) {
+  return labP("M" + (x - 46) + " " + y + " Q" + x + " " + (y - 44) + " " + (x + 46) + " " + y + " Q" + x + " " + (y + 44) + " " + (x - 46) + " " + y + "Z", "#fff", LAB.ink, 5) + c16dot(x + 14, y, 17, LAB.bl) + c16dot(x + 18, y, 8, LAB.ink);
+}
+/* tas de solide de rayon r, posé en (0, 0) */
+function c1tas(r, col, ombre) {
+  return labP("M" + c16f(-r) + " 0 Q" + c16f(-r * 0.45) + " " + c16f(-r * 0.16) + " " + c16f(-r * 0.16) + " " + c16f(-r * 0.66) + " Q0 " + c16f(-r * 0.86) + " " + c16f(r * 0.16) + " " + c16f(-r * 0.66) + " Q" + c16f(r * 0.45) + " " + c16f(-r * 0.16) + " " + c16f(r) + " 0Z", col) +
+    labP("M" + c16f(r * 0.1) + " " + c16f(-r * 0.72) + " Q" + c16f(r * 0.4) + " " + c16f(-r * 0.16) + " " + c16f(r) + " 0 H" + c16f(r * 0.3) + " Q" + c16f(r * 0.3) + " " + c16f(-r * 0.4) + " " + c16f(r * 0.1) + " " + c16f(-r * 0.72) + "Z", ombre);
+}
 
-function initMoleZoom(cfg) {
+/* ---------- Fiole jaugée ----------
+   Posée en (0, 0), trait de jauge à y = -330, ouverture à y = -440.
+   Le liquide reste horizontal quand la fiole est inclinée de rot degrés. */
+var C1_FIOLE = "M-17 -440 V-250 C-20 -210 -108 -178 -108 -86 Q-108 -4 -78 -4 H78 Q108 -4 108 -86 C108 -178 20 -210 17 -250 V-440";
+var C1_FPTS = (function () {
+  const L = [[-330, 17], [-250, 17], [-228, 24], [-205, 48], [-180, 74], [-150, 94], [-120, 105], [-86, 108], [-50, 106], [-20, 95], [-4, 78]], p = [];
+  for (let y = -440; y <= -4; y += 6) {
+    let w = 17;
+    for (let i = 1; i < L.length; i++) if (y >= L[i - 1][0] && y <= L[i][0]) w = L[i - 1][1] + (L[i][1] - L[i - 1][1]) * (y - L[i - 1][0]) / (L[i][0] - L[i - 1][0]);
+    for (let j = -4; j <= 4; j++) p.push([j / 4.5 * w, y, w * w]);
+  }
+  const tot = p.reduce((a, q) => a + (q[1] >= -330 ? q[2] : 0), 0);
+  return { p: p, tot: tot };
+})();
+function c1niveau(frac, rot) {
+  const a = rot * Math.PI / 180, l = C1_FPTS.p.map((q) => [q[0] * Math.sin(a) + q[1] * Math.cos(a), q[2]]).sort((u, v) => v[0] - u[0]);
+  let v = 0;
+  for (let i = 0; i < l.length; i++) { v += l[i][1]; if (v >= frac * C1_FPTS.tot * 0.999) return l[i][0]; }
+  return l[l.length - 1][0];
+}
+function c1fiole(id, fill, frac, o) {
+  o = o || {};
+  const rot = o.rot || 0, lv = frac >= 0.999 && !rot ? -330 : c1niveau(frac, rot);
+  let s = '<clipPath id="' + id + '"><path d="' + C1_FIOLE + 'Z"/></clipPath>' + labP(C1_FIOLE + "Z", LAB.glass);
+  if (frac > 0) s += '<g clip-path="url(#' + id + ')"><g transform="rotate(' + c16f(-rot) + ')"><rect x="-520" y="' + c16f(lv) + '" width="1040" height="1000" fill="' + fill + '"/>' + (o.dedans || "") + "</g></g>";
+  s += labP(C1_FIOLE, null, LAB.line, 5) + labP("M-24 -440 H24", null, LAB.line, o.bouchon ? 0.1 : 6) + c16line(-26, -330, 26, -330, LAB.red, 5) + labP("M-84 -100 Q-82 -150 -50 -178", null, "#fff", 7, ' opacity="0.85"');
+  if (o.bouchon) s += labP("M-20 -424 L-24 -470 H24 L20 -424Z", LAB.or, LAB.edge, 4);
+  if (o.nom) s += labT(0, -58, o.nom, { size: 30, anchor: "middle", weight: 700 });
+  return s;
+}
+/* flacon ouvert, étiquette sans pictogramme */
+function c1flacon(id, fill, frac, rot) {
+  const d = "M-84 -20 V-186 Q-84 -220 -40 -234 V-280 H40 V-234 Q84 -220 84 -186 V-20 Q84 0 64 0 H-64 Q-84 0 -84 -20Z", a = rot * Math.PI / 180;
+  const cy = -110 * Math.cos(a), lv = cy + 105 - 210 * frac;
+  return '<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>' + labP(d, LAB.glass) + '<g clip-path="url(#' + id + ')"><g transform="rotate(' + (-rot) + ')"><rect x="-500" y="' + c16f(lv) + '" width="1000" height="900" fill="' + fill + '"/></g></g>' + labP(d, null, LAB.line, 5) +
+    labR(-62, -160, 124, 96, 8, LAB.paper) + labT(0, -121, "solution", { size: 25, anchor: "middle", weight: 700 }) + labT(0, -88, "mère", { size: 25, anchor: "middle", weight: 700 });
+}
+
+/* ---------- Scène : dessin, fiche, commandes, texte ----------
+   o = { titre, h, large, scene(now, etroit), fiche(), ctl: [...], texte() }
+   Écran large : la fiche est dans la scène, à droite ; écran étroit : elle passe dessous. */
+function c1styles() {
+  if (document.getElementById("c1Styles")) return;
+  const s = document.createElement("style");
+  s.id = "c1Styles";
+  s.textContent = ".c1{border:1px solid rgba(242,237,225,.14);background:rgba(0,0,0,.18);border-radius:14px;padding:18px 20px;margin:12px 0 24px;font-family:'Space Grotesk',sans-serif;color:#f2ede1;font-size:15px;line-height:1.5}"
+    + ".c1 svg{display:block;width:100%;height:auto}.c1-f{display:none!important}.c1.etroit .c1-f{display:block!important;margin-top:12px}"
+    + ".c1-ctl{display:flex;flex-wrap:wrap;gap:.7em 1.7em;align-items:center;margin-top:.9em}.c1-g{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}.c1-g>span{color:#c9c2b0;margin-right:.2em}"
+    + ".c1 button{font:inherit;font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:1.5px solid rgba(242,237,225,.35);border-radius:.55em;padding:.25em .75em;margin:0;cursor:pointer;box-shadow:none}"
+    + ".c1 button:hover:not(:disabled){border-color:#f2ede1}.c1 button:focus-visible{outline:2px solid #e8c468;outline-offset:2px}.c1 button:disabled{opacity:.35;cursor:default}"
+    + ".c1 button.on{background:#e8c468;border-color:#e8c468;color:#16261f}.c1 button.c1-go{background:#ee8434;border-color:#ee8434;color:#16261f;font-weight:700}.c1 b.c1-v{font-family:LMRoman,Georgia,serif;font-weight:400;font-size:1.12em;color:#e8c468;min-width:3.6em;text-align:center}"
+    + ".c1-txt{margin-top:.8em;min-height:4.6em}.c1-t{font-family:LMRoman,Georgia,serif;font-size:1.3em;color:#e8c468;line-height:1.25;margin-bottom:.15em}.c1-txt .c1-w{color:#ec957e;margin-top:.35em}"
+    + ".c1.deck{border:0;background:none;padding:0;margin:0;font-size:27px;line-height:1.4}.c1.deck .c1-txt{min-height:0;margin-top:.5em}.c1.deck .c1-ctl{margin-top:.6em}"
+    + "@media(max-width:640px){.c1:not(.deck){padding:12px}.c1:not(.deck) button{min-height:40px;min-width:40px}}@media print{.c1-ctl{display:none}}";
+  document.head.appendChild(s);
+}
+function c1scene(cfg, o) {
   const root = document.getElementById(cfg.containerId);
-  if (!root) return;
-  injectMoleZoomStyles();
-
-  const MIN_VOL = 9, MAX_VOL = 54;
-  const VM_WATER = 18; // mL/mol — repère : 1 mol d'eau ≈ 18 mL (densité 1 g/mL, M = 18 g/mol)
-  const uid = cfg.containerId;
-
-  let volume = 18; // mL
-  let level = 1;
-  let nanoRAF = null, sackRAF = null, countRAF = null;
-  let nanoMols = [];
-  let sackBags = [];
-  let sackDom = []; // références DOM persistantes { bag, moleculeEls } — construites une seule fois par entrée dans l'étape 3
-
-  root.innerHTML = `
-    <div class="mz-stepper">
-      <button class="mz-step active" data-step="1"><span class="mz-step-num">1</span><span class="mz-step-label">Labo</span></button>
-      <div class="mz-step-line"></div>
-      <button class="mz-step" data-step="2"><span class="mz-step-num">2</span><span class="mz-step-label">Atomique</span></button>
-      <div class="mz-step-line"></div>
-      <button class="mz-step" data-step="3"><span class="mz-step-num">3</span><span class="mz-step-label">Paquets</span></button>
-    </div>
-
-    <div class="mz-control-bar">
-      <div class="mz-readout-n"></div>
-      <input type="range" class="mz-range" min="9" max="54" value="18" step="9">
-      <div class="mz-control-hint">Volume d'eau prélevé — règle n ici, à n'importe quelle étape : les 3 échelles se mettent à jour ensemble.</div>
-    </div>
-
-    <div class="mz-level mz-visible" data-level="1">
-      <div class="mz-level-title">🧪 Étape 1 — Au laboratoire (échelle macroscopique)</div>
-      <div class="mz-level-body">
-        <div class="mz-svg-wrap"><svg class="mz-tube-svg" viewBox="0 0 120 220"></svg></div>
-        <div class="mz-side">
-          <div class="mz-tube-caption"></div>
-          <div class="mz-hint">On mesure facilement un volume ou une masse au laboratoire, mais comment savoir combien de molécules cela représente ?</div>
-          <button class="mz-action-btn mz-zoom-btn">Plonger à l'échelle atomique 🔬</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="mz-level" data-level="2">
-      <div class="mz-level-title">🔬 Étape 2 — Le vertige du nombre (échelle atomique)</div>
-      <div class="mz-level-body">
-        <div class="mz-svg-wrap"><svg class="mz-micro-svg" viewBox="0 0 220 220"></svg></div>
-        <div class="mz-side">
-          <div class="mz-micro-count"></div>
-          <div class="mz-micro-msg"></div>
-          <button class="mz-action-btn mz-pack-btn">Regrouper par paquets (La mole) 📦</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="mz-level" data-level="3">
-      <div class="mz-level-title">📦 Étape 3 — L'outil du chimiste : le paquetage en moles</div>
-      <div class="mz-level-body mz-level-3-body">
-        <div class="mz-sacks-wrap"></div>
-        <div class="mz-formula"></div>
-      </div>
-    </div>
-  `;
-
-  const stepBtns = root.querySelectorAll(".mz-step");
-  const levelEls = {
-    1: root.querySelector('.mz-level[data-level="1"]'),
-    2: root.querySelector('.mz-level[data-level="2"]'),
-    3: root.querySelector('.mz-level[data-level="3"]')
+  if (!root) return null;
+  c1styles();
+  root.innerHTML = '<div class="c1' + (cfg.deck ? " deck" : "") + '"><svg class="c1-s" role="img" aria-label="' + o.titre + '"></svg><svg class="c1-f" aria-hidden="true"></svg><div class="c1-ctl"></div><div class="c1-txt" aria-live="polite"></div></div>';
+  const box = root.firstChild, svg = box.children[0], fic = box.children[1], ctl = box.children[2], txt = box.children[3], maj = [];
+  const S = { uid: cfg.containerId, svg: svg, etroit: false, maj: refresh };
+  (o.ctl || []).forEach((c) => {
+    const g = document.createElement("div");
+    g.className = "c1-g";
+    ctl.appendChild(g);
+    if (c.nom && c.type !== "btn") g.insertAdjacentHTML("beforeend", "<span>" + c.nom + "</span>");
+    const bt = (html, fn, cl, aria) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.innerHTML = html; if (cl) b.className = cl; if (aria) b.setAttribute("aria-label", aria);
+      b.addEventListener("click", (e) => { fn(); refresh(); if (e.detail) b.blur(); });
+      g.appendChild(b);
+      return b;
+    };
+    if (c.type === "choix") {
+      const l = c.noms.map((n, i) => bt(n, () => c.set(i)));
+      maj.push(() => l.forEach((b, i) => { const on = i === c.val(); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }));
+    } else if (c.type === "pas") {
+      const m = bt("−", () => c.go(-1), "", "Diminuer " + c.aria), v = document.createElement("b");
+      v.className = "c1-v"; g.appendChild(v);
+      const p = bt("+", () => c.go(1), "", "Augmenter " + c.aria);
+      maj.push(() => { v.textContent = c.val(); const L = c.lim(); m.disabled = L[0]; p.disabled = L[1]; });
+      if (c.vu) maj.push(() => { g.style.display = c.vu() ? "" : "none"; });
+    } else {
+      const b = bt(c.nom, c.go, c.go1 ? "c1-go" : "");
+      if (c.off) maj.push(() => { b.disabled = c.off(); });
+    }
+  });
+  function h() { return typeof o.h === "function" ? o.h(S.etroit) : o.h; }
+  function vue() {
+    S.etroit = !cfg.deck && box.clientWidth > 0 && box.clientWidth < 620;
+    box.classList.toggle("etroit", S.etroit);
+    svg.setAttribute("viewBox", "0 0 " + (S.etroit ? C1.N : C1.W) + " " + h());
+    svg.style.borderRadius = cfg.deck ? "20px" : "10px";
+    if (cfg.deck && o.deckW) { svg.style.width = o.deckW; svg.style.margin = "0 auto"; }
+    if (o.fiche) fic.setAttribute("viewBox", (C1.FX - 8) + " " + (C1.FY - 8) + " " + (C1.FW + 26) + " " + (o.hf + 28));
+    else fic.style.setProperty("display", "none", "important");
+  }
+  function refresh() { maj.forEach((f) => f()); if (o.texte) txt.innerHTML = o.texte(); }
+  let vis = true;
+  function dessin(now) {
+    const f = o.fiche ? o.fiche(now) : "";
+    svg.innerHTML = o.scene(now, S.etroit) + (S.etroit ? "" : f);
+    if (S.etroit && o.fiche) fic.innerHTML = f;
+  }
+  if (window.IntersectionObserver) new IntersectionObserver((e) => { vis = e[e.length - 1].isIntersecting; }, { rootMargin: "120px" }).observe(box);
+  if (window.ResizeObserver) new ResizeObserver(vue).observe(box);
+  vue(); refresh(); dessin(performance.now());
+  const pas = (now) => {
+    if (vis && !document.hidden && svg.getClientRects().length) { dessin(now); requestAnimationFrame(pas); }
+    else setTimeout(() => requestAnimationFrame(pas), 250);
   };
-  const rangeEl = root.querySelector(".mz-range");
-  const readoutN = root.querySelector(".mz-readout-n");
-  const tubeSvg = root.querySelector(".mz-tube-svg");
-  const tubeCaption = root.querySelector(".mz-tube-caption");
-  const zoomBtn = root.querySelector(".mz-zoom-btn");
-  const microSvg = root.querySelector(".mz-micro-svg");
-  const microCount = root.querySelector(".mz-micro-count");
-  const microMsg = root.querySelector(".mz-micro-msg");
-  const packBtn = root.querySelector(".mz-pack-btn");
-  const sacksWrap = root.querySelector(".mz-sacks-wrap");
-  const formulaWrap = root.querySelector(".mz-formula");
+  requestAnimationFrame(pas);
+  return S;
+}
+/* le dessin est refait à chaque image : on cherche l'objet sous le pointeur au moment du clic */
+function c1cible(e) { const x = document.elementFromPoint(e.clientX, e.clientY); return x && x.closest ? x.closest("[data-e]") : null; }
+function c1texte(t, b, w) { return '<div class="c1-t">' + t + "</div><div>" + b + "</div>" + (w ? '<div class="c1-w">⚠️ ' + w + "</div>" : ""); }
 
-  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
-  function currentN() { return volume / VM_WATER; }
-
-  /* ----- Étape 1 : éprouvette graduée ----- */
-  function drawTube() {
-    const n = currentN();
-    readoutN.textContent = `V = ${volume} mL → n = ${n.toFixed(1).replace(".", ",")} mol`;
-
-    const tubeTop = 18, tubeBottom = 198, tubeLeft = 42, tubeRight = 78;
-    const usableHeight = tubeBottom - tubeTop - 12;
-    const liquidTop = tubeBottom - (volume / MAX_VOL) * usableHeight;
-
-    let s = `<path d="M${tubeLeft} ${tubeTop} L${tubeLeft} ${tubeBottom - 10} Q${tubeLeft} ${tubeBottom} ${tubeLeft + 8} ${tubeBottom} L${tubeRight - 8} ${tubeBottom} Q${tubeRight} ${tubeBottom} ${tubeRight} ${tubeBottom - 10} L${tubeRight} ${tubeTop}" fill="none" stroke="var(--chalk-dim)" stroke-width="3"/>`;
-
-    for (let v = 9; v <= 54; v += 9) {
-      const y = tubeBottom - (v / MAX_VOL) * usableHeight;
-      s += `<line x1="${tubeLeft - 6}" y1="${y}" x2="${tubeLeft}" y2="${y}" stroke="var(--chalk-dim)" stroke-width="1.4"/>`;
-      s += `<text x="${tubeLeft - 9}" y="${y + 3}" font-size="7" fill="var(--chalk-dim)" text-anchor="end">${v}</text>`;
-    }
-
-    const clipId = `mzTubeClip-${uid}`;
-    s += `<clipPath id="${clipId}"><path d="M${tubeLeft} ${tubeTop} L${tubeLeft} ${tubeBottom - 10} Q${tubeLeft} ${tubeBottom} ${tubeLeft + 8} ${tubeBottom} L${tubeRight - 8} ${tubeBottom} Q${tubeRight} ${tubeBottom} ${tubeRight} ${tubeBottom - 10} L${tubeRight} ${tubeTop} Z"/></clipPath>`;
-    s += `<g clip-path="url(#${clipId})">`;
-    s += `<rect x="${tubeLeft}" y="${liquidTop}" width="${tubeRight - tubeLeft}" height="${tubeBottom - liquidTop}" fill="rgba(107,191,171,0.35)"/>`;
-    s += `<line x1="${tubeLeft}" y1="${liquidTop}" x2="${tubeRight}" y2="${liquidTop}" stroke="var(--teal)" stroke-width="2"/>`;
-    s += `</g>`;
-    s += `<text x="60" y="212" font-size="8" fill="var(--chalk-dim)" text-anchor="middle">eau pure</text>`;
-    tubeSvg.innerHTML = s;
-
-    tubeCaption.innerHTML = `Éprouvette graduée : <strong style="color:var(--chalk);">${volume} mL</strong> d'eau pure prélevés.`;
-  }
-
-  /* ----- Étape 2 : nuée de molécules H2O, agitation rapide ----- */
-  const NANO_COUNT = 24, NANO_R = 90, NANO_CX = 110, NANO_CY = 110;
-  const NANO_MAX_SPEED = 4.2, NANO_JITTER = 0.5, NANO_MARGIN = 8;
-
-  function initNanoMolecules() {
-    nanoMols = [];
-    for (let i = 0; i < NANO_COUNT; i++) {
-      const ang = Math.random() * 2 * Math.PI;
-      const rad = Math.sqrt(Math.random()) * NANO_R * 0.85;
-      nanoMols.push({
-        x: NANO_CX + Math.cos(ang) * rad,
-        y: NANO_CY + Math.sin(ang) * rad,
-        vx: (Math.random() - 0.5) * 3.4,
-        vy: (Math.random() - 0.5) * 3.4,
-        angle: Math.random() * 360,
-        vAngle: (Math.random() - 0.5) * 12
-      });
-    }
-  }
-  function stepNanoMolecules() {
-    nanoMols.forEach(m => {
-      m.x += m.vx; m.y += m.vy; m.angle += m.vAngle;
-      const dx = m.x - NANO_CX, dy = m.y - NANO_CY;
-      const dist = Math.hypot(dx, dy);
-      if (dist > NANO_R - NANO_MARGIN) {
-        const nx = dx / dist, ny = dy / dist;
-        const dot = m.vx * nx + m.vy * ny;
-        m.vx -= 2 * dot * nx; m.vy -= 2 * dot * ny;
-        m.x = NANO_CX + nx * (NANO_R - NANO_MARGIN);
-        m.y = NANO_CY + ny * (NANO_R - NANO_MARGIN);
-      }
-      m.vx += (Math.random() - 0.5) * NANO_JITTER;
-      m.vy += (Math.random() - 0.5) * NANO_JITTER;
-      const speed = Math.hypot(m.vx, m.vy);
-      if (speed > NANO_MAX_SPEED) { m.vx *= NANO_MAX_SPEED / speed; m.vy *= NANO_MAX_SPEED / speed; }
+/* ------------------------------------------------------------------ */
+/* b. La masse molaire atomique : une case du tableau, une mole pesée   */
+/* ------------------------------------------------------------------ */
+/* symbole, Z, période, colonne, M (g/mol), famille, nom, « d'… / de … » */
+var C1_ELEM = [
+  ["H", 1, 1, 1, 1.0, "h", "Hydrogène", "d'hydrogène"], ["He", 2, 1, 18, 4.0, "g", "Hélium", "d'hélium"],
+  ["Li", 3, 2, 1, 6.9, "m", "Lithium", "de lithium"], ["Be", 4, 2, 2, 9.0, "m", "Béryllium", "de béryllium"], ["B", 5, 2, 13, 10.8, "n", "Bore", "de bore"], ["C", 6, 2, 14, 12.0, "n", "Carbone", "de carbone"], ["N", 7, 2, 15, 14.0, "n", "Azote", "d'azote"], ["O", 8, 2, 16, 16.0, "n", "Oxygène", "d'oxygène"], ["F", 9, 2, 17, 19.0, "n", "Fluor", "de fluor"], ["Ne", 10, 2, 18, 20.2, "g", "Néon", "de néon"],
+  ["Na", 11, 3, 1, 23.0, "m", "Sodium", "de sodium"], ["Mg", 12, 3, 2, 24.3, "m", "Magnésium", "de magnésium"], ["Al", 13, 3, 13, 27.0, "m", "Aluminium", "d'aluminium"], ["Si", 14, 3, 14, 28.1, "n", "Silicium", "de silicium"], ["P", 15, 3, 15, 31.0, "n", "Phosphore", "de phosphore"], ["S", 16, 3, 16, 32.1, "n", "Soufre", "de soufre"], ["Cl", 17, 3, 17, 35.5, "n", "Chlore", "de chlore"], ["Ar", 18, 3, 18, 39.9, "g", "Argon", "d'argon"]
+];
+var C1_FAM = { h: "#fff7ec", m: "#f7b477", n: "#a5cde6", g: "#f3dc98" }, C1_BILLE = { h: "#ffffff", m: "#ee8434", n: "#4b91c3", g: "#e3b93f" };
+function initCh1Atomes(cfg) {
+  let k = 7, aff = 16;
+  const place = (e, et) => et ? [34 + (e[3] < 3 ? e[3] - 1 : e[3] - 10) * 125, 30 + (e[2] - 1) * 125, 118] : [62 + (e[3] - 1) * 92, 34 + (e[2] - 1) * 92, 87];
+  function scene(now, et) {
+    const E = C1_ELEM[k], M = c1nb(E[4], 1), YB = et ? 1010 : 640, H = et ? 1110 : 740;
+    aff += (E[4] - aff) * 0.16;
+    if (Math.abs(aff - E[4]) < 0.04) aff = E[4];
+    let s = labRoom(YB, H);
+    C1_ELEM.forEach((e, i) => {
+      const p = place(e, et), c = p[2], on = i === k;
+      s += '<g data-e="' + i + '" style="cursor:pointer">' + labR(p[0], p[1], c, c, 10, C1_FAM[e[5]], on ? ' stroke="' + LAB.red + '" stroke-width="7"' : ' stroke="' + LAB.line + '" stroke-width="2.5"') +
+        labT(p[0] + c / 2, p[1] + c * 0.52, e[0], { size: c * 0.44, anchor: "middle", hand: 1 }) + labT(p[0] + c / 2, p[1] + c * 0.86, c1nb(e[4], 1), { size: c * 0.27, anchor: "middle", weight: 600, fill: on ? LAB.red : LAB.ink }) + "</g>";
     });
+    /* la case agrandie */
+    const bx = et ? 60 : 292, by = et ? 446 : 44, w = 236, L = (y, t, col, sub) => c16line(bx + w + 10, by + y, bx + w + 58, by + y, col, 3.5) + labT(bx + w + 74, by + y + 11, t, { size: 32, fill: col, weight: 700 }) + (sub ? labT(bx + w + 74, by + y + 50, sub, { size: 30, fill: LAB.soft }) : "");
+    s += labR(bx + 8, by + 10, w, 256, 16, "rgba(33,52,61,0.16)") + labR(bx, by, w, 256, 16, C1_FAM[E[5]], ' stroke="' + LAB.red + '" stroke-width="6"');
+    s += labT(bx + 22, by + 50, E[1], { size: 34, weight: 600 }) + labT(bx + w / 2 + (E[0].length > 1 ? 14 : 0), by + 142, E[0], { size: E[0].length > 1 ? 100 : 118, anchor: "middle", hand: 1 }) + labT(bx + w / 2, by + 184, E[6], { size: 30, anchor: "middle" }) + labT(bx + w / 2, by + 238, M, { size: 48, anchor: "middle", weight: 700, fill: LAB.red });
+    s += L(38, "numéro atomique " + c1i("Z"), LAB.ink) + L(100, "symbole de l'élément", LAB.ink) + L(170, "masse molaire atomique", LAB.red, "sous le symbole, en g/mol");
+    /* une mole d'atomes sur la balance */
+    const X = et ? 300 : 520, r = 8 + 2.6 * E[2];
+    let b = "";
+    for (let i = 0; i < 24; i++) b += c16dot(-60 + (i % 6) * 24 + (Math.floor(i / 6) % 2) * 6 - 3, -18 - Math.floor(i / 6) * 25, r, C1_BILLE[E[5]], null, LAB.ink).replace('stroke-width="3"', 'stroke-width="2"');
+    s += labG(X, YB + 10, 1.12, labBalance(c1nb(aff, 1) + " g") + labG(0, -106, 1, labP("M-80 -4 V-128 Q-80 -142 -66 -142 H66 Q80 -142 80 -128 V-4Z", LAB.glass) + b + labP("M-80 -4 V-128 Q-80 -142 -66 -142 H66 Q80 -142 80 -128 V-4Z", null, LAB.line, 5) + labR(-62, -164, 124, 24, 6, LAB.or)));
+    const tx = et ? 560 : 800, ty = YB - 212;
+    s += labR(tx + 8, ty + 10, et ? 596 : 720, 176, 14, "rgba(33,52,61,0.16)") + labR(tx, ty, et ? 596 : 720, 176, 14, LAB.paper);
+    s += labT(tx + 30, ty + 52, "1 mole d'atomes " + E[7], { size: 34, weight: 700 }) + labT(tx + 30, ty + 96, "6,02 × 10²³ atomes, toujours", { size: 30, fill: LAB.soft }) + labT(tx + 30, ty + 150, c1i("M") + "(" + E[0] + ") = " + M + " g/mol", { size: 48, hand: 1, fill: C1.brun });
+    return s;
   }
-  function renderNanoMolecules() {
-    let s = `<circle cx="${NANO_CX}" cy="${NANO_CY}" r="${NANO_R}" fill="rgba(255,255,255,0.03)" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-    nanoMols.forEach(m => { s += mzWaterMolecule(m.x, m.y, 1, m.angle); });
-    microSvg.innerHTML = s;
-  }
-  function startNanoAnim() {
-    stopNanoAnim();
-    initNanoMolecules();
-    function frame() {
-      stepNanoMolecules();
-      renderNanoMolecules();
-      nanoRAF = requestAnimationFrame(frame);
+  const S = c1scene(cfg, {
+    titre: "Tableau périodique et masse d'une mole d'atomes", h: (et) => et ? 1110 : 740, deckW: "94%", scene: scene,
+    ctl: [{ type: "pas", nom: "Élément", aria: "le numéro atomique", val: () => C1_ELEM[k][0], go: (d) => { k = Math.max(0, Math.min(17, k + d)); }, lim: () => [k === 0, k === 17] }],
+    texte: () => {
+      const E = C1_ELEM[k];
+      return c1texte("Une mole d'atomes " + E[7] + " pèse " + c1nb(E[4], 1) + " g", "Un seul atome pèse " + formatSci(E[4] / NA) + " g. Une mole en contient 6,02 × 10²³, d'où " + formatSci(E[4] / NA) + " × 6,02 × 10²³ = " + c1nb(E[4], 1) + " g. Le bocal contient le même nombre d'atomes pour tous les éléments : seule la masse change.");
     }
-    nanoRAF = requestAnimationFrame(frame);
-  }
-  function stopNanoAnim() {
-    if (nanoRAF) cancelAnimationFrame(nanoRAF);
-    nanoRAF = null;
-  }
-
-  function runCountAnimation() {
-    cancelAnimationFrame(countRAF);
-    const N = currentN() * NA;
-    const start = performance.now();
-    microMsg.textContent = "À l'échelle atomique, les molécules sont identiques mais beaucoup trop nombreuses pour être comptées une par une.";
-    microCount.innerHTML = `<div class="mz-count-sci">N ≈ <strong style="color:var(--yellow)"></strong></div>`;
-    const sciEl = microCount.querySelector("strong");
-    function frame(now) {
-      const t = now - start;
-      let display;
-      if (t < 900) {
-        const p = t / 900;
-        display = String(Math.floor(Math.pow(p, 0.55) * 999));
-      } else if (t < 2200) {
-        const p = (t - 900) / 1300;
-        const logVal = Math.log10(999) + (Math.log10(N) - Math.log10(999)) * easeOutCubic(p);
-        display = formatSci(Math.pow(10, logVal));
-      } else {
-        showFinalCount();
-        return;
-      }
-      sciEl.textContent = display;
-      countRAF = requestAnimationFrame(frame);
-    }
-    countRAF = requestAnimationFrame(frame);
-  }
-  function showFinalCount() {
-    const N = currentN() * NA;
-    microMsg.textContent = "À l'échelle atomique, les molécules sont identiques mais beaucoup trop nombreuses pour être comptées une par une.";
-    microCount.innerHTML = `
-      <div class="mz-count-sci">N ≈ <strong style="color:var(--yellow)">${formatSci(N)}</strong></div>
-      <div class="mz-count-full">soit <strong style="color:var(--chalk)">${mzFullDigitsString(N)}</strong> molécules d'eau</div>
-      <div class="mz-count-words">— autrement dit environ <strong>${mzWordsPhrase(N)}</strong> !</div>
-    `;
-  }
-
-  /* ----- Étape 3 : sacs à cordon avec molécules H2O animées à l'intérieur ----- */
-  function makeBagParticles(half) {
-    const count = half ? 5 : 9;
-    const arr = [];
-    for (let i = 0; i < count; i++) {
-      const x = half ? 55 + Math.random() * 90 : 45 + Math.random() * 110;
-      const y = half ? 162 + Math.random() * 40 : 115 + Math.random() * 85;
-      arr.push({
-        x, y,
-        vx: (Math.random() - 0.5) * 0.7,
-        vy: (Math.random() - 0.5) * 0.7,
-        angle: Math.random() * 360,
-        vAngle: (Math.random() - 0.5) * 3
-      });
-    }
-    return arr;
-  }
-  function stepBagParticles(bag) {
-    const minX = 42, maxX = 158;
-    const minY = bag.half ? 155 : 108, maxY = 208;
-    bag.particles.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.angle += p.vAngle;
-      if (p.x < minX || p.x > maxX) { p.vx *= -1; p.x = Math.max(minX, Math.min(maxX, p.x)); }
-      if (p.y < minY || p.y > maxY) { p.vy *= -1; p.y = Math.max(minY, Math.min(maxY, p.y)); }
-      p.vx += (Math.random() - 0.5) * 0.12;
-      p.vy += (Math.random() - 0.5) * 0.12;
-      const speed = Math.hypot(p.vx, p.vy), maxSpeed = 0.9;
-      if (speed > maxSpeed) { p.vx *= maxSpeed / speed; p.vy *= maxSpeed / speed; }
-    });
-  }
-  function buildSacks() {
-    const n = currentN();
-    const fullBags = Math.floor(n + 1e-9);
-    const hasHalf = Math.abs(n - fullBags - 0.5) < 1e-9;
-    sackBags = [];
-    for (let i = 0; i < fullBags; i++) sackBags.push({ half: false, particles: makeBagParticles(false) });
-    if (hasHalf) sackBags.push({ half: true, particles: makeBagParticles(true) });
-
-    const N = n * NA;
-    formulaWrap.innerHTML = `<div class="mz-formula-eq">n = ${n.toFixed(1).replace(".", ",")} mol &nbsp;·&nbsp; N = n × N<sub>A</sub> = ${n.toFixed(1).replace(".", ",")} × 6,02×10²³ ≈ <strong style="color:var(--yellow)">${formatSci(N)}</strong></div>`;
-  }
-  function renderSacks() {
-    // Ne touche plus au DOM (pas d'innerHTML) : met seulement à jour les
-    // attributs des molécules déjà créées par buildSacksDOM(). Voir la note
-    // dans buildSacksDOM() pour la raison de ce choix.
-    sackDom.forEach(({ bag, moleculeEls }) => {
-      bag.particles.forEach((p, idx) => {
-        mzUpdateMoleculeEl(moleculeEls[idx], p.x, p.y, 0.85, p.angle);
-      });
-    });
-  }
-  function buildSacksDOM() {
-    // Construit le DOM des sacs une seule fois (à l'entrée de l'étape 3, ou
-    // quand n change) plutôt qu'à chaque frame. Reconstruire un <svg> complet
-    // (avec son animation CSS d'entrée) 60x/s empêchait l'animation de se
-    // terminer et laissait les sacs bloqués à opacity:0 — c'était la cause du
-    // bug "aucune image pour les sacs".
-    sacksWrap.innerHTML = "";
-    sackDom = [];
-    sackBags.forEach(bag => {
-      const wrapper = document.createElement("div");
-      wrapper.className = "mz-sack";
-
-      const svg = document.createElementNS(MZ_SVG_NS, "svg");
-      svg.setAttribute("viewBox", "0 0 200 220");
-      svg.innerHTML = mzBagShell(bag.half); // statique : construit une fois, jamais reconstruit ensuite
-
-      const molGroup = document.createElementNS(MZ_SVG_NS, "g");
-      const moleculeEls = bag.particles.map(() => {
-        const els = mzCreateMoleculeEl(0.85);
-        molGroup.appendChild(els.g);
-        return els;
-      });
-      svg.appendChild(molGroup);
-      wrapper.appendChild(svg);
-
-      const label = document.createElement("div");
-      label.className = "mz-sack-label";
-      label.textContent = bag.half ? "0,5 mol" : "1 mol";
-      wrapper.appendChild(label);
-
-      const count = document.createElement("div");
-      count.className = "mz-sack-count";
-      count.textContent = bag.half ? "3,01×10²³ H₂O" : "6,02×10²³ H₂O";
-      wrapper.appendChild(count);
-
-      sacksWrap.appendChild(wrapper);
-      sackDom.push({ bag, moleculeEls });
-    });
-    renderSacks(); // positionne les molécules dès la construction, avant la 1ère frame d'animation
-  }
-  function startSackAnim() {
-    stopSackAnim();
-    function frame() {
-      sackBags.forEach(stepBagParticles);
-      renderSacks();
-      sackRAF = requestAnimationFrame(frame);
-    }
-    sackRAF = requestAnimationFrame(frame);
-  }
-  function stopSackAnim() {
-    if (sackRAF) cancelAnimationFrame(sackRAF);
-    sackRAF = null;
-  }
-
-  /* ----- Navigation entre étapes ----- */
-  function goLevel(target, opts) {
-    opts = opts || {};
-    level = target;
-    stepBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.step) === target));
-    Object.keys(levelEls).forEach(k => levelEls[k].classList.toggle("mz-visible", Number(k) === target));
-
-    if (target !== 2) stopNanoAnim();
-    if (target !== 3) stopSackAnim();
-
-    if (target === 1) drawTube();
-    if (target === 2) {
-      startNanoAnim();
-      if (opts.animateCount) runCountAnimation();
-      else showFinalCount();
-    }
-    if (target === 3) {
-      buildSacks();
-      buildSacksDOM();
-      startSackAnim();
-    }
-  }
-
-  stepBtns.forEach(b => b.addEventListener("click", () => goLevel(Number(b.dataset.step), { animateCount: false })));
-  rangeEl.addEventListener("input", () => {
-    volume = Number(rangeEl.value);
-    drawTube(); // toujours à jour, même si l'étape 1 n'est pas affichée
-    if (level === 2) showFinalCount(); // pas de replay de l'animation vertigineuse à chaque glissement
-    if (level === 3) { buildSacks(); buildSacksDOM(); } // nouveau nombre de sacs → on reconstruit le DOM (boucle déjà active)
   });
-  zoomBtn.addEventListener("click", () => goLevel(2, { animateCount: true }));
-  packBtn.addEventListener("click", () => goLevel(3));
-
-  drawTube();
+  if (S) S.svg.addEventListener("click", (e) => { const g = c1cible(e); if (g) { k = +g.getAttribute("data-e"); S.maj(); } });
 }
 
-/* ---------- b. Masse molaire atomique (tableau périodique interactif) ---------- */
-function initAtomicMolarMass(cfg) {
-  const tableEl = document.getElementById(cfg.tableId);
-  const readout = document.getElementById(cfg.readoutId);
-
-  function buildTable() {
-    tableEl.innerHTML = "";
-    for (let period = 1; period <= 3; period++) {
-      for (let col = 1; col <= 18; col++) {
-        const cell = document.createElement("div");
-        if (ch1IsValidSlot(period, col)) {
-          const el = CH1_ELEMENTS.find(e => e.period === period && e.group === col);
-          cell.className = "ptable-slot cat-" + el.cat;
-          cell.textContent = el.symbol;
-          cell.dataset.symbol = el.symbol;
-          cell.addEventListener("click", () => selectAtom(el.symbol));
-        } else {
-          cell.className = "ptable-cell empty";
-        }
-        tableEl.appendChild(cell);
-      }
+/* ------------------------------------------------------------------ */
+/* c. La masse molaire moléculaire : les masses des atomes s'ajoutent   */
+/* ------------------------------------------------------------------ */
+var C1_AT = { C: { M: 12, f: "#3d4b52", t: "#fff", r: 62 }, H: { M: 1, f: "#ffffff", t: "#21343d", r: 42 }, O: { M: 16, f: "#d4492f", t: "#fff", r: 58 } };
+/* atomes : [symbole, x, y] ; liaisons : [i, j, ordre] ; décompte dans l'ordre de la formule */
+var C1_MOL = [
+  { f: "H₂O", n: "eau", a: [["O", 0, -30], ["H", -98, 46], ["H", 98, 46]], l: [[0, 1, 1], [0, 2, 1]], d: [["H", 2], ["O", 1]] },
+  { f: "CO₂", n: "dioxyde de carbone", a: [["C", 0, 0], ["O", -152, 0], ["O", 152, 0]], l: [[0, 1, 2], [0, 2, 2]], d: [["C", 1], ["O", 2]] },
+  { f: "CH₄", n: "méthane", a: [["C", 0, 0], ["H", 0, -122], ["H", -118, 34], ["H", 38, 118], ["H", 116, 22]], l: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]], d: [["C", 1], ["H", 4]] },
+  { f: "CH₃OH", n: "méthanol", a: [["C", -70, 10], ["O", 78, -28], ["H", -118, -104], ["H", -182, 58], ["H", -44, 128], ["H", 168, 34]], l: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [1, 5, 1]], d: [["C", 1], ["H", 4], ["O", 1]] }
+];
+function initCh1Molecules(cfg) {
+  let k = 1, t0 = null;
+  const YB = 590, X0 = 96, K = 20.6, CX = 300, CY = 232;
+  /* ordre des briques : celui du décompte */
+  const ordre = (m) => { const l = []; m.d.forEach((d) => m.a.forEach((a, i) => { if (a[0] === d[0]) l.push(i); })); return l; };
+  const total = (m) => m.d.reduce((s, d) => s + d[1] * C1_AT[d[0]].M, 0);
+  function boule(sym, x, y, z) { const A = C1_AT[sym]; return c16dot(x, y, c16f(A.r * z), A.f, null, LAB.ink) + '<ellipse cx="' + c16f(x - A.r * z * 0.32) + '" cy="' + c16f(y - A.r * z * 0.42) + '" rx="' + c16f(A.r * z * 0.26) + '" ry="' + c16f(A.r * z * 0.15) + '" fill="#fff" opacity="0.45"/>' + labT(x, y + A.r * z * 0.3, sym, { size: A.r * z * 0.9, anchor: "middle", fill: A.t, weight: 700 }); }
+  function scene(now) {
+    if (t0 === null) t0 = now;
+    const m = C1_MOL[k], t = (now - t0) / 1000 - 0.5, O = ordre(m);
+    let s = labRoom(YB, 700);
+    m.l.forEach((l) => {
+      const a = m.a[l[0]], b = m.a[l[1]], q = l[2] === 2 ? [-13, 13] : [0];
+      q.forEach((e) => { s += c16line(CX + a[1], CY + a[2] + e, CX + b[1], CY + b[2] + e, LAB.soft, 14); });
+    });
+    m.a.forEach((a) => { s += boule(a[0], CX + a[1], CY + a[2], 1); });
+    s += labT(840, 200, m.f, { size: 130, anchor: "middle", hand: 1 }) + labT(840, 262, m.n, { size: 38, anchor: "middle", fill: LAB.soft });
+    /* règle graduée en g/mol, sur le bord de la paillasse */
+    s += labR(X0 - 24, YB + 6, 50 * K + 48, 82, 8, "#fff3d6", ' stroke="' + LAB.edge + '" stroke-width="3"');
+    for (let v = 0; v <= 50; v++) s += c16line(X0 + v * K, YB + 8, X0 + v * K, YB + 8 + (v % 10 ? (v % 5 ? 12 : 20) : 28), LAB.ink, v % 5 ? 2 : 3.5);
+    for (let v = 0; v <= 50; v += 10) s += labT(X0 + v * K, YB + 72, v, { size: 30, anchor: v === 50 ? "end" : "middle", weight: 600 });
+    s += labT(X0 + 45 * K, YB + 72, "g/mol", { size: 26, anchor: "middle", fill: LAB.soft });
+    let x = X0;
+    O.forEach((i, j) => {
+      const a = m.a[i], A = C1_AT[a[0]], w = A.M * K, p = c16ease((t - j * 0.5) / 0.6);
+      if (p >= 1) s += labR(x, YB - 88, w, 92, Math.min(10, w / 5), A.f, ' stroke="' + LAB.ink + '" stroke-width="3"') + (w > 60 ? labT(x + w / 2, YB - 30, a[0], { size: 42, anchor: "middle", fill: A.t, weight: 700 }) + "" : labT(x + w / 2, YB - 34, a[0], { size: 19, anchor: "middle", fill: A.t, weight: 700 }));
+      else if (p > 0) s += boule(a[0], CX + a[1] + (x + w / 2 - CX - a[1]) * p, CY + a[2] + (YB - 44 - CY - a[2]) * p - 90 * Math.sin(Math.PI * p), 1 - 0.35 * p);
+      if (p >= 1) x += w;
+    });
+    const fin = t > O.length * 0.5 + 0.2, v = (x - X0) / K;
+    if (x > X0) s += c16line(x, YB - 120, x, YB + 34, LAB.red, 5) + labT(Math.min(x, 1010), YB - 136, (fin ? c1i("M") + " = " : "") + c1nb(v, 1) + (fin ? " g/mol" : ""), { size: fin ? 50 : 40, anchor: "middle", hand: 1, fill: LAB.red });
+    return s;
+  }
+  function fiche() {
+    const m = C1_MOL[k];
+    let b = labT(34, 62, "On compte les atomes", { size: 32, fill: LAB.soft }), y = 130;
+    m.d.forEach((d) => {
+      const A = C1_AT[d[0]];
+      b += c16dot(62, y - 12, 27, A.f, null, LAB.ink) + labT(62, y - 1, d[0], { size: 30, anchor: "middle", fill: A.t, weight: 700 }) + labT(106, y, d[1] + " × " + c1nb(A.M, 1), { size: 40, hand: 1 }) + labT(478, y, c1nb(d[1] * A.M, 1), { size: 40, hand: 1, anchor: "end" });
+      y += 74;
+    });
+    return c1fiche(454, "On additionne", b + c16line(34, 306, 478, 306, LAB.ink, 4) + labT(256, 356, "", {}) + labT(34, 356, c1i("M"), { size: 50, hand: 1, fill: C1.brun }) + labT(478, 356, c1nb(total(m), 1) + " g/mol", { size: 50, hand: 1, anchor: "end", fill: C1.brun }));
+  }
+  c1scene(cfg, {
+    titre: "Calcul d'une masse molaire moléculaire", h: 700, hf: 454, scene: scene, fiche: fiche,
+    ctl: [{ type: "choix", noms: C1_MOL.map((m) => m.f), val: () => k, set: (i) => { k = i; t0 = null; } }, { type: "btn", nom: "↺ Rejouer", go: () => { t0 = null; } }],
+    texte: () => {
+      const m = C1_MOL[k], c = (d, x) => (d[1] > 1 ? d[1] + " × " : "") + x;
+      return c1texte("M(" + m.f + ") = " + m.d.map((d) => c(d, "M(" + d[0] + ")")).join(" + ") + " = " + c1nb(total(m), 1) + " g/mol", "Chaque atome apporte sa masse molaire atomique : on ajoute les briques bout à bout, et on lit la somme sur la règle.");
     }
-  }
-
-  function selectAtom(symbol) {
-    const atom = CH1_ELEMENTS.find(e => e.symbol === symbol);
-    tableEl.querySelectorAll(".ptable-slot").forEach(c => c.classList.remove("selected"));
-    tableEl.querySelector(`[data-symbol="${symbol}"]`).classList.add("selected");
-    readout.innerHTML = `M(${atom.symbol}) = <strong style="color:var(--yellow)">${atom.M.toFixed(1)} g/mol</strong>`;
-  }
-
-  buildTable();
-  readout.textContent = "Clique sur un élément du tableau périodique pour afficher sa masse molaire atomique.";
+  });
 }
 
-/* ---------- c. Masse molaire moléculaire (schémas de Lewis) ---------- */
-function initMolecularMolarMass(cfg) {
-  const svg = document.getElementById(cfg.svgId);
-  const formulaEl = document.getElementById(cfg.formulaId);
-  const readout = document.getElementById(cfg.readoutId);
-  const buttons = cfg.buttonIds.map(id => document.getElementById(id));
-
-  const M = {};
-  CH1_ELEMENTS.forEach(e => { M[e.symbol] = e.M; });
-  const COL = CH1_ATOM_COLOR;
-
-  function atomDot(x, y, sym, r) {
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${COL[sym]}" opacity="0.9"/><text x="${x}" y="${y + 4}" font-size="11" fill="var(--board)" text-anchor="middle" font-weight="700">${sym}</text>`;
+/* ------------------------------------------------------------------ */
+/* d. Masse et quantité de matière : trois échantillons pesés           */
+/* ------------------------------------------------------------------ */
+var C1_ECH = [
+  { n: "Eau", f: "H₂O", M: 18.0, d: "d'eau", vol: 1 },
+  { n: "Sel", f: "NaCl", M: 58.5, d: "de sel", vol: 0.83, col: "#ffffff", omb: "#dfe8ec" },
+  { n: "Sucre", f: "C₁₂H₂₂O₁₁", M: 342, d: "de sucre", vol: 1.1, col: "#f3d9b1", omb: "#e2bd88" }
+];
+function initCh1Balances(cfg) {
+  let mode = 0, sel = 0, n = 0.5, m = 100;
+  const YB = 590, X = [205, 590, 975], vu = [9, 29.25, 171];
+  const qn = (e) => mode ? m / e.M : n, qm = (e) => mode ? m : n * e.M;
+  function scene() {
+    let s = labRoom(YB, 700);
+    C1_ECH.forEach((e, i) => {
+      vu[i] += (qm(e) - vu[i]) * 0.14;
+      if (Math.abs(vu[i] - qm(e)) < 0.03) vu[i] = qm(e);
+      const v = vu[i], on = i === sel, r = 15 * Math.cbrt(v * e.vol);
+      s += '<g data-e="' + i + '" style="cursor:pointer">' + labR(X[i] - 185, 26, 370, 118, 14, on ? LAB.paper : "rgba(255,247,236,0.45)", on ? ' stroke="' + LAB.or + '" stroke-width="6"' : "") +
+        labT(X[i], 72, e.n + " " + e.f, { size: 34, anchor: "middle", weight: 700 }) + labT(X[i], 122, c1i("n") + " = " + c1cs(qn(e), 3) + " mol", { size: 38, anchor: "middle", hand: 1, fill: mode ? C1.brun : LAB.ink });
+      s += labG(X[i], YB + 10, 1.16, labBalance(c1cs(v, v < 10 ? 2 : 3) + " g") + labG(0, -106, 1, i ? labP("M-118 -8 H118 L104 0 H-104Z", "#fff", LAB.line, 4) + labG(0, -8, 1, c1tas(r, e.col, e.omb)) : labBeaker(C1.eau, v / 262)));
+      s += labT(X[i], 676, c1i("M") + " = " + c1cs(e.M, 3) + " g/mol", { size: 34, anchor: "middle", hand: 1 }) + "</g>";
+    });
+    return s;
   }
-  function lonePair(x, y, angleDeg) {
-    const a = (angleDeg * Math.PI) / 180;
-    const dx = Math.cos(a) * 5, dy = Math.sin(a) * 5;
-    return `<circle cx="${x - dy}" cy="${y + dx}" r="1.6" fill="var(--chalk)"/><circle cx="${x + dy}" cy="${y - dx}" r="1.6" fill="var(--chalk)"/>`;
+  function fiche() {
+    const e = C1_ECH[sel], N = c1cs(qn(e), 3), G = c1cs(qm(e), 3), Q = c1cs(e.M, 3);
+    let b;
+    if (mode) b = labT(256, 60, "On connaît m et M", { size: 32, anchor: "middle", fill: LAB.soft }) + labT(36, 158, c1i("n") + " =", { size: 52, hand: 1 }) + c1frac(192, 142, c1i("m"), c1i("M"), 50, 70) + labT(242, 158, "=", { size: 52, hand: 1 }) + c1frac(392, 142, G, Q, 50, 140) + c16line(34, 244, 478, 244, LAB.paper2, 4) + labT(256, 324, c1i("n") + " = " + N + " mol", { size: 56, hand: 1, anchor: "middle", fill: C1.brun });
+    else b = labT(256, 60, "On connaît n et M", { size: 32, anchor: "middle", fill: LAB.soft }) + labT(256, 132, c1i("m") + " = " + c1i("n") + " × " + c1i("M"), { size: 56, hand: 1, anchor: "middle" }) + labT(256, 202, "= " + N + " × " + Q, { size: 46, hand: 1, anchor: "middle" }) + c16line(34, 244, 478, 244, LAB.paper2, 4) + labT(256, 324, c1i("m") + " = " + G + " g", { size: 56, hand: 1, anchor: "middle", fill: C1.brun });
+    return c1fiche(440, e.n + " " + e.f, b);
   }
+  const S = c1scene(cfg, {
+    titre: "Trois échantillons pesés : eau, sel et sucre", h: 700, hf: 440, scene: scene, fiche: fiche,
+    ctl: [
+      { type: "choix", noms: ["Même quantité de matière", "Même masse"], val: () => mode, set: (i) => { mode = i; } },
+      { type: "pas", nom: "<em>n</em> (mol)", aria: "n", vu: () => !mode, val: () => c1cs(n, 3), go: (d) => { n = Math.round(Math.max(0.1, Math.min(1, n + d * 0.1)) * 10) / 10; }, lim: () => [n <= 0.1, n >= 1] },
+      { type: "pas", nom: "<em>m</em> (g)", aria: "m", vu: () => mode === 1, val: () => c1cs(m, 3), go: (d) => { m = Math.max(20, Math.min(200, m + d * 20)); }, lim: () => [m <= 20, m >= 200] }
+    ],
+    texte: () => mode ? c1texte("Même masse, quantités de matière différentes", "Pour une même masse, plus la masse molaire est grande, plus la quantité de matière est petite. Clique sur un échantillon pour voir son calcul.")
+      : c1texte("Même quantité de matière, masses différentes", "Les trois échantillons contiennent le même nombre d'entités. Celles du sucre sont les plus lourdes : sa masse est la plus grande. Clique sur un échantillon pour voir son calcul.")
+  });
+  if (S) S.svg.addEventListener("click", (e) => { const g = c1cible(e); if (g) { sel = +g.getAttribute("data-e"); S.maj(); } });
+}
 
-  const MOLECULES = {
-    CO2: {
-      atoms: [{ s: "C", n: 1 }, { s: "O", n: 2 }],
-      formulaParts: [{ t: "C", c: COL.C }, { t: "O", c: COL.O, sub: "2" }],
-      draw() {
-        const cy = 60, r = 15;
-        let s = "";
-        s += `<line x1="65" y1="${cy - 3}" x2="95" y2="${cy - 3}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += `<line x1="65" y1="${cy + 3}" x2="95" y2="${cy + 3}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += `<line x1="125" y1="${cy - 3}" x2="155" y2="${cy - 3}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += `<line x1="125" y1="${cy + 3}" x2="155" y2="${cy + 3}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += lonePair(50, cy, 90) + lonePair(50, cy, -0);
-        s += lonePair(170, cy, 90) + lonePair(170, cy, 0);
-        s += atomDot(50, cy, "O", r);
-        s += atomDot(110, cy, "C", r);
-        s += atomDot(170, cy, "O", r);
-        return s;
+/* ------------------------------------------------------------------ */
+/* e. Le volume molaire : trois gaz différents, le même volume          */
+/* ------------------------------------------------------------------ */
+var C1_GAZ = [
+  { n: "Dihydrogène", f: "H₂", M: 2, a: [[-9, 0, 9, "#fff"], [9, 0, 9, "#fff"]] },
+  { n: "Dioxygène", f: "O₂", M: 32, a: [[-11, 0, 13, "#d4492f"], [11, 0, 13, "#d4492f"]] },
+  { n: "Dioxyde de carbone", f: "CO₂", M: 44, a: [[-20, 0, 12, "#d4492f"], [20, 0, 12, "#d4492f"], [0, 0, 13, "#3d4b52"]] }
+];
+function initCh1Gaz(cfg) {
+  let n = 1, v = 24;
+  const YB = 590, X = [215, 590, 965], K = 430 / 72, L = 124;
+  function scene(now) {
+    v += (n * 24 - v) * 0.1;
+    if (Math.abs(v - n * 24) < 0.05) v = n * 24;
+    const yb = YB + 2, y = yb - v * K, t = now / 1000, nb = Math.round(n * 12);
+    let s = labRoom(YB, 700);
+    C1_GAZ.forEach((g, i) => {
+      const x = X[i], h = v * K;
+      s += labG(x, yb + 8, 1, labShadow(150)) + labR(x - L, yb - 460, 2 * L, 460, 0, "rgba(255,255,255,0.35)") + labR(x - L, y, 2 * L, h, 0, "rgba(255,247,236,0.75)");
+      for (let q = 0; q <= 72; q += 6) s += c16line(x + L - 4, yb - q * K, x + L - (q % 12 ? 18 : 32), yb - q * K, LAB.ink, q % 12 ? 2 : 3.5, null, 0.7);
+      for (let q = 12; q <= 72; q += 12) s += labT(x + L + 12, yb - q * K + 9, q, { size: 26 });
+      /* vitesse d'agitation en 1/√M à une même température */
+      const vit = 420 / Math.sqrt(g.M);
+      for (let j = 0; j < nb; j++) {
+        const a = c1alea(j, i) * 6.283, px = x - L + 30 + (2 * L - 60) * c1tri(c1alea(j, i + 3) * 2 + t * vit * (0.4 + Math.abs(Math.cos(a))) / 188 * (Math.cos(a) < 0 ? -1 : 1)), py = y + 24 + (h - 46) * c1tri(c1alea(j, i + 6) * 2 + t * vit * (0.4 + Math.abs(Math.sin(a))) / Math.max(60, h) * (Math.sin(a) < 0 ? -1 : 1));
+        s += '<g transform="translate(' + c16f(px) + " " + c16f(py) + ") rotate(" + c16f(j * 47 + t * 40 * (j % 2 ? 1 : -1)) + ')">' + g.a.map((q) => c16dot(q[0], q[1], q[2], q[3], null, LAB.ink).replace('stroke-width="3"', 'stroke-width="2"')).join("") + "</g>";
       }
+      s += labP("M" + (x - L) + " " + (yb - 460) + " V" + yb + " H" + (x + L) + " V" + (yb - 460), null, LAB.line, 7);
+      s += labR(x - 9, y - 58, 18, 40, 3, LAB.metal2) + labR(x - 46, y - 70, 92, 16, 8, LAB.metal2) + labR(x - L + 4, y - 22, 2 * L - 8, 24, 5, LAB.or);
+      s += labT(x, 60, g.n + " " + g.f, { size: 34, anchor: "middle", weight: 700 }).replace("<text", "<text") + labT(x, 676, c1i("m") + " = " + c1nb(n * g.M, 1) + " g", { size: 40, anchor: "middle", hand: 1 });
+    });
+    return s + c16line(X[0] - L - 34, y, X[2] + L, y, LAB.red, 4, "14 12");
+  }
+  function fiche() {
+    const N = c1cs(n, 3);
+    return c1fiche(462, "Volume du gaz", labT(256, 58, "à 20 °C et 1013 hPa", { size: 32, anchor: "middle", fill: LAB.soft }) + labT(256, 132, c1i("V") + " = " + c1i("n") + " × " + c16s(c1i("V"), "m", 56), { size: 56, hand: 1, anchor: "middle" }) + labT(256, 202, "= " + N + " × 24,0", { size: 46, hand: 1, anchor: "middle" }) + c16line(34, 240, 478, 240, LAB.paper2, 4) + labT(256, 316, c1i("V") + " = " + c1cs(n * 24, 3) + " L", { size: 60, hand: 1, anchor: "middle", fill: C1.brun }) + labT(256, 362, "le même pour les trois gaz", { size: 30, anchor: "middle", weight: 700, fill: LAB.red }));
+  }
+  c1scene(cfg, {
+    titre: "Trois gaz différents, même quantité de matière, même volume", h: 700, hf: 462, scene: scene, fiche: fiche,
+    ctl: [{ type: "pas", nom: "Quantité de matière <em>n</em> (mol)", aria: "n", val: () => c1cs(n, 3), go: (d) => { n = Math.max(0.5, Math.min(3, n + d * 0.25)); }, lim: () => [n <= 0.5, n >= 3] }],
+    texte: () => c1texte("Même quantité de matière, donc même volume", "Le volume ne dépend pas de la nature du gaz. La masse, elle, en dépend : m = n × M. Les tailles et le nombre de molécules dessinées sont symboliques.")
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* f. La concentration en quantité de matière                          */
+/* ------------------------------------------------------------------ */
+function initCh1Concentration(cfg) {
+  let n = 0.05, V = 0.25, vn = n, vV = V;
+  const YB = 590, X = 300, Z = 2.5;
+  function scene(now) {
+    vn += (n - vn) * 0.14; vV += (V - vV) * 0.14;
+    const C = vn / vV, col = c1mix("#cfe6f3", "#2f7fbd", Math.sqrt(C)), fr = vV * 10 * 34 / 160, top = YB - (8 + 160 * fr) * Z, nb = Math.round(n * 600);
+    let s = labRoom(YB, 700) + labG(X, YB + 6, Z, labShadow(100) + labBeaker(col, fr, 1));
+    for (let i = 1; i < 5; i++) s += labT(X + 116, YB + 6 - i * 34 * Z + 10, i * 100 + " mL", { size: 28, anchor: "end", weight: 600 });
+    for (let i = 0; i < nb; i++) s += c16dot(X - 165 + 330 * c1alea(i, 1) + 8 * Math.sin(now / 900 + i), top + 26 + (YB - 40 - top) * c1alea(i, 2) + 8 * Math.cos(now / 1000 + i * 2), 8, LAB.or, null, LAB.ink).replace('stroke-width="3"', 'stroke-width="2"');
+    const lx = 880, ly = 282, R = 212, py = YB - 74;
+    s += c16line(X - 70, py - 36, lx - R * 0.7, ly - R * 0.72, LAB.ink, 3, "10 9", 0.6) + c16line(X - 64, py + 36, lx - R * 0.45, ly + R * 0.9, LAB.ink, 3, "10 9", 0.6) + c16dot(X - 70, py, 36, "none").replace('fill="none"', 'fill="none" stroke="' + LAB.ink + '" stroke-width="5"');
+    s += c1loupe(lx, ly, R, S0 + "Lp", c1entites(lx, ly, R, Math.max(1, Math.round(60 * n / V)), now, 1, 15), col) + labT(lx, ly + R + 50, "toujours le même volume observé", { size: 30, anchor: "middle", weight: 600 });
+    s += labT(X, 676, "soluté : sulfate de cuivre", { size: 32, anchor: "middle", weight: 600 });
+    return s;
+  }
+  function fiche() {
+    return c1fiche(454, "Concentration", labT(64, 98, c1i("C") + " =", { size: 52, hand: 1 }) + c1frac(292, 82, c1i("n"), c16s(c1i("V"), "solution", 48), 48, 180) + labT(118, 236, "=", { size: 52, hand: 1 }) + c1frac(292, 220, c1cs(n, 2), c1cs(V, 2), 48, 150) + c16line(34, 300, 478, 300, LAB.paper2, 4) + labT(256, 358, c1i("C") + " = " + c1cs(n / V, 2) + " mol/L", { size: 52, hand: 1, anchor: "middle", fill: C1.brun }));
+  }
+  const S0 = cfg.containerId;
+  let sens = "";
+  c1scene(cfg, {
+    titre: "Concentration d'une solution de sulfate de cuivre", h: 700, hf: 454, scene: scene, fiche: fiche,
+    ctl: [
+      { type: "pas", nom: "<em>n</em> (mol)", aria: "n", val: () => c1cs(n, 2), go: (d) => { n = Math.round(Math.max(0.01, Math.min(0.1, n + d * 0.01)) * 100) / 100; sens = d > 0 ? "n+" : "n-"; }, lim: () => [n <= 0.01, n >= 0.1] },
+      { type: "pas", nom: "<em>V</em> (L)", aria: "V", val: () => c1cs(V, 2), go: (d) => { V = Math.round(Math.max(0.1, Math.min(0.4, V + d * 0.05)) * 100) / 100; sens = d > 0 ? "v+" : "v-"; }, lim: () => [V <= 0.1, V >= 0.4] }
+    ],
+    texte: () => {
+      const T = { "": ["Que devient C si on change n, puis V ?", "Modifie une seule grandeur à la fois et observe la teinte et la loupe."], "n+": ["Plus de soluté dans le même volume : C augmente", "La solution est plus foncée et la loupe montre plus d'entités."], "n-": ["Moins de soluté dans le même volume : C diminue", "La solution est plus claire et la loupe montre moins d'entités."], "v+": ["Le même soluté dans un plus grand volume : C diminue", "Le nombre d'entités dans le bécher n'a pas changé : elles sont plus espacées."], "v-": ["Le même soluté dans un plus petit volume : C augmente", "Le nombre d'entités dans le bécher n'a pas changé : elles sont plus serrées."] }[sens];
+      return c1texte(T[0], T[1]);
+    }
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* g. La dilution : la quantité de matière prélevée se conserve         */
+/* ------------------------------------------------------------------ */
+function initCh1Dilution(cfg) {
+  const P = [5, 10, 20, 25], F = [50, 100, 250], CM = 0.1, YB = 590, U = cfg.containerId;
+  let ip = 2, jf = 1, t0 = null;
+  function scene(now) {
+    if (t0 === null) t0 = now;
+    const t = (now - t0) / 1000, Vm = P[ip], Vf = F[jf], f = Vf / Vm, vers = c16ease((t - 0.9) / 1.6), eau = c16ease((t - 2.8) / 2.2), nb = Vm;
+    const frac = vers * (1 / f + (1 - 1 / f) * eau), C = frac > 0 ? 1 / (1 + (f - 1) * eau) : 1, kf = 0.88 * Math.cbrt(Vf / 100), X = [165, 530, 860];
+    const teinte = (c) => c1mix("#d3e7f2", C1.mere, Math.pow(c, 0.55));
+    let s = labRoom(YB, 700);
+    /* solution mère */
+    s += labG(X[0], YB + 8, 0.78, labShadow(112) + c1fiole(U + "m", C1.mere, 1, { bouchon: 1 }));
+    /* prélèvement */
+    s += labG(X[1], YB - 34, 0.9, labPipette(C1.mere, 1 - vers, U + "p"));
+    const dansPip = Math.round(nb * (1 - vers));
+    for (let i = 0; i < dansPip; i++) {
+      const yy = -(20 + 370 * (1 - vers) * (i + 0.5) / nb), w = yy < -192 && yy > -294 ? 22 : 4;
+      s += c16dot(X[1] + 0.9 * w * (2 * c1alea(i, 4) - 1), YB - 34 + 0.9 * yy, 6, LAB.or, null, LAB.ink).replace('stroke-width="3"', 'stroke-width="2"');
+    }
+    s += labT(X[1] + 34, 206, "trait de jauge", { size: 28, fill: LAB.red });
+    s += c16arrow(X[0] + 118, 420, X[1] - 62, 420, LAB.ink, 7, 26) + c16arrow(X[1] + 62, 420, X[2] - 128 * kf - 10, 420, LAB.ink, 7, 26);
+    /* solution fille : les entités restent les mêmes, leur espacement augmente */
+    let d = "";
+    const lv = c1niveau(frac, 0), haut = Math.max(lv, -196);
+    for (let i = 0; i < nb - dansPip; i++) {
+      const y = haut + 12 + (-18 - haut - 12) * c1alea(i, 7), w = y < -150 ? 46 : 82;
+      d += c16dot((2 * c1alea(i, 8) - 1) * w + 4 * Math.sin(now / 800 + i), y + 4 * Math.cos(now / 900 + i * 2), c16f(6 / kf), LAB.or, null, LAB.ink).replace('stroke-width="3"', 'stroke-width="' + c16f(2 / kf) + '"');
+    }
+    s += labG(X[2], YB + 8, kf, labShadow(112) + c1fiole(U + "f", teinte(C), frac, { dedans: d }));
+    if (eau > 0 && eau < 1) s += labP("M" + X[2] + " " + c16f(YB + 8 - 470 * kf) + " V" + c16f(YB + 8 + lv * kf), null, "#eaf6fc", 9) + labT(X[2] + 40, c16f(Math.max(40, YB + 8 - 450 * kf)), "eau distillée", { size: 30, weight: 600, fill: "#2b6a98" });
+    /* loupes : même volume observé dans les deux solutions */
+    s += c1loupe(X[0], 128, 88, U + "l1", c1entites(X[0], 128, 88, 48, now, 1, 8), C1.mere);
+    if (frac > 0) s += c1loupe(1082, 300, 88, U + "l2", c1entites(1082, 300, 88, Math.max(1, Math.round(48 * C)), now, 2, 8), teinte(C)) + c16line(X[2] + 88 * kf, YB - 80, 1050, 384, LAB.ink, 3, "10 9", 0.6);
+    s += labT(X[0], 676, "solution mère", { size: 34, anchor: "middle", weight: 700 }) + labT(X[1], 676, "pipette " + c1nb(Vm, 1) + " mL", { size: 34, anchor: "middle", weight: 700 }) + labT(X[2] + 30, 676, "solution fille " + c1nb(Vf, 1) + " mL", { size: 34, anchor: "middle", weight: 700 });
+    return s;
+  }
+  function fiche() {
+    const Vm = P[ip], Vf = F[jf], f = Vf / Vm, z = 40, mm = c1cs(CM * Vm, 2);
+    const v = (a, b) => c16s(c1i(a), b, z);
+    return c1fiche(560, "Facteur " + c1i("F") + " = " + c1cs(f, 2),
+      labT(34, 92, c1i("F") + " =", { size: 46, hand: 1 }) + c1frac(182, 78, c16s(c1i("V"), "f", 44), c16s(c1i("V"), "m", 44), 44, 72) + labT(236, 92, "=", { size: 46, hand: 1 }) + c1frac(374, 78, c1nb(Vf, 1), c1nb(Vm, 1), 44, 130) +
+      c16line(34, 150, 478, 150, LAB.paper2, 4) + labT(34, 206, v("C", "m") + " = 0,10 mol/L", { size: z, hand: 1 }) + labT(34, 264, v("C", "f") + " = " + c1cs(CM / f, 2) + " mol/L", { size: z, hand: 1, fill: C1.brun }) +
+      c16line(34, 300, 478, 300, LAB.paper2, 4) + labT(34, 346, "Soluté, en mmol :", { size: 30, fill: LAB.soft }) + labT(34, 400, v("n", "m") + " = " + c1nb(CM * Vm, Vm === 25 ? 1 : 1) + " prélevé", { size: 36, hand: 1 }) + labT(34, 452, v("n", "f") + " = " + c1nb(CM * Vm, 1) + " dans la fiole", { size: 36, hand: 1, fill: C1.brun }));
+  }
+  c1scene(cfg, {
+    titre: "Dilution d'une solution mère", h: 700, hf: 560, scene: scene, fiche: fiche,
+    ctl: [
+      { type: "choix", nom: "Pipette (mL)", noms: P.map(String), val: () => ip, set: (i) => { ip = i; t0 = null; } },
+      { type: "choix", nom: "Fiole (mL)", noms: F.map(String), val: () => jf, set: (i) => { jf = i; t0 = null; } },
+      { type: "btn", nom: "▶ Diluer", go1: 1, go: () => { t0 = null; } }
+    ],
+    texte: () => { const f = F[jf] / P[ip]; return c1texte("Volume multiplié par " + c1cs(f, 2) + ", concentration divisée par " + c1cs(f, 2), "On n'ajoute que de l'eau : tout le soluté prélevé se retrouve dans la fiole. La quantité de matière est conservée, les entités sont seulement plus espacées."); }
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* h. Le protocole de la dilution, geste par geste                     */
+/* ------------------------------------------------------------------ */
+var C1_ETAPES = [
+  { t: "Prélever la solution mère dans un bécher dédié", d: "Verse une quantité suffisante de solution mère du flacon d'origine dans un bécher propre et sec, réservé à cet usage. C'est dans <strong>ce bécher</strong> que tu prélèveras ensuite à la pipette.", m: ["Flacon de solution mère", "Bécher propre et sec"], v: "Ne jamais plonger la pipette dans le flacon d'origine : la moindre impureté contaminerait tout le stock de solution mère." },
+  { t: "Prélever le volume de solution mère à la pipette jaugée", d: "À l'aide d'une <strong>propipette</strong> (jamais à la bouche), prélève dans le bécher le volume calculé, avec une pipette jaugée adaptée.", m: ["Pipette jaugée", "Propipette (poire)"], v: "Vise avec le <strong>bas du ménisque</strong>, l'œil à hauteur du trait, pour éviter une erreur de parallaxe." },
+  { t: "Transférer dans la fiole jaugée", d: "Laisse couler le contenu de la pipette dans la fiole jaugée, <strong>pointe posée contre la paroi</strong> du col, pour éviter les éclaboussures.", m: ["Pipette jaugée", "Fiole jaugée"], v: "Ne souffle jamais dans la pipette pour évacuer la dernière goutte : elle est déjà prise en compte dans le jaugeage." },
+  { t: "Ajouter de l'eau distillée aux 2/3 et homogénéiser", d: "Ajoute de l'eau distillée à la <strong>pissette</strong> jusqu'aux deux tiers environ de la fiole, bouche, puis agite par mouvements circulaires doux.", m: ["Pissette d'eau distillée", "Bouchon de la fiole"], v: "Ne remplis pas encore jusqu'au trait : il faut garder de la place pour l'ajuster à l'étape suivante." },
+  { t: "Ajuster précisément au trait de jauge", d: "Complète au <strong>compte-gouttes</strong> jusqu'à ce que le bas du ménisque soit tangent au trait de jauge, l'œil à l'horizontale du trait.", m: ["Compte-gouttes", "Eau distillée"], v: "Avance goutte à goutte à l'approche du trait : un excès, même minime, oblige à tout recommencer." },
+  { t: "Boucher et homogénéiser par retournement", d: "Bouche la fiole jaugée et retourne-la une dizaine de fois, en maintenant fermement le bouchon.", m: ["Fiole jaugée bouchée"], v: "Sans homogénéisation suffisante, la concentration n'est pas la même partout dans la fiole." }
+];
+function initCh1Protocole(cfg) {
+  let k = 0, t0 = null;
+  const U = cfg.containerId, YB = 710, H = 820;
+  /* ménisque vu à la loupe ; e = écart au trait (0 : ajusté) */
+  function menisque(x, y, r, e, col, id) {
+    const g = 58, l = y + e;
+    return c1loupe(x, y, r, id, labR(x - g, y - r, 2 * g, 2 * r, 0, "#fff") + labP("M" + (x - g) + " " + c16f(l - 30) + " Q" + x + " " + c16f(l + 30) + " " + (x + g) + " " + c16f(l - 30) + " V" + (y + r) + " H" + (x - g) + "Z", col) + c16line(x - g, y - r, x - g, y + r, LAB.line, 7) + c16line(x + g, y - r, x + g, y + r, LAB.line, 7) + c16line(x - g, y, x + g, y, LAB.red, 6), LAB.wall2) +
+      labT(x, y + r + 48, Math.abs(e) < 2 ? "bas du ménisque sur le trait ✓" : "pas encore au trait", { size: 30, anchor: "middle", weight: 700, fill: Math.abs(e) < 2 ? "#23705c" : LAB.red });
+  }
+  const pip = (x, y, z, col, fr, id) => labG(x, y, z, labPipette(col, fr, id));
+  const SC = [
+    (t, now) => {
+      const p = c16ease((t % 5 - 0.5) / 2.6), co = t % 5 > 0.45 && t % 5 < 3.1;
+      let s = labG(700, YB + 8, 1.6, labShadow(100) + labBeaker(C1.mere, 0.55 * p, 1));
+      if (co) s += labP("M664 300 C692 306 700 340 700 " + c16f(YB - 14 - 140 * p), null, C1.mere, 17);
+      s += '<g transform="translate(362 388) rotate(74)">' + c1flacon(U + "fl", C1.mere, 0.62 - 0.16 * p, 74) + "</g>";
+      return s + labG(300, YB + 8, 1, labShadow(56) + labR(-44, -40, 88, 40, 8, LAB.ink)) + labT(300, 800, "bouchon", { size: 32, anchor: "middle", weight: 600 }) + labT(700, 800, "bécher dédié", { size: 34, anchor: "middle", weight: 700 }) + labT(860, 330, "jamais de pipette", { size: 32, weight: 700, fill: LAB.red }) + labT(860, 372, "dans le flacon", { size: 32, weight: 700, fill: LAB.red });
     },
-    CH4: {
-      atoms: [{ s: "C", n: 1 }, { s: "H", n: 4 }],
-      formulaParts: [{ t: "C", c: COL.C }, { t: "H", c: COL.H, sub: "4" }],
-      draw() {
-        const cx = 110, cy = 60, r = 15, rh = 11, d = 42;
-        let s = "";
-        [[0, -d], [0, d], [-d, 0], [d, 0]].forEach(([dx, dy]) => {
-          s += `<line x1="${cx}" y1="${cy}" x2="${cx + dx}" y2="${cy + dy}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        });
-        s += atomDot(cx, cy, "C", r);
-        [[0, -d], [0, d], [-d, 0], [d, 0]].forEach(([dx, dy]) => {
-          s += atomDot(cx + dx, cy + dy, "H", rh);
-        });
-        return s;
-      }
+    (t) => {
+      const p = c16ease((t - 0.4) / 2.6), y = YB - 30, tr = y - 400 * 1.06;
+      return labG(400, YB + 8, 1.6, labShadow(100) + labBeaker(C1.mere, 0.55 - 0.08 * p, 1)) + pip(400, y, 1.06, C1.mere, p, U + "p2") + c16line(172, tr, 372, tr, LAB.ink, 3.5, "12 10") + c1oeil(118, tr) + labT(118, tr + 80, "œil au niveau", { size: 30, anchor: "middle" }) + labT(118, tr + 116, "du trait", { size: 30, anchor: "middle" }) + labT(470, 100, "propipette", { size: 32, weight: 600 }) + labT(446, 392, "pipette jaugée", { size: 32, weight: 600 }) + c16line(430, tr, 660, tr, LAB.ink, 3, "10 9", 0.6) + menisque(860, tr, 180, 190 * (1 - p), C1.mere, U + "l2");
     },
-    CH3OH: {
-      atoms: [{ s: "C", n: 1 }, { s: "H", n: 4 }, { s: "O", n: 1 }],
-      formulaParts: [{ t: "C", c: COL.C }, { t: "H", c: COL.H, sub: "3" }, { t: "O", c: COL.O }, { t: "H", c: COL.H }],
-      draw() {
-        const cCx = 65, cy = 60, r = 15, rh = 11, rO = 15;
-        const oX = 125;
-        const hoX = 175;
-        let s = "";
-        s += `<line x1="${cCx}" y1="${cy}" x2="${cCx}" y2="${cy - 38}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += `<line x1="${cCx}" y1="${cy}" x2="${cCx - 34}" y2="${cy - 20}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += `<line x1="${cCx}" y1="${cy}" x2="${cCx - 20}" y2="${cy + 34}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += `<line x1="${cCx}" y1="${cy}" x2="${oX}" y2="${cy}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += `<line x1="${oX}" y1="${cy}" x2="${hoX}" y2="${cy}" stroke="var(--chalk-dim)" stroke-width="2"/>`;
-        s += lonePair(oX, cy, 90) + lonePair(oX, cy, -90);
-        s += atomDot(cCx, cy, "C", r);
-        s += atomDot(cCx, cy - 38, "H", rh);
-        s += atomDot(cCx - 34, cy - 20, "H", rh);
-        s += atomDot(cCx - 20, cy + 34, "H", rh);
-        s += atomDot(oX, cy, "O", rO);
-        s += atomDot(hoX, cy, "H", rh);
-        return s;
-      }
+    (t) => {
+      const p = c16ease((t - 0.5) / 3), R = 14, z = 0.86;
+      /* fiole inclinée : la pointe de la pipette touche la paroi du col */
+      return '<g transform="translate(520 ' + (YB + 2) + ") rotate(" + R + ") scale(" + z + ')">' + labShadow(90) + c1fiole(U + "f3", C1.mere, 0.2 * p, { rot: R }) + "</g>" + pip(622, 394, 0.64, C1.mere, 1 - p, U + "p3") + (p > 0.02 && p < 0.98 ? labP("M624 396 Q600 470 566 " + c16f(YB - 60), null, C1.mere, 5) : "") +
+        c16line(640, 380, 780, 330, LAB.ink, 3) + labT(792, 326, "pointe contre la paroi", { size: 32, weight: 700 }) + labT(792, 366, "écoulement sans à-coup", { size: 30, fill: LAB.soft }) + labT(560, 800, "fiole jaugée, légèrement inclinée", { size: 34, anchor: "middle", weight: 700 });
     },
-    Al2O3: {
-      atoms: [{ s: "Al", n: 2 }, { s: "O", n: 3 }],
-      formulaParts: [{ t: "Al", c: COL.Al, sub: "2" }, { t: "O", c: COL.O, sub: "3" }],
-      draw() {
-        const cy = 60, r = 15;
-        const xs = [35, 70, 105, 140, 175];
-        const labels = ["Al", "O", "Al", "O", "O"];
-        let s = "";
-        s += `<text x="110" y="20" font-size="8.5" fill="var(--chalk-dim)" text-anchor="middle">composé ionique — pas de liaison covalente</text>`;
-        xs.forEach((x, i) => {
-          const sym = labels[i];
-          const charge = sym === "Al" ? "3+" : "2−";
-          s += atomDot(x, cy, sym, r);
-          s += `<text x="${x + 11}" y="${cy - 12}" font-size="8" fill="${COL[sym === 'Al' ? 'Al' : 'O']}" text-anchor="middle">${charge}</text>`;
-        });
-        return s;
-      }
+    (t, now) => {
+      const p = c16ease((t - 0.4) / 2.6), ag = t > 3.4, rot = ag ? 7 * Math.sin(now / 170) : 0, jet = t > 0.35 && t < 3;
+      const col = c1mix(C1.mere, C1.fille, p);
+      let s = "";
+      if (jet) s += labP("M590 196 Q700 160 716 250 V" + c16f(YB - 60 - 120 * p), null, "#eaf6fc", 10);
+      s += labG(716, YB + 8, 1.06, labShadow(112)) + '<g transform="translate(716 ' + (YB + 4) + ") rotate(" + c16f(rot) + ') scale(1.06)">' + c1fiole(U + "f4", col, 0.2 + 0.47 * p, { rot: rot, bouchon: ag }) + "</g>";
+      /* pissette */
+      s += labG(330, ag ? YB + 6 : 560, 1.15, (ag ? labShadow(90) : "") + labP("M-86 -16 V-190 Q-86 -226 -36 -236 H36 Q86 -226 86 -190 V-16 Q86 0 68 0 H-68 Q-86 0 -86 -16Z", "#fff", LAB.line, 5) + labP("M-81 -120 H81 V-16 Q81 -4 68 -4 H-68 Q-81 -4 -81 -16Z", C1.eau) + labR(-40, -274, 80, 42, 8, LAB.bl) + labP("M0 -270 V-300 Q0 -330 34 -330 H60 L" + (ag ? "150 -300" : "222 -316"), null, LAB.bl, 9) + labT(0, -160, "eau", { size: 30, anchor: "middle", weight: 700 }) + labT(0, -126, "distillée", { size: 30, anchor: "middle", weight: 700 }));
+      if (ag) s += labP("M596 640 C560 742 868 742 834 640", null, LAB.red, 7) + labP("M818 662 L834 636 L852 660", null, LAB.red, 7) + labT(870, 470, "agitation circulaire", { size: 32, weight: 700, fill: LAB.red });
+      const y = YB + 4 + c1niveau(0.67, 0) * 1.06;
+      return s + c16line(842, y, 900, y, LAB.ink, 3) + labT(912, y + 11, "2/3 environ", { size: 34, weight: 700 }) + labT(330, 800, "pissette", { size: 34, anchor: "middle", weight: 700 });
+    },
+    (t) => {
+      const g = Math.min(5, Math.floor(t / 0.8)), p = g / 5, q = (t / 0.8) % 1, Z = 1.06, X = 430, tr = YB + 6 - 330 * Z, m = YB + 6 - 440 * Z, y0 = -262 - 68 * p;
+      let s = labG(X, YB + 6, Z, labShadow(112) + c1fiole(U + "f5", C1.fille, 1, { dedans: "" }).replace(/(<rect x="-520" y=")[^"]*/, "$1" + c16f(y0)));
+      s += labG(X, m - 26, 1, labP("M-3 0 L-12 -44 V-112 H12 V-44 L3 0Z", "rgba(255,255,255,0.85)", LAB.line, 4) + labP("M-9 -44 H9 V-84 H-9Z", C1.eau) + labP("M-16 -108 H16 V-128 Q26 -140 22 -164 Q0 -184 -22 -164 Q-26 -140 -16 -128Z", LAB.or));
+      if (g < 5) s += labP("M" + X + " " + c16f(m - 22 + (tr - m + 40) * q * q) + " q9 14 0 21 q-9 -7 0 -21Z", "#2b6a98");
+      return s + c16line(172, tr, X - 32, tr, LAB.ink, 3.5, "12 10") + c1oeil(118, tr) + labT(118, tr + 80, "œil au niveau", { size: 30, anchor: "middle" }) + labT(118, tr + 116, "du trait", { size: 30, anchor: "middle" }) + c16line(X + 32, tr, 676, tr, LAB.ink, 3, "10 9", 0.6) + menisque(870, tr, 180, 130 * (1 - p), C1.fille, U + "l5") + labT(X + 44, m - 90, "compte-gouttes", { size: 32, weight: 600 }) + labT(X, 800, "fiole jaugée", { size: 34, anchor: "middle", weight: 700 });
+    },
+    (t) => {
+      const c = t % 5, a = c < 0.6 ? 0 : c < 1.9 ? 180 * c16ease((c - 0.6) / 1.3) : c < 2.8 ? 180 : c < 4.1 ? 180 - 180 * c16ease((c - 2.8) / 1.3) : 0;
+      return '<g transform="translate(560 400) rotate(' + c16f(a) + ') translate(0 236)">' + c1fiole(U + "f6", C1.fille, 1, { rot: a, bouchon: 1 }) + "</g>" +
+        labP("M300 540 A280 280 0 0 1 330 220", null, LAB.red, 8) + labP("M304 238 L332 216 L338 252", null, LAB.red, 8) + labP("M820 260 A280 280 0 0 1 790 580", null, LAB.red, 8) + labP("M816 562 L788 584 L782 548", null, LAB.red, 8) +
+        labT(872, 392, "une dizaine", { size: 34, weight: 700, fill: LAB.red }) + labT(872, 434, "de retournements", { size: 34, weight: 700, fill: LAB.red }) + labT(560, 800, "solution fille homogène", { size: 34, anchor: "middle", weight: 700 });
     }
-  };
-  const keys = ["CO2", "CH4", "CH3OH", "Al2O3"];
-  let current = "CO2";
-
-  function draw() {
-    const mol = MOLECULES[current];
-    svg.innerHTML = mol.draw();
-
-    formulaEl.innerHTML = mol.formulaParts.map(p => `<span style="color:${p.c}">${p.t}${p.sub ? `<sub>${p.sub}</sub>` : ""}</span>`).join("");
-
-    const detail = mol.atoms.map(a => `${a.n > 1 ? a.n + "×" : ""}M(<span style="color:${COL[a.s]}">${a.s}</span>)`).join(" + ");
-    const numeric = mol.atoms.map(a => `${a.n > 1 ? a.n + "×" : ""}${M[a.s].toFixed(1)}`).join(" + ");
-    const total = mol.atoms.reduce((sum, a) => sum + a.n * M[a.s], 0);
-    readout.innerHTML = `M = ${detail} = ${numeric} = <strong style="color:var(--yellow)">${total.toFixed(1)} g/mol</strong>`;
-  }
-
-  buttons.forEach((btn, i) => {
-    btn.addEventListener("click", () => { current = keys[i]; draw(); });
-  });
-  draw();
-}
-
-/* ---------- d. Balance à plateau (descend/monte avec la masse) ---------- */
-function initMassScale(cfg) {
-  const svg = document.getElementById(cfg.svgId);
-  const nRange = document.getElementById(cfg.nRangeId);
-  const molarRange = document.getElementById(cfg.molarRangeId);
-  const readout = document.getElementById(cfg.readoutId);
-
-  const MAX_MASS_DISPLAY = 1000;
-  const PIVOT_Y = 25, PLATE_Y_MIN = 55, PLATE_Y_MAX = 165;
-  const BALL_DX = [0, -14, 14, -24, -4, 16, 26, -30, -10, 10, 30];
-
-  function draw() {
-    const n = Number(nRange.value);
-    const M = Number(molarRange.value);
-    const m = n * M;
-    const mClamped = Math.min(m, MAX_MASS_DISPLAY);
-    const saturated = m > MAX_MASS_DISPLAY;
-    const plateY = PLATE_Y_MIN + (mClamped / MAX_MASS_DISPLAY) * (PLATE_Y_MAX - PLATE_Y_MIN);
-
-    const t = Math.min(1, Math.max(0, (M - 10) / (200 - 10)));
-    const radius = 5 + t * 8;
-    const color = `rgb(${Math.round(107 + t * (217 - 107))}, ${Math.round(191 + t * (122 - 191))}, ${Math.round(171 + t * (99 - 171))})`;
-
-    let svgContent = "";
-    svgContent += `<rect x="40" y="18" width="120" height="8" rx="3" fill="var(--board-2)" stroke="var(--chalk-dim)" stroke-width="1.5"/>`;
-    svgContent += `<rect x="96" y="10" width="8" height="16" fill="var(--board-2)" stroke="var(--chalk-dim)" stroke-width="1.5"/>`;
-    svgContent += `<line x1="165" y1="${PLATE_Y_MIN}" x2="165" y2="${PLATE_Y_MAX}" stroke="var(--chalk-dim)" stroke-width="1.5"/>`;
-    [0, 250, 500, 750, 1000].forEach(v => {
-      const y = PLATE_Y_MIN + (v / MAX_MASS_DISPLAY) * (PLATE_Y_MAX - PLATE_Y_MIN);
-      svgContent += `<line x1="160" y1="${y}" x2="170" y2="${y}" stroke="var(--chalk-dim)" stroke-width="1.5"/>`;
-      svgContent += `<text x="174" y="${y + 3}" font-size="8" fill="var(--chalk-dim)">${v}</text>`;
-    });
-    const segs = 6, zx = 14;
-    let spring = `M100 ${PIVOT_Y + 10}`;
-    for (let i = 1; i <= segs; i++) {
-      const y = PIVOT_Y + 10 + (plateY - PIVOT_Y - 10) * (i / segs);
-      spring += ` L${100 + (i % 2 === 0 ? zx : -zx)} ${y}`;
-    }
-    svgContent += `<path d="${spring}" fill="none" stroke="var(--chalk-dim)" stroke-width="2.5"/>`;
-    svgContent += `<line x1="140" y1="${plateY}" x2="160" y2="${plateY}" stroke="${saturated ? 'var(--coral)' : 'var(--yellow)'}" stroke-width="2" stroke-dasharray="3,2"/>`;
-    svgContent += `<ellipse cx="100" cy="${plateY}" rx="42" ry="7" fill="rgba(0,0,0,0.2)" stroke="${saturated ? 'var(--coral)' : 'var(--chalk-dim)'}" stroke-width="2"/>`;
-    const visible = Math.min(n, BALL_DX.length);
-    for (let i = 0; i < visible; i++) {
-      const stackRow = Math.floor(i / 5);
-      svgContent += `<circle cx="${100 + BALL_DX[i]}" cy="${plateY - 8 - stackRow * (radius * 1.4)}" r="${radius}" fill="${color}" stroke="var(--board)" stroke-width="1"/>`;
-    }
-
-    svg.innerHTML = svgContent;
-    readout.innerHTML = saturated
-      ? `n = ${n}, M = ${M} g/mol → m = n × M = ${m} g <strong style="color:var(--coral)">(hors échelle, le plateau touche le fond !)</strong>`
-      : `n = ${n}, M = ${M} g/mol → m = n × M = <strong style="color:var(--yellow)">${m} g</strong>`;
-  }
-
-  nRange.addEventListener("input", draw);
-  molarRange.addEventListener("input", draw);
-  draw();
-}
-
-/* ---------- e. Quantité de matière d'un gaz (particules dispersées) ---------- */
-function initGasMolarVolume(cfg) {
-  const svg = document.getElementById(cfg.svgId);
-  const nRange = document.getElementById(cfg.nRangeId);
-  const readout = document.getElementById(cfg.readoutId);
-  const buttons = cfg.buttonIds.map(id => document.getElementById(id));
-
-  const VM = 24.0;
-  const GASES = {
-    N2: { label: "N₂", rParticle: 5, dots: 2, color: "var(--teal)" },
-    O2: { label: "O₂", rParticle: 4.5, dots: 2, color: "var(--coral)" },
-    Ar: { label: "Ar", rParticle: 6, dots: 1, color: "var(--yellow)" },
-    CH4: { label: "CH₄", rParticle: 6.5, dots: 5, color: "var(--chalk)" }
-  };
-  const keys = ["N2", "O2", "Ar", "CH4"];
-  let current = "N2";
-
-  const SCATTER = generateDotsInEllipse(16, 0, 0, 1, 1);
-
-  function draw() {
-    const n = Number(nRange.value) / 10;
-    const V = n * VM;
-    const gas = GASES[current];
-
-    const cx = 110, cy = 100;
-    const rContainer = 16 + Math.sqrt(n) * 34;
-
-    let s = `<circle cx="${cx}" cy="${cy}" r="${rContainer}" fill="rgba(255,255,255,0.03)" stroke="var(--chalk-dim)" stroke-width="2.5"/>`;
-
-    const nShown = Math.min(SCATTER.length, Math.max(3, Math.round(3 + n * 2)));
-    const usable = rContainer - gas.rParticle - 4;
-    for (let i = 0; i < nShown; i++) {
-      const [u, v] = SCATTER[i];
-      const px = cx + u * usable;
-      const py = cy + v * usable;
-      if (gas.dots === 1) {
-        s += `<circle cx="${px}" cy="${py}" r="${gas.rParticle}" fill="${gas.color}" opacity="0.85"/>`;
-      } else if (gas.dots === 2) {
-        s += `<circle cx="${px - gas.rParticle * 0.55}" cy="${py}" r="${gas.rParticle * 0.68}" fill="${gas.color}" opacity="0.85"/>`;
-        s += `<circle cx="${px + gas.rParticle * 0.55}" cy="${py}" r="${gas.rParticle * 0.68}" fill="${gas.color}" opacity="0.85"/>`;
-      } else {
-        s += `<circle cx="${px}" cy="${py}" r="${gas.rParticle * 0.6}" fill="${gas.color}" opacity="0.9"/>`;
-        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([dx, dy]) => {
-          s += `<circle cx="${px + dx * gas.rParticle * 0.55}" cy="${py + dy * gas.rParticle * 0.55}" r="${gas.rParticle * 0.32}" fill="${gas.color}" opacity="0.7"/>`;
-        });
-      }
-    }
-    s += `<text x="${cx}" y="${cy + rContainer + 16}" font-size="9" fill="var(--chalk-dim)" text-anchor="middle">gaz : ${gas.label} (représentation symbolique)</text>`;
-    svg.innerHTML = s;
-
-    readout.innerHTML = `n = ${n.toFixed(1)} mol de ${gas.label} → V = n × V<sub>m</sub> = ${n.toFixed(1)} × 24,0 = <strong style="color:var(--yellow)">${V.toFixed(1)} L</strong> (même volume qu'avec n'importe quel autre gaz, pour la même quantité de matière)`;
-  }
-
-  buttons.forEach((btn, i) => {
-    btn.addEventListener("click", () => { current = keys[i]; draw(); });
-  });
-  nRange.addEventListener("input", draw);
-  draw();
-}
-
-/* ---------- f. Concentration en quantité de matière (n et V indépendants) ---------- */
-function initConcentration(cfg) {
-  const svg = document.getElementById(cfg.svgId);
-  const nRange = document.getElementById(cfg.nRangeId);
-  const vRange = document.getElementById(cfg.vRangeId);
-  const readout = document.getElementById(cfg.readoutId);
-
-  const MAX_DOTS = 70;
-  const normPositions = generateDotsInEllipse(MAX_DOTS, 0, 0, 1, 1);
-
-  function draw() {
-    const n = Number(nRange.value) / 100;
-    const V = Number(vRange.value) / 100;
-    const C = V > 0 ? n / V : 0;
-    const dotCount = Math.min(MAX_DOTS, Math.round(n * 23));
-
-    const vNorm = (V - 0.1) / (3 - 0.1);
-    const width = 70 + vNorm * 70;
-    const height = 90 + vNorm * 90;
-    const baseY = 195, centerX = 100;
-    const topY = baseY - height;
-    const left = centerX - width / 2, right = centerX + width / 2;
-
-    let svgContent = `<path d="M${left} ${topY} L${left} ${baseY - 12} Q${left} ${baseY} ${left + 12} ${baseY} L${right - 12} ${baseY} Q${right} ${baseY} ${right} ${baseY - 12} L${right} ${topY}" fill="rgba(107,191,171,0.08)" stroke="var(--chalk-dim)" stroke-width="3"/>`;
-    for (let i = 0; i < dotCount; i++) {
-      const [u, v] = normPositions[i];
-      const x = centerX + u * (width / 2 - 10);
-      const y = baseY - 10 - ((v + 1) / 2) * (height - 20);
-      svgContent += `<circle cx="${x}" cy="${y}" r="3" fill="var(--coral)" opacity="0.85"/>`;
-    }
-    svg.innerHTML = svgContent;
-
-    readout.innerHTML = `n = ${n.toFixed(2)} mol, V = ${V.toFixed(2)} L → C = n / V = <strong style="color:var(--yellow)">${C.toFixed(2)} mol/L</strong>`;
-  }
-  nRange.addEventListener("input", draw);
-  vRange.addEventListener("input", draw);
-  draw();
-}
-
-/* ---------- g. La dilution (n fixé, on ajoute du volume) — lecture n/C mise en valeur ---------- */
-function initDilutionProcess(cfg) {
-  const svg = document.getElementById(cfg.svgId);
-  const nRange = document.getElementById(cfg.nRangeId);
-  const fRange = document.getElementById(cfg.fRangeId);
-  const lockBtn = document.getElementById(cfg.lockBtnId);
-  const diluteBtn = document.getElementById(cfg.diluteBtnId);
-  const resetBtn = document.getElementById(cfg.resetBtnId);
-  const readout = document.getElementById(cfg.readoutId);
-  const fRow = document.getElementById(cfg.fRowId);
-
-  const MAX_DOTS = 46;
-  const V0 = 1.0;
-  const normPositions = generateDotsInEllipse(MAX_DOTS, 0, 0, 1, 1);
-
-  let locked = false;
-  let nLocked = 1;
-  let animFrame = null;
-  let currentF = 1;
-
-  function beakerGeometry(F) {
-    const vNorm = Math.min(1, (F - 1) / 4);
-    const width = 60 + vNorm * 90;
-    const height = 80 + vNorm * 110;
-    const baseY = 195, centerX = 100;
-    const topY = baseY - height;
-    return { width, height, baseY, centerX, topY, left: centerX - width / 2, right: centerX + width / 2 };
-  }
-
-  function drawBeaker(F, n) {
-    const g = beakerGeometry(F);
-    const dotCount = Math.min(MAX_DOTS, Math.round(n * 30));
-
-    let svgContent = `<path d="M${g.left} ${g.topY} L${g.left} ${g.baseY - 12} Q${g.left} ${g.baseY} ${g.left + 12} ${g.baseY} L${g.right - 12} ${g.baseY} Q${g.right} ${g.baseY} ${g.right} ${g.baseY - 12} L${g.right} ${g.topY}" fill="rgba(107,191,171,0.08)" stroke="var(--chalk-dim)" stroke-width="3"/>`;
-    for (let i = 0; i < dotCount; i++) {
-      const [u, v] = normPositions[i];
-      const x = g.centerX + u * (g.width / 2 - 10);
-      const y = g.baseY - 10 - ((v + 1) / 2) * (g.height - 20);
-      svgContent += `<circle cx="${x}" cy="${y}" r="3" fill="var(--coral)" opacity="0.85"/>`;
-    }
-    svg.innerHTML = svgContent;
-  }
-
-  function statBlock(label, value, color) {
-    return `<div style="text-align:center;">
-      <div style="font-size:0.72rem; color:var(--chalk-dim); text-transform:uppercase; letter-spacing:0.04em;">${label}</div>
-      <div style="font-family:var(--font-display); font-size:1.5rem; color:${color};">${value}</div>
-    </div>`;
-  }
-
-  function updateReadout(F, n) {
-    if (!locked) {
-      readout.innerHTML = `<p style="color:var(--chalk-dim); text-align:center;">Choisis la quantité de matière n à mettre dans la solution mère (V = ${V0.toFixed(1)} L), puis clique sur « Sélectionner ».</p>`;
-      return;
-    }
-    const V = V0 * F;
-    const C = n / V;
-    readout.innerHTML = `
-      <div style="display:flex; gap:22px; justify-content:center; align-items:flex-end; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-        ${statBlock("n (fixe)", n.toFixed(2) + " mol", "var(--teal)")}
-        ${statBlock("V (bécher)", V.toFixed(2) + " L", "var(--chalk-dim)")}
-        ${statBlock("C (évolue)", C.toFixed(2) + " mol/L", "var(--yellow)")}
-      </div>`;
-  }
-
-  function draw() {
-    const n = locked ? nLocked : Number(nRange.value) / 100;
-    drawBeaker(currentF, n);
-    updateReadout(currentF, n);
-  }
-
-  nRange.addEventListener("input", draw);
-
-  lockBtn.addEventListener("click", () => {
-    locked = true;
-    nLocked = Number(nRange.value) / 100;
-    currentF = 1;
-    nRange.disabled = true;
-    lockBtn.style.display = "none";
-    diluteBtn.style.display = "inline-block";
-    fRow.style.display = "none";
-    draw();
-  });
-
-  diluteBtn.addEventListener("click", () => {
-    const targetF = Number(fRange.value) / 10;
-    fRow.style.display = "block";
-    const startF = currentF;
-    const duration = 900;
-    const start = performance.now();
-    cancelAnimationFrame(animFrame);
-    function frame(now) {
-      const t = Math.min(1, (now - start) / duration);
-      currentF = startF + (targetF - startF) * t;
-      draw();
-      if (t < 1) animFrame = requestAnimationFrame(frame);
-    }
-    animFrame = requestAnimationFrame(frame);
-  });
-
-  fRange.addEventListener("input", () => {
-    if (!locked) return;
-    currentF = Number(fRange.value) / 10;
-    draw();
-  });
-
-  resetBtn.addEventListener("click", () => {
-    locked = false;
-    currentF = 1;
-    nRange.disabled = false;
-    lockBtn.style.display = "inline-block";
-    diluteBtn.style.display = "none";
-    fRow.style.display = "none";
-    fRange.value = 10;
-    draw();
-  });
-
-  fRow.style.display = "none";
-  diluteBtn.style.display = "none";
-  draw();
-}
-
-/* ---------- h. Protocole expérimental — la dilution étape par étape ---------- */
-/* Widget autonome : timeline de 6 pastilles cliquables (pattern tablist/tab/tabpanel,
-   roving tabindex, navigation clavier ← → Home End), chaque étape avec schéma SVG,
-   encadré Verrerie/Matériel et encadré Vigilance/Bon geste. Même principe de double
-   instanciation Cours / Entraînement que les autres animations (cfg.containerId). */
-
-function getCH1DprSteps() {
-  return [
-  {
-    title: "Prélever la solution mère dans un bécher dédié",
-    label: "Bécher dédié",
-    description:
-      "Verse une quantité suffisante de solution mère du flacon d'origine dans un bécher propre et sec, réservé à cet usage. C'est dans <strong>ce bécher</strong> que tu prélèveras ensuite à la pipette.",
-    materiel: ["Flacon de solution mère", "Bécher propre et sec (réservé au prélèvement)"],
-    vigilance:
-      "Ne jamais plonger la pipette — ni la propipette — directement dans le flacon d'origine : la moindre goutte ou impureté introduite contaminerait durablement tout le stock de solution mère.",
-    svg: `<svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg">
-      ${verrerieG("flacon", { x: 15, y: 5, scale: 0.72 })}
-      <path d="M112 78 Q140 78 168 78" stroke="var(--yellow)" stroke-width="2.5" fill="none" marker-end="url(#dprArrowStep1)"/>
-      <defs><marker id="dprArrowStep1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="var(--yellow)"/></marker></defs>
-      ${verrerieG("becher", { x: 168, y: 10, scale: 0.82 })}
-      <text x="65" y="160" text-anchor="middle" font-size="10" fill="var(--chalk-dim)" font-family="var(--font-body)">flacon</text>
-      <text x="205" y="160" text-anchor="middle" font-size="10" fill="var(--chalk-dim)" font-family="var(--font-body)">bécher</text>
-    </svg>`
-  },
-  {
-    title: "Prélever V<sub>mère</sub> à la pipette jaugée",
-    label: "Pipette + propipette",
-    description:
-      "À l'aide d'une <strong>propipette</strong> (jamais à la bouche), prélève dans le bécher le volume <em>V</em><sub>mère</sub> calculé, avec une pipette jaugée adaptée. Ajuste le bas du ménisque exactement sur le trait de jauge, l'œil à sa hauteur.",
-    materiel: ["Pipette jaugée (volume adapté à V<sub>mère</sub>)", "Propipette"],
-    vigilance:
-      "Vise toujours avec le <strong>bas du ménisque</strong>, œil à hauteur du trait — jamais en regardant par-dessus ou par-dessous, sous peine d'erreur de parallaxe sur le volume prélevé.",
-    svg: `<svg viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
-      ${verrerieG("propipette", { x: 70, y: 5, scale: 0.85 })}
-      ${verrerieG("pipetteJaugee", { x: 70, y: 81.5, scale: 0.85 })}
-      <line x1="30" y1="158" x2="64" y2="158" stroke="var(--chalk-dim)" stroke-width="1.5" stroke-dasharray="3,3"/>
-      <circle cx="26" cy="158" r="2.8" fill="var(--chalk-dim)"/>
-      <text x="20" y="152" text-anchor="middle" font-size="9" fill="var(--chalk-dim)" font-family="var(--font-body)">œil</text>
-    </svg>`
-  },
-  {
-    title: "Transférer dans la fiole jaugée",
-    label: "Transfert en fiole",
-    description:
-      "Verse le contenu de la pipette dans la fiole jaugée de volume <em>V</em><sub>fille</sub>, <strong>pointe posée contre la paroi inclinée</strong> du col de la fiole, pour un écoulement sans éclaboussure ni bulle.",
-    materiel: ["Fiole jaugée de volume V<sub>fille</sub>"],
-    vigilance:
-      "Laisse s'écouler tout le liquide par gravité ; ne souffle jamais dans la pipette pour évacuer la dernière goutte — ce volume résiduel est déjà pris en compte dans le jaugeage de la pipette.",
-    svg: `<svg viewBox="0 0 210 150" xmlns="http://www.w3.org/2000/svg">
-      ${verrerieG("pipetteJaugee", { x: 20, y: 5, scale: 0.6 })}
-      <path d="M50 107 Q103.4 117 156.8 33.4" stroke="var(--teal)" stroke-width="2" fill="none" stroke-dasharray="2,3"/>
-      ${verrerieG("fioleJaugee", { x: 110, y: 5, scale: 0.78 })}
-    </svg>`
-  },
-  {
-    title: "Ajouter l'eau distillée aux 2/3 et homogénéiser",
-    label: "Eau distillée 2/3",
-    description:
-      "Complète avec de l'eau distillée à la <strong>pissette</strong> jusqu'aux deux tiers environ du volume de la fiole, puis bouche et effectue une première homogénéisation par mouvements circulaires doux.",
-    materiel: ["Pissette d'eau distillée", "Bouchon de la fiole jaugée"],
-    vigilance:
-      "Ne remplis pas jusqu'au trait dès maintenant : il faut laisser de la place pour ajuster précisément au trait de jauge à l'étape suivante.",
-    svg: `<svg viewBox="0 0 210 150" xmlns="http://www.w3.org/2000/svg">
-      ${verrerieG("pissette", { x: 0, y: 10, scale: 0.5 })}
-      <path d="M60.5 40 Q103.65 48 146.8 28.4" stroke="var(--teal)" stroke-width="2" fill="none" stroke-dasharray="2,3"/>
-      ${verrerieG("fioleJaugee", { x: 100, y: 0, scale: 0.78 })}
-      <path d="M130.8 105.3 a16 8 0 1 0 32 0 a16 8 0 1 0 -32 0" fill="none" stroke="var(--yellow)" stroke-width="1.8" stroke-dasharray="3,2"/>
-      <path d="M159.8 98.3 l4 4 l-4 4" fill="none" stroke="var(--yellow)" stroke-width="1.8"/>
-      <text x="105" y="145" text-anchor="middle" font-size="8" fill="var(--chalk-dim)" font-family="var(--font-body)">≈ 2/3 + agitation circulaire</text>
-    </svg>`
-  },
-  {
-    title: "Ajuster précisément au trait de jauge",
-    label: "Ajustement au trait",
-    description:
-      "Complète au <strong>compte-gouttes</strong> jusqu'à ce que le bas du ménisque soit tangent au trait de jauge, l'œil parfaitement à l'horizontale du trait pour éviter toute erreur de parallaxe.",
-    materiel: ["Compte-gouttes", "Eau distillée"],
-    vigilance:
-      "Ajoute l'eau goutte à goutte à l'approche du trait : un excès, même minime, oblige à tout recommencer depuis l'étape 1.",
-    svg: `<svg viewBox="0 0 210 150" xmlns="http://www.w3.org/2000/svg">
-      ${verrerieG("fioleJaugee", { x: 30, y: 5, scale: 0.72 })}
-      ${verrerieG("compteGouttes", { x: 128, y: 0, scale: 0.52 })}
-      <path d="M154 78 Q113.6 84 73.2 28.04" stroke="var(--coral)" stroke-width="1.6" fill="none" stroke-dasharray="1,3"/>
-      <line x1="2" y1="37.4" x2="63.84" y2="37.4" stroke="var(--chalk-dim)" stroke-width="1.5" stroke-dasharray="3,3"/>
-      <circle cx="0" cy="37.4" r="2.5" fill="var(--chalk-dim)"/>
-      <text x="8" y="31.4" font-size="9" fill="var(--chalk-dim)" font-family="var(--font-body)">œil</text>
-    </svg>`
-  },
-  {
-    title: "Boucher et homogénéiser par retournement",
-    label: "Bouchage + retournement",
-    description:
-      "Bouche la fiole jaugée et retourne-la plusieurs fois (une dizaine), en la maintenant fermement, pour homogénéiser parfaitement la solution fille obtenue.",
-    materiel: ["Fiole jaugée bouchée"],
-    vigilance:
-      "Une homogénéisation insuffisante laisse des zones de concentration différente dans la fiole : la solution ne serait pas uniforme, faussant tout prélèvement ultérieur.",
-    svg: `<svg viewBox="0 0 210 175" xmlns="http://www.w3.org/2000/svg">
-      <g transform="rotate(14 115 83)">
-        ${verrerieG("fioleJaugee", { x: 70, y: 8, scale: 0.75 })}
-        ${verrerieG("bouchon", { x: 109, y: 23, scale: 0.75 })}
-      </g>
-      <path d="M22 46 A32 32 0 1 1 22 80" fill="none" stroke="var(--teal)" stroke-width="2.5" marker-end="url(#dprSpinStep6)"/>
-      <defs><marker id="dprSpinStep6" markerWidth="9" markerHeight="9" refX="5" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8 Z" fill="var(--teal)"/></marker></defs>
-      <text x="105" y="168" text-anchor="middle" font-size="9" fill="var(--chalk-dim)" font-family="var(--font-body)">×10 retournements</text>
-    </svg>`
-  }
   ];
-}
-
-function injectDilutionProtocolStyles() {
-  if (document.getElementById("dilutionProtocolStyles")) return;
-  const style = document.createElement("style");
-  style.id = "dilutionProtocolStyles";
-  style.textContent = `
-    .dilution-protocol-widget{ font-family:var(--font-body); }
-    .dpr-timeline{ display:flex; align-items:flex-start; justify-content:center; gap:0; margin-bottom:18px; overflow-x:auto; padding:4px 2px 8px; }
-    .dpr-step-wrap{ display:flex; align-items:center; flex:none; }
-    .dpr-dot{ display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; cursor:pointer; padding:4px 6px; font-family:var(--font-body); }
-    .dpr-dot-num{ width:32px; height:32px; border-radius:50%; border:2px solid var(--line); color:var(--chalk-dim); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.02rem; transition:all .2s ease; background:var(--board, #12181a); }
-    .dpr-dot-label{ font-size:0.62rem; color:var(--chalk-dim); max-width:76px; text-align:center; line-height:1.25; white-space:normal; overflow-wrap:break-word; }
-    .dpr-dot:hover .dpr-dot-num{ border-color:var(--teal); }
-    .dpr-dot:focus-visible .dpr-dot-num{ outline:2px solid var(--yellow); outline-offset:2px; }
-    .dpr-dot.done .dpr-dot-num{ border-color:var(--teal); color:var(--teal); }
-    .dpr-dot.active .dpr-dot-num{ border-color:var(--yellow); background:var(--yellow); color:var(--board, #12181a); }
-    .dpr-dot.active .dpr-dot-label{ color:var(--yellow); }
-    .dpr-connector{ width:26px; height:2px; background:var(--line); margin:0 2px 22px; flex:none; transition:background .2s ease; }
-    .dpr-connector.done{ background:var(--teal); }
-    .dpr-nav{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
-    .dpr-nav-btn{ font-family:var(--font-display); font-size:0.85rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; transition:border-color .15s ease, color .15s ease; }
-    .dpr-nav-btn:hover:not(:disabled){ border-color:var(--yellow); color:var(--yellow); }
-    .dpr-nav-btn:disabled{ opacity:0.35; cursor:not-allowed; }
-    .dpr-nav-label{ font-size:0.8rem; color:var(--chalk-dim); text-align:center; flex:1; min-width:120px; }
-    .dpr-panel{ border:1px solid var(--line); border-radius:12px; padding:18px; background:rgba(255,255,255,0.015); animation:dprFadeIn .3s ease; }
-    @keyframes dprFadeIn{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
-    .dpr-title{ font-family:var(--font-display); color:var(--yellow); font-size:1.08rem; margin:0 0 14px; text-align:center; }
-    .dpr-body{ display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap; }
-    .dpr-schema{ flex:none; width:200px; background:rgba(0,0,0,0.12); border:1px solid var(--line); border-radius:10px; padding:8px; }
-    .dpr-schema svg{ width:100%; height:auto; display:block; }
-    .dpr-text{ flex:1; min-width:220px; }
-    .dpr-desc{ color:var(--chalk); font-size:0.95rem; line-height:1.55; margin:0 0 14px; }
-    .dpr-box{ border-radius:8px; padding:12px 14px; font-size:0.86rem; line-height:1.5; margin-bottom:10px; position:relative; }
-    .dpr-box:last-child{ margin-bottom:0; }
-    .dpr-box-label{ display:block; font-family:var(--font-display); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.03em; margin-bottom:6px; }
-    .dpr-materiel{ background:rgba(107,191,171,0.08); border:1px solid rgba(107,191,171,0.28); }
-    .dpr-materiel .dpr-box-label{ color:var(--teal); }
-    .dpr-materiel ul{ margin:0; padding-left:18px; color:var(--chalk-dim); }
-    .dpr-materiel li{ margin-bottom:2px; }
-    .dpr-vigilance{ background:rgba(217,122,99,0.08); border:1px solid rgba(217,122,99,0.30); color:var(--chalk-dim); }
-    .dpr-vigilance .dpr-box-label{ color:var(--coral); }
-    @media (max-width:640px){
-      .dpr-body{ flex-direction:column; align-items:center; }
-      .dpr-schema{ width:160px; }
-      .dpr-dot-label{ display:none; }
-      .dpr-nav-label{ order:3; width:100%; }
-    }
-  `;
-  document.head.appendChild(style);
-}
-
-function initDilutionProtocol(cfg) {
-  const container = document.getElementById(cfg.containerId);
-  if (!container) return;
-
-  if (typeof verrerieG !== "function") {
-    console.error("[initDilutionProtocol] verrerieG() est introuvable : le fichier verrerie-svg.js doit être chargé AVANT animations-ch1.js. Widget ignoré, le reste de la page continue normalement.");
-    container.innerHTML = `<p style="color:var(--chalk-dim); font-size:0.85rem;">⚠️ Schéma indisponible (verrerie-svg.js non chargé).</p>`;
-    return;
-  }
-
-  let steps;
-  try {
-    steps = getCH1DprSteps();
-  } catch (err) {
-    console.error("[initDilutionProtocol] Erreur lors de la construction des étapes :", err);
-    container.innerHTML = `<p style="color:var(--chalk-dim); font-size:0.85rem;">⚠️ Schéma indisponible pour le moment.</p>`;
-    return;
-  }
-
-  injectDilutionProtocolStyles();
-  const uid = cfg.containerId;
-  let current = 0;
-
-  container.classList.add("dilution-protocol-widget");
-  container.innerHTML = `
-    <div class="dpr-timeline" role="tablist" aria-label="Étapes du protocole de dilution">
-      ${steps.map((s, i) => `
-        <div class="dpr-step-wrap">
-          <button type="button" class="dpr-dot" role="tab" id="${uid}-tab-${i}" aria-selected="${i === 0 ? "true" : "false"}" aria-controls="${uid}-panel-${i}" data-index="${i}" tabindex="${i === 0 ? "0" : "-1"}">
-            <span class="dpr-dot-num">${i + 1}</span>
-            <span class="dpr-dot-label">${s.label}</span>
-          </button>
-          ${i < steps.length - 1 ? '<div class="dpr-connector"></div>' : ""}
-        </div>
-      `).join("")}
-    </div>
-    <div class="dpr-nav">
-      <button type="button" class="dpr-nav-btn" id="${uid}-prev">← Étape précédente</button>
-      <div class="dpr-nav-label" id="${uid}-navlabel"></div>
-      <button type="button" class="dpr-nav-btn" id="${uid}-next">Étape suivante →</button>
-    </div>
-    <div class="dpr-panels">
-      ${steps.map((s, i) => `
-        <div class="dpr-panel" role="tabpanel" id="${uid}-panel-${i}" aria-labelledby="${uid}-tab-${i}" ${i === 0 ? "" : "hidden"}>
-          <h3 class="dpr-title">Étape ${i + 1} — ${s.title}</h3>
-          <div class="dpr-body">
-            <div class="dpr-schema">${s.svg}</div>
-            <div class="dpr-text">
-              <p class="dpr-desc">${s.description}</p>
-              <div class="dpr-box dpr-materiel">
-                <span class="dpr-box-label">🧪 Verrerie / Matériel</span>
-                <ul>${s.materiel.map(m => `<li>${m}</li>`).join("")}</ul>
-              </div>
-              <div class="dpr-box dpr-vigilance">
-                <span class="dpr-box-label">⚠️ Vigilance / Bon geste</span>
-                ${s.vigilance}
-              </div>
-            </div>
-          </div>
-        </div>
-      `).join("")}
-    </div>
-  `;
-
-  const dots = Array.from(container.querySelectorAll(".dpr-dot"));
-  const connectors = Array.from(container.querySelectorAll(".dpr-connector"));
-  const panels = Array.from(container.querySelectorAll(".dpr-panel"));
-  const prevBtn = container.querySelector(`#${CSS.escape(uid)}-prev`);
-  const nextBtn = container.querySelector(`#${CSS.escape(uid)}-next`);
-  const navLabel = container.querySelector(`#${CSS.escape(uid)}-navlabel`);
-
-  function render(focusDot) {
-    dots.forEach((dot, i) => {
-      dot.setAttribute("aria-selected", i === current ? "true" : "false");
-      dot.setAttribute("tabindex", i === current ? "0" : "-1");
-      dot.classList.toggle("active", i === current);
-      dot.classList.toggle("done", i < current);
-    });
-    connectors.forEach((c, i) => c.classList.toggle("done", i < current));
-    panels.forEach((p, i) => { p.hidden = i !== current; });
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === steps.length - 1;
-    navLabel.textContent = `Étape ${current + 1} / ${steps.length}`;
-    if (focusDot) dots[current].focus();
-  }
-
-  function goTo(index, focusDot) {
-    current = Math.max(0, Math.min(steps.length - 1, index));
-    render(focusDot);
-  }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => goTo(i, false));
-    dot.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); goTo(current + 1 >= steps.length ? 0 : current + 1, true); }
-      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); goTo(current - 1 < 0 ? steps.length - 1 : current - 1, true); }
-      else if (e.key === "Home") { e.preventDefault(); goTo(0, true); }
-      else if (e.key === "End") { e.preventDefault(); goTo(steps.length - 1, true); }
-    });
+  const aller = (i) => { k = Math.max(0, Math.min(5, i)); t0 = null; };
+  c1scene(cfg, {
+    titre: "Protocole de la dilution en six étapes", h: H, hf: 430, deckW: "78%",
+    scene: (now) => { if (t0 === null) t0 = now; return labRoom(YB, H) + SC[k]((now - t0) / 1000, now); },
+    fiche: () => {
+      let b = c16dot(82, 82, 46, LAB.ink) + labT(82, 100, k + 1, { size: 52, anchor: "middle", fill: "#fff", hand: 1 }) + labT(150, 98, "étape " + (k + 1) + " sur 6", { size: 38, hand: 1, fill: LAB.soft }) + c16line(34, 156, 478, 156, LAB.paper2, 4) + labT(34, 206, "Matériel", { size: 32, weight: 700, fill: C1.brun });
+      C1_ETAPES[k].m.forEach((m, i) => { b += c16dot(46, 249 + i * 50, 7, LAB.or) + labT(68, 260 + i * 50, m, { size: 32 }); });
+      return c1fiche(430, "Dilution", b);
+    },
+    ctl: [
+      { type: "btn", nom: "◀ Précédent", go: () => aller(k - 1), off: () => k === 0 },
+      { type: "choix", noms: ["1", "2", "3", "4", "5", "6"], val: () => k, set: aller },
+      { type: "btn", nom: "Suivant ▶", go: () => aller(k + 1), off: () => k === 5 },
+      { type: "btn", nom: "↺ Revoir", go: () => { t0 = null; } }
+    ],
+    texte: () => { const e = C1_ETAPES[k]; return c1texte((k + 1) + ". " + e.t, e.d, e.v); }
   });
-
-  prevBtn.addEventListener("click", () => goTo(current - 1, false));
-  nextBtn.addEventListener("click", () => goTo(current + 1, false));
-
-  render(false);
 }
