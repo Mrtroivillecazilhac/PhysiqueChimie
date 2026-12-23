@@ -152,9 +152,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-atome-2nde-v1';
+const KEY = 'serie-atome-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -267,10 +267,10 @@ const EX = [
    items:[{t:'fields', pts:1.5, f:[form('Blanc de zinc (Zn<sup>2+</sup>)', 'ZnO'), form('Blanc de titane (Ti<sup>4+</sup>)', 'TiO2'), form('Vert de chrome (Cr<sup>3+</sup>)', 'Cr2O3')]}],
    hint:'La matière est électriquement neutre : cherche combien d\'ions de chaque sorte il faut au minimum pour que les charges se compensent. Le cation s\'écrit en premier.',
    corr:'Zn<sup>2+</sup> et O<sup>2−</sup> se compensent un pour un : ZnO. Il faut deux O<sup>2−</sup> pour un Ti<sup>4+</sup> : TiO<sub>2</sub>. Pour Cr<sup>3+</sup> et O<sup>2−</sup>, on arrive à 6 charges de chaque signe avec deux Cr<sup>3+</sup> et trois O<sup>2−</sup> : Cr<sub>2</sub>O<sub>3</sub>.'},
-  {n:'4', text:'Montre que le vert de chrome Cr<sub>2</sub>O<sub>3</sub> est bien électriquement neutre, en exprimant les charges en fonction de e.',
-   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['La formule indique 2 ions Cr<sup>3+</sup> pour 3 ions O<sup>2−</sup>.','La charge totale des cations est 2 × (+3e) = +6e et celle des anions est 3 × (−2e) = −6e.','La somme des charges est +6e − 6e = 0.','Le vert de chrome est donc électriquement neutre.']}],
-   hint:'Lis d\'abord la formule, puis calcule les charges, puis additionne, puis conclus.',
-   corr:'2 ions Cr<sup>3+</sup> portent 2 × 3e = 6e. 3 ions O<sup>2−</sup> portent 3 × (−2e) = −6e. La somme est nulle : le solide est électriquement neutre.'},
+  {n:'4', text:"L'ocre rouge est un solide ionique de formule Fe<sub>2</sub>O<sub>3</sub>. Combien d'électrons possède chaque ion fer ?",
+   items:[{t:'fields', pts:1, f:[int("Nombre d'électrons", 23)]}],
+   hint:"Premier pas : le solide est électriquement neutre. Quelle est la charge totale des ions oxyde ?",
+   corr:"Trois étapes, à trouver seul. 1) Les 3 ions O<sup>2−</sup> portent 3 × (−2e) = −6e. 2) Le solide est neutre : les 2 ions fer portent +6e, donc +3e chacun, c'est l'ion Fe<sup>3+</sup>. 3) L'atome de fer possède 26 électrons (Z = 26), l'ion en a perdu 3 : il en reste 23."},
   {n:'5', text:'Avec le cuivre et l\'oxygène, on obtient deux poudres : l\'une rouge, Cu<sub>2</sub>O, l\'autre noire, CuO. Les deux contiennent des ions oxyde O<sup>2−</sup>. Trouve la formule de l\'ion cuivre dans chaque poudre.',
    items:[{t:'fields', pts:1, f:[form('Ion cuivre dans Cu<sub>2</sub>O', 'Cu+'), form('Ion cuivre dans CuO', 'Cu2+')]},
           {t:'choice', pts:0.5, label:'Ces deux ions correspondent-ils au même élément chimique ?', opts:['Oui, ils ont tous les deux 29 protons','Non, ils n\'ont pas la même charge','Non, ils n\'ont pas le même nombre d\'électrons'], ans:0}],

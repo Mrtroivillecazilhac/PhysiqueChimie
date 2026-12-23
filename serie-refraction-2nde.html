@@ -152,9 +152,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-refraction-2nde-v1';
+const KEY = 'serie-refraction-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3|e4)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -286,10 +286,10 @@ const EX = [
    items:[{t:'fields', pts:0.5, f:[sel('En entrant dans l\'eau, le rayon', 'se rapproche de la normale', ['se rapproche de la normale', 's\'éloigne de la normale'])]}, {t:'fields', pts:1, f:[sel('Le poisson voit l\'insecte', 'plus haut qu\'il n\'est', ['plus haut qu\'il n\'est', 'plus bas qu\'il n\'est', 'à sa vraie place'])]}],
    hint:'Prolonge en pointillés, au-dessus de l\'eau, le rayon réfracté.',
    corr:I(2) + ' est plus petit que ' + I(1) + ' : le rayon se rapproche de la normale, donc de la verticale. En le prolongeant dans l\'air, on passe au-dessus de l\'insecte : le poisson le voit plus haut qu\'il n\'est.'},
-  {n:'4', text:'Un second insecte est vu par le poisson dans une direction qui fait 28,0° avec la verticale. Montre que l\'angle d\'incidence dans l\'air est voisin de 39°.',
-   items:[{t:'num', pts:1.5, label:I(1) + ' =', val:38.64, unit:'°', cs:[3], tol:0.006, trap:[[20.67/38.64, 'Ici on connaît l\'angle dans l\'eau : c\'est ' + I(2) + '. On cherche ' + I(1) + '.'], [37.24/38.64, 'C\'est le sinus qu\'il faut multiplier par 1,33, pas l\'angle.']]}],
-   hint:'Cette fois on connaît ' + I(2) + '. Isole ' + SI(1) + '.',
-   corr:SI(1) + ' = ' + N(2) + ' × ' + SI(2) + ' / ' + N(1) + ' = 1,33 × sin 28,0° / 1,00 = 0,624, donc ' + I(1) + ' = 38,6°, soit environ 39°.'},
+  {n:'4', text:"Le poisson voit un second insecte dans une direction qui fait 28,0° avec la verticale. Dans quelle direction la lumière de cet insecte arrive-t-elle vraiment sur l'eau ?",
+   items:[{t:'num', pts:1.5, label:'Angle avec la verticale, dans l\'air =', val:38.64, unit:'°', cs:[3], tol:0.006, trap:[[20.67/38.64, "Le poisson est dans l'eau : 28,0° est l'angle dans l'eau, pas dans l'air."], [37.24/38.64, "C'est le sinus qu'il faut multiplier par 1,33, pas l'angle."]]}],
+   hint:"Premier pas : l'angle de 28,0° est-il dans l'air ou dans l'eau ? Est-ce " + I(1) + ' ou ' + I(2) + ' ?',
+   corr:"Le poisson voit dans la direction du rayon qui lui parvient, donc 28,0° est l'angle dans l'eau : " + I(2) + ' = 28,0°. ' + SI(1) + ' = ' + N(2) + ' × ' + SI(2) + ' / ' + N(1) + ' = 1,33 × sin 28,0° / 1,00 = 0,624, donc ' + I(1) + " = 38,6°. L'insecte est plus près de l'horizon que le poisson ne le croit."},
   {n:'5', text:'Où le poisson peut-il se placer pour voir l\'insecte dans sa vraie direction ?',
    items:[{t:'choice', pts:0.5, opts:['Juste en dessous de l\'insecte', 'Le plus loin possible de l\'insecte', 'Au fond de l\'eau, n\'importe où', 'C\'est impossible'], ans:0}],
    hint:'Pour quel angle d\'incidence le rayon n\'est-il pas dévié ?',
@@ -308,18 +308,18 @@ const EX = [
    items:[{t:'fields', pts:1, f:[sel('La lumière du Soleil est', 'polychromatique', ['monochromatique', 'polychromatique']), sel('Le cristal est', 'dispersif', ['dispersif', 'non dispersif']), sel('car son indice dépend', 'de la longueur d\'onde', ['de la longueur d\'onde', 'de l\'angle d\'incidence', 'de la température du lustre'])]}],
    hint:'Compare les deux indices donnés.',
    corr:'La lumière du Soleil contient de nombreuses radiations : elle est polychromatique. L\'indice du cristal n\'est pas le même pour le violet et pour le rouge : il dépend de la longueur d\'onde, le cristal est un milieu dispersif.'},
-  {n:'2', text:'Calcule l\'angle de réfraction dans le cristal pour chaque radiation.',
+  {n:'2', text:"On note n l'indice du cristal pour une radiation. Montre que " + SI(2) + ' = ' + SI(1) + " / n. Sans calcul, déduis-en pourquoi les couleurs se séparent et laquelle est la plus déviée.",
+   items:[{t:'order', pts:0.75, label:"Remets les étapes dans l'ordre :", steps:["Loi de Snell-Descartes : " + LOI + '.', "Ici, " + N(1) + " = 1,000 (air) et " + N(2) + ' = n (cristal), donc ' + SI(1) + ' = n × ' + SI(2) + '.', 'On divise les deux membres par n : ' + SI(2) + ' = ' + SI(1) + ' / n.']}, {t:'fields', pts:0.75, f:[sel("Quand n augmente, l'angle dans le cristal", 'diminue', ['diminue', 'augmente', 'ne change pas']), sel('Radiation la plus déviée', 'violette', ['violette', 'rouge'])]}],
+   hint:"Pars de la loi de Snell-Descartes et remplace les indices. Ensuite, compare les indices des deux radiations.",
+   corr:LOI + ' avec ' + N(1) + ' = 1,000 et ' + N(2) + ' = n donne ' + SI(2) + ' = ' + SI(1) + " / n. Toutes les radiations arrivent avec le même angle " + I(1) + ", mais n est différent pour chacune : leurs angles de réfraction sont différents, donc les couleurs se séparent. C'est la dispersion. L'indice est plus grand pour le violet : son rayon se rapproche davantage de la normale, il est le plus dévié."},
+  {n:'3', text:'Calcule l\'angle de réfraction dans le cristal pour chaque radiation.',
    items:[{t:'num', pts:1, label:I('2, violet') + ' =', val:27.66, unit:'°', cs:[3], tol:0.006}, {t:'num', pts:1, label:I('2, rouge') + ' =', val:28.41, unit:'°', cs:[3], tol:0.006}],
    hint:'Même calcul deux fois : seul l\'indice ' + N(2) + ' change.',
    corr:'Violet : ' + SI(2) + ' = 1,000 × sin 50,0° / 1,650 = 0,464, donc ' + I(2) + ' = 27,7°. Rouge : ' + SI(2) + ' = 1,000 × sin 50,0° / 1,610 = 0,476, donc ' + I(2) + ' = 28,4°.'},
-  {n:'3', text:'Quelle radiation est la plus déviée ? La déviation est l\'angle entre la direction du rayon incident et celle du rayon réfracté : calcule-la pour cette radiation.',
-   items:[{t:'fields', pts:0.5, f:[sel('Radiation la plus déviée', 'violette', ['violette', 'rouge'])]}, {t:'num', pts:0.5, label:'Déviation :', val:22.34, unit:'°', cs:[3], tol:0.012}],
-   hint:'Sans déviation, l\'angle dans le cristal vaudrait 50,0°.',
-   corr:'Déviation du violet : 50,0 − 27,7 = 22,3°. Déviation du rouge : 50,0 − 28,4 = 21,6°. La radiation violette est la plus déviée.'},
-  {n:'4', text:'Explique pourquoi les couleurs se séparent en entrant dans le cristal.',
-   items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :', steps:['Toutes les radiations arrivent sur le prisme avec le même angle d\'incidence.', 'L\'indice du cristal est différent pour chaque radiation.', 'D\'après la loi de Snell-Descartes, leurs angles de réfraction sont donc différents.', 'Les radiations se propagent dans des directions différentes : elles sont séparées.']}],
-   hint:'Pars de ce qui est commun à toutes les radiations, puis de ce qui les distingue.',
-   corr:'Même angle d\'incidence, indices différents, donc angles de réfraction différents d\'après ' + LOI + ' : les radiations sont séparées. C\'est la dispersion.'},
+  {n:'4', text:"La déviation est l'angle entre la direction du rayon incident et celle du rayon réfracté. Calcule la déviation de la radiation violette.",
+   items:[{t:'num', pts:0.5, label:'Déviation :', val:22.34, unit:'°', cs:[3], tol:0.012}],
+   hint:"Sans déviation, l'angle dans le cristal vaudrait 50,0°.",
+   corr:'Déviation du violet : 50,0 − 27,7 = 22,3°. Déviation du rouge : 50,0 − 28,4 = 21,6°. La radiation violette est bien la plus déviée.'},
   {n:'5', text:'La lumière ressort par une autre face. On suppose que les deux radiations y arrivent avec le même angle d\'incidence, 25,0°, dans le cristal. Calcule l\'angle de réfraction dans l\'air pour chacune.',
    items:[{t:'num', pts:0.75, label:'Rouge :', val:42.88, unit:'°', cs:[3], tol:0.006, trap:[[15.22/42.88, 'Attention : le milieu 1 est maintenant le cristal.']]}, {t:'num', pts:0.75, label:'Violet :', val:44.21, unit:'°', cs:[3], tol:0.006, trap:[[14.84/44.21, 'Attention : le milieu 1 est maintenant le cristal.']]}],
    hint:'Le milieu 1 est maintenant le cristal, le milieu 2 est l\'air.',

@@ -151,9 +151,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-changements-etat-2nde-v1';
+const KEY = 'serie-changements-etat-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3|e4)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -259,23 +259,19 @@ const EX = [
    items:[{t:'fields', pts:0.5, f:[sel('Nom', 'vaporisation', NOMS)]}, {t:'choice', pts:0.5, opts:['H₂O (ℓ) → H₂O (g)', 'H₂O (g) → H₂O (ℓ)', 'H₂O (ℓ) → H₂ (g) + O₂ (g)'], ans:0}],
    hint:'L\'eau liquide devient un gaz.',
    corr:'C\'est une vaporisation : H₂O (ℓ) → H₂O (g).'},
-  {n:'2', text:'Calcule l\'énergie transférée lors de la vaporisation de toute la louche.',
-   items:[{t:'num', pts:0.5, label:'Masse d\'eau :', val:0.200, unit:'kg', cs:[3]}, {t:'num', pts:1, label:Q() + ' =', val:452, unit:'kJ', cs:[3], trap:[[1000, 'Vérifie que la masse est en kg.'], [25, 'Tu as divisé au lieu de multiplier.']]}],
-   hint:'<i>Q</i> = <i>m</i> × ' + Lx('vapo') + ', avec <i>m</i> en kg.',
-   corr:'<i>m</i> = 1,00 × 0,200 = 0,200 kg. <i>Q</i> = <i>m</i> × ' + Lx('vapo') + ' = 0,200 × ' + p10('2,26', 3) + ' = 452 kJ.'},
-  {n:'3', text:'Qui fournit cette énergie, et avec quelle conséquence ?',
-   items:[{t:'choice', pts:1, opts:['Les pierres, qui se refroidissent', 'Les pierres, qui se réchauffent', 'L\'eau, qui se refroidit', 'Personne : la vaporisation libère de l\'énergie'], ans:0}],
+  {n:'2', text:"La vaporisation de la louche d'eau demande de l'énergie. Qui la fournit, et avec quelle conséquence ?",
+   items:[{t:'choice', pts:1.5, opts:['Les pierres, qui se refroidissent', 'Les pierres, qui se réchauffent', "L'eau, qui se refroidit", "Personne : la vaporisation libère de l'énergie"], ans:0}],
    hint:'La vaporisation est endothermique.',
-   corr:'L\'eau reçoit de l\'énergie des pierres : elles sont ici le milieu extérieur, donc elles se refroidissent.'},
-  {n:'4', text:'Une partie de la vapeur redevient liquide sur la peau. Donne la valeur de l\'énergie massique ' + Lx('liquéf') + ', puis calcule l\'énergie transférée pour 5,0 g de vapeur.',
+   corr:"L'eau reçoit de l'énergie des pierres : elles sont ici le milieu extérieur, donc elles se refroidissent."},
+  {n:'3', text:'Une partie de la vapeur redevient liquide sur la peau. Donne la valeur de l\'énergie massique ' + Lx('liquéf') + ', puis calcule l\'énergie transférée pour 5,0 g de vapeur.',
    items:[{t:'num', pts:0.5, label:Lx('liquéf') + ' =', val:-2260, unit:'kJ·kg⁻¹', cs:[3], trap:[[-1, 'Réfléchis au signe : la liquéfaction est-elle endothermique ou exothermique ?']]}, {t:'num', pts:1, label:Q() + ' =', val:-11.3, unit:'kJ', cs:[2], trap:[[-1, 'Vérifie le signe : l\'eau cède de l\'énergie.'], [1000, 'Convertis la masse en kg.'], [-1000, 'Convertis la masse en kg, et vérifie le signe.']]}],
    hint:'Liquéfaction et vaporisation sont deux changements d\'état inverses. Pour écrire une valeur négative, commence par « − ».',
    corr:Lx('liquéf') + ' = −' + Lx('vapo') + ' = −' + p10('2,26', 3) + KK + '. <i>Q</i> = ' + p10('5,0', -3) + ' × (−' + p10('2,26', 3) + ') = −11 kJ. Le signe négatif signifie que l\'eau cède de l\'énergie, à la peau.'},
-  {n:'5', text:'Avec l\'énergie calculée à la question 2, on pourrait faire fondre de la glace à 0 °C. Montre que la masse de glace serait voisine de 1,4 kg.',
-   items:[{t:'num', pts:1.5, label:m_() + ' =', val:1.353, unit:'kg', cs:[3], trap:[[0.739, 'Tu as inversé la division.']]}],
-   hint:'Pars de <i>Q</i> = <i>m</i> × <i>L</i> et isole <i>m</i>.',
-   corr:'<i>Q</i> = <i>m</i> × ' + Lx('fus') + ', donc <i>m</i> = <i>Q</i> / ' + Lx('fus') + ' = 452 / 334 = 1,35 kg. Une petite louche d\'eau vaporisée correspond à près de sept fois sa masse de glace fondue.'},
-  {n:'6', ouv:true, text:'Pourquoi une brûlure par de la vapeur à 100 °C est-elle plus grave qu\'une brûlure par la même masse d\'eau liquide à 100 °C ?',
+  {n:'4', text:"Quelle masse de glace, prise à 0 °C, pourrait-on faire fondre avec l'énergie qui vaporise toute la louche d'eau ?",
+   items:[{t:'num', pts:2.5, label:m_() + ' =', val:1.353, unit:'kg', cs:[3], trap:[[0.2/1.353, "C'est la masse d'eau de la louche, pas la masse de glace."], [0.739, 'Tu as inversé la division.'], [0.02956/1.353, 'Tu as inversé les deux énergies massiques.']]}],
+   hint:"Premier pas : quelle énergie faut-il pour vaporiser toute la louche d'eau ?",
+   corr:"Trois étapes, à trouver seul. 1) Masse d'eau : 1,00 × 0,200 = 0,200 kg. 2) Énergie pour la vaporiser : <i>Q</i> = <i>m</i> × " + Lx('vapo') + ' = 0,200 × ' + p10('2,26', 3) + ' = 452 kJ. 3) Masse de glace : <i>m</i> = <i>Q</i> / ' + Lx('fus') + " = 452 / 334 = 1,35 kg. Une petite louche d'eau vaporisée correspond à près de sept fois sa masse de glace fondue."},
+  {n:'5', ouv:true, text:'Pourquoi une brûlure par de la vapeur à 100 °C est-elle plus grave qu\'une brûlure par la même masse d\'eau liquide à 100 °C ?',
    items:[{t:'self', pts:1}],
    hint:'Que fait la vapeur en arrivant sur la peau, en plus de se refroidir ?',
    corr:'La vapeur se liquéfie d\'abord sur la peau : cette transformation est exothermique et cède beaucoup d\'énergie (2 260 kJ par kg). Ensuite, l\'eau liquide formée, à 100 °C, se refroidit et cède la même énergie que l\'eau liquide de départ. La peau reçoit donc beaucoup plus d\'énergie avec la vapeur.'}
@@ -305,10 +301,10 @@ const EX = [
    items:[{t:'fields', pts:1, f:[sel('Espèce', 'eau de l\'air', ['eau de l\'air', 'propane', 'dioxygène de l\'air']), sel('Changement d\'état', 'condensation', NOMS), sel('Nature', 'exothermique', EE)]}],
    hint:'L\'air contient toujours un peu de vapeur d\'eau.',
    corr:'La vapeur d\'eau de l\'air devient solide au contact de la paroi très froide : c\'est une condensation, exothermique.'},
-  {n:'6', text:'Calcule l\'énergie ' + Q(2) + ' transférée lors de la formation du givre. Montre que le givre apporte environ un cinquième de l\'énergie nécessaire au propane.',
-   items:[{t:'num', pts:1, label:Q(2) + ' =', val:-183.95, unit:'kJ', cs:[2], trap:[[-1, 'Vérifie le signe : l\'eau cède de l\'énergie.'], [1000, 'Convertis la masse en kg.']]}, {t:'num', pts:0.5, label:'Part apportée par le givre :', val:20.2, unit:'%', cs:[2], trap:[[0.01, 'Multiplie par 100 pour obtenir un pourcentage.']]}],
-   hint:'Attention à la masse : 65 g. Compare ensuite les énergies sans leur signe.',
-   corr:Q(2) + ' = 0,065 × (−' + p10('2,83', 3) + ') = −' + p10('1,8', 2) + ' kJ. La part est 184 / 912 = 0,20, soit 20 % : environ un cinquième.'},
+  {n:'6', text:"On note " + Lx('givre') + " = " + p10('2,83', 3) + KK + " l'énergie massique de condensation de l'eau, sans son signe. Montre que la masse de givre qui apporterait toute l'énergie nécessaire au propane s'écrit " + m_('givre') + ' = ' + m_('propane') + ' × ' + Lx('vapo') + ' / ' + Lx('givre') + ". Calcule-la, puis compare-la à la masse de givre vraiment formée.",
+   items:[{t:'order', pts:0.5, label:"Remets les étapes dans l'ordre :", steps:["Pour se vaporiser, le propane doit recevoir l'énergie " + m_('propane') + ' × ' + Lx('vapo') + '.', "Le givre doit céder cette même énergie : " + m_('givre') + ' × ' + Lx('givre') + ' = ' + m_('propane') + ' × ' + Lx('vapo') + '.', 'On divise les deux membres par ' + Lx('givre') + ' : ' + m_('givre') + ' = ' + m_('propane') + ' × ' + Lx('vapo') + ' / ' + Lx('givre') + '.']}, {t:'num', pts:0.5, label:m_('givre') + ' =', val:0.3223, unit:'kg', cs:[3], trap:[[17.873/0.3223, 'Tu as inversé les deux énergies massiques.']]}, {t:'choice', pts:0.5, label:"Les 65 g de givre formés apportent donc :", opts:["environ un cinquième de l'énergie nécessaire", "environ la moitié de l'énergie nécessaire", "toute l'énergie nécessaire"], ans:0}],
+   hint:"Écris l'énergie reçue par le propane, puis celle que cède le givre, avec des lettres.",
+   corr:m_('givre') + ' × ' + Lx('givre') + ' = ' + m_('propane') + ' × ' + Lx('vapo') + ', donc ' + m_('givre') + ' = 2,40 × 380 / (' + p10('2,83', 3) + ') = 0,322 kg, soit 322 g. Il ne s\'en est formé que 65 g : 65 / 322 = 0,20. Le givre apporte environ un cinquième de l\'énergie nécessaire, le reste vient de l\'air et de la bouteille.'},
   {n:'7', ouv:true, text:'En fin de soirée, la flamme devient plus faible alors qu\'il reste du propane. Propose une explication. Pourquoi ne faut-il surtout pas chauffer la bouteille avec une flamme ?',
    items:[{t:'self', pts:1}],
    hint:'La bouteille est devenue très froide. Que faut-il au propane pour se vaporiser ?',

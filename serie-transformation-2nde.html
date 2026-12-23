@@ -151,9 +151,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-transformation-2nde-v1';
+const KEY = 'serie-transformation-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3|e4)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -271,10 +271,10 @@ const EX = [
    items:[{t:'choice', pts:0.5, opts:['Pour pouvoir éloigner vite la source de chaleur', 'Pour que le ballon chauffe plus vite', 'Pour que l\'eau monte dans le réfrigérant'], ans:0}],
    hint:'Que faire si le mélange s\'emballe ?',
    corr:'En abaissant le support, on éloigne rapidement le chauffe-ballon : c\'est une mesure de sécurité.'},
-  {n:'5', text:'Calcule la masse volumique du produit brut, puis sa densité.',
-   items:[{t:'num', pts:1, label:'<i>ρ</i> =', val:0.890, unit:'g·mL⁻¹', cs:[3], trap:[[1.2624, 'Tu as inversé la division.']]}, {t:'num', pts:0.5, label:'<i>d</i> =', val:0.890, unit:'sans unité', cs:[3]}],
-   hint:'La densité d\'un liquide compare sa masse volumique à celle de l\'eau.',
-   corr:'<i>ρ</i> = <i>m</i> / <i>V</i> = 17,8 / 20,0 = 0,890 g·mL<sup>−1</sup>. <i>d</i> = 0,890 / 1,00 = 0,890. Cette valeur est compatible avec celle de l\'éthanoate de propyle.'},
+  {n:'5', text:"Le liquide obtenu peut-il être de l'éthanoate de propyle ? Justifie par un calcul.",
+   items:[{t:'num', pts:1, label:'Densité du liquide =', val:0.890, unit:'sans unité', cs:[3], trap:[[1.2624, 'Tu as inversé la division.']]}, {t:'choice', pts:0.5, opts:["Oui : cette valeur est celle de l'éthanoate de propyle", "Non : cette valeur est trop différente", "On ne peut rien calculer avec ces données"], ans:0}],
+   hint:"Premier pas : quelle grandeur connais-tu pour l'éthanoate de propyle pur ? Que faut-il pour la calculer sur le liquide obtenu ?",
+   corr:'<i>ρ</i> = <i>m</i> / <i>V</i> = 17,8 / 20,0 = 0,890 g·mL<sup>−1</sup>, puis <i>d</i> = 0,890 / 1,00 = 0,890. Cette valeur est compatible avec celle de l\'éthanoate de propyle, 0,89. Ce n\'est pas une preuve : une autre espèce peut avoir la même densité. Le chromatogramme apporte un second argument.'},
   {n:'6', text:'Que peut-on conclure du chromatogramme ? (plusieurs réponses possibles)',
    items:[{t:'choice', multi:true, pts:1.5, opts:['Le produit de synthèse S contient de l\'éthanoate de propyle.', 'Le produit brut S est pur.', 'L\'extrait de poire P est un mélange.', 'L\'espèce synthétisée est identique à une espèce présente dans la poire.', 'La poire ne contient que de l\'éthanoate de propyle.'], ans:[0,2,3]}],
    hint:'Même hauteur : même espèce. Plusieurs taches : mélange.',
@@ -301,10 +301,10 @@ const EX = [
    items:[{t:'num', pts:1, label:'Augmentation par gramme :', val:16, unit:'°C·g⁻¹', cs:[2], trap:[[1.9375, 'Calcule d\'abord la variation de température : température finale moins température initiale.'], [1.3125, 'Calcule d\'abord la variation de température : température finale moins température initiale.']]}],
    hint:'Variation = température finale − température initiale.',
    corr:'Variations : 31 − 15 = 16 °C ; 47 − 15 = 32 °C ; 63 − 15 = 48 °C. Les quotients 16 / 1,0, 32 / 2,0 et 48 / 3,0 sont tous égaux à 16 °C·g<sup>−1</sup> : il y a proportionnalité.'},
-  {n:'4', text:'On veut amener l\'eau à 55 °C. Quelle masse de magnésium faut-il utiliser ?',
-   items:[{t:'num', pts:0.5, label:'Variation de température voulue :', val:40, unit:'°C', cs:[2]}, {t:'num', pts:1, label:'Masse de magnésium :', val:2.5, unit:'g', cs:[2], trap:[[1.375, 'Utilise la variation de température (40 °C), pas la température finale.']]}],
-   hint:'L\'eau est au départ à 15 °C.',
-   corr:'La variation voulue est 55 − 15 = 40 °C. La masse est 40 / 16 = 2,5 g.'},
+  {n:'4', text:"On note θ<sub>i</sub> la température initiale de l'eau, θ<sub>f</sub> sa température finale et k l'augmentation de température par gramme de magnésium. Montre que la masse de magnésium à utiliser s'écrit <i>m</i> = (θ<sub>f</sub> − θ<sub>i</sub>) / k. Calcule-la pour amener l'eau à 55 °C.",
+   items:[{t:'order', pts:0.5, label:"Remets les étapes dans l'ordre :", steps:["La variation de température est proportionnelle à la masse : elle vaut k × <i>m</i>.", "Cette variation s'écrit aussi θ<sub>f</sub> − θ<sub>i</sub>, donc θ<sub>f</sub> − θ<sub>i</sub> = k × <i>m</i>.", "On divise les deux membres par k : <i>m</i> = (θ<sub>f</sub> − θ<sub>i</sub>) / k."]}, {t:'num', pts:1, label:'<i>m</i> =', val:2.5, unit:'g', cs:[2], trap:[[1.375, 'Utilise la variation de température (40 °C), pas la température finale.']]}],
+   hint:"Écris la relation de proportionnalité de la question 3 avec k et <i>m</i>.",
+   corr:'θ<sub>f</sub> − θ<sub>i</sub> = k × <i>m</i>, donc <i>m</i> = (θ<sub>f</sub> − θ<sub>i</sub>) / k = (55 − 15) / 16 = 2,5 g.'},
   {n:'5', text:'Avec cette masse, quel est le réactif limitant ? Justifie par un calcul.',
    items:[{t:'num', pts:0.5, label:n0('H₂O') + ' / 2 =', val:5.5, unit:'mol', cs:[2], trap:[[2, 'Divise par le nombre stœchiométrique de l\'eau.']]}, {t:'choice', pts:1, opts:['Le magnésium', 'L\'eau', 'Aucun : le mélange est stœchiométrique'], ans:0}],
    hint:'Compare avec ' + n0('Mg') + ' / 1.',

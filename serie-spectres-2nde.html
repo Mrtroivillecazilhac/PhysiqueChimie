@@ -154,9 +154,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-spectres-2nde-v1';
+const KEY = 'serie-spectres-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -283,27 +283,23 @@ const EX = [
    items:[{t:'fields', pts:1, f:[sel('Type de spectre', 'de raies d\'émission', ['continu', 'de raies d\'émission']), int('Nombre de radiations visibles', 4)]}],
    hint:'Une raie correspond à une radiation.',
    corr:'On voit des raies colorées sur fond noir : c\'est un spectre de raies d\'émission. Il y a 4 raies, donc 4 radiations visibles.'},
-  {n:'2', text:'Relève la plus petite et la plus grande longueur d\'onde du tube A, puis identifie le gaz.',
-   items:[{t:'num', pts:0.5, label:'Plus petite :', val:585, tol:0.007, unit:'nm'}, {t:'num', pts:0.5, label:'Plus grande :', val:693, tol:0.006, unit:'nm'}, {t:'choice', pts:0.5, label:'Le gaz est :', opts:['le néon', 'le sodium', 'l\'hélium', 'le mercure'], ans:0}],
-   hint:'Une petite graduation vaut 10 nm. Vérifie ensuite que toutes les raies correspondent.',
-   corr:'On lit environ 585 nm, 614 nm, 640 nm et 693 nm. Ce sont les quatre radiations du néon.'},
-  {n:'3', text:'Le spectre du tube B présente des pics. Que représentent-ils ? Relève la longueur d\'onde de la radiation la plus intense et identifie le gaz.',
-   items:[{t:'choice', pts:0.5, label:'Chaque pic correspond à :', opts:['une radiation émise par le gaz', 'une radiation absente de la lumière émise', 'un gaz différent contenu dans le tube'], ans:0}, {t:'num', pts:0.5, label:'Radiation la plus intense :', val:546, tol:0.008, unit:'nm'}, {t:'choice', pts:0.5, label:'Le gaz est :', opts:['le mercure', 'l\'hélium', 'le néon', 'le sodium'], ans:0}],
-   hint:'Un pic du spectrophotomètre et une raie du spectroscope donnent la même information.',
-   corr:'Chaque pic correspond à une radiation. Le plus haut est à environ 546 nm. Les quatre pics (405, 436, 546 et 579 nm) sont ceux du mercure.'},
-  {n:'4', text:'La lumière du tube B est-elle monochromatique ?',
+  {n:'2', text:"Quel gaz contient chaque tube, A et B ? Justifie à l'aide des spectres.",
+   items:[{t:'fields', pts:2, f:[sel('Tube A', 'néon', ['hélium', 'mercure', 'néon', 'sodium']), sel('Tube B', 'mercure', ['hélium', 'mercure', 'néon', 'sodium'])]}, {t:'choice', pts:1, label:'Pour être sûr du gaz, il faut vérifier que :', opts:["toutes les radiations du gaz sont présentes dans le spectre", "la radiation la plus intense est présente dans le spectre", "la couleur du tube vue à l'œil nu est la bonne"], ans:0}],
+   hint:"Premier pas : relève les longueurs d'onde sur chaque spectre. Une raie du spectroscope et un pic du spectrophotomètre donnent la même information.",
+   corr:"Tube A : on lit environ 585, 614, 640 et 693 nm. Ce sont les quatre radiations du néon. Tube B : chaque pic correspond à une radiation. On lit environ 405, 436, 546 et 579 nm, les quatre radiations du mercure. Il faut retrouver toutes les radiations du gaz, car une seule peut être trompeuse : 588 nm (hélium) et 589 nm (sodium) sont presque confondues."},
+  {n:'3', text:'La lumière du tube B est-elle monochromatique ?',
    items:[{t:'choice', pts:1, opts:['Non : elle contient plusieurs radiations, elle est polychromatique', 'Oui : l\'œil ne voit qu\'une seule couleur', 'Oui : le tube ne contient qu\'un seul gaz', 'Non : elle contient toutes les radiations visibles'], ans:0}],
    hint:'Compte les radiations, pas les couleurs vues à l\'œil nu.',
    corr:'Elle contient quatre radiations visibles : elle est polychromatique. L\'œil mélange ces radiations et ne perçoit qu\'une couleur. Mais elle ne contient pas toutes les radiations : ce n\'est pas une lumière blanche.'},
-  {n:'5', text:'Pour aligner les tubes, Marceau utilise un laser. L\'étiquette indique λ = ' + p10('5,32', -7) + ' m. Exprime cette longueur d\'onde en nanomètre et donne la couleur du laser.',
+  {n:'4', text:'Pour aligner les tubes, Marceau utilise un laser. L\'étiquette indique λ = ' + p10('5,32', -7) + ' m. Exprime cette longueur d\'onde en nanomètre et donne la couleur du laser.',
    items:[{t:'num', pts:0.5, label:'λ =', val:532, unit:'nm', strict:true, cs:[3]}, {t:'choice', pts:0.5, label:'Le laser est :', opts:['vert', 'rouge', 'bleu', 'jaune'], ans:0}],
    hint:'Reporte la valeur en nanomètre sur le spectre de la lumière blanche.',
    corr:p10('5,32', -7) + ' m = 532 × ' + p10('', -9) + ' m = 532 nm. Sur le spectre de la lumière blanche, cette radiation est verte.'},
-  {n:'6', text:'Un tube C contient un ou plusieurs gaz du tableau. On relève : 405 nm, 436 nm, 546 nm, 579 nm et 589 nm. Que contient-il ?',
+  {n:'5', text:'Un tube C contient un ou plusieurs gaz du tableau. On relève : 405 nm, 436 nm, 546 nm, 579 nm et 589 nm. Que contient-il ?',
    items:[{t:'choice', pts:1, opts:['Du mercure et du sodium', 'Du mercure seulement', 'Du mercure et de l\'hélium', 'Du sodium et du néon'], ans:0}],
    hint:'Chaque raie doit être expliquée, et chaque gaz proposé doit avoir toutes ses raies.',
    corr:'Les quatre premières raies sont celles du mercure. Il reste 589 nm : c\'est la raie du sodium. Ce n\'est pas de l\'hélium, car ses raies à 447, 501 et 668 nm sont absentes.'},
-  {n:'7', ouv:true, text:'Un fournisseur propose à Marceau une enseigne rouge moderne « au néon véritable ». Marceau pense que ce sont des DEL rouges. Propose une expérience pour le savoir.',
+  {n:'6', ouv:true, text:'Un fournisseur propose à Marceau une enseigne rouge moderne « au néon véritable ». Marceau pense que ce sont des DEL rouges. Propose une expérience pour le savoir.',
    items:[{t:'self', pts:1}],
    hint:'La couleur vue à l\'œil nu suffit-elle ?',
    corr:'On observe la lumière de l\'enseigne avec un spectroscope (ou on enregistre son spectre avec un spectrophotomètre). S\'il s\'agit de néon, on voit un spectre de raies, avec des raies à 585, 614, 640 et 693 nm. Si les raies du néon sont absentes, l\'enseigne n\'en contient pas. Deux lumières de même couleur peuvent avoir des spectres différents.'}

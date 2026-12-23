@@ -54,18 +54,17 @@ Dans des gants de ski chauffants, un fil métallique très fin est cousu dans la
 Pour une même tension, un fil chauffe d'autant plus que l'intensité du courant est grande.
 \end{donnees}
 \q{1.}{Tracer la caractéristique $U$ en fonction de $I$ sur papier millimétré. Que peut-on en conclure ?}{1 pt}
-\q{2.}{Déterminer la résistance du fil à l'aide de la droite.}{1,5 pt}
-\q{3.}{Quelle tension faut-il appliquer pour que le fil soit parcouru par un courant de 350 mA ?}{1 pt}
-\q{4.}{La batterie du gant a une tension de 3,7 V. Calculer l'intensité du courant dans le fil.}{1 pt}
-\q{5.}{La caractéristique d'un deuxième fil est plus pentue. On branche les deux fils sur des batteries identiques. Lequel a la plus grande résistance ? Lequel chauffe le plus ? Justifier.}{1 pt}
+\q{2.}{Quelle tension faut-il appliquer pour que le fil soit parcouru par un courant de 350 mA ?}{1 pt}
+\q{3.}{La batterie du gant a une tension de 7,4 V. Quelle est l'intensité du courant dans le fil ?}{2,5 pts}
+\q{4.}{La caractéristique d'un deuxième fil est plus pentue. On branche les deux fils sur des batteries identiques. Lequel a la plus grande résistance ? Lequel chauffe le plus ? Justifier.}{1 pt}
 \begin{minipage}[c]{0.45\linewidth}
-\q{6.}{Le fabricant utilise ce programme Python pour tracer les points et une droite modèle. Par quoi faut-il remplacer \rnd{1} et \rnd{2} ? Que représente la valeur \texttt{a} affichée à la fin ? La fonction \texttt{polyfit} cherche la droite d'équation $y = ax + b$ la plus proche des points.}{1 pt}
+\q{5.}{Le fabricant utilise ce programme Python pour tracer les points et une droite modèle. Par quoi faut-il remplacer \rnd{1} et \rnd{2} ? Que représente la valeur \texttt{a} affichée à la fin ? La fonction \texttt{polyfit} cherche la droite d'équation $y = ax + b$ la plus proche des points.}{1 pt}
 \end{minipage}\hfill\begin{minipage}[c]{0.52\linewidth}
 \begin{tcolorbox}[colback=black!4,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\ttfamily\small]
 import numpy as np\\ import matplotlib.pyplot as plt\\ I = np.array([0, 0.100, 0.200, 0.300, 0.400])\\ U = np.array([0, 1.2, 2.4, 3.5, 4.8])\\ plt.plot(\rnd{1}, \rnd{2}, "o")\\ a, b = np.polyfit(I, U, 1)\\ plt.plot(I, a*I + b)\\ print(a)\\ plt.show()
 \end{tcolorbox}
 \end{minipage}
-\q{7.}{\ouv On étudie de la même façon une petite lampe : on mesure 1,0 V pour 100 mA, puis 3,5 V pour 200 mA. Est-ce un conducteur ohmique ? Proposer une explication.}{1 pt}
+\q{6.}{\ouv On étudie de la même façon une petite lampe : on mesure 1,0 V pour 100 mA, puis 3,5 V pour 200 mA. Est-ce un conducteur ohmique ? Proposer une explication.}{1 pt}
 
 \fpartie{4}{La couveuse automatique}{7,5 points}
 Dans une ferme pédagogique, des œufs de poule sont placés dans une couveuse. Un microcontrôleur surveille la température grâce à une thermistance et commande une lampe chauffante.
@@ -79,13 +78,14 @@ Tension du générateur : $U$ = 5,0 V.\\ Résistance fixe : \R{0} = 1,00 k\ohm.\
 \begin{tikzpicture}\begin{axis}[width=8.6cm,height=6.3cm,xmin=0,xmax=50,ymin=0,ymax=4,xtick distance=10,ytick distance=1,minor x tick num=4,minor y tick num=4,grid=both,major grid style={gray!75,line width=0.5pt},minor grid style={gray!35,line width=0.3pt},xlabel={Température (°C)},ylabel={\R{th} (k\ohm)},label style={font=\small},tick label style={font=\small},title={Courbe d'étalonnage},title style={font=\small\bfseries,yshift=-5pt}]
 \addplot[bleu!80!black,line width=1.2pt,domain=12.6:50,samples=100]{6.48*exp(-0.0385*x)};\end{axis}\end{tikzpicture}\end{minipage}
 \end{donnees}
-\q{1.}{Calculer la tension \U{th} aux bornes de la thermistance à midi.}{1 pt}
-\q{2.}{Calculer l'intensité du courant dans le circuit.}{1,5 pt}
+\q{1.}{Calculer la tension \U{th} aux bornes de la thermistance à midi.}{0,5 pt}
+\q{2.}{Calculer l'intensité du courant dans le circuit.}{1 pt}
 \q{3.}{En déduire la résistance de la thermistance.}{1 pt}
-\q{4.}{Quelle température règne dans la couveuse à midi ?}{1 pt}
-\q{5.}{La couveuse se refroidit. Comment évoluent la résistance de la thermistance, l'intensité dans le circuit et la tension \U{0} ?}{1 pt}
-\q{6.}{Le microcontrôleur répète sans arrêt cette instruction : « Si \U{0} est \dots{} à 1,9 V, alors \dots{} la lampe, sinon \dots{} la lampe. » La compléter pour que la couveuse reste à la bonne température.}{1 pt}
-\q{7.}{\ouv On remplace la thermistance par un autre modèle, sans modifier le programme. Les œufs risquent-ils d'avoir trop chaud ou trop froid ? Que faut-il faire ?}{1 pt}
+\q{4.}{Le programme du microcontrôleur calcule \R{th} à partir de \U{0}. Montrer que $R_\text{th} = R_0 \times \dfrac{U - U_0}{U_0}$, puis vérifier avec cette relation la valeur de la question 3.}{1 pt}
+\q{5.}{Quelle température règne dans la couveuse à midi ?}{1 pt}
+\q{6.}{La couveuse se refroidit. Comment évoluent la résistance de la thermistance, l'intensité dans le circuit et la tension \U{0} ?}{1 pt}
+\q{7.}{Le microcontrôleur répète sans arrêt cette instruction : « Si \U{0} est \dots{} à 1,9 V, alors \dots{} la lampe, sinon \dots{} la lampe. » La compléter pour que la couveuse reste à la bonne température.}{1 pt}
+\q{8.}{\ouv On remplace la thermistance par un autre modèle, sans modifier le programme. Les œufs risquent-ils d'avoir trop chaud ou trop froid ? Que faut-il faire ?}{1 pt}
 
 \fpartie{5}{Une nuit au refuge. Vers la spécialité}{7,5 points}
 \begin{minipage}[c]{0.45\linewidth}

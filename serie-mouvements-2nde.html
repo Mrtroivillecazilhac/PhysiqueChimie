@@ -172,9 +172,9 @@
 "use strict";
 /* ============ Outils ============ */
 const V = (l, s) => '<span class="vw"><span class="vec">' + l + '</span>' + (s ? '<sub>' + s + '</sub>' : '') + '</span>';
-const KEY = 'serie-mouvements-2nde-v1';
+const KEY = 'serie-mouvements-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3|e4)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -312,31 +312,27 @@ const EX = [
      vecs:[{k:'RC', name:V('RC'), o:'R', ang:Math.atan2(6, 8) * 180 / Math.PI, len:10}]}],
    hint:'Le vecteur déplacement va en ligne droite du point de départ au point d\'arrivée, quel que soit le chemin suivi.',
    corr:'Flèche en ligne droite de R à C (10 cm sur le plan). Elle ne suit aucune des deux rues : le vecteur déplacement est le plus court chemin.'},
-  {n:'2', text:'Détermine la valeur réelle RC du déplacement.',
-   items:[{t:'num', pts:1, label:'RC =', val:1000, unit:'m', cs:null}],
-   hint:'Mesure RC en carreaux (ou utilise le triangle rectangle de côtés 8 et 6).',
-   corr:'RC = 10 cm sur le plan, soit 10 × 100 = 1 000 m = 1,0 km.'},
-  {n:'3', text:'Calcule la distance parcourue par le livreur lundi, puis mardi.',
+  {n:'2', text:'Calcule la distance parcourue par le livreur lundi, puis mardi.',
    items:[{t:'num', pts:0.5, label:'Lundi :', val:1400, unit:'m', cs:null},
           {t:'num', pts:0.5, label:'Mardi :', val:1800, unit:'m', cs:null}],
    hint:'Additionne les longueurs de chaque portion de rue, en carreaux, puis convertis.',
    corr:'Lundi : 8 + 6 = 14 cm, soit 1 400 m. Mardi : 4 + 2 + 4 + 8 = 18 cm, soit 1 800 m.'},
-  {n:'4', text:'Le vecteur déplacement de mardi est…',
+  {n:'3', text:'Le vecteur déplacement de mardi est…',
    items:[{t:'choice', pts:1, opts:['identique à celui de lundi','plus long que celui de lundi, car le trajet est plus long','dirigé selon la première rue empruntée'], ans:0}],
    hint:'Départ et arrivée ont-ils changé ?',
    corr:'Les points de départ et d\'arrivée sont les mêmes : le vecteur déplacement '+V('RC')+' est identique. Il ne dépend pas de la trajectoire suivie.'},
-  {n:'5', text:'Calcule la valeur du vecteur vitesse moyenne du livreur entre R et C. Est-elle différente mardi ?',
-   items:[{t:'num', pts:1, label:'v<sub>moy</sub> =', val:1000/300, unit:'m/s', cs:[2,3]},
+  {n:'4', text:"Quelle est la valeur du vecteur vitesse moyenne du livreur entre R et C ? Est-elle différente mardi ?",
+   items:[{t:'num', pts:2, label:'v<sub>moy</sub> =', val:1000/300, unit:'m/s', cs:[2,3]},
           {t:'choice', pts:0.5, label:'Mardi, le vecteur vitesse moyenne est…', opts:['le même que lundi','plus grand que lundi','plus petit que lundi'], ans:0}],
-   hint:'v<sub>moy</sub> = RC / Δt, avec Δt en secondes.',
-   corr:'Δt = 5,0 min = 300 s. v<sub>moy</sub> = RC / Δt = 1 000 / 300 = 3,3 '+ms+'. Même déplacement, même durée : le vecteur vitesse moyenne est le même les deux jours.'},
-  {n:'6', text:'Montre que 1 '+ms+' = 3,6 km·h<sup>−1</sup>, puis calcule, en km·h<sup>−1</sup>, la vitesse « du compteur » du vélo lundi, c\'est-à-dire la distance parcourue divisée par la durée.',
+   hint:"Premier pas : quelle est la distance réelle entre R et C, en ligne droite ? Mesure-la sur le plan et utilise l'échelle.",
+   corr:"Trois étapes, à trouver seul. 1) Sur le plan, RC = 10 cm, soit 10 × 100 = 1 000 m. 2) Δt = 5,0 min = 300 s. 3) v<sub>moy</sub> = RC / Δt = 1 000 / 300 = 3,3 "+ms+". Même déplacement et même durée mardi : le vecteur vitesse moyenne est le même les deux jours."},
+  {n:'5', text:'Montre que 1 '+ms+' = 3,6 km·h<sup>−1</sup>, puis calcule, en km·h<sup>−1</sup>, la vitesse « du compteur » du vélo lundi, c\'est-à-dire la distance parcourue divisée par la durée.',
    items:[{t:'order', pts:1, label:'Remets les étapes dans l\'ordre :',
      steps:['1 m = 10<sup>−3</sup> km.','1 s = 1/3 600 h.','Donc 1 '+ms+' = 10<sup>−3</sup> km ÷ (1/3 600 h) = 10<sup>−3</sup> × 3 600 km·h<sup>−1</sup>.','Donc 1 '+ms+' = 3,6 km·h<sup>−1</sup> : pour passer des '+ms+' aux km·h<sup>−1</sup>, on multiplie par 3,6.']},
           {t:'num', pts:1, label:'Vitesse du compteur lundi :', val:1400/300*3.6, unit:'km/h', strict:true, cs:[2,3]}],
    hint:'Diviser par une fraction, c\'est multiplier par son inverse. Lundi : 1 400 m en 300 s.',
    corr:'1 m = 10<sup>−3</sup> km et 1 s = 1/3 600 h, donc 1 '+ms+' = 10<sup>−3</sup> × 3 600 = 3,6 km·h<sup>−1</sup>. Lundi : 1 400 / 300 = 4,7 '+ms+', soit 4,7 × 3,6 = 17 km·h<sup>−1</sup>.'},
-  {n:'7', ouv:true, text:'Mardi soir, l\'application affiche : « vitesse moyenne : 12 km/h ». Le livreur proteste : « J\'ai roulé bien plus vite que ça, et plus vite que lundi ! » Qui a raison ? Après la livraison, il revient au restaurant : que vaut le vecteur vitesse moyenne sur l\'aller-retour complet ? Est-ce choquant ?',
+  {n:'6', ouv:true, text:'Mardi soir, l\'application affiche : « vitesse moyenne : 12 km/h ». Le livreur proteste : « J\'ai roulé bien plus vite que ça, et plus vite que lundi ! » Qui a raison ? Après la livraison, il revient au restaurant : que vaut le vecteur vitesse moyenne sur l\'aller-retour complet ? Est-ce choquant ?',
    items:[{t:'self', pts:2}],
    hint:'Convertis 3,3 '+ms+' en km·h<sup>−1</sup>. Puis : quel est le vecteur déplacement quand on revient au point de départ ?',
    corr:'L\'application calcule RC / Δt = 3,3 '+ms+' ≈ 12 km·h<sup>−1</sup> : c\'est la valeur du vecteur vitesse moyenne, qui ne tient pas compte du chemin. Mais le vélo a parcouru 1 800 m en 300 s, soit 6,0 '+ms+' = 22 km·h<sup>−1</sup> (contre 17 lundi) : le livreur a raison sur sa vitesse « au compteur ». Les deux ont raison, ils ne parlent pas de la même grandeur. Sur l\'aller-retour, le vecteur déplacement est nul (retour au point de départ), donc le vecteur vitesse moyenne est nul, alors que le livreur a beaucoup roulé : la vitesse moyenne ne décrit pas le trajet réel.'}
@@ -376,11 +372,17 @@ const EX = [
    items:[{t:'choice', pts:1, opts:['La corde M<sub>0</sub>M<sub>1</sub> est plus courte que l\'arc de cercle réellement parcouru pendant τ','La nacelle accélère entre M<sub>0</sub> et M<sub>1</sub>','La formule 2πR / T est fausse pour une grande roue'], ans:0}],
    hint:'Entre M<sub>0</sub> et M<sub>1</sub>, la nacelle suit-elle la ligne droite ?',
    corr:'Pendant τ, la nacelle parcourt un arc de cercle, plus long que la corde M<sub>0</sub>M<sub>1</sub> mesurée. Avec un τ plus court, la corde serait plus proche de l\'arc et l\'approximation meilleure : c\'est pourquoi le vecteur vitesse se définit pour une durée très courte.'},
-  {n:'7', ouv:true, text:'Après un tour complet, la nacelle revient en M<sub>0</sub>. Que vaut le vecteur vitesse moyenne sur ce tour ? Que vaut-il sur un demi-tour, de M<sub>0</sub> à M<sub>6</sub> ? Commente.',
+  {n:'7', text:"Montre que la valeur du vecteur vitesse moyenne sur un demi-tour, de M<sub>0</sub> à M<sub>6</sub>, s'écrit v<sub>moy</sub> = 4 × R / T, puis calcule-la.",
+   items:[{t:'order', pts:0.5, label:"Remets les étapes dans l'ordre :",
+     steps:["De M<sub>0</sub> à M<sub>6</sub>, la nacelle se déplace d'un diamètre : M<sub>0</sub>M<sub>6</sub> = 2R.","Ce déplacement dure un demi-tour, soit T / 2.","Donc v<sub>moy</sub> = M<sub>0</sub>M<sub>6</sub> / Δt = 2R / (T / 2).","Diviser par T / 2, c'est multiplier par 2 / T : v<sub>moy</sub> = 4 × R / T."]},
+          {t:'num', pts:0.5, label:'v<sub>moy</sub> =', val:4 * 20 / 120, unit:'m/s', cs:[3]}],
+   hint:"Quelle est la distance en ligne droite entre M<sub>0</sub> et M<sub>6</sub> ? Combien de temps dure un demi-tour ?",
+   corr:"M<sub>0</sub>M<sub>6</sub> = 2R, parcouru en T / 2. Donc v<sub>moy</sub> = 2R / (T / 2) = 4R / T = 4 × 20,0 / 120 = 0,667 "+ms+"."},
+  {n:'8', ouv:true, text:"Après un tour complet, la nacelle revient en M<sub>0</sub>. Que vaut le vecteur vitesse moyenne sur ce tour ? Pourquoi les valeurs trouvées sur un demi-tour et sur un tour sont-elles plus petites que la vitesse de la nacelle ?",
    items:[{t:'choice', pts:0.5, label:'Sur un tour complet, le vecteur vitesse moyenne est…', opts:['nul','égal à 1,05 '+ms,'tangent au cercle'], ans:0},
-          {t:'self', pts:1.5, label:'Calcule la vitesse moyenne sur le demi-tour sur ta feuille et commente, puis compare.'}],
-   hint:'Sur le demi-tour, M<sub>0</sub>M<sub>6</sub> est le diamètre de la roue, parcouru en 60 s.',
-   corr:'Sur un tour, le déplacement est nul (retour au point de départ), donc le vecteur vitesse moyenne est nul, alors que la nacelle roule en permanence à 1,05 '+ms+'. Sur le demi-tour : M<sub>0</sub>M<sub>6</sub> = 2R = 40,0 m en 60 s, soit v<sub>moy</sub> = 0,667 '+ms+', verticale vers le haut. C\'est moins que 1,05 '+ms+', car le chemin réel (un demi-cercle, πR = 62,8 m) est plus long que le diamètre.'}
+          {t:'self', pts:0.5, label:'Rédige ton explication sur ta feuille, puis compare.'}],
+   hint:"Compare le chemin suivi par la nacelle et la ligne droite entre le départ et l'arrivée.",
+   corr:"Sur un tour, le déplacement est nul (retour au point de départ), donc le vecteur vitesse moyenne est nul, alors que la nacelle avance en permanence à 1,05 "+ms+". Sur un demi-tour, le chemin réel (un demi-cercle, πR = 62,8 m) est plus long que le diamètre (40,0 m). Le vecteur vitesse moyenne ne tient compte que du départ et de l'arrivée, pas du chemin."}
  ]},
 {
  id:'e5', title:'Exercice 5. Le satellite qui ne bouge pas',
@@ -423,7 +425,7 @@ const EX = [
  ]}
 ];
 
-const PTEXT = {"e1-0": "On étudie le mouvement de Léo. Rappeler de quoi est constitué un référentiel.", "e1-1": "Léo est-il immobile ou en mouvement dans le référentiel du tapis ? de Jade ? du sol ? du père ? Justifier.", "e1-3": "Décrire le mouvement du père dans le référentiel de Léo : trajectoire, nature du mouvement, sens et valeur de la vitesse.", "e1-5": "Est-il pertinent de modéliser Léo par un point pour étudier son trajet sur le tapis ? Justifier.", "e2-0": "Décrire le mouvement de la pierre dans le référentiel de la piste (trajectoire et nature du mouvement), en justifiant à partir des positions pointées.", "e2-5": "Adam écrit v<sub>1</sub> = 1,9 m·s<sup>−1</sup>, Inès écrit v<sub>1</sub> = 1,90 m·s<sup>−1</sup>. La longueur M<sub>1</sub>M<sub>2</sub> a été mesurée égale à 1,9 cm avec une règle graduée en millimètres.<br>a. Calculer la valeur de v<sub>1</sub> que l'on obtiendrait si M<sub>1</sub>M<sub>2</sub> valait 1,85 cm sur le schéma, puis 1,95 cm.<br>b. Qui a raison ? Justifier.", "e3-3": "Comparer le vecteur déplacement de mardi à celui de lundi. Justifier.", "e4-0": "Dans quel référentiel la trajectoire de la nacelle est-elle un cercle ? Dans le référentiel de la nacelle, un passager assis est-il en mouvement ? Justifier.", "e4-3": "Donner la nature du mouvement de la nacelle dans le référentiel du sol. Le vecteur vitesse reste-t-il le même au cours du mouvement ? Justifier à l'aide des vecteurs tracés.", "e4-6": "Après un tour complet, la nacelle revient en M<sub>0</sub>. Que vaut le vecteur vitesse moyenne sur ce tour ? Calculer la valeur de la vitesse moyenne sur un demi-tour, de M<sub>0</sub> à M<sub>6</sub>. Commenter.", "e5-0": "Le satellite est-il immobile ou en mouvement dans le référentiel terrestre ? Dans le référentiel géocentrique ? Justifier.", "e5-1": "Décrire la trajectoire du satellite dans le référentiel géocentrique (forme, centre, rayon).", "e5-3": "En s'inspirant de la grande roue, établir l'expression de la vitesse v du satellite en fonction de R<sub>T</sub>, h et T, puis la calculer."};
+const PTEXT = {"e1-0": "On étudie le mouvement de Léo. Rappeler de quoi est constitué un référentiel.", "e1-1": "Léo est-il immobile ou en mouvement dans le référentiel du tapis ? de Jade ? du sol ? du père ? Justifier.", "e1-3": "Décrire le mouvement du père dans le référentiel de Léo : trajectoire, nature du mouvement, sens et valeur de la vitesse.", "e1-5": "Est-il pertinent de modéliser Léo par un point pour étudier son trajet sur le tapis ? Justifier.", "e2-0": "Décrire le mouvement de la pierre dans le référentiel de la piste (trajectoire et nature du mouvement), en justifiant à partir des positions pointées.", "e2-5": "Adam écrit v<sub>1</sub> = 1,9 m·s<sup>−1</sup>, Inès écrit v<sub>1</sub> = 1,90 m·s<sup>−1</sup>. La longueur M<sub>1</sub>M<sub>2</sub> a été mesurée égale à 1,9 cm avec une règle graduée en millimètres.<br>a. Calculer la valeur de v<sub>1</sub> que l'on obtiendrait si M<sub>1</sub>M<sub>2</sub> valait 1,85 cm sur le schéma, puis 1,95 cm.<br>b. Qui a raison ? Justifier.", "e3-2": "Comparer le vecteur déplacement de mardi à celui de lundi. Justifier.", "e4-0": "Dans quel référentiel la trajectoire de la nacelle est-elle un cercle ? Dans le référentiel de la nacelle, un passager assis est-il en mouvement ? Justifier.", "e4-3": "Donner la nature du mouvement de la nacelle dans le référentiel du sol. Le vecteur vitesse reste-t-il le même au cours du mouvement ? Justifier à l'aide des vecteurs tracés.", "e4-old6": "Après un tour complet, la nacelle revient en M<sub>0</sub>. Que vaut le vecteur vitesse moyenne sur ce tour ? Calculer la valeur de la vitesse moyenne sur un demi-tour, de M<sub>0</sub> à M<sub>6</sub>. Commenter.", "e5-0": "Le satellite est-il immobile ou en mouvement dans le référentiel terrestre ? Dans le référentiel géocentrique ? Justifier.", "e5-1": "Décrire la trajectoire du satellite dans le référentiel géocentrique (forme, centre, rayon).", "e5-3": "En s'inspirant de la grande roue, établir l'expression de la vitesse v du satellite en fonction de R<sub>T</sub>, h et T, puis la calculer."};
 /* ============ Rendu ============ */
 const root = document.getElementById('exercises');
 const REG = []; // tous les items : {ex, q, item, id}

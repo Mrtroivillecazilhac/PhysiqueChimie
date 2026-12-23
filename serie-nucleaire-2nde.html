@@ -152,9 +152,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-nucleaire-2nde-v1';
+const KEY = 'serie-nucleaire-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3|e4)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -274,10 +274,10 @@ const EX = [
    items:[{t:'fields', pts:1.5, f:[sel('Une vieille voiture rouille', 'chimique', NAT), sel('La neige fond près d\'une source chaude', 'physique', NAT), sel('Dans la lave, du potassium devient de l\'argon', 'nucléaire', NAT)]}],
    hint:'Pour chaque observation, nomme ce qu\'il y a avant et après.',
    corr:'La rouille est une nouvelle espèce, qui contient toujours l\'élément fer : chimique. La neige et l\'eau liquide sont la même espèce : physique. Potassium et argon sont deux éléments différents : nucléaire.'},
-  {n:'5', text:'Le radium 228 est instable : il se désintègre en actinium 228. Quelle particule émet-il ?',
-   items:[{t:'fields', pts:1.5, f:[int('Nombre de masse A de la particule', 0), sel('Nombre de charge Z', '−1', ['−1', '0', '1', '2']), sel('Particule', 'électron', PART)]}],
-   hint:N(228, 88, 'Ra') + F + N(228, 89, 'Ac') + ' + ?',
-   corr:'228 = 228 + 0 et 88 = 89 + (−1) : la particule est un électron. ' + N(228, 88, 'Ra') + F + N(228, 89, 'Ac') + ' + ' + EL},
+  {n:'5', text:"Le radium 228 est instable à son tour : il se transforme en actinium 228, qui se transforme ensuite en thorium 228. Combien de particules, et lesquelles, ont été émises en tout depuis le thorium 232 ?",
+   items:[{t:'fields', pts:1.5, f:[int("Noyaux d'hélium 4", 1), int('Électrons', 2), int('Neutrons', 0)]}],
+   hint:"Premier pas : écris l'équation de chaque étape, en conservant le nombre de masse et le nombre de charge.",
+   corr:'Trois étapes, à trouver seul. ' + N(232, 90, 'Th') + F + N(228, 88, 'Ra') + ' + ' + HE + ' ; ' + N(228, 88, 'Ra') + F + N(228, 89, 'Ac') + ' + ' + EL + ' ; ' + N(228, 89, 'Ac') + F + N(228, 90, 'Th') + ' + ' + EL + ". En tout : un noyau d'hélium 4 et deux électrons. Le thorium 228 obtenu est un isotope du thorium 232."},
   {n:'6', ouv:true, text:'L\'intérieur de la Terre est encore très chaud 4,5 milliards d\'années après sa formation, en partie grâce à des transformations comme la c. Pourtant, un kilogramme de roche n\'en libère presque rien. Comment l\'expliquer ?',
    items:[{t:'self', pts:1}],
    hint:'Quelle est la masse de la Terre ? La chaleur peut-elle s\'échapper facilement ?',
@@ -300,10 +300,10 @@ const EX = [
    items:[{t:'num', pts:1, label:'Énergie =', val:2.336e10, unit:'J', cs:[2], tol:0.02, trap:[[25, 'Seul l\'uranium 235 subit la fission, pas toute la pastille.']]}],
    hint:'L\'énergie libérée est proportionnelle à la masse d\'uranium 235.',
    corr:'0,32 × ' + p10('7,3', 10) + ' = ' + p10('2,3', 10) + ' J, soit environ ' + p10('2', 10) + ' J.'},
-  {n:'4', text:'Quelle masse de charbon faudrait-il brûler pour libérer la même énergie ?',
-   items:[{t:'num', pts:1.5, label:'Masse de charbon =', val:775, unit:'kg', cs:[2,3], tol:0.02, trap:[[1e-3, 'Vérifie l\'unité : le calcul donne des kilogrammes.']]}],
-   hint:'Divise l\'énergie de la pastille par l\'énergie d\'un kilogramme de charbon.',
-   corr:p10('2,3', 10) + ' / ' + p10('3,0', 7) + ' = ' + p10('7,7', 2) + ' kg (' + p10('7,8', 2) + ' kg si on garde tous les chiffres à la calculatrice). Une seule pastille remplace plus de trois quarts de tonne de charbon.'},
+  {n:'4', text:"On note m<sub>U</sub> la masse d'uranium 235 de la pastille, E<sub>U</sub> l'énergie libérée par gramme d'uranium 235 et E<sub>c</sub> l'énergie libérée par kilogramme de charbon. Montre que la masse de charbon qui libère la même énergie que la pastille s'écrit m<sub>c</sub> = m<sub>U</sub> × E<sub>U</sub> / E<sub>c</sub>, puis calcule-la.",
+   items:[{t:'order', pts:0.5, label:"Remets les étapes dans l'ordre :", steps:["La pastille libère l'énergie m<sub>U</sub> × E<sub>U</sub>.", "Le charbon doit libérer cette même énergie : m<sub>c</sub> × E<sub>c</sub> = m<sub>U</sub> × E<sub>U</sub>.", "On divise les deux membres par E<sub>c</sub> : m<sub>c</sub> = m<sub>U</sub> × E<sub>U</sub> / E<sub>c</sub>."]}, {t:'num', pts:1, label:'m<sub>c</sub> =', val:775, unit:'kg', cs:[2,3], tol:0.02, trap:[[1e-3, "Vérifie l'unité : le calcul donne des kilogrammes."]]}],
+   hint:"Écris l'énergie libérée par la pastille, puis celle libérée par la masse m<sub>c</sub> de charbon.",
+   corr:'m<sub>c</sub> × E<sub>c</sub> = m<sub>U</sub> × E<sub>U</sub>, donc m<sub>c</sub> = m<sub>U</sub> × E<sub>U</sub> / E<sub>c</sub> = 0,32 × ' + p10('7,3', 10) + ' / (' + p10('3,0', 7) + ') = ' + p10('7,8', 2) + ' kg. Une seule pastille remplace plus de trois quarts de tonne de charbon.'},
   {n:'5', text:'Calcule l\'énergie libérée par le réacteur en une journée, puis la masse d\'uranium 235 consommée.',
    items:[{t:'num', pts:0.5, label:'Énergie =', val:2.592e14, unit:'J', cs:[2], tol:0.01, trap:[[1/24, 'Tu as calculé pour une heure.'], [1/60, 'Une journée dure 24 × 60 × 60 secondes.']]}, {t:'num', pts:1, label:'Masse =', val:3.55, unit:'kg', cs:[2], tol:0.03, trap:[[1/3, 'Il faut prendre toute l\'énergie libérée, pas seulement la part électrique.']]}],
    hint:'Une journée dure 24 × 3 600 = 86 400 s.',

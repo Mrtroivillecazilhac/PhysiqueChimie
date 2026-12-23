@@ -154,9 +154,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-son-2nde-v1';
+const KEY = 'serie-son-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -295,10 +295,10 @@ const EX = [
    items:[{t:'num', pts:1.5, label:V + ' =', val:344.8, unit:'m·s⁻¹', cs:[2], trap:[[0.001, 'Convertis la durée en seconde.']]}],
    hint:'5,8 ms = ' + p10('5,8', -3) + ' s.',
    corr:V + ' = ' + D + ' / ' + DT + ' = 2,00 / (' + p10('5,8', -3) + ') = ' + p10('3,4', 2) + ' m·s<sup>−1</sup>. C\'est cohérent avec la valeur de référence, 345 m·s<sup>−1</sup>.'},
-  {n:'5', text:'Le concert est retransmis en direct à la radio. Louise l\'écoute chez elle, à 300 km de la scène. On suppose que le micro est collé à la batterie et que Louise est tout près de son poste. Calcule la durée du trajet des ondes radio. Qui entend le coup en premier ?',
-   items:[{t:'num', pts:1, label:'Durée du trajet radio :', val:1.00e-3, unit:'s', cs:[3], trap:[[0.001, 'Convertis 300 km en mètre.']]}, {t:'choice', pts:0.5, label:'Le premier à entendre est :', opts:['Louise, pourtant 2 000 fois plus loin de la scène', 'Émile, car il est beaucoup plus proche de la scène', 'Les deux entendent le coup exactement en même temps'], ans:0}],
-   hint:'300 km = ' + p10('3,00', 5) + ' m. Compare ensuite avec la durée de la question 2.',
-   corr:DT + ' = ' + p10('3,00', 5) + ' / (' + p10('3,00', 8) + ') = ' + p10('1,00', -3) + ' s, contre 0,400 s pour Émile. Louise entend le coup en premier. (En réalité, une radio numérique ajoute plusieurs secondes de traitement.)'},
+  {n:'5', text:"Le concert est retransmis en direct à la radio. Louise l'écoute chez elle, à 300 km de la scène. On suppose que le micro est collé à la batterie et que Louise est tout près de son poste. Qui, d'Émile ou de Louise, entend le coup en premier, et avec quelle avance ?",
+   items:[{t:'choice', pts:0.5, label:'Le premier à entendre est :', opts:['Louise, pourtant 2 000 fois plus loin de la scène', 'Émile, car il est beaucoup plus proche de la scène', 'Les deux entendent le coup exactement en même temps'], ans:0}, {t:'num', pts:1, label:'Avance :', val:0.399, unit:'s', cs:[3], tol:0.004}],
+   hint:"Premier pas : à quelle vitesse le signal voyage-t-il jusqu'à Louise ? Attention aux unités.",
+   corr:'Pour Louise, les ondes radio mettent ' + DT + ' = ' + p10('3,00', 5) + ' / (' + p10('3,00', 8) + ') = ' + p10('1,00', -3) + " s. Pour Émile, le son met 0,400 s. Louise entend le coup en premier, avec 0,400 − 0,001 = 0,399 s d'avance. (En réalité, une radio numérique ajoute plusieurs secondes de traitement.)"},
   {n:'6', ouv:true, text:'Quand des milliers de spectateurs tapent dans leurs mains en rythme avec la musique, on finit souvent par entendre un brouhaha. Propose une explication.',
    items:[{t:'self', pts:1}],
    hint:'Tous les spectateurs entendent-ils la musique au même instant ?',

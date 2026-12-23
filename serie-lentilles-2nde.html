@@ -152,9 +152,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-lentilles-2nde-v1';
+const KEY = 'serie-lentilles-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3|e4)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -281,31 +281,23 @@ const EX = [
  ctx:'Une artiste veut peindre un oiseau géant sur un mur. La nuit, elle projette son dessin sur le mur avec une lentille mince convergente, puis elle en suit les contours au pinceau.',
  data:['Hauteur du dessin : AB = 4,0 cm.', 'Distance entre le dessin et la lentille : OA = 25 cm.', 'Distance entre la lentille et le mur : OA′ = 5,0 m.', 'L\'image est nette sur le mur.'],
  qs:[
-  {n:'1', text:'Calcule la valeur absolue du grandissement.',
-   items:[{t:'num', pts:1.5, label:G + ' =', val:20, unit:'sans unité', cs:[2], tol:0.01, trap:[[0.01, 'Les deux longueurs doivent être dans la même unité.'], [0.0025, 'Tu as inversé : on divise OA′ par OA.']]}],
-   hint:'Convertis d\'abord 5,0 m en cm.',
-   corr:'OA′ = 5,0 m = ' + p10('5,0', 2) + ' cm. ' + G + ' = OA′ / OA = 500 / 25 = 20.'},
-  {n:'2', text:'Que signifie cette valeur ?',
-   items:[{t:'choice', pts:0.5, opts:['L\'image est 20 fois plus grande que le dessin.', 'L\'image est 20 fois plus petite que le dessin.', 'L\'image mesure 20 cm.', 'L\'image est à 20 cm de la lentille.'], ans:0}],
-   hint:G + ' compare la taille de l\'image à celle de l\'objet.',
-   corr:G + ' = A′B′ / AB = 20 : l\'image est 20 fois plus grande que le dessin.'},
-  {n:'3', text:'Calcule la hauteur de l\'oiseau sur le mur.',
-   items:[{t:'num', pts:1, label:'A′B′ =', val:0.8, unit:'m', cs:[2], tol:0.01, trap:[[1/400, 'Tu as divisé par le grandissement au lieu de multiplier.']]}],
-   hint:'Isole A′B′ dans ' + G + ' = A′B′ / AB.',
-   corr:'A′B′ = ' + G + ' × AB = 20 × 4,0 = 80 cm, soit 0,80 m.'},
-  {n:'4', text:'Sur le dessin, l\'œil de l\'oiseau a un diamètre de 2,0 mm. Quel est son diamètre sur le mur ?',
-   items:[{t:'num', pts:1, label:'Diamètre =', val:0.04, unit:'m', cs:[2], tol:0.01}],
+  {n:'1', text:"Quelle sera la hauteur de l'oiseau sur le mur ?",
+   items:[{t:'num', pts:2, label:'Hauteur =', val:0.8, unit:'m', cs:[2], tol:0.01, trap:[[1/400, 'Tu as divisé par le grandissement au lieu de multiplier.'], [0.01, 'Les distances OA et OA′ doivent être dans la même unité.']]}],
+   hint:"Premier pas : combien de fois l'image est-elle plus grande que le dessin ? Quelles données permettent de le savoir ?",
+   corr:'Deux étapes, à trouver seul. 1) ' + G + ' = OA′ / OA = 500 / 25 = 20 (les deux distances en cm) : l\'image est 20 fois plus grande que le dessin. 2) A′B′ = ' + G + ' × AB = 20 × 4,0 = 80 cm, soit 0,80 m.'},
+  {n:'2', text:'Sur le dessin, l\'œil de l\'oiseau a un diamètre de 2,0 mm. Quel est son diamètre sur le mur ?',
+   items:[{t:'num', pts:1.5, label:'Diamètre =', val:0.04, unit:'m', cs:[2], tol:0.01}],
    hint:'Toutes les longueurs du dessin sont multipliées par le même nombre.',
    corr:'20 × 2,0 = 40 mm, soit 4,0 cm.'},
-  {n:'5', text:'Dans quel sens faut-il placer le dessin pour que l\'oiseau soit à l\'endroit sur le mur ?',
+  {n:'3', text:'Dans quel sens faut-il placer le dessin pour que l\'oiseau soit à l\'endroit sur le mur ?',
    items:[{t:'choice', pts:1, opts:['Tête en bas, car l\'image réelle est renversée.', 'Tête en haut, car l\'image réelle est droite.', 'Peu importe : la lentille remet l\'image à l\'endroit.', 'Couché sur le côté, car l\'image tourne de 90°.'], ans:0}],
    hint:'Quel est le sens d\'une image réelle ?',
    corr:'L\'image réelle est renversée par rapport à l\'objet : il faut placer le dessin tête en bas.'},
-  {n:'6', text:'Elle veut maintenant un oiseau de 1,2 m. Elle change de lentille et garde le dessin à 25 cm d\'elle. Montre que la lentille doit être placée à environ 7,5 m du mur.',
-   items:[{t:'num', pts:0.5, label:G + ' =', val:30, unit:'sans unité', cs:[2], tol:0.01, trap:[[0.01, 'Convertis les deux tailles dans la même unité.']]}, {t:'num', pts:1, label:'OA′ =', val:7.5, unit:'m', cs:[2], tol:0.01}],
+  {n:'4', text:'Elle veut maintenant un oiseau de 1,2 m. Elle change de lentille et garde le dessin à 25 cm d\'elle. Montre que la lentille doit être placée à environ 7,5 m du mur.',
+   items:[{t:'num', pts:0.5, label:G + ' =', val:30, unit:'sans unité', cs:[2], tol:0.01, trap:[[0.01, 'Convertis les deux tailles dans la même unité.']]}, {t:'num', pts:1.5, label:'OA′ =', val:7.5, unit:'m', cs:[2], tol:0.01}],
    hint:'Calcule d\'abord le nouveau grandissement avec les tailles.',
    corr:G + ' = A′B′ / AB = 120 / 4,0 = 30. Or ' + G + ' = OA′ / OA, donc OA′ = ' + G + ' × OA = 30 × 25 = 750 cm, soit 7,5 m.'},
-  {n:'7', ouv:true, text:'Quand l\'image est plus grande, elle est aussi moins lumineuse. Propose une explication.',
+  {n:'5', ouv:true, text:'Quand l\'image est plus grande, elle est aussi moins lumineuse. Propose une explication.',
    items:[{t:'self', pts:1}],
    hint:'La quantité de lumière qui traverse la lentille est-elle plus grande ? Sur quelle surface arrive-t-elle ?',
    corr:'La lumière qui traverse la lentille se répartit sur une surface plus grande : chaque partie du mur en reçoit moins. Avec une image 20 fois plus haute et 20 fois plus large, la surface est 400 fois plus grande que celle du dessin.'}
@@ -323,9 +315,9 @@ const EX = [
    items:[{t:'num', pts:1.5, label:'A′B′ =', val:2.89e-3, unit:'m', cs:[2], tol:0.02, trap:[[1000, 'Les distances OA et OA′ doivent être dans la même unité.']]}],
    hint:'OA′ est la distance entre le cristallin et la rétine.',
    corr:'A′B′ / AB = OA′ / OA, donc A′B′ = AB × OA′ / OA = 1,70 × ' + p10('17', -3) + ' / 10 = ' + p10('2,9', -3) + ' m, soit 2,9 mm.'},
-  {n:'3', text:'Une note de la partition a un diamètre de 2,0 mm. Jusqu\'à quelle distance Jeanne peut-elle bien la voir ?',
-   items:[{t:'num', pts:1.5, label:'Distance maximale =', val:3.4, unit:'m', cs:[2], tol:0.02, trap:[[0.001, 'Vérifie l\'unité : tes longueurs sont en mm.']]}],
-   hint:'À la distance maximale, l\'image de la note mesure 0,010 mm. Isole OA.',
+  {n:'3', text:"On note A′B′ la plus petite image qui permet de bien voir un détail de taille AB. Montre que ce détail est bien vu jusqu'à la distance OA = AB × OA′ / A′B′. Calcule cette distance pour une note de la partition, de diamètre 2,0 mm.",
+   items:[{t:'order', pts:0.5, label:"Remets les étapes dans l'ordre :", steps:['Le grandissement a deux expressions : A′B′ / AB = OA′ / OA.', 'On multiplie les deux membres par AB et par OA : A′B′ × OA = AB × OA′.', 'On divise les deux membres par A′B′ : OA = AB × OA′ / A′B′.']}, {t:'num', pts:1, label:'Distance maximale =', val:3.4, unit:'m', cs:[2], tol:0.02, trap:[[0.001, "Vérifie l'unité : tes longueurs sont en mm."]]}],
+   hint:"Écris les deux expressions du grandissement, puis isole OA. La valeur de A′B′ est dans les données.",
    corr:'A′B′ / AB = OA′ / OA, donc OA = AB × OA′ / A′B′ = 2,0 × 17 / 0,010 = ' + p10('3,4', 3) + ' mm, soit 3,4 m.'},
   {n:'4', text:'Le regard de Jeanne passe de la cheffe à la partition. Que se passe-t-il dans son œil ?',
    items:[{t:'fields', pts:1.5, f:[sel('La distance cristallin-rétine', 'ne change pas', ['augmente', 'diminue', 'ne change pas']), sel('La distance focale', 'diminue', ['augmente', 'diminue', 'ne change pas']), sel('On dit que l\'œil', 'accommode', ['est au repos', 'accommode', 'est myope'])]}],

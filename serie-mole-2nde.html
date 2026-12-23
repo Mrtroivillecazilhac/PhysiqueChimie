@@ -151,9 +151,9 @@
 (function(){
 "use strict";
 /* ============ Outils ============ */
-const KEY = 'serie-mole-2nde-v1';
+const KEY = 'serie-mole-2nde-v2';
 let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!S) { S = JSON.parse(localStorage.getItem(KEY.replace('-v2', '-v1')) || '{}') || {}; Object.keys(S).forEach(k => { if (/^(e3)-/.test(k)) delete S[k]; }); } } catch (e) { S = {}; } // v2 : questions changées, on garde la progression des autres exercices
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
 
@@ -268,15 +268,11 @@ const EX = [
    items:[{t:'num', pts:1, label:'<i>c</i><sub>m</sub> =', val:0.32, unit:'g·L⁻¹', cs:[2]}],
    hint:'Souviens-toi du chapitre sur les solutions aqueuses : masse de soluté divisée par volume de solution.',
    corr:'<i>c</i><sub>m</sub> = ' + m + ' / <i>V</i> = 0,080 / 0,250 = 0,32 g·L<sup>−1</sup>.'},
-  {n:'5', text:'Détermine la masse de caféine, en mg, contenue dans une tasse de thé.',
-   items:[{t:'num', pts:1.5, label:m + ' =', val:48.6, unit:'mg', cs:[2], strict:true}],
-   hint:'On connaît le nombre de molécules et la masse de chacune.',
-   corr:m + ' = ' + N + ' × ' + mm('C8H10N4O2') + ' = ' + p10('1,5', 20) + ' × ' + p10('3,24', -25) + ' = ' + p10('4,9', -5) + ' kg = 49 mg.'},
-  {n:'6', text:'Inaya a une masse de 55 kg. Elle a déjà bu une tasse de thé. Peut-elle boire deux boissons énergisantes sans dépasser la dose conseillée ?',
-   items:[{t:'num', pts:0.5, label:'Dose maximale conseillée :', val:165, unit:'mg', strict:true}, {t:'choice', pts:0.5, opts:['Non : le total serait d\'environ 209 mg', 'Oui : le total serait de 160 mg', 'Oui : la caféine du thé est différente de celle du café'], ans:0}],
-   hint:'N\'oublie pas la caféine du thé.',
-   corr:'Dose maximale : 3 × 55 = 165 mg. Total : 49 + 2 × 80 = 209 mg. C\'est trop : elle dépasserait la dose conseillée. Même une seule canette l\'en rapproche (129 mg).'},
-  {n:'7', ouv:true, text:'Sur un paquet de café, on lit « décaféiné ». Une tasse contient pourtant encore 3 mg de caféine. Le mot « décaféiné » est-il trompeur ? Discute, avec un calcul.',
+  {n:'5', text:"Inaya a une masse de 55 kg. Elle a déjà bu une tasse de thé. Peut-elle boire deux boissons énergisantes sans dépasser la dose conseillée ?",
+   items:[{t:'choice', pts:1, opts:['Non, elle dépasserait la dose conseillée', 'Oui, elle resterait en dessous de la dose conseillée'], ans:0}, {t:'num', pts:1.5, label:"Masse totale de caféine qu'elle aurait bue :", val:208.6, unit:'mg', cs:[2,3], trap:[[160/208.6, 'Il y a aussi de la caféine dans le thé.'], [128.6/208.6, 'Elle boirait deux boissons énergisantes, pas une seule.'], [48.6/208.6, 'Ajoute la caféine des boissons énergisantes.']]}],
+   hint:"Premier pas : dans le tableau, la caféine du thé est donnée en nombre de molécules. Comment obtenir sa masse ?",
+   corr:'Trois étapes, à trouver seul. 1) Caféine du thé : ' + m + ' = ' + p10('1,5', 20) + ' × ' + p10('3,24', -25) + ' = ' + p10('4,9', -5) + ' kg = 49 mg. 2) Total : 49 + 2 × 80 = 209 mg. 3) Dose conseillée : 3 × 55 = 165 mg. 209 > 165 : elle dépasserait la dose. Avec une seule boisson énergisante, le total serait de 129 mg.'},
+  {n:'6', ouv:true, text:'Sur un paquet de café, on lit « décaféiné ». Une tasse contient pourtant encore 3 mg de caféine. Le mot « décaféiné » est-il trompeur ? Discute, avec un calcul.',
    items:[{t:'self', pts:1}],
    hint:'Calcule le nombre de molécules restantes, puis compare avec un expresso.',
    corr:'Il reste ' + N + ' = ' + p10('3', -6) + ' / (' + p10('3,24', -25) + ') ≈ ' + p10('9', 18) + ' molécules : le café n\'est pas « sans aucune molécule de caféine ». Mais c\'est environ 27 fois moins que dans un expresso (80 / 3), et l\'effet devient très faible. Le mot signifie « presque toute la caféine a été enlevée ». Les deux points de vue sont acceptés s\'ils sont justifiés.'}
