@@ -315,7 +315,7 @@ function initMixtureMethod(cfg) {
   var outs = (cfg.outIds || []).map(c13El);
   if (!svg || rs.some(function (r) { return !r; })) return;
   svg.setAttribute("viewBox", "0 0 220 150");
-  var cur = [0, 0, 0, 0, 0], Y0 = 76, K = 40 / 500, CL = 50;
+  var cur = [0, 0, 0, 0, 0], Y0 = 76, K = 40 / 500, CL = 40;
   function vals() { var q = rs.map(function (r) { return Number(r.value); }); q.push(-(q[0] + q[1] + q[2] + q[3])); return q; }
   function draw() {
     var q = vals(), s = "";
