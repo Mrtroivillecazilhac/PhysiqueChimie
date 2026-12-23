@@ -113,8 +113,6 @@ def fiche(f):
     ty, ch, du, no = d['data-type'], d['data-chapitre'], d.get('data-duree', ''), d.get('data-note', '')
     document(base, ty, ch, titre, blocs(m, base), du, no, nom='orrigé' not in ty)
     if det: det.summary.decompose(); document(base + '-corrige', ty, ch, titre, blocs(det, base + '-c'), corrige=True)
-def classe(b):  # exercice 6, cherché en classe : outils/fiches/classe/<série>.tex
-    p = f'{ICI}/classe/{b}.tex'; return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
 def serie(f):  # le contenu est calculé par la page (mode ?papier)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -134,7 +132,7 @@ def serie(f):  # le contenu est calculé par la page (mode ?papier)
         for t in g.find_all('text'): t.attrs.pop('font-family', None)
         g['font-family'] = "'Latin Modern Roman'"
     s = BeautifulSoup(str(s), 'html.parser'); m = s.main; maths.italiques(m, periode='mouvements' in f); maths.espaces(m)
-    ch = re.match(r'(Chapitre \d+), ([^.]*)', sub); document(f[:-5], 'Série d’exercices', f'{ch[1]} · {ch[2]}', h1.split(' : ')[1][:1].upper() + h1.split(' : ')[1][1:], blocs(m, f[:-5]) + classe(f[:-5]), 'À faire à la maison, puis se corriger en ligne.', nom=False, em='270f')
+    ch = re.match(r'(Chapitre \d+), ([^.]*)', sub); document(f[:-5], 'Série d’exercices', f'{ch[1]} · {ch[2]}', h1.split(' : ')[1][:1].upper() + h1.split(' : ')[1][1:], blocs(m, f[:-5]), 'À faire à la maison, puis se corriger en ligne.', nom=False, em='270f')
 if __name__ == '__main__':
     os.chdir(REPO)
     for f in sys.argv[1:] or sorted(glob.glob('fiche-*2nde.html') + glob.glob('serie-*2nde.html') + glob.glob('entrainement-*2nde*.html')):
