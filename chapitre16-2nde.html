@@ -36,7 +36,11 @@
   <h1><span class="ch-num">Chapitre 16</span> Transformation nucléaire</h1>
 </header>
 
-<nav class="ressources seul" aria-label="Ressources du chapitre">
+<nav class="ressources" aria-label="Ressources du chapitre">
+  <div class="res-groupe" data-g="maison">
+    <p class="res-titre">À la maison, en autonomie</p>
+    <a class="res res-serie" href="serie-nucleaire-2nde.html"><span class="res-ic" aria-hidden="true">✏️</span><span class="res-tx"><b>Série d'exercices</b><span>Correction automatique</span></span></a>
+  </div>
   <div class="res-groupe" data-g="cours">
     <p class="res-titre">Pour suivre le cours</p>
     <a class="res res-slides" href="slides/ch16-2nde.html" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">📽️</span><span class="res-tx"><b>Slides</b><span>Revoir le cours projeté</span></span></a>
@@ -71,8 +75,8 @@
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
         <li>Identifier des isotopes à partir de l'écriture conventionnelle de leurs noyaux</li>
-        <li>Écrire l'équation d'une réaction nucléaire en utilisant les lois de conservation</li>
-        <li>Savoir qu'une transformation nucléaire libère de grandes quantités d'énergie</li>
+        <li>Écrire l'équation d'une réaction nucléaire à partir des noyaux père et fils, avec les lois de conservation</li>
+        <li>Relier l'énergie libérée dans le Soleil et dans une centrale à des réactions nucléaires</li>
         <li>Identifier la nature physique, chimique ou nucléaire d'une transformation</li>
       </ul>
     </div>
@@ -134,7 +138,14 @@
       <span class="box-label">📌 À retenir</span>
       Lors d'une <strong>transformation nucléaire</strong> : un ou plusieurs noyaux réactifs se transforment en de nouveaux noyaux ; les éléments chimiques ne sont pas conservés ; un rayonnement, dit « gamma » (γ), est émis.
     </div>
-    <h3>2a. Équation de réaction nucléaire</h3>
+    <h3>2a. Noyaux stables et instables</h3>
+    <div class="definition-box">
+      <span class="box-label">📘 Définition</span>
+      Un noyau <strong>stable</strong> ne se transforme pas tout seul. Un noyau <strong>instable</strong> (ou radioactif) se transforme spontanément : il se désintègre en émettant une particule.<br>
+      Le noyau qui se désintègre est le <strong>noyau père</strong>, le noyau formé est le <strong>noyau fils</strong>.
+    </div>
+    <p class="course-text">Exemple : le carbone 12 est stable ; le carbone 14 est instable. Il se désintègre en azote 14, son noyau fils.</p>
+    <h3>2b. Équation de réaction nucléaire</h3>
     <p class="course-text">Une transformation nucléaire est modélisée par une réaction dans laquelle interviennent les particules qui réagissent et les particules formées. Une particule est caractérisée par son nombre de masse A et son nombre de charge Z : électron <span class="nuc"><span class="az"><span>0</span><span>−1</span></span>e</span>, positon <span class="nuc"><span class="az"><span>0</span><span>1</span></span>e</span>, neutron <span class="nuc"><span class="az"><span>1</span><span>0</span></span>n</span>, proton <span class="nuc"><span class="az"><span>1</span><span>1</span></span>p</span>.</p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
@@ -159,8 +170,10 @@
     </div>
     <div class="anim-readout" id="eqReadoutCours"></div>
 
-    <h3>2b. Conversion d'énergie</h3>
+    <h3>2c. Conversion d'énergie</h3>
     <p class="course-text">Lors d'une transformation nucléaire, une partie de l'énergie nucléaire contenue dans les noyaux réactifs est transformée en <strong>énergie rayonnante</strong>. Dans le Soleil ou dans les réacteurs des centrales nucléaires, les transformations nucléaires libèrent de grandes quantités d'énergie : environ 10⁹ J par seconde pour un réacteur, 3,9 × 10²⁶ J par seconde pour le Soleil.</p>
+    <p class="course-text"><strong>Dans une centrale nucléaire</strong>, un neutron casse un noyau d'uranium 235 en deux noyaux plus petits (fission). Exemple : <span class="nuc"><span class="az"><span>1</span><span>0</span></span>n</span> + <span class="nuc"><span class="az"><span>235</span><span>92</span></span>U</span> → <span class="nuc"><span class="az"><span>94</span><span>38</span></span>Sr</span> + <span class="nuc"><span class="az"><span>139</span><span>54</span></span>Xe</span> + 3 <span class="nuc"><span class="az"><span>1</span><span>0</span></span>n</span>.</p>
+    <p class="course-text"><strong>Dans le Soleil</strong>, des noyaux d'hydrogène s'unissent pour former un noyau d'hélium (fusion). Bilan : 4 <span class="nuc"><span class="az"><span>1</span><span>1</span></span>H</span> → <span class="nuc"><span class="az"><span>4</span><span>2</span></span>He</span> + 2 <span class="nuc"><span class="az"><span>0</span><span>1</span></span>e</span>.</p>
   </section>
 
   <section>
@@ -190,6 +203,7 @@
 
       <h3>2. La transformation nucléaire</h3>
       <p>Lors d'une transformation nucléaire, les éléments chimiques ne sont pas <input class="blank" data-answer="conservés|conserves" size="10">.</p>
+      <p>Un noyau qui se transforme spontanément est dit <input class="blank" data-answer="instable|radioactif" size="10">.</p>
       <p>Une équation nucléaire conserve le nombre de masse A et le nombre de <input class="blank" data-answer="charge" size="10"> Z.</p>
 
       <h3>3. Nature d'une transformation</h3>
@@ -265,7 +279,9 @@
         <li><strong>Écriture conventionnelle</strong> : <span class="nuc"><span class="az"><span>A</span><span>Z</span></span>X</span> ; A nucléons, Z protons, N = A − Z neutrons</li>
         <li><strong>Isotopes</strong> : même Z, N différent ; même réactivité chimique</li>
         <li><strong>Transformation nucléaire</strong> : nouveaux noyaux, éléments non conservés, rayonnement γ émis</li>
+        <li><strong>Noyau instable</strong> (radioactif) : il se désintègre spontanément ; noyau père → noyau fils + particule</li>
         <li><strong>Lois de Soddy</strong> : conservation de A et de Z</li>
+        <li><strong>Énergie</strong> : fission de l'uranium 235 dans une centrale, fusion de l'hydrogène dans le Soleil</li>
         <li><strong>Particules</strong> : électron <span class="nuc"><span class="az"><span>0</span><span>−1</span></span>e</span>, positon <span class="nuc"><span class="az"><span>0</span><span>1</span></span>e</span>, neutron <span class="nuc"><span class="az"><span>1</span><span>0</span></span>n</span>, proton <span class="nuc"><span class="az"><span>1</span><span>1</span></span>p</span></li>
       </ul>
     </div>

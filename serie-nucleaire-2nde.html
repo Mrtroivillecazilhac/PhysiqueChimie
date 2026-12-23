@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Série d'entraînement : transformation nucléaire (chapitre 16) | 2nde</title>
+<link rel="stylesheet" href="styles.css?v=latex4">
+<style>
+
+  section.ex h2 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .ex-score { font-family:var(--font-body); font-size:0.95rem; color:var(--yellow); }
+  .ctx { line-height:1.65; }
+  .data { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px 18px; margin:12px 0 18px; font-size:0.94rem; line-height:1.6; }
+  .data b { color:var(--teal); }
+  .data ul { margin:6px 0 0; padding-left:20px; }
+  .info { background:rgba(232,196,104,0.08); border:1px dashed var(--yellow); border-radius:14px; padding:16px 20px; line-height:1.6; font-size:0.95rem; }
+  .info h3 { font-family:var(--font-display); color:var(--yellow); margin:0 0 6px; font-size:1.2rem; }
+  .info ul { margin:4px 0; padding-left:20px; }
+
+  .q { border-top:1px dashed var(--line); padding:18px 0 6px; }
+  .q-head { line-height:1.6; }
+  .q-num { font-family:var(--font-display); color:var(--teal); font-size:1.15rem; margin-right:6px; }
+  .tag-hp { font-style:italic; color:#ec957e; }
+  .q-pts { color:var(--chalk-dim); font-size:0.82rem; margin-left:6px; white-space:nowrap; }
+  .tag-ouv { font-family:var(--font-display); color:var(--coral); }
+  .item { margin:12px 0 4px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,0.14); border:1px solid transparent; }
+  .item.ok { border-color:var(--teal); background:rgba(107,191,171,0.10); }
+  .item.ko { border-color:var(--coral); }
+  .item-label { font-size:0.92rem; color:var(--chalk-dim); margin-bottom:8px; line-height:1.5; }
+  .fb { font-size:0.88rem; margin-top:8px; min-height:0; line-height:1.45; }
+  .fb.good { color:var(--teal); } .fb.bad { color:var(--coral); } .fb.warn { color:var(--yellow); }
+
+  input.num { font-family:var(--font-body); font-size:1rem; width:150px; padding:7px 10px; border-radius:8px; border:1.5px solid var(--line); background:rgba(0,0,0,0.25); color:var(--chalk); }
+  input.num:focus, select:focus { outline:none; border-color:var(--yellow); }
+  select { font-family:var(--font-body); font-size:0.95rem; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line); background:#1d3229; color:var(--chalk); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  .opts { display:flex; flex-direction:column; gap:6px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:7px 10px; border:1.5px dashed var(--line); border-radius:10px; cursor:pointer; line-height:1.45; font-size:0.94rem; }
+  .opt:hover { border-color:var(--chalk-dim); }
+  .opt input { margin-top:4px; accent-color:var(--yellow); }
+
+
+  .order-pool, .order-ans { display:flex; flex-direction:column; gap:6px; }
+  .order-ans { min-height:44px; border:1.5px dashed var(--line); border-radius:10px; padding:8px; margin-top:10px; }
+  .step { padding:8px 12px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid var(--line); cursor:pointer; font-size:0.93rem; line-height:1.45; }
+  .step:hover { border-color:var(--yellow); }
+  .order-ans .step { cursor:default; border-color:var(--teal); }
+  .order-ans .step b { color:var(--yellow); margin-right:6px; }
+  .small-btn { font-family:var(--font-body); font-size:0.82rem; background:transparent; color:var(--chalk-dim); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .small-btn:hover { color:var(--chalk); border-color:var(--chalk-dim); }
+
+  .draw-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+  .vbtn { font-family:var(--font-body); font-size:0.92rem; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; }
+  .vbtn.active { background:var(--yellow); color:var(--board); border-color:var(--yellow); }
+  .len-live { font-size:0.85rem; color:var(--yellow); min-height:1.2em; }
+
+  .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { font-family:var(--font-display); font-size:1rem; border:none; border-radius:10px; padding:8px 16px; cursor:pointer; font-weight:700; }
+  .btn-check { background:var(--teal); color:var(--board); }
+  .btn-hint { background:transparent; color:var(--yellow); border:1.5px solid var(--yellow); }
+  .btn-corr { background:transparent; color:var(--coral); border:1.5px solid var(--coral); }
+  .hint, .corr { margin-top:12px; padding:12px 16px; border-radius:10px; line-height:1.6; font-size:0.94rem; }
+  .hint { background:rgba(232,196,104,0.08); border-left:3px solid var(--yellow); }
+  .corr { background:rgba(217,122,99,0.08); border-left:3px solid var(--coral); }
+  .corr ol { margin:6px 0; padding-left:20px; }
+  .self { margin-top:10px; font-size:0.9rem; }
+  .self button { font-family:var(--font-body); font-size:0.85rem; margin:4px 6px 0 0; background:transparent; color:var(--chalk); border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .self button.on { background:var(--teal); color:var(--board); border-color:var(--teal); }
+
+  .scoreboard { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .sb-card { background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center; }
+  .sb-card .t { font-size:0.8rem; color:var(--chalk-dim); }
+  .sb-card .v { font-family:var(--font-display); font-size:1.5rem; color:var(--yellow); }
+  .bar { height:6px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--teal); width:0; transition:width .3s; }
+  .sb-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; font-size:0.88rem; color:var(--chalk-dim); }
+  .back-link { color:var(--teal); }
+  #exercises, section.ex { min-width:0; } #exercises { grid-template-columns:minmax(0,1fr); }
+  .scroll { overflow-x:auto; }
+  .champs { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:flex-start; }
+  .champ { display:flex; flex-direction:column; gap:4px; } .champ .cl { font-size:0.85rem; color:var(--chalk-dim); }
+  .champ input.num { width:130px; } .champ-int input.num { width:100px; }
+  .champ input.faux, .champ select.faux { border-color:var(--coral); }
+  .apercu { min-height:1.4em; color:var(--yellow); font-size:0.95rem; }
+  .noy { display:inline-grid; grid-template-columns:auto auto; gap:8px 12px; align-items:center; } .noy .champ:nth-child(1) { grid-area:1/1; } .noy .champ:nth-child(2) { grid-area:2/1; } .noy .champ:nth-child(3) { grid-area:1/2/3/2; } .noy .apercu { display:none; }
+  .nuc { display:inline-flex; align-items:center; vertical-align:middle; white-space:nowrap; } .nuc .az { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:0.7em; line-height:1; margin-right:0.08em; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.3; } .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 4px; } .frac > span:last-child { padding:0 4px; }
+  .loi { display:inline-block; margin:8px 0; font-size:1.1rem; }
+  table.tb { border-collapse:collapse; margin:12px auto 4px; } .tb td, .tb th { border:1px solid var(--chalk-dim); padding:5px 14px; text-align:center; } .tb th { color:var(--teal); font-weight:normal; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html" class="current">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1><span class="ch-num">Série d’exercices, chapitre 16</span> Transformation nucléaire</h1>
+  <p class="sub">Cinq exercices, du plus guidé au plus exigeant, corrigés automatiquement.</p>
+</header>
+<nav class="ressources ligne" aria-label="Imprimer la série">
+  <a class="res res-pdf" href="imprimables/serie-nucleaire-2nde.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">🖨️</span><span class="res-tx"><b>Imprimer la série</b><span>PDF, 3 pages</span></span></a>
+  <a class="res res-slides" href="chapitre16-2nde.html"><span class="res-ic" aria-hidden="true">📖</span><span class="res-tx"><b>Retour au chapitre 16</b><span>Transformation nucléaire</span></span></a>
+</nav>
+
+<main>
+
+<section>
+  <div class="info">
+    <h3>Comment ça marche ?</h3>
+    <ul>
+      <li>C'est un <b>entraînement</b> pour préparer l'évaluation : aucune note n'est envoyée au professeur. Prends ton temps.</li>
+      <li>Cherche d'abord <b>sur une feuille</b>, puis entre ta réponse et clique sur <b>Vérifier</b>, autant de fois que tu veux.</li>
+      <li>Bloqué ? Clique sur <b>Indice</b>. La <b>correction</b> est toujours disponible, mais si tu l'ouvres avant d'avoir trouvé, la question ne rapporte pas de points.</li>
+      <li>Pour les questions rédigées, compare ta réponse à la correction et <b>note-toi honnêtement</b>.</li>
+      <li>Les questions <b>hors programme, pas évaluable</b> vont plus loin que le cours : elles ne seront pas à l'évaluation, mais elles comptent dans ton score.</li>
+      <li>Écriture d'un noyau : A en haut, Z en bas, puis le symbole de l'élément, en respectant les majuscules.</li>
+      <li>Nombres : virgule ou point acceptés. Pour une puissance de 10, écris <b>4,5e10</b> ou <b>4,5×10^10</b>. Pense à l'unité et aux chiffres significatifs.</li>
+      <li>Ta progression est enregistrée sur cet ordinateur, dans ce navigateur.</li>
+    </ul>
+    <h3 style="margin-top:14px">Par où commencer ?</h3>
+    <ul>
+      <li>Les exercices 1 à 3 sont ce qu'il faut absolument savoir faire. L'exercice 4 demande plus de calculs et de réflexion.</li>
+      <li>L'exercice 5 donne un avant-goût de la spécialité de première : la relation nouvelle est donnée dans l'énoncé.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ton score</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="sb-foot">
+    <span id="csLine">Chiffres significatifs : aucun résultat vérifié pour l'instant.</span>
+    <button class="small-btn" id="resetAll">Tout effacer et recommencer</button>
+  </div>
+</section>
+
+<div id="exercises" style="display:grid;gap:28px"></div>
+
+</main>
+
+<footer>Série d'entraînement, chapitre 16 (2nde). M. Troiville, professeur de physique-chimie.</footer>
+
+<script>
+(function(){
+"use strict";
+/* ============ Outils ============ */
+const KEY = 'serie-nucleaire-2nde-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ if (!S[id]) S[id] = {}; return S[id]; }
+
+function parseNum(raw){
+  if (raw == null) return null;
+  let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => ({'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'})[c]);
+  let m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:(?:[x×*]10\^?|e|E)([+-]?\d+))?$/);
+  if (!m) return null;
+  const mant = m[1], exp = m[2] ? parseInt(m[2], 10) : 0;
+  const val = parseFloat(mant) * Math.pow(10, exp);
+  let digits = mant.replace(/^[+-]/, '').replace('.', '').replace(/^0+/, '');
+  const cs = digits.length || 1;
+  return { val, cs };
+}
+const fmt = x => String(Math.round(x * 100) / 100).replace('.', ',');
+
+/* ============ Contenu ============ */
+const UNITS = ['kg', 'g', 'mg', 't', 'J', 'kJ', 's', 'sans unité'];
+const N = (a, z, s) => '<span class="nuc"><span class="az"><span>' + String(a).replace('-', '−') + '</span><span>' + String(z).replace('-', '−') + '</span></span>' + s + '</span>';
+const p10 = (m, e) => m + ' × 10<sup>' + String(e).replace('-', '−') + '</sup>';
+const int = (l, a) => ({l, k:'int', a}), form = (l, a) => ({l, k:'form', a}), sel = (l, a, o) => ({l, k:'sel', a, o});
+const noyau = (a, z, s, pts, label) => ({t:'fields', noy:true, pts, label, f:[int('Nombre du haut', a), int('Nombre du bas', z), form('Symbole', s)]});
+const tab = (h, rows) => '<div class="scroll"><table class="tb"><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</table></div>';
+const EL = N(0, -1, 'e'), PO = N(0, 1, 'e'), NE = N(1, 0, 'n'), PR = N(1, 1, 'p'), HE = N(4, 2, 'He'), F = ' → ';
+const PART = ['électron', 'positon', 'neutron', 'proton', 'noyau d\'hélium 4'], NAT = ['physique', 'chimique', 'nucléaire'];
+
+/* Questions au-delà du BO de seconde : exercice-indice de la question (à partir de 0) */
+const HP = new Set(['e5-1', 'e5-2', 'e5-3', 'e5-5', 'e5-6']);
+const EX = [
+{
+ id:'e1', title:'Exercice 1. L\'essentiel, avec une banane',
+ ctx:'Une banane contient du potassium. Une très petite partie de ce potassium est du potassium 40, un noyau instable : toutes les bananes sont donc un tout petit peu radioactives.',
+ data:['Numéros atomiques : Z(Ar) = 18 ; Z(K) = 19 ; Z(Ca) = 20.', 'Composition de quatre noyaux :' + tab(['Noyau', 'Protons', 'Neutrons'], [['A', 19, 22], ['B', 18, 22], ['C', 20, 20], ['D', 19, 20]])],
+ qs:[
+  {n:'1', text:'Parmi ces affirmations, lesquelles sont vraies ? (plusieurs réponses possibles)',
+   items:[{t:'choice', multi:true, pts:1.5, opts:['Deux isotopes ont le même nombre de protons.', 'Deux isotopes ont le même nombre de nucléons.', 'Un noyau instable se transforme spontanément.', 'Lors d\'une transformation nucléaire, les éléments chimiques sont conservés.', 'Des atomes isotopes ont la même réactivité chimique.'], ans:[0,2,4]}],
+   hint:'Qu\'est-ce qui change d\'un isotope à l\'autre ? Que devient le noyau lors d\'une transformation nucléaire ?',
+   corr:'Vraies : la 1<sup>re</sup>, la 3<sup>e</sup> et la 5<sup>e</sup>. La 2<sup>e</sup> est fausse : les isotopes ont des nombres de neutrons différents, donc des nombres de nucléons différents. La 4<sup>e</sup> est fausse : ce sont le nombre de masse A et le nombre de charge Z qui sont conservés.'},
+  {n:'2', text:'Donne la composition du noyau de potassium 40.',
+   items:[{t:'fields', pts:1.5, f:[int('Protons', 19), int('Neutrons', 21), int('Nucléons', 40)]}],
+   hint:'Le nombre qui suit le nom de l\'élément est A, le nombre de nucléons.',
+   corr:'Potassium : Z = 19 protons. A = 40 nucléons. Neutrons : N = A − Z = 40 − 19 = 21.'},
+  {n:'3', text:'Parmi les noyaux A, B, C et D, lesquels sont des isotopes du potassium 40 ?',
+   items:[{t:'choice', multi:true, pts:1, opts:['Noyau A', 'Noyau B', 'Noyau C', 'Noyau D'], ans:[0,3]}],
+   hint:'Un seul nombre dit à quel élément appartient un noyau.',
+   corr:'Il faut 19 protons et un nombre de neutrons différent de 21 : ce sont A (potassium 41) et D (potassium 39). B et C ont 40 nucléons, comme le potassium 40, mais ce sont d\'autres éléments.'},
+  {n:'4', text:'Établis l\'écriture conventionnelle du noyau B.',
+   items:[noyau(40, 18, 'Ar', 0.5)],
+   hint:'En haut, le nombre total de nucléons. En bas, le nombre de protons.',
+   corr:'Z = 18 : c\'est l\'argon. A = 18 + 22 = 40. On écrit ' + N(40, 18, 'Ar') + '.'},
+  {n:'5', text:'Nomme les particules suivantes.',
+   items:[{t:'fields', pts:1, f:[sel(NE, 'neutron', PART), sel(EL, 'électron', PART), sel(PR, 'proton', PART), sel(PO, 'positon', PART)]}],
+   hint:'Le nombre du bas est le nombre de charge.',
+   corr:NE + ' : neutron, charge nulle. ' + EL + ' : électron, charge −e. ' + PR + ' : proton, charge +e. ' + PO + ' : positon, même masse que l\'électron mais charge +e.'},
+  {n:'6', text:'Le plus souvent, un noyau de potassium 40 se désintègre en un noyau de calcium 40. Quelle particule est émise ?',
+   items:[{t:'choice', pts:1, opts:['un électron', 'un positon', 'un neutron', 'un noyau d\'hélium 4'], ans:0}],
+   hint:'Écris l\'équation, puis cherche A et Z de la particule manquante.',
+   corr:N(40, 19, 'K') + F + N(40, 20, 'Ca') + ' + ' + EL + '. Nombre de masse : 40 = 40 + 0. Nombre de charge : 19 = 20 + (−1). La particule est un électron.'},
+  {n:'7', ouv:true, text:'Dans une banane, environ 15 noyaux de potassium 40 se désintègrent chaque seconde. Dans ton corps, c\'est environ 4 000 chaque seconde. Faut-il avoir peur de manger une banane ? Argumente.',
+   items:[{t:'self', pts:1}],
+   hint:'Compare les deux nombres.',
+   corr:'Non. 15 désintégrations par seconde, c\'est très peu devant les 4 000 qui ont déjà lieu en permanence dans le corps (moins de 0,4 %). De plus, le corps élimine le potassium en trop : sa quantité reste à peu près constante. « Radioactif » ne veut pas dire « dangereux » : tout dépend de la quantité.'}
+ ]},
+{
+ id:'e2', title:'Exercice 2. Le détecteur de fumée',
+ ctx:'Dans certains pays, des détecteurs de fumée contiennent une quantité infime d\'américium 241. Ses noyaux, instables, émettent sans arrêt des noyaux d\'hélium 4. Si de la fumée entre dans l\'appareil, elle les arrête et l\'alarme sonne.',
+ data:['Quelques éléments :' + tab(['Z', 91, 92, 93, 94, 95, 96], [['Symbole', 'Pa', 'U', 'Np', 'Pu', 'Am', 'Cm'], ['Nom', 'protactinium', 'uranium', 'neptunium', 'plutonium', 'américium', 'curium']])],
+ qs:[
+  {n:'1', text:'Donne l\'écriture conventionnelle du noyau d\'américium 241, puis son nombre de neutrons.',
+   items:[noyau(241, 95, 'Am', 0.5), {t:'fields', pts:0.5, f:[int('Neutrons', 146)]}],
+   hint:'N = A − Z.',
+   corr:'On écrit ' + N(241, 95, 'Am') + '. N = 241 − 95 = 146 neutrons.'},
+  {n:'2', text:'Un noyau d\'américium 241 se désintègre en émettant un noyau d\'hélium 4. Trouve le noyau fils.',
+   items:[noyau(237, 93, 'Np', 1.5)],
+   hint:'Écris ' + N(241, 95, 'Am') + F + N('A', 'Z', 'X') + ' + ' + HE + ' et utilise les deux lois de conservation.',
+   corr:'Conservation du nombre de masse : 241 = A + 4, donc A = 237. Conservation du nombre de charge : 95 = Z + 2, donc Z = 93, l\'élément neptunium.<br>' + N(241, 95, 'Am') + F + N(237, 93, 'Np') + ' + ' + HE},
+  {n:'3', text:'Le neptunium 237 est lui aussi instable : il émet un noyau d\'hélium 4. Trouve son noyau fils.',
+   items:[noyau(233, 91, 'Pa', 1)],
+   hint:'Même méthode, à partir du neptunium 237.',
+   corr:'A = 237 − 4 = 233 et Z = 93 − 2 = 91 : ' + N(237, 93, 'Np') + F + N(233, 91, 'Pa') + ' + ' + HE},
+  {n:'4', text:'Le noyau obtenu, le protactinium 233, émet un électron. Remets la recherche de son noyau fils dans l\'ordre.',
+   items:[{t:'order', pts:1, steps:['On écrit l\'équation avec un noyau inconnu : ' + N(233, 91, 'Pa') + F + N('A', 'Z', 'X') + ' + ' + EL, 'La conservation du nombre de masse donne 233 = A + 0, donc A = 233.', 'La conservation du nombre de charge donne 91 = Z + (−1), donc Z = 92.', 'Z = 92 correspond à l\'uranium : le noyau fils est l\'uranium 233.']}],
+   hint:'On écrit d\'abord l\'équation, on cherche A, puis Z, puis on identifie l\'élément.',
+   corr:'91 = Z − 1 donne Z = 92. Quand un noyau émet un électron, A ne change pas et Z augmente de 1 : ' + N(233, 91, 'Pa') + F + N(233, 92, 'U') + ' + ' + EL},
+  {n:'5', text:'L\'américium 241 n\'existe pas dans la nature. On l\'obtient à partir du plutonium 241. Quelle particule le plutonium 241 émet-il ?',
+   items:[{t:'choice', pts:1, opts:['un électron', 'un positon', 'un noyau d\'hélium 4', 'un proton'], ans:0}],
+   hint:N(241, 94, 'Pu') + F + N(241, 95, 'Am') + ' + ?',
+   corr:'A ne change pas : la particule a A = 0. Pour la charge : 94 = 95 + (−1). C\'est un électron.'},
+  {n:'6', text:'Le plutonium 241 et l\'américium 241 ont tous les deux 241 nucléons. Sont-ils isotopes ?',
+   items:[{t:'choice', pts:1, opts:['Non, car ils n\'ont pas le même nombre de protons.', 'Oui, car ils ont le même nombre de nucléons.', 'Oui, car l\'un se transforme en l\'autre.', 'Non, car ils sont tous les deux instables.'], ans:0}],
+   hint:'Relis la définition d\'isotopes.',
+   corr:'Non : des isotopes ont le même nombre de protons. Ici Z = 94 pour l\'un et Z = 95 pour l\'autre : ce sont deux éléments différents.'},
+  {n:'7', ouv:true, text:'Les noyaux d\'hélium émis sont arrêtés par quelques centimètres d\'air ou par une feuille de papier. Pourquoi ce détecteur est-il sans danger au plafond, alors qu\'il ne faut jamais l\'ouvrir ni le jeter à la poubelle ?',
+   items:[{t:'self', pts:1}],
+   hint:'Que se passerait-il si on avalait ou respirait un peu d\'américium ?',
+   corr:'Au plafond, les noyaux d\'hélium n\'atteignent personne : l\'air et le boîtier les arrêtent. Si on ouvre l\'appareil, on peut avaler ou respirer un peu d\'américium : il se désintègre alors à l\'intérieur du corps, au contact des cellules. Jeté n\'importe où, il pollue. Il faut le rapporter à un organisme spécialisé.'}
+ ]},
+{
+ id:'e3', title:'Exercice 3. Voyage au pays des volcans',
+ ctx:'Éline voyage en Islande. Entre geysers, soufre jaune et champs de lave, elle remplit son carnet et cherche la nature de chaque transformation.',
+ data:['Page du carnet :<br><b>a.</b> Un geyser jaillit : H₂O (ℓ)' + F + 'H₂O (g)<br><b>b.</b> Du soufre se dépose : 2 H₂S (g) + SO₂ (g)' + F + '3 S (s) + 2 H₂O (g)<br><b>c.</b> Dans les roches profondes : ' + N(232, 90, 'Th') + F + N(228, 88, 'Ra') + ' + ' + HE + '<br><b>d.</b> La lave refroidit : silice SiO₂ (ℓ)' + F + 'silice SiO₂ (s)', 'Numéros atomiques : Z(Fr) = 87 ; Z(Ra) = 88 ; Z(Ac) = 89 ; Z(Th) = 90.'],
+ qs:[
+  {n:'1', text:'Donne la nature de chaque transformation du carnet.',
+   items:[{t:'fields', pts:2, f:[sel('a. Geyser', 'physique', NAT), sel('b. Soufre', 'chimique', NAT), sel('c. Roches profondes', 'nucléaire', NAT), sel('d. Lave', 'physique', NAT)]}],
+   hint:'L\'espèce chimique change-t-elle ? Et l\'élément ?',
+   corr:'a et d : même espèce, seul l\'état physique change, donc physique. b : les espèces changent, mais les éléments S, O et H sont conservés, donc chimique. c : l\'élément thorium devient du radium et de l\'hélium, donc nucléaire.'},
+  {n:'2', text:'Un voyageur affirme : « La transformation b est nucléaire, puisque H₂S disparaît. » Où est son erreur ?',
+   items:[{t:'choice', pts:1, opts:['C\'est l\'espèce H₂S qui disparaît ; les éléments H et S sont toujours là.', 'H₂S ne disparaît pas, il devient liquide.', 'Une transformation nucléaire a besoin d\'une centrale.', 'Le soufre obtenu est solide, donc la transformation est physique.'], ans:0}],
+   hint:'Compte les atomes de chaque élément des deux côtés de la flèche.',
+   corr:'Il confond espèce et élément. Des deux côtés, on compte 3 atomes de S, 4 de H et 2 de O : les éléments sont conservés. La transformation est chimique.'},
+  {n:'3', text:'Dans la transformation c, donne le noyau père et le noyau fils.',
+   items:[{t:'fields', pts:0.5, f:[sel('Noyau père', 'thorium 232', ['thorium 232', 'radium 228', 'hélium 4']), sel('Noyau fils', 'radium 228', ['thorium 232', 'radium 228', 'hélium 4'])]}],
+   hint:'Le noyau père est celui qui se désintègre.',
+   corr:'Le noyau père est le thorium 232. Le noyau fils est le radium 228 ; l\'hélium 4 est la particule émise.'},
+  {n:'4', text:'Éline note trois autres observations, sans équation. Donne la nature de chaque transformation.',
+   items:[{t:'fields', pts:1.5, f:[sel('Une vieille voiture rouille', 'chimique', NAT), sel('La neige fond près d\'une source chaude', 'physique', NAT), sel('Dans la lave, du potassium devient de l\'argon', 'nucléaire', NAT)]}],
+   hint:'Pour chaque observation, nomme ce qu\'il y a avant et après.',
+   corr:'La rouille est une nouvelle espèce, qui contient toujours l\'élément fer : chimique. La neige et l\'eau liquide sont la même espèce : physique. Potassium et argon sont deux éléments différents : nucléaire.'},
+  {n:'5', text:'Le radium 228 est instable : il se désintègre en actinium 228. Quelle particule émet-il ?',
+   items:[{t:'fields', pts:1.5, f:[int('Nombre de masse A de la particule', 0), sel('Nombre de charge Z', '−1', ['−1', '0', '1', '2']), sel('Particule', 'électron', PART)]}],
+   hint:N(228, 88, 'Ra') + F + N(228, 89, 'Ac') + ' + ?',
+   corr:'228 = 228 + 0 et 88 = 89 + (−1) : la particule est un électron. ' + N(228, 88, 'Ra') + F + N(228, 89, 'Ac') + ' + ' + EL},
+  {n:'6', ouv:true, text:'L\'intérieur de la Terre est encore très chaud 4,5 milliards d\'années après sa formation, en partie grâce à des transformations comme la c. Pourtant, un kilogramme de roche n\'en libère presque rien. Comment l\'expliquer ?',
+   items:[{t:'self', pts:1}],
+   hint:'Quelle est la masse de la Terre ? La chaleur peut-elle s\'échapper facilement ?',
+   corr:'Chaque kilogramme libère très peu d\'énergie, mais la Terre contient une quantité énorme de roches (environ 6 × 10<sup>24</sup> kg). Et l\'énergie s\'échappe très lentement à travers des milliers de kilomètres de roche. Une autre partie de la chaleur date de la formation de la Terre.'}
+ ]},
+{
+ id:'e4', title:'Exercice 4. Une pastille contre un tas de charbon',
+ ctx:'Le combustible d\'une centrale nucléaire se présente sous forme de petites pastilles, à peine plus grosses qu\'une gomme de crayon. On compare l\'énergie de l\'une d\'elles à celle du charbon.',
+ data:['Une pastille a une masse de 8,0 g. Elle contient, en masse, 4,0 % d\'uranium 235.', 'La fission de 1,0 g d\'uranium 235 libère ' + p10('7,3', 10) + ' J.', 'La combustion de 1,0 kg de charbon libère ' + p10('3,0', 7) + ' J.', 'Un réacteur libère ' + p10('3,0', 9) + ' J par seconde. Un tiers environ devient de l\'énergie électrique.', 'Numéros atomiques : Z(Kr) = 36 ; Z(Rb) = 37 ; Z(Sr) = 38 ; Z(Ba) = 56 ; Z(U) = 92.'],
+ qs:[
+  {n:'1', text:'Une fission possible de l\'uranium 235 forme du baryum 141, un second noyau et trois neutrons : ' + NE + ' + ' + N(235, 92, 'U') + F + N(141, 56, 'Ba') + ' + ' + N('A', 'Z', 'X') + ' + 3 ' + NE + '. Trouve ce second noyau.',
+   items:[noyau(92, 36, 'Kr', 1.5)],
+   hint:'N\'oublie pas le neutron de gauche ni le « 3 » devant le neutron de droite.',
+   corr:'Nombre de masse : 1 + 235 = 141 + A + 3 × 1, donc A = 92. Nombre de charge : 0 + 92 = 56 + Z + 3 × 0, donc Z = 36, le krypton : ' + N(92, 36, 'Kr') + '.'},
+  {n:'2', text:'Calcule la masse d\'uranium 235 contenue dans une pastille.',
+   items:[{t:'num', pts:1, label:'Masse =', val:0.32, unit:'g', cs:[2], tol:0.01, trap:[[25, 'C\'est la masse de toute la pastille.']]}],
+   hint:'4,0 % signifie 4,0 g pour 100 g.',
+   corr:'8,0 × 4,0 / 100 = 0,32 g.'},
+  {n:'3', text:'Montre que la fission de tout l\'uranium 235 d\'une pastille libère environ ' + p10('2', 10) + ' J.',
+   items:[{t:'num', pts:1, label:'Énergie =', val:2.336e10, unit:'J', cs:[2], tol:0.02, trap:[[25, 'Seul l\'uranium 235 subit la fission, pas toute la pastille.']]}],
+   hint:'L\'énergie libérée est proportionnelle à la masse d\'uranium 235.',
+   corr:'0,32 × ' + p10('7,3', 10) + ' = ' + p10('2,3', 10) + ' J, soit environ ' + p10('2', 10) + ' J.'},
+  {n:'4', text:'Quelle masse de charbon faudrait-il brûler pour libérer la même énergie ?',
+   items:[{t:'num', pts:1.5, label:'Masse de charbon =', val:775, unit:'kg', cs:[2,3], tol:0.02, trap:[[1e-3, 'Vérifie l\'unité : le calcul donne des kilogrammes.']]}],
+   hint:'Divise l\'énergie de la pastille par l\'énergie d\'un kilogramme de charbon.',
+   corr:p10('2,3', 10) + ' / ' + p10('3,0', 7) + ' = ' + p10('7,7', 2) + ' kg (' + p10('7,8', 2) + ' kg si on garde tous les chiffres à la calculatrice). Une seule pastille remplace plus de trois quarts de tonne de charbon.'},
+  {n:'5', text:'Calcule l\'énergie libérée par le réacteur en une journée, puis la masse d\'uranium 235 consommée.',
+   items:[{t:'num', pts:0.5, label:'Énergie =', val:2.592e14, unit:'J', cs:[2], tol:0.01, trap:[[1/24, 'Tu as calculé pour une heure.'], [1/60, 'Une journée dure 24 × 60 × 60 secondes.']]}, {t:'num', pts:1, label:'Masse =', val:3.55, unit:'kg', cs:[2], tol:0.03, trap:[[1/3, 'Il faut prendre toute l\'énergie libérée, pas seulement la part électrique.']]}],
+   hint:'Une journée dure 24 × 3 600 = 86 400 s.',
+   corr:'Énergie : ' + p10('3,0', 9) + ' × 86 400 = ' + p10('2,6', 14) + ' J. Masse : ' + p10('2,6', 14) + ' / ' + p10('7,3', 10) + ' = ' + p10('3,6', 3) + ' g, soit 3,6 kg par jour.'},
+  {n:'6', ouv:true, text:'Cite un avantage et un inconvénient de la fission par rapport à la combustion du charbon pour produire de l\'électricité.',
+   items:[{t:'self', pts:1}],
+   hint:'Pense à ce qui est formé dans chaque cas.',
+   corr:'Avantages possibles : très peu de combustible, pas de dioxyde de carbone formé dans le réacteur. Inconvénients possibles : les noyaux formés sont instables, ce sont des déchets radioactifs à surveiller très longtemps ; un accident peut avoir des conséquences graves ; l\'uranium est une ressource limitée.'}
+ ]},
+{
+ id:'e5', title:'Exercice 5. Le Soleil maigrit. Vers la première spécialité',
+ ctx:'Au cœur du Soleil, l\'hydrogène se transforme en hélium. En 1905, Albert Einstein a montré que l\'énergie libérée vient d\'une minuscule perte de masse.',
+ data:['Bilan de la réaction : … ' + N(1, 1, 'H') + F + HE + ' + … ' + PO, 'Masses : noyau ' + N(1, 1, 'H') + ', ' + p10('1,6726', -27) + ' kg ; noyau ' + HE + ', ' + p10('6,6447', -27) + ' kg ; positon, ' + p10('0,0009', -27) + ' kg.', 'Relation d\'Einstein : E = <i>m</i> × <i>c</i>², avec E l\'énergie libérée (en J), <i>m</i> la masse perdue (en kg) et <i>c</i> = ' + p10('3,00', 8) + ' m·s⁻¹.', 'Énergie libérée par le Soleil chaque seconde : ' + p10('3,9', 26) + ' J.', 'Masse du Soleil : ' + p10('2,0', 30) + ' kg. Âge : ' + p10('1,5', 17) + ' s.'],
+ qs:[
+  {n:'1', text:'Complète l\'équation avec les bons nombres.',
+   items:[{t:'fields', pts:1, f:[int('Noyaux d\'hydrogène', 4), int('Positons', 2)]}],
+   hint:'Commence par la conservation du nombre de masse : le positon a A = 0.',
+   corr:'Nombre de masse : il faut 4 noyaux d\'hydrogène pour 4 nucléons. Nombre de charge : 4 = 2 + 2, il faut donc 2 positons. 4 ' + N(1, 1, 'H') + F + HE + ' + 2 ' + PO},
+  {n:'2', text:'Calcule la masse totale avant la réaction, puis après, en gardant cinq chiffres significatifs.',
+   items:[{t:'num', pts:0.5, label:'Avant :', val:6.6904e-27, unit:'kg', cs:[5], tol:0.0002}, {t:'num', pts:0.5, label:'Après :', val:6.6465e-27, unit:'kg', cs:[5], tol:0.0002, trap:[[6.6447/6.6465, 'Pense aux deux positons.']]}],
+   hint:'N\'oublie pas les nombres trouvés à la question 1.',
+   corr:'Avant : 4 × ' + p10('1,6726', -27) + ' = ' + p10('6,6904', -27) + ' kg.<br>Après : ' + p10('6,6447', -27) + ' + 2 × ' + p10('0,0009', -27) + ' = ' + p10('6,6465', -27) + ' kg.'},
+  {n:'3', text:'Déduis-en la masse perdue.',
+   items:[{t:'num', pts:1, label:'Masse perdue =', val:4.39e-29, unit:'kg', cs:[3], tol:0.006}],
+   hint:'Fais la différence entre les deux masses.',
+   corr:'(6,6904 − 6,6465) × 10<sup>−27</sup> = 0,0439 × 10<sup>−27</sup> = ' + p10('4,39', -29) + ' kg.'},
+  {n:'4', text:'Calcule l\'énergie libérée par cette réaction.',
+   items:[{t:'num', pts:1, label:'E =', val:3.951e-12, unit:'J', cs:[3], tol:0.01, trap:[[1/3e8, 'La vitesse de la lumière est au carré.']]}],
+   hint:'Remplace dans E = <i>m</i> × <i>c</i>², sans oublier le carré.',
+   corr:'E = ' + p10('4,39', -29) + ' × (' + p10('3,00', 8) + ')² = ' + p10('3,95', -12) + ' J.'},
+  {n:'5', text:'Combien de réactions comme celle-ci ont lieu chaque seconde dans le Soleil ?',
+   items:[{t:'num', pts:1, label:'Nombre de réactions =', val:9.87e37, unit:'sans unité', cs:[2], tol:0.02}],
+   hint:'Énergie totale libérée en une seconde, divisée par l\'énergie d\'une réaction.',
+   corr:p10('3,9', 26) + ' / ' + p10('3,95', -12) + ' = ' + p10('9,9', 37) + ' réactions par seconde.'},
+  {n:'6', text:'Montre que le Soleil perd plus de 4 millions de tonnes chaque seconde.',
+   items:[{t:'num', pts:1, label:'Masse perdue par seconde =', val:4.333e9, unit:'kg', cs:[2], tol:0.02}],
+   hint:'Isole <i>m</i> dans E = <i>m</i> × <i>c</i>², avec l\'énergie libérée en une seconde.',
+   corr:'<i>m</i> = E / <i>c</i>² = ' + p10('3,9', 26) + ' / (' + p10('3,00', 8) + ')² = ' + p10('4,3', 9) + ' kg, soit 4,3 millions de tonnes.'},
+  {n:'7', text:'En supposant que cette perte a toujours été la même, quelle part de sa masse le Soleil a-t-il perdue depuis sa naissance ?',
+   items:[{t:'choice', pts:0.5, opts:['environ 0,03 %', 'environ 3 %', 'environ 30 %', 'presque toute sa masse'], ans:0}],
+   hint:'Multiplie la masse perdue en une seconde par l\'âge du Soleil, puis compare à sa masse.',
+   corr:p10('4,3', 9) + ' × ' + p10('1,5', 17) + ' = ' + p10('6,5', 26) + ' kg. Divisé par ' + p10('2,0', 30) + ' kg : ' + p10('3', -4) + ', soit 0,03 %. À son échelle, la perte est minuscule.'},
+  {n:'8', ouv:true, text:'Un ballon rempli de dihydrogène contient des noyaux d\'hydrogène, comme le Soleil. Pourquoi la fusion ne s\'y produit-elle pas ?',
+   items:[{t:'self', pts:1}],
+   hint:'Quelle est la charge d\'un noyau d\'hydrogène ? Que font deux charges de même signe ?',
+   corr:'Les noyaux d\'hydrogène sont tous chargés positivement : ils se repoussent. Pour qu\'ils se touchent, ils doivent être très rapides, donc à une température énorme (environ 15 millions de degrés au cœur du Soleil), et très serrés. Dans un ballon, ils restent bien trop loin les uns des autres.'}
+ ]}
+];
+
+/* ============ Rendu ============ */
+const root = document.getElementById('exercises');
+const REG = []; // tous les items : {ex, q, item, id}
+
+function showSelf(qid){
+  REG.filter(r => r.qid === qid && r.it.t === 'self').forEach(r => r.selfBox.classList.remove('hidden'));
+}
+
+/* Ordre d'affichage des propositions : mélangé, mais toujours le même pour une question donnée */
+function ordre(id, it){ const o = it.opts.map((_, k) => k); if (it.multi) return o; let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (let i = o.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+/* ---- Constructeurs ---- */
+const BUILD = {
+  num(R){
+    const s = st(R.id);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<input class="num" type="text" inputmode="decimal" placeholder="valeur" autocomplete="off">' +
+      '<select><option value="">unité…</option>' + UNITS.map(u => '<option>' + u + '</option>').join('') + '</select>';
+    R.box.appendChild(row);
+    R.inp = row.querySelector('input'); R.sel = row.querySelector('select');
+    if (s.v) R.inp.value = s.v; if (s.u) R.sel.value = s.u;
+    R.inp.oninput = () => { st(R.id).v = R.inp.value; save(); };
+    R.sel.onchange = () => { st(R.id).u = R.sel.value; save(); };
+    R.inp.onkeydown = e => { if (e.key === 'Enter') { CHECK.num(R, true); save(); updateScores(); } };
+  },
+  choice(R){
+    const s = st(R.id), it = R.it;
+    const o = document.createElement('div'); o.className = 'opts';
+    ordre(R.id, it).forEach(k => { const txt = it.opts[k];
+      const lab = document.createElement('label'); lab.className = 'opt';
+      lab.innerHTML = '<input type="' + (it.multi ? 'checkbox' : 'radio') + '" name="' + R.id + '" value="' + k + '"><span>' + txt + '</span>';
+      o.appendChild(lab);
+    });
+    R.box.appendChild(o);
+    R.inputs = [...o.querySelectorAll('input')];
+    if (s.sel) R.inputs.forEach(i => { i.checked = s.sel.includes(+i.value); });
+    R.inputs.forEach(i => i.onchange = () => { st(R.id).sel = R.inputs.filter(x => x.checked).map(x => +x.value); save(); });
+  },
+  order(R){
+    const s = st(R.id), it = R.it;
+    if (!s.perm) { s.perm = it.steps.map((_, k) => k).sort(() => Math.random() - 0.5); if (s.perm.every((v, k) => v === k)) s.perm.reverse(); }
+    if (!s.ans) s.ans = [];
+    const pool = document.createElement('div'); pool.className = 'order-pool';
+    const ans = document.createElement('div'); ans.className = 'order-ans';
+    const bar = document.createElement('div'); bar.style.marginTop = '6px';
+    bar.innerHTML = '<button class="small-btn">Recommencer l\'ordre</button>';
+    R.box.appendChild(pool); R.box.appendChild(ans); R.box.appendChild(bar);
+    const render = () => {
+      const sx = st(R.id);
+      pool.innerHTML = ''; ans.innerHTML = sx.ans.length ? '' : '<span style="color:var(--chalk-dim);font-size:0.85rem">Ton raisonnement apparaîtra ici.</span>';
+      sx.perm.forEach(k => {
+        if (sx.ans.includes(k)) return;
+        const d = document.createElement('div'); d.className = 'step'; d.innerHTML = it.steps[k];
+        d.onclick = () => { sx.ans.push(k); save(); render(); };
+        pool.appendChild(d);
+      });
+      sx.ans.forEach((k, j) => { const d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<b>' + (j + 1) + '.</b>' + it.steps[k]; ans.appendChild(d); });
+    };
+    bar.querySelector('button').onclick = () => { st(R.id).ans = []; save(); render(); };
+    save(); render();
+  },
+  self(R){
+    const s = st(R.id);
+    const p = document.createElement('div');
+    if (!R.it.label) p.innerHTML = '<div class="item-label">Rédige ta réponse sur ta feuille, puis ouvre la correction pour te noter.</div>';
+    R.box.appendChild(p);
+    const sb = document.createElement('div'); sb.className = 'self hidden';
+    sb.innerHTML = 'Je me note : <button data-f="0">Pas trouvé</button><button data-f="0.5">À moitié</button><button data-f="1">Juste</button>';
+    R.box.appendChild(sb); R.selfBox = sb;
+    const btns = [...sb.querySelectorAll('button')];
+    const mark = () => btns.forEach(b => b.classList.toggle('on', st(R.id).f !== undefined && +b.dataset.f === st(R.id).f));
+    btns.forEach(b => b.onclick = () => { st(R.id).f = +b.dataset.f; save(); mark(); updateScores(); });
+    mark();
+  },
+  fields(R){
+    const s = st(R.id); if (!s.v) s.v = [];
+    const g = document.createElement('div'); g.className = R.it.noy ? 'noy' : 'champs';
+    R.it.f.forEach(f => {
+      const l = document.createElement('label'); l.className = 'champ champ-' + f.k;
+      l.innerHTML = '<span class="cl">' + f.l + '</span>' + (f.k === 'sel' ? '<select><option value="">choisir…</option>' + f.o.map(o => '<option>' + o + '</option>').join('') + '</select>' :
+        '<input class="num" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (f.k === 'int' ? 'inputmode="numeric" placeholder="nombre"' : 'placeholder="' + (/^[A-Z][a-z]?$/.test(f.a) ? 'symbole' : 'formule') + '"') + '>' + (f.k === 'int' ? '' : '<span class="apercu"></span>'));
+      g.appendChild(l);
+    });
+    R.box.appendChild(g); R.ins = [...g.querySelectorAll('input,select')];
+    R.ins.forEach((i, k) => {
+      const ap = i.parentNode.querySelector('.apercu'), voir = () => { if (ap) ap.innerHTML = joli(i.value); };
+      if (s.v[k]) i.value = s.v[k]; voir();
+      i.oninput = () => { st(R.id).v[k] = i.value; i.classList.remove('faux'); save(); voir(); };
+      i.onkeydown = e => { if (e.key === 'Enter') { CHECK.fields(R, true); save(); updateScores(); } };
+    });
+  }
+};
+
+/* ---- Lecture des formules ---- */
+const SUPS = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-','₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','−':'-','–':'-'};
+const plat = s => String(s || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉−–]/g, c => SUPS[c]).replace(/[\s\u00a0^_{}()]/g, '');
+const normForm = s => plat(s).replace(/\+\+$/, '2+').replace(/--$/, '2-').replace(/([+-])(\d)$/, '$2$1').replace(/^([A-Z][a-z]?)1([+-])$/, '$1$2');
+function joli(v){
+  const n = normForm(v), m = n.match(/^([A-Za-z0-9]*?)(\d?[+-])?$/); if (!m) return '';
+  let c = m[1], q = m[2] || ''; if (/^[A-Z][a-z]?\d$/.test(c + q[0]) === false && /\d/.test(q) && c && /[A-Z].*[A-Z]/.test(c)) { c += q[0]; q = q.slice(1); } // NH4+ : le 4 compte les atomes
+  return c.replace(/(\d+)/g, '<sub>$1</sub>') + (q ? '<sup>' + q.replace('-', '−') + '</sup>' : '');
+}
+function setFb(R, cls, html){ R.fb.className = 'fb ' + cls; R.fb.innerHTML = html; R.box.classList.toggle('ok', cls === 'good'); R.box.classList.toggle('ko', cls === 'bad'); }
+const CHECK = {
+  num(R, show){
+    const it = R.it, s = st(R.id), p = parseNum(R.inp.value);
+    if (!R.inp.value.trim()) { if (show) setFb(R, 'bad', 'Entre une valeur.'); return; }
+    if (!p) { if (show) setFb(R, 'bad', 'Je ne comprends pas ce nombre. Exemples : 0,21 ou 4,5e10 ou 4,5×10^-26.'); return; }
+    const tol = it.tol || 0.04;
+    const UF = {kg:[1,'M'], g:[1e-3,'M'], mg:[1e-6,'M'], t:[1e3,'M'], J:[1,'E'], kJ:[1e3,'E'], s:[1,'T'], 'sans unité':[1,'0']};
+    const su = UF[R.sel.value], eu = UF[it.unit];
+    if (!R.sel.value) { if (show) setFb(R, 'bad', 'Choisis une unité.'); return; }
+    const sameDim = su && eu && su[1] === eu[1];
+    const okUnit = it.strict ? R.sel.value === it.unit : sameDim;
+    const pv = sameDim ? p.val * su[0] / eu[0] : p.val;
+    const okVal = Math.abs(pv - it.val) <= tol * Math.abs(it.val);
+    if (it.strict && sameDim && okVal && R.sel.value !== it.unit) { s.ok = false; if (show) setFb(R, 'bad', 'Valeur cohérente, mais l\'énoncé demande le résultat en ' + it.unit + '.'); return; }
+    if (!okVal) {
+      const r = pv / it.val, tol = it.tol && it.tol < 0.001 ? 0.0001 : 0.03; let m = 'Valeur incorrecte.';
+      (it.trap || []).concat([[-1, 'Vérifie le signe.']]).forEach(([f, t]) => { if (Math.abs(r / f - 1) < tol) m = t; });
+      s.ok = false; if (show) setFb(R, 'bad', m + ' Réessaie ou demande un indice.'); return;
+    }
+    if (!okUnit) { s.ok = false; if (show) setFb(R, 'bad', 'La valeur est bonne, mais l\'unité ne l\'est pas.'); return; }
+    s.ok = true;
+    if (it.cs) { s.csOk = it.cs.includes(p.cs); s.csSeen = true; }
+    if (it.cs && !s.csOk) {
+      const need = it.cs[0];
+      setFb(R, 'warn', '✓ Valeur et unité justes. Mais tu as écrit ' + p.cs + ' chiffre' + (p.cs > 1 ? 's' : '') + ' significatif' + (p.cs > 1 ? 's' : '') + ' : les données en imposent ' + need + '. Sur ta copie, ce point serait perdu. Corrige et revérifie !');
+      R.box.classList.add('ok');
+    } else setFb(R, 'good', '✓ Juste !' + (it.cs ? ' Bon nombre de chiffres significatifs.' : ''));
+  },
+  fields(R, show){
+    const it = R.it, s = st(R.id), msgs = []; let vides = 0;
+    const faux = it.f.map((f, k) => {
+      const v = R.ins[k].value; if (!v.trim()) { vides++; return true; }
+      if (f.k === 'int') return !(/^\s*\d+\s*$/.test(v) && +v === f.a);
+      if (f.k === 'sel') return v !== f.a;
+      const n = normForm(v); if (n === f.a) return false;
+      if (n.toLowerCase() === f.a.toLowerCase()) msgs.push(f.l + ' : attention aux majuscules et aux minuscules.');
+      else if (/[+-]$/.test(f.a) && !/[+-]$/.test(n)) msgs.push(f.l + ' : il manque la charge de l\'ion.');
+      return true;
+    });
+    if (it.noy && +R.ins[0].value === it.f[1].a && +R.ins[1].value === it.f[0].a) msgs.push('Tu as inversé A et Z : le nombre de nucléons s\'écrit en haut.');
+    if (vides === it.f.length) { if (show) setFb(R, 'bad', 'Écris ta réponse.'); return; }
+    s.ok = !faux.some(Boolean);
+    if (!show) return;
+    R.ins.forEach((i, k) => i.classList.toggle('faux', faux[k]));
+    setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (vides ? 'Remplis toutes les cases.' : 'À revoir : ' + it.f.filter((f, k) => faux[k]).map(f => f.l.charAt(0).toLowerCase() + f.l.slice(1)).join(', ') + '.') + (msgs.length ? '<br>' + msgs.join('<br>') : ''));
+  },
+  choice(R, show){
+    const it = R.it, s = st(R.id), sel = R.inputs.filter(x => x.checked).map(x => +x.value);
+    if (!sel.length) { if (show) setFb(R, 'bad', 'Choisis une réponse.'); return; }
+    const ans = Array.isArray(it.ans) ? it.ans : [it.ans];
+    s.ok = sel.length === ans.length && ans.every(a => sel.includes(a));
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ Juste !' : (it.multi ? 'Pas tout à fait : il manque une réponse ou il y en a une de trop.' : 'Ce n\'est pas ça. Réessaie.'));
+  },
+  order(R, show){
+    const it = R.it, s = st(R.id);
+    if (s.ans.length < it.steps.length) { if (show) setFb(R, 'bad', 'Place toutes les étapes.'); return; }
+    s.ok = s.ans.every((k, j) => k === j);
+    const first = s.ans.findIndex((k, j) => k !== j);
+    if (show) setFb(R, s.ok ? 'good' : 'bad', s.ok ? '✓ C\'est le bon ordre !' : 'L\'étape ' + (first + 1) + ' n\'est pas à sa place. Clique sur « Recommencer l\'ordre ».');
+  },
+  self(){},
+};
+
+/* ---- Scores ---- */
+function itemScore(R){
+  const s = st(R.id);
+  if (R.it.t === 'self') return s.f !== undefined ? s.f * R.it.pts : 0;
+  return s.ok && !s.spoiled ? R.it.pts : 0;
+}
+function updateScores(){
+  const sb = document.getElementById('scoreboard'); let tot = 0, max = 0, html = '';
+  EX.forEach(ex => {
+    const rs = REG.filter(r => r.ex === ex);
+    const sc = rs.reduce((a, r) => a + itemScore(r), 0), mx = rs.reduce((a, r) => a + r.it.pts, 0);
+    tot += sc; max += mx;
+    document.getElementById('sc-' + ex.id).textContent = fmt(sc) + ' / ' + fmt(mx);
+    html += '<div class="sb-card"><div class="t">' + ex.title.split('.')[0] + '</div><div class="v">' + fmt(sc) + ' / ' + fmt(mx) + '</div><div class="bar"><i style="width:' + (100 * sc / mx) + '%"></i></div></div>';
+  });
+  html += '<div class="sb-card"><div class="t">Total</div><div class="v">' + fmt(tot) + ' / ' + fmt(max) + '</div><div class="bar"><i style="width:' + (100 * tot / max) + '%"></i></div></div>';
+  sb.innerHTML = html;
+  const nums = REG.filter(r => r.it.t === 'num' && r.it.cs && st(r.id).csSeen);
+  const good = nums.filter(r => st(r.id).csOk).length;
+  document.getElementById('csLine').textContent = nums.length ? 'Chiffres significatifs : ' + good + ' résultat' + (good > 1 ? 's' : '') + ' bien écrit' + (good > 1 ? 's' : '') + ' sur ' + nums.length + ' vérifié' + (nums.length > 1 ? 's' : '') + '.' : 'Chiffres significatifs : aucun résultat vérifié pour l\'instant.';
+}
+
+function renderAll(){
+EX.forEach(ex => {
+  const sec = document.createElement('section'); sec.className = 'ex'; sec.id = ex.id;
+  sec.innerHTML = '<h2><span>' + ex.title + '</span><span class="ex-score" id="sc-' + ex.id + '"></span></h2>' +
+    '<p class="ctx">' + ex.ctx + '</p><div class="data"><b>Données</b><ul>' + ex.data.map(d => '<li>' + d + '</li>').join('') + '</ul></div>';
+  ex.qs.forEach((q, qi) => {
+    const qid = ex.id + '-q' + qi;
+    const qd = document.createElement('div'); qd.className = 'q'; qd.id = qid;
+    const tot = q.items.reduce((a, it) => a + it.pts, 0);
+    qd.innerHTML = '<div class="q-head"><span class="q-num">' + q.n + '.</span>' + (q.ouv ? '<span class="tag-ouv">(ouverture) </span>' : '') + (HP.has(ex.id + '-' + qi) ? '<span class="tag-hp">(hors programme, pas évaluable) </span>' : '') + q.text +
+      '<span class="q-pts">[' + fmt(tot) + ' pt' + (tot > 1 ? 's' : '') + ']</span></div>';
+    const itemsBox = document.createElement('div'); qd.appendChild(itemsBox);
+    let hasAuto = false;
+    q.items.forEach((it, ii) => {
+      const id = qid + '-i' + ii;
+      const box = document.createElement('div'); box.className = 'item'; box.id = id;
+      if (it.label) box.innerHTML = '<div class="item-label">' + it.label + '</div>';
+      itemsBox.appendChild(box);
+      const R = { ex, q, it, id, box, qid };
+      REG.push(R);
+      if (it.t !== 'self') hasAuto = true;
+      BUILD[it.t](R);
+      const fb = document.createElement('div'); fb.className = 'fb'; box.appendChild(fb); R.fb = fb;
+    });
+    const act = document.createElement('div'); act.className = 'q-actions';
+    if (hasAuto) act.innerHTML += '<button class="btn btn-check">Vérifier</button>';
+    act.innerHTML += '<button class="btn btn-hint">Indice</button><button class="btn btn-corr">Voir la correction</button>';
+    qd.appendChild(act);
+    const hint = document.createElement('div'); hint.className = 'hint hidden'; hint.innerHTML = '💡 ' + q.hint; qd.appendChild(hint);
+    const corr = document.createElement('div'); corr.className = 'corr hidden'; corr.innerHTML = '<b>Correction.</b> ' + q.corr; qd.appendChild(corr);
+    const qs = st(qid);
+    if (qs.hint) hint.classList.remove('hidden');
+    if (qs.corr) { corr.classList.remove('hidden'); showSelf(qid); }
+    act.querySelector('.btn-hint').onclick = () => { hint.classList.toggle('hidden'); st(qid).hint = !hint.classList.contains('hidden'); save(); };
+    act.querySelector('.btn-corr').onclick = () => {
+      const s = st(qid);
+      if (!s.corr) {
+        REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => { if (!st(r.id).ok) st(r.id).spoiled = true; });
+      }
+      s.corr = true; corr.classList.remove('hidden'); showSelf(qid); save(); updateScores();
+    };
+    const cb = act.querySelector('.btn-check');
+    if (cb) cb.onclick = () => { REG.filter(r => r.qid === qid && r.it.t !== 'self').forEach(r => CHECK[r.it.t](r, true)); save(); updateScores(); };
+    sec.appendChild(qd);
+  });
+  root.appendChild(sec);
+});
+
+}
+if (new URLSearchParams(location.search).has('papier')) { location.replace('imprimables/serie-nucleaire-2nde.pdf'); return; }
+renderAll();
+/* Restauration de l'affichage des réponses déjà vérifiées */
+REG.forEach(R => { const s = st(R.id); if (R.it.t !== 'self' && s.ok !== undefined) CHECK[R.it.t](R, true); });
+updateScores();
+document.getElementById('resetAll').onclick = () => {
+  if (confirm('Effacer toutes tes réponses et ton score ?')) { S = {}; save(); location.reload(); }
+};
+})();
+</script>
+</body>
+</html>
