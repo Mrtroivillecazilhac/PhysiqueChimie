@@ -148,19 +148,31 @@ function c1scene(cfg, o) {
     if (o.fiche) fic.setAttribute("viewBox", (C1.FX - 8) + " " + (C1.FY - 8) + " " + (C1.FW + 26) + " " + (o.hf + 28));
     else fic.style.setProperty("display", "none", "important");
   }
-  function refresh() { maj.forEach((f) => f()); if (o.texte) txt.innerHTML = o.texte(); }
+  let touche = performance.now();
+  function refresh() { touche = performance.now(); maj.forEach((f) => f()); if (o.texte) txt.innerHTML = o.texte(); }
   let vis = true;
+  /* décor et fiche dans deux groupes, réécrits seulement s'ils ont changé */
+  svg.innerHTML = "<g></g><g></g>";
+  const gS = svg.children[0], gF = svg.children[1];
+  let vS = "", vF = "", vE = null;
   function dessin(now) {
-    const f = o.fiche ? o.fiche(now) : "";
-    svg.innerHTML = o.scene(now, S.etroit) + (S.etroit ? "" : f);
-    if (S.etroit && o.fiche) fic.innerHTML = f;
+    const f = o.fiche ? o.fiche(now) : "", d = o.scene(now, S.etroit);
+    if (d !== vS) { gS.innerHTML = d; vS = d; }
+    if (f !== vF || S.etroit !== vE) { gF.innerHTML = S.etroit ? "" : f; if (o.fiche) fic.innerHTML = S.etroit ? f : ""; vF = f; vE = S.etroit; }
   }
   if (window.IntersectionObserver) new IntersectionObserver((e) => { vis = e[e.length - 1].isIntersecting; }, { rootMargin: "120px" }).observe(box);
   if (window.ResizeObserver) new ResizeObserver(vue).observe(box);
   vue(); refresh(); dessin(performance.now());
+  /* 30 images par seconde au plus, et seulement si l'animation est à l'écran (diapo active).
+     o.repos : durée en secondes après laquelle le dessin se fige, jusqu'au prochain clic. */
+  let actif = false, vu = false, der = 0;
   const pas = (now) => {
-    if (vis && !document.hidden && svg.getClientRects().length) { dessin(now); requestAnimationFrame(pas); }
-    else setTimeout(() => requestAnimationFrame(pas), 250);
+    const ok = vis && !document.hidden && svg.getClientRects().length && getComputedStyle(svg).visibility !== "hidden";
+    if (!ok) { actif = false; setTimeout(() => requestAnimationFrame(pas), 250); return; }
+    if (!actif) { actif = true; touche = now; if (o.relance && (cfg.deck || !vu)) o.relance(); vu = true; }
+    if (o.repos && now - touche > o.repos * 1000 && S.etroit === vE) { setTimeout(() => requestAnimationFrame(pas), 100); return; }
+    if (now - der >= 30) { der = now; dessin(now); }
+    requestAnimationFrame(pas);
   };
   requestAnimationFrame(pas);
   return S;
@@ -184,7 +196,7 @@ function initCh1Atomes(cfg) {
   const place = (e, et) => et ? [34 + (e[3] < 3 ? e[3] - 1 : e[3] - 10) * 125, 30 + (e[2] - 1) * 125, 118] : [62 + (e[3] - 1) * 92, 34 + (e[2] - 1) * 92, 87];
   function scene(now, et) {
     const E = C1_ELEM[k], M = c1nb(E[4], 1), YB = et ? 1010 : 640, H = et ? 1110 : 740;
-    aff += (E[4] - aff) * 0.16;
+    aff += (E[4] - aff) * 0.3;
     if (Math.abs(aff - E[4]) < 0.04) aff = E[4];
     let s = labRoom(YB, H);
     C1_ELEM.forEach((e, i) => {
@@ -208,7 +220,7 @@ function initCh1Atomes(cfg) {
     return s;
   }
   const S = c1scene(cfg, {
-    titre: "Tableau périodique et masse d'une mole d'atomes", h: (et) => et ? 1110 : 740, deckW: "94%", scene: scene,
+    titre: "Tableau périodique et masse d'une mole d'atomes", repos: 4, h: (et) => et ? 1110 : 740, deckW: "94%", scene: scene,
     ctl: [{ type: "pas", nom: "Élément", aria: "le numéro atomique", val: () => C1_ELEM[k][0], go: (d) => { k = Math.max(0, Math.min(17, k + d)); }, lim: () => [k === 0, k === 17] }],
     texte: () => {
       const E = C1_ELEM[k];
@@ -273,7 +285,7 @@ function initCh1Molecules(cfg) {
     return c1fiche(454, "On additionne", b + c16line(34, 306, 478, 306, LAB.ink, 4) + labT(256, 356, "", {}) + labT(34, 356, c1i("M"), { size: 50, hand: 1, fill: C1.brun }) + labT(478, 356, c1nb(total(m), 1) + " g/mol", { size: 50, hand: 1, anchor: "end", fill: C1.brun }));
   }
   c1scene(cfg, {
-    titre: "Calcul d'une masse molaire moléculaire", h: 700, hf: 454, scene: scene, fiche: fiche,
+    titre: "Calcul d'une masse molaire moléculaire", repos: 6, relance: () => { t0 = null; }, h: 700, hf: 454, scene: scene, fiche: fiche,
     ctl: [{ type: "choix", noms: C1_MOL.map((m) => m.f), val: () => k, set: (i) => { k = i; t0 = null; } }, { type: "btn", nom: "↺ Rejouer", go: () => { t0 = null; } }],
     texte: () => {
       const m = C1_MOL[k], c = (d, x) => (d[1] > 1 ? d[1] + " × " : "") + x;
@@ -297,7 +309,7 @@ function initCh1Balances(cfg) {
   function scene() {
     let s = labRoom(YB, 700);
     C1_ECH.forEach((e, i) => {
-      vu[i] += (qm(e) - vu[i]) * 0.14;
+      vu[i] += (qm(e) - vu[i]) * 0.26;
       if (Math.abs(vu[i] - qm(e)) < 0.03) vu[i] = qm(e);
       const v = vu[i], on = i === sel, r = 15 * Math.cbrt(v * e.vol);
       s += '<g data-e="' + i + '" style="cursor:pointer">' + labR(X[i] - 185, 26, 370, 118, 14, on ? LAB.paper : "rgba(255,247,236,0.45)", on ? ' stroke="' + LAB.or + '" stroke-width="6"' : "") +
@@ -315,7 +327,7 @@ function initCh1Balances(cfg) {
     return c1fiche(440, e.n + " " + e.f, b);
   }
   const S = c1scene(cfg, {
-    titre: "Trois échantillons pesés : eau, sel et sucre", h: 700, hf: 440, scene: scene, fiche: fiche,
+    titre: "Trois échantillons pesés : eau, sel et sucre", repos: 4, h: 700, hf: 440, scene: scene, fiche: fiche,
     ctl: [
       { type: "choix", noms: ["Même quantité de matière", "Même masse"], val: () => mode, set: (i) => { mode = i; } },
       { type: "pas", nom: "<em>n</em> (mol)", aria: "n", vu: () => !mode, val: () => c1cs(n, 3), go: (d) => { n = Math.round(Math.max(0.1, Math.min(1, n + d * 0.1)) * 10) / 10; }, lim: () => [n <= 0.1, n >= 1] },
@@ -339,7 +351,7 @@ function initCh1Gaz(cfg) {
   let n = 1, v = 24;
   const YB = 590, X = [215, 590, 965], K = 430 / 72, L = 124;
   function scene(now) {
-    v += (n * 24 - v) * 0.1;
+    v += (n * 24 - v) * 0.19;
     if (Math.abs(v - n * 24) < 0.05) v = n * 24;
     const yb = YB + 2, y = yb - v * K, t = now / 1000, nb = Math.round(n * 12);
     let s = labRoom(YB, 700);
@@ -378,7 +390,7 @@ function initCh1Concentration(cfg) {
   let n = 0.05, V = 0.25, vn = n, vV = V;
   const YB = 590, X = 300, Z = 2.5;
   function scene(now) {
-    vn += (n - vn) * 0.14; vV += (V - vV) * 0.14;
+    vn += (n - vn) * 0.26; vV += (V - vV) * 0.26;
     const C = vn / vV, col = c1mix("#cfe6f3", "#2f7fbd", Math.sqrt(C)), fr = vV * 10 * 34 / 160, top = YB - (8 + 160 * fr) * Z, nb = Math.round(n * 600);
     let s = labRoom(YB, 700) + labG(X, YB + 6, Z, labShadow(100) + labBeaker(col, fr, 1));
     for (let i = 1; i < 5; i++) s += labT(X + 116, YB + 6 - i * 34 * Z + 10, i * 100 + " mL", { size: 28, anchor: "end", weight: 600 });
@@ -395,7 +407,7 @@ function initCh1Concentration(cfg) {
   const S0 = cfg.containerId;
   let sens = "";
   c1scene(cfg, {
-    titre: "Concentration d'une solution de sulfate de cuivre", h: 700, hf: 454, scene: scene, fiche: fiche,
+    titre: "Concentration d'une solution de sulfate de cuivre", repos: 8, h: 700, hf: 454, scene: scene, fiche: fiche,
     ctl: [
       { type: "pas", nom: "<em>n</em> (mol)", aria: "n", val: () => c1cs(n, 2), go: (d) => { n = Math.round(Math.max(0.01, Math.min(0.1, n + d * 0.01)) * 100) / 100; sens = d > 0 ? "n+" : "n-"; }, lim: () => [n <= 0.01, n >= 0.1] },
       { type: "pas", nom: "<em>V</em> (L)", aria: "V", val: () => c1cs(V, 2), go: (d) => { V = Math.round(Math.max(0.1, Math.min(0.4, V + d * 0.05)) * 100) / 100; sens = d > 0 ? "v+" : "v-"; }, lim: () => [V <= 0.1, V >= 0.4] }
@@ -454,7 +466,7 @@ function initCh1Dilution(cfg) {
       c16line(34, 300, 478, 300, LAB.paper2, 4) + labT(34, 346, "Soluté, en mmol :", { size: 30, fill: LAB.soft }) + labT(34, 400, v("n", "m") + " = " + c1nb(CM * Vm, Vm === 25 ? 1 : 1) + " prélevé", { size: 36, hand: 1 }) + labT(34, 452, v("n", "f") + " = " + c1nb(CM * Vm, 1) + " dans la fiole", { size: 36, hand: 1, fill: C1.brun }));
   }
   c1scene(cfg, {
-    titre: "Dilution d'une solution mère", h: 700, hf: 560, scene: scene, fiche: fiche,
+    titre: "Dilution d'une solution mère", repos: 9, relance: () => { t0 = null; }, h: 700, hf: 560, scene: scene, fiche: fiche,
     ctl: [
       { type: "choix", nom: "Pipette (mL)", noms: P.map(String), val: () => ip, set: (i) => { ip = i; t0 = null; } },
       { type: "choix", nom: "Fiole (mL)", noms: F.map(String), val: () => jf, set: (i) => { jf = i; t0 = null; } },
@@ -531,7 +543,7 @@ function initCh1Protocole(cfg) {
   ];
   const aller = (i) => { k = Math.max(0, Math.min(5, i)); t0 = null; };
   c1scene(cfg, {
-    titre: "Protocole de la dilution en six étapes", h: H, hf: 430, deckW: "78%",
+    titre: "Protocole de la dilution en six étapes", repos: 14.3, relance: () => { t0 = null; }, h: H, hf: 430, deckW: "78%",
     scene: (now) => { if (t0 === null) t0 = now; return labRoom(YB, H) + SC[k]((now - t0) / 1000, now); },
     fiche: () => {
       let b = c16dot(82, 82, 46, LAB.ink) + labT(82, 100, k + 1, { size: 52, anchor: "middle", fill: "#fff", hand: 1 }) + labT(150, 98, "étape " + (k + 1) + " sur 6", { size: 38, hand: 1, fill: LAB.soft }) + c16line(34, 156, 478, 156, LAB.paper2, 4) + labT(34, 206, "Matériel", { size: 32, weight: 700, fill: C1.brun });
