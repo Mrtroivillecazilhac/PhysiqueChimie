@@ -1,0 +1,134 @@
+\newcommand{\chap}{Chapitre 14 · Étude énergétique}
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'entraînement}{270f}{À chercher en classe, sur copie.}{}{Étude énergétique}
+\begin{consignes}
+\textbf{Exercices 1 et 2 :} le socle, à savoir faire sans hésiter. \textbf{Exercices 3 et 4 :} type baccalauréat ; comme le jour de l'épreuve, seul le total de l'exercice est indiqué. \textbf{Exercice 5 :} pour aller plus loin, plus difficile, facultatif et non évaluable.\par
+Chaque réponse est justifiée et rédigée. Dans chaque exercice noté, 1 point récompense la langue et la clarté du raisonnement.
+\end{consignes}
+\begin{donnees}[Donnée commune et convention]
+Champ de pesanteur terrestre : $g$ = 9,81 \Nkg. Dans tous les exercices, le système est modélisé par un point matériel et l'axe O$z$ est vertical, orienté vers le haut.
+\end{donnees}
+
+\fpartie{1}{Le jour du déménagement}{10 points}
+Un carton de masse $m$ = 15 kg est posé sur une plaque à roulettes, de masse négligeable.\par
+\begin{minipage}[c]{0.60\linewidth}\setlength{\parskip}{2.6pt}
+\q{Q1.}{On tire le carton sur un sol horizontal, de A à B, avec une corde. Elle exerce une force $\vec{F}$ constante, de valeur 60 N, inclinée de 35° par rapport au sol. Calculer son travail sur le trajet AB = 12 m. Est-il moteur ou résistant ?}{}
+\q{Q2.}{Sans calcul, donner le travail du poids $\vec{P}$ et celui de la réaction normale $\vec{R}$ du sol sur ce trajet. Justifier.}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.36\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[line width=0.9pt](-0.6,0)--(5,0);\draw[fill=orangeF,line width=0.8pt](0,0.28)rectangle(1.3,1.08);\draw[fill=black!60](0.25,0.13)circle(0.13)(1.05,0.13)circle(0.13);
+\draw[fo,corail](1.3,0.68)--++(35:1.7)node[above right=-2pt]{$\vec{F}$};\draw[densely dashed,line width=0.5pt](1.3,0.68)--(3.2,0.68);\draw[line width=0.6pt](2.0,0.68)arc(0:35:0.7);\node[font=\small]at(2.35,0.88){35°};
+\node[font=\small]at(0.65,-0.28){A};\node[font=\small]at(4.6,-0.28){B};\draw[line width=0.8pt](4.6,-0.08)--(4.6,0.08)(0.65,-0.08)--(0.65,0.08);\draw[fo,bleu](2.0,-0.3)--(3.5,-0.3)node[midway,below]{$\overrightarrow{\mathrm{AB}}$};\end{tikzpicture}
+\end{minipage}
+\q{Q3.}{Des frottements s'opposent au mouvement. Ils sont modélisés par une force $\vec{f}$ constante, de valeur 45 N. Calculer leur travail de A à B.}{}
+\q{Q4.}{Le carton part de A sans vitesse. Énoncer le théorème de l'énergie cinétique, puis montrer que sa vitesse en B est voisine de 2,6 \ms.}{}
+\q{Q5.}{On monte ensuite le carton de la rue au troisième étage, 9,0 m plus haut. Calculer le travail du poids. Le résultat serait-il différent en passant par l'ascenseur plutôt que par l'escalier ? Nommer cette propriété du poids.}{}
+\q{Q6.}{On choisit l'origine des altitudes au niveau de la rue. Calculer l'énergie potentielle de pesanteur du carton rangé à la cave, 2,5 m sous la rue. Commenter le signe.}{}
+\q{Q7.}{Un rouleau de ruban adhésif tombe d'une étagère, sans vitesse initiale, d'une hauteur de 1,80 m. L'action de l'air est négligée. Calculer sa vitesse juste avant le sol, en exploitant l'énergie mécanique.}{}
+\q{Q8.}{Un élève affirme : « Pour doubler l'énergie cinétique du carton, il faut doubler sa vitesse. » Discuter cette affirmation et donner le bon coefficient.}{}
+
+\fpartie{2}{Des stations de métro sur une bosse}{10 points}
+Sur certaines lignes du métro de Londres, les stations sont construites un peu plus haut que les tunnels. Le train monte une petite pente pour entrer en station et la redescend en partant. Cet exercice étudie l'intérêt de cette forme.
+\begin{docu}{Document. Modèle étudié}
+\begin{minipage}[c]{0.46\linewidth}
+\begin{liste}
+\item Masse du train : $m$ = \pdix{1{,}5}{5} kg.
+\item Vitesse en A, dans le tunnel : $v_{\mathrm{A}}$ = \mbox{54 $\mathrm{km \cdot h^{-1}}$}.
+\item Hauteur de la bosse : $h$ = 2,0 m.
+\item Distance de freinage sur le quai : \mbox{BC = 100 m}.
+\end{liste}
+\end{minipage}\hfill\begin{minipage}[c]{0.51\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[line width=1.1pt](0,0)--(1.7,0)..controls(2.1,0)and(2.2,0.7)..(2.7,0.7)--(6.2,0.7)..controls(6.7,0.7)and(6.8,0)..(7.2,0)--(8.2,0);
+\draw[fill=bleuF,line width=0.7pt](0.1,0.08)rectangle(1.2,0.5);\foreach\x in{0.2,0.55,0.9}{\draw[line width=0.4pt](\x,0.25)rectangle++(0.2,0.15);}\node[font=\small]at(0.65,0.75){A};\node[font=\small]at(2.8,0.95){B};\node[font=\small]at(6.1,0.95){C};\foreach\x in{2.8,6.1}{\fill(\x,0.7)circle(1.5pt);}
+\draw[cote](2.8,0.45)--(6.1,0.45)node[midway,below,font=\small]{quai, 100 m};\draw[cote](7.75,0)--(7.75,0.7)node[midway,right,font=\small]{$h$};\draw[densely dashed,line width=0.4pt](6.2,0.7)--(8.1,0.7);\end{tikzpicture}\par\legende{Schéma sans souci d'échelle. L'origine des altitudes est prise dans le tunnel.}
+\end{minipage}
+\end{docu}
+\q{Q1.}{Calculer l'énergie cinétique du train en A.}{}
+\q{Q2.}{Calculer son énergie potentielle de pesanteur en B, en haut de la bosse.}{}
+\q{Q3.}{De A à B, les moteurs et les freins ne sont pas utilisés et les frottements sont négligés. Que peut-on dire de l'énergie mécanique du train ? Justifier.}{}
+\q{Q4.}{Établir l'expression de la vitesse $v_{\mathrm{B}}$ en fonction de $v_{\mathrm{A}}$, $g$ et $h$. Montrer que $v_{\mathrm{B}}$ est voisine de 14 \ms.}{}
+\q{Q5.}{De B à C, sur le quai horizontal, les freins exercent une force constante $\vec{f}$, opposée au mouvement, et le train s'arrête en C. Calculer la valeur de cette force.}{}
+\q{Q6.}{Quel pourcentage de l'énergie cinétique du train n'est pas dissipé par les freins grâce à la bosse ? Que devient cette énergie quand le train repart ?}{}
+\q{Q7.}{\ouv Quelle hauteur aurait une bosse capable d'arrêter le train sans aucun freinage ? Proposer une raison de ne pas la construire.}{}
+
+\fpartie{3}{Le téléphone et sa coque}{10 points}
+Un téléphone de masse $m$ = 200 g tombe sur du carrelage, d'une hauteur $h$ = 1,2 m, sans vitesse initiale. Cet exercice cherche comment une coque souple peut le protéger.
+\begin{docu}{Document 1. Du premier contact à l'arrêt}
+\begin{minipage}[c]{0.63\linewidth}
+Au moment du choc, le téléphone ne s'arrête pas d'un coup. Entre la position B (premier contact avec le sol) et la position C (arrêt), il parcourt encore une très courte distance $e$, pendant que les matériaux se déforment.\par
+On modélise l'action du sol pendant cette phase par une force $\vec{F}$ verticale, vers le haut, de valeur constante. L'action de l'air est négligée pendant tout le mouvement.
+\end{minipage}\hfill\begin{minipage}[c]{0.34\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[fill=black!10,line width=0.8pt](-0.4,-0.18)rectangle(3.4,0);\draw[line width=0.8pt,rounded corners=1.5pt,fill=bleuF](0.1,1.75)rectangle(0.95,1.9);\draw[line width=0.8pt,rounded corners=1.5pt,fill=bleuF](1.25,0.32)rectangle(2.1,0.47);\draw[line width=0.8pt,rounded corners=1.5pt,fill=bleuF](2.4,0)rectangle(3.25,0.15);
+\node[font=\small]at(0.52,2.12){A};\node[font=\small]at(1.67,0.68){B};\node[font=\small,fill=bleuF,inner sep=1pt]at(2.82,0.42){C};\draw[cote](1.12,0.32)--(1.12,1.75)node[midway,right,font=\small]{$h$};\draw[densely dashed,line width=0.4pt](-0.1,0.32)--(2.6,0.32)(3.05,0.32)--(3.6,0.32)(0.95,1.75)--(1.2,1.75);\draw[cote](3.45,0)--(3.45,0.32)node[midway,right,font=\small]{$e$};\end{tikzpicture}\par\legende{Sans souci d'échelle.}
+\end{minipage}
+\end{docu}
+\begin{docu}{Document 2. Deux situations (modèle)}
+\begin{centre}\begin{tabular}{|l|c|c|}\hline & Téléphone nu & Avec une coque souple \\\hline Distance d'arrêt $e$ & 1,0 mm & 4,0 mm \\\hline\end{tabular}\end{centre}
+Dans ce modèle, l'écran se casse si la valeur de la force $\vec{F}$ dépasse 900 N. La masse de la coque est négligée.
+\end{docu}
+\q{Q1.}{Faire le bilan des forces qui s'exercent sur le téléphone pendant la chute, de A à B. Son énergie mécanique se conserve-t-elle ?}{}
+\q{Q2.}{Montrer que le téléphone touche le sol avec une vitesse voisine de 4,9 \ms, puis calculer son énergie cinétique à cet instant.}{}
+\q{Q3.}{Exprimer le travail de la force $\vec{F}$ entre B et C en fonction de $F$ et de $e$. Préciser son signe et l'interpréter.}{}
+\q{Q4.}{En appliquant le théorème de l'énergie cinétique entre A et C, montrer que $F = m \times g \times \left(1 + \dfrac{h}{e}\right)$.}{}
+\q{Q5.}{Calculer la valeur de $F$ dans les deux situations. Conclure sur l'état de l'écran.}{}
+\q{Q6.}{Une publicité affirme : « Résiste à une chute de deux mètres ! » Cette affirmation est-elle correcte pour ce téléphone et cette coque ? \initia}{}
+\q{Q7.}{Avec la coque, le téléphone rebondit et remonte à 6,0 cm au-dessus du point B. Quel pourcentage de son énergie potentielle de départ, comptée à partir de B, a été dissipé ? Sous quelles formes ?}{}
+\q{Q8.}{Citer un autre dispositif de protection qui repose sur le même principe et le justifier en une phrase.}{}
+
+\clearpage\fpartie{4}{L'acier du Titanic}{10 points}
+En avril 1912, le Titanic heurte un iceberg dans une eau à −2 °C. Des morceaux de sa coque, remontés à la surface, ont été testés avec un « mouton-pendule ». Cet exercice étudie le principe de cette machine, toujours utilisée pour choisir les aciers.
+\begin{docu}{Document 1. Le mouton-pendule}
+\begin{minipage}[c]{0.60\linewidth}
+Un marteau de masse $m$ = 20,5 kg, fixé au bout d'un bras rigide de masse négligeable, est lâché sans vitesse de la position A, à la hauteur $h_{\mathrm{A}}$ = 1,50 m. En B, au point le plus bas ($z$ = 0), il casse un petit barreau d'acier, l'éprouvette. Il remonte ensuite jusqu'en C, à la hauteur $h_{\mathrm{C}}$, où sa vitesse s'annule.\par
+Le bras exerce sur le marteau une force $\vec{T}$ toujours perpendiculaire à la trajectoire.
+\end{minipage}\hfill\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]\draw[line width=0.8pt](-1.7,-0.95-0.12)--(1.7,-0.95-0.12);\fill(0,0.35)circle(1.6pt);\draw[densely dashed,line width=0.5pt](0,0.35)++(-158:1.3)arc(-158:-36:1.3);
+\foreach\a/\n/\p in{-158/A/above left,-90/B/below left,-36/C/above right}{\draw[line width=0.7pt](0,0.35)--++(\a:1.3)coordinate(k);\fill[orange](k)circle(3.4pt);\draw(k)circle(3.4pt);\node[font=\small,\p=3pt]at(k){\n};}
+\draw[cote](-1.55,-0.95)--(-1.55,-0.137)node[midway,left,font=\small]{$h_{\mathrm{A}}$};\draw[cote](1.5,-0.95)--(1.5,-0.414)node[midway,right,font=\small]{$h_{\mathrm{C}}$};\draw[densely dashed,line width=0.4pt](-1.6,-0.95)--(1.6,-0.95);\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\spart{Partie A. Un essai à vide}
+\q{Q1.}{Justifier que la force $\vec{T}$ ne travaille pas.}{}
+\q{Q2.}{Les frottements sont négligés. Montrer que la vitesse du marteau en B est $v_{\mathrm{B}} = \sqrt{2 \times g \times h_{\mathrm{A}}}$ et calculer sa valeur.}{}
+\q{Q3.}{Sans éprouvette, le marteau remonte en réalité à 1,47 m. Calculer la variation de son énergie mécanique entre A et C. Est-il raisonnable de négliger les frottements ?}{}
+\spart{Partie B. Un essai avec éprouvette}
+\begin{docu}{Document 2. Énergie absorbée par l'éprouvette selon la température (courbes simplifiées)}
+\begin{minipage}[c]{0.60\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[width=9.4cm,height=4.9cm,xmin=-60,xmax=80,ymin=0,ymax=140,xtick distance=20,ytick distance=20,minor x tick num=3,minor y tick num=1,grid=both,grid style={gray!35,line width=0.3pt},major grid style={gray!65,line width=0.4pt},xlabel={Température (°C)},ylabel={Énergie absorbée (J)},tick label style={font=\scriptsize},label style={font=\small},ylabel style={yshift=-4pt},xlabel style={yshift=3pt}]
+\addplot[bleu,line width=1.2pt,domain=-60:80,samples=120]{5+115/(1+exp(-(x+10)/14))}node[pos=0.80,below=2pt,font=\small,black]{acier actuel};
+\addplot[corail,line width=1.2pt,dashed,domain=-60:80,samples=120]{4+56/(1+exp(-(x-38)/12))}node[pos=0.62,above left=-1pt,font=\small,black]{type 1912};\end{axis}\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{0.37\linewidth}
+Un acier qui absorbe beaucoup d'énergie se déforme avant de casser. Un acier qui en absorbe peu se brise presque comme du verre : on dit qu'il est \textbf{fragile}.\par
+Critère retenu ici : un acier de coque doit absorber au moins \textbf{27 J} à la température de l'eau.
+\end{minipage}
+\end{docu}
+\q{Q4.}{On appelle $E_{\mathrm{abs}}$ l'énergie absorbée par l'éprouvette, c'est-à-dire l'énergie mécanique perdue par le marteau. Montrer que $E_{\mathrm{abs}} = m \times g \times (h_{\mathrm{A}} - h_{\mathrm{C}})$. La calculer pour $h_{\mathrm{C}}$ = 1,32 m.}{}
+\q{Q5.}{Six éprouvettes identiques absorbent 34, 38, 35, 37, 39 et 33 J. L'écart-type est $s$ = 2,4 J. L'incertitude-type sur la moyenne de $N$ mesures est $u = \dfrac{s}{\sqrt{N}}$. Écrire le résultat de la mesure avec son incertitude-type.}{}
+\q{Q6.}{Comparer le comportement de ces deux aciers dans l'eau où naviguait le Titanic. Prévoir, pour chacun, la hauteur à laquelle remonterait le marteau. \initia}{}
+\spart{Partie C. Suivre les énergies avec Python}
+\begin{minipage}[c]{0.50\linewidth}\setlength{\parskip}{2.6pt}
+Une vidéo de l'essai à vide donne l'altitude $z$ et la vitesse $v$ du marteau à différents instants, rangées dans les listes \texttt{z} et \texttt{v}.
+\q{Q7.}{Recopier et compléter les lignes 4 à 6.}{}
+\q{Q8.}{Décrire l'allure attendue de la troisième courbe, d'abord sans frottement, puis pendant un essai où une éprouvette est cassée.}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.47\linewidth}\begin{code}
+1~~m, g = 20.5, 9.81\\ 2~~Ec, Ep, Em = [], [], []\\ 3~~for i in range(len(t)):\\ 4~~~~~~Ec.append(\ldots)\\ 5~~~~~~Ep.append(\ldots)\\ 6~~~~~~Em.append(\ldots)\\ 7~~plt.plot(t, Ec, t, Ep, t, Em)
+\end{code}\end{minipage}
+
+\clearpage\fpartie{5}{Pour aller plus loin : partir sans jamais retomber}{facultatif}
+{\small\itshape Exercice plus difficile, facultatif et non évaluable. Les notions nouvelles sont introduites dans l'énoncé. Une barre dans la marge signale une question non guidée : toute piste pertinente a de la valeur.\par}
+\begin{docu}{Document. Une énergie potentielle valable partout}
+L'expression $\Ep = m \times g \times z$ ne convient qu'au voisinage du sol. Pour un objet de masse $m$ situé à la distance $r$ du centre d'un astre de masse $M$, à l'extérieur de cet astre, l'énergie potentielle de gravitation s'écrit :\quad $\Ep = -\,G \times \dfrac{M \times m}{r}$.\par
+Elle est nulle quand l'objet est infiniment loin de l'astre. On dit que l'objet s'est libéré de l'astre s'il peut s'en éloigner indéfiniment.
+\end{docu}
+\begin{donnees}
+$G$ = \pdix{6{,}67}{-11} $\mathrm{N \cdot m^2 \cdot kg^{-2}}$. Terre : $M$ = \pdix{5{,}97}{24} kg, $R$ = \pdix{6{,}37}{6} m. Deimos, petite lune de Mars, supposée sphérique : $M_{\mathrm{D}}$ = \pdix{1{,}5}{15} kg, $R_{\mathrm{D}}$ = 6,2 km. Vitesse de la lumière : $c$ = \pdix{3{,}00}{8} \ms. L'action de l'air est négligée.
+\end{donnees}
+\q{Q1.}{Un objet passe de la surface de la Terre à l'altitude $z$. Montrer que $\Delta \Ep = m \times \dfrac{G \times M}{R^2} \times z \times \dfrac{R}{R + z}$. Retrouver ainsi la formule du cours quand $z$ est très petite devant $R$.}{}
+\q{Q2.}{Quel écart relatif commet-on avec $m \times g \times z$ au sommet de l'Everest (8 850 m) ? À 400 km d'altitude ?}{}
+\q{Q3.}{Un objet est lancé verticalement depuis la surface. Montrer que la plus petite vitesse qui lui permet de se libérer est $v_{\ell} = \sqrt{\dfrac{2 \times G \times M}{R}}$. La calculer pour la Terre.}{}
+\q{Q4.}{Quelle altitude maximale atteint un objet lancé depuis la Terre à 8,0 $\mathrm{km \cdot s^{-1}}$ ?}{}
+\begin{barre}
+\q{Q5.}{Sur Terre, une personne saute en élevant son centre de 50 cm. Pourrait-elle se libérer de Deimos en sautant de la même façon ? Et une balle lancée à la main ?}{}
+\q{Q6.}{En 1783, John Michell imagine un astre si compact que même la lumière ne pourrait pas s'en libérer. À quel rayon faudrait-il comprimer la Terre pour qu'elle devienne un tel astre ? Discuter la validité de ce calcul.}{}
+\end{barre}
+\end{document}

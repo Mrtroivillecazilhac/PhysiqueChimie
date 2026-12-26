@@ -207,3 +207,9 @@ Une phrase qui annonce ce que l'on calcule ; l'expression littérale, avant tout
 \newcommand{\Cx}[2]{\tikz[baseline=(c.base)]{\node[inner sep=0.8pt,anchor=base west](c)at(0,0){\ce{#1}};\node[overlay,inner sep=0.8pt,anchor=base west](o)at(0,0.62){\ce{#2}};\path(0,0.95);\draw[line width=0.6pt](0.42em,0.29)--(0.42em,0.57);}}
 \newcommand{\Cy}[2]{\tikz[baseline=(c.base)]{\node[inner sep=0.8pt,anchor=base west](c)at(0,0){\ce{#1}};\node[overlay,inner sep=0.8pt,anchor=base west](o)at(0,-0.68){\ce{#2}};\path(0,-0.8);\draw[line width=0.6pt](0.42em,-0.07)--(0.42em,-0.39);}}
 \newcommand{\cmm}{\ensuremath{\mathrm{cm^{-1}}}}
+% ---- Étude énergétique (chapitre 14)
+\newcommand{\Ec}{\ensuremath{E_{\mathrm{c}}}}
+\newcommand{\Ep}{\ensuremath{E_{\mathrm{p}}}}
+\newcommand{\Em}{\ensuremath{E_{\mathrm{m}}}}
+\newcommand{\W}[2][A \to B]{\ensuremath{W_{\mathrm{#1}}(#2)}}
+\newenvironment{code}{\begin{tcolorbox}[colback=black!4,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\ttfamily\small]}{\end{tcolorbox}}
