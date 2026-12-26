@@ -1,0 +1,123 @@
+\newcommand{\chap}{Chapitre 13 · Mouvements d'un système}
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'entraînement}{270f}{À chercher en classe, sur copie.}{}{Mouvements d'un système}
+\begin{consignes}
+\textbf{Exercices 1 et 2 :} le socle, à savoir faire sans hésiter. \textbf{Exercices 3 et 4 :} type baccalauréat ; comme le jour de l'épreuve, seul le total de l'exercice est indiqué. \textbf{Exercice 5 :} pour aller plus loin, plus difficile, facultatif et non évaluable.\par
+Chaque réponse est justifiée et rédigée. Dans chaque exercice noté, 1 point récompense la langue et la clarté du raisonnement.
+\end{consignes}
+\begin{donnees}[Données communes à tous les exercices]
+\begin{liste}
+\item Champ de pesanteur terrestre : $g$ = 9,81 \Nkg. Constante de gravitation : $G$ = \pdix{6{,}67}{-11} $\mathrm{N \cdot m^2 \cdot kg^{-2}}$.
+\item Les vitesses sont estimées par $\vv{i} = \dfrac{\overrightarrow{M_i M_{i+1}}}{\Dt}$. La variation de vitesse au point $M_i$ est $\vdv = \vv{i} - \vv{i-1}$.
+\end{liste}
+\end{donnees}
+
+\fpartie{1}{Le chariot du supermarché}{10 points}
+Une cliente pousse un chariot de masse $m$ = 25 kg sur un sol horizontal. La chronophotographie ci-dessous donne la position d'un point du chariot, dans le référentiel terrestre, toutes les \Dt{} = 0,40 s. Échelle : 1,0 cm représente 0,10 m.
+\begin{centre}\begin{tikzpicture}[x=1cm,y=1cm]\draw[line width=0.5pt](-0.6,0)--(15.9,0);\foreach\x/\i in{0/0,2/1,5.2/2,9.6/3,15.2/4}{\fill(\x,0)circle(2pt);\node[font=\small,anchor=south]at(\x,0.05){$M_{\i}$};}\draw[line width=0.7pt,-{Stealth[length=5pt]}](6.6,-0.45)--(8.6,-0.45)node[right,font=\small]{sens du mouvement};\end{tikzpicture}\end{centre}
+\q{Q1.}{Décrire le mouvement du chariot.}{}
+\q{Q2.}{Calculer les valeurs des vitesses $v_1$ et $v_2$ aux points $M_1$ et $M_2$.}{}
+\q{Q3.}{Reproduire la chronophotographie. Représenter \vv{1} et \vv{2}, avec l'échelle 1,0 cm pour 0,20 \ms.}{}
+\q{Q4.}{Construire le vecteur \vdv{} au point $M_2$. Donner sa direction, son sens et sa valeur.}{}
+\q{Q5.}{En déduire les caractéristiques de la somme \vSF{} des forces qui s'exercent sur le chariot.}{}
+\q{Q6.}{Les frottements exercent sur le chariot une force horizontale de valeur 8,0 N. Faire le bilan des forces, puis déterminer la valeur de la force horizontale exercée par la cliente.}{}
+\q{Q7.}{Le chariot est maintenant rempli : sa masse a doublé. Si la somme des forces reste la même, que devient la variation de vitesse pendant 0,40 s ?}{}
+
+\clearpage\fpartie{2}{Les chaises volantes}{10 points}
+\begin{minipage}[c]{0.56\linewidth}\setlength{\parskip}{2.6pt}
+Sur un manège, une passagère est assise sur une chaise suspendue à un câble. Quand le manège tourne régulièrement, elle décrit un cercle horizontal de centre O. Le schéma, vu de dessus, donne sa position toutes les \Dt{} = 0,50 s.
+\begin{liste}
+\item Échelle du schéma : 1,0 cm représente 2,0 m.
+\item Masse du système \{passagère et chaise\} : $m$ = 70 kg.
+\item Rayon du cercle : $R$ = 6,0 m. Un tour dure $T$ = 6,0 s.
+\end{liste}
+\end{minipage}\hfill\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[densely dotted,line width=0.4pt](0,0)circle(3);\fill(0,0)circle(1.6pt)node[below right,font=\small]{O};
+\foreach\i in{0,...,11}{\fill({180-30*\i}:3)circle(2pt);\node[font=\small]at({180-30*\i}:3.36){$M_{\i}$};}
+\draw[line width=0.7pt,-{Stealth[length=5pt]}](110:2.1)arc(110:70:2.1);\end{tikzpicture}
+\end{minipage}
+\q{Q1.}{Qualifier le mouvement de la passagère. Justifier à l'aide du schéma.}{}
+\q{Q2.}{Mesurer la distance entre $M_3$ et $M_4$ sur le schéma. En déduire la valeur de la vitesse en $M_3$. La comparer à celle obtenue avec la longueur du cercle et la durée d'un tour.}{}
+\q{Q3.}{Reproduire l'arc de cercle, avec les points $M_2$ à $M_5$ et le centre O. Représenter \vv{3} et \vv{4}, avec l'échelle \mbox{1,0 cm} pour \mbox{2,0 \ms}.}{}
+\q{Q4.}{Construire \vdv{} au point $M_4$. Donner sa direction, son sens et sa valeur.}{}
+\q{Q5.}{En déduire la valeur et le sens de la somme des forces qui s'exercent sur le système. Quelles sont ces forces ?}{}
+\q{Q6.}{La passagère affirme : « Je suis poussée vers l'extérieur, donc la somme des forces est dirigée vers l'extérieur. » Expliquer son erreur.}{}
+\q{Q7.}{Sur la chaise voisine, un enfant décrit le même mouvement. La masse du système \{enfant et chaise\} est deux fois plus petite. Comparer les variations de vitesse, puis les sommes des forces.}{}
+
+\fpartie{3}{S'arrêter en un dixième de seconde}{10 points}
+Lors d'un choc, la ceinture et l'airbag ne diminuent pas la variation de vitesse du passager. Cet exercice montre comment ils le protègent, puis compare les effets d'une collision sur deux voitures de masses différentes.
+\spart{Partie A. Le passager}
+\begin{docu}{Document 1. Un essai de choc}
+Une voiture qui roule à 50 $\mathrm{km \cdot h^{-1}}$ percute un mur et s'arrête. Un mannequin de masse $m$ = 70 kg est assis à l'avant.
+\begin{centre}\small\begin{tabular}{|l|c|}\hline Situation (valeurs de modèle) & Durée \Dt{} de l'arrêt du mannequin \\\hline Avec ceinture et airbag & 0,10 s \\\hline Sans ceinture, choc contre le tableau de bord & 0,010 s \\\hline\end{tabular}\end{centre}
+\end{docu}
+\q{Q1.}{Convertir la vitesse en \ms. Donner la direction, le sens et la valeur du vecteur variation de vitesse du mannequin entre le début du choc et l'arrêt. Le représenter sur un schéma, avec la vitesse initiale.}{}
+\q{Q2.}{Montrer que, avec la ceinture et l'airbag, la somme des forces exercées sur le mannequin a une valeur voisine de \pdix{9{,}7}{3} N.}{}
+\q{Q3.}{Calculer cette valeur sans ceinture. Comparer les deux résultats au poids du mannequin.}{}
+\q{Q4.}{Expliquer comment la ceinture et l'airbag protègent le passager. Pourquoi l'avant d'une voiture est-il conçu pour se déformer ?}{}
+\q{Q5.}{Un passager attaché tient dans ses bras son chien, de masse 10 kg. Il pense pouvoir le retenir en cas de choc. A-t-il raison ? \initia}{}
+\spart{Partie B. Deux voitures}
+\begin{docu}{Document 2. Une collision de face}
+\begin{minipage}[c]{0.55\linewidth}
+Sur une route droite, une voiture A percute de face une voiture B. Les deux roulaient à 50 $\mathrm{km \cdot h^{-1}}$. Elles restent accrochées. Juste après le choc, l'ensemble avance à 10 $\mathrm{km \cdot h^{-1}}$ dans le sens du mouvement initial de B.\par
+Pendant le choc, toutes les autres forces horizontales sont négligeables.
+\end{minipage}\hfill\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[line width=0.6pt](0,0)--(7,0);\foreach\x/\w/\n/\t in{0.5/1.7/A/1 000 kg,4.6/1.9/B/1 500 kg}{\draw[fill=black!10,line width=0.7pt](\x,0.18)rectangle++(\w,0.55);\draw[fill=white,line width=0.7pt](\x+0.35,0)++(0,0.17)circle(0.16)(\x+\w-0.35,0.17)circle(0.16);\node[font=\small\bfseries]at(\x+\w/2,0.5){\n};\node[font=\footnotesize]at(\x+\w/2,-0.27){\t};}
+\draw[fo,corail](1.35,1.0)--(2.75,1.0)node[midway,above]{$\vec{v}_{\mathrm{A}}$};\draw[fo,bleu](5.55,1.0)--(4.15,1.0)node[midway,above]{$\vec{v}_{\mathrm{B}}$};\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\q{Q6.}{Pendant le choc, comparer la force exercée par A sur B et celle exercée par B sur A.}{}
+\q{Q7.}{En déduire que les valeurs des variations de vitesse des deux voitures sont liées par $\dfrac{\Delta v_{\mathrm{A}}}{\Delta v_{\mathrm{B}}} = \dfrac{m_{\mathrm{B}}}{m_{\mathrm{A}}}$.}{}
+\q{Q8.}{Vérifier cette relation avec les données du document 2. Dans quelle voiture les passagers sont-ils le plus exposés ?}{}
+
+\fpartie{4}{Le volant de badminton}{10 points}
+Un volant très léger, au plumage ouvert, est fortement freiné par l'air. Un pointage vidéo permet d'estimer la force que l'air exerce sur lui.
+\begin{docu}{Document. Pointage}
+\begin{minipage}[c]{0.60\linewidth}
+Le volant, de masse $m$ = 5,0 g, est filmé dans le référentiel terrestre. Il est modélisé par un point. L'axe $x$ est horizontal, l'axe $y$ est vertical et orienté vers le haut. L'intervalle entre deux positions est \Dt{} = 0,050 s.\par\vspace{3pt}
+{\small\setlength{\tabcolsep}{3.4pt}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline Point & $M_0$ & $M_1$ & $M_2$ & $M_3$ & $M_4$ & $M_5$ & $M_6$ \\\hline $x$ (m) & 0,000 & 0,462 & 0,869 & 1,233 & 1,565 & 1,869 & 2,152 \\\hline $y$ (m) & 0,000 & 0,450 & 0,823 & 1,135 & 1,394 & 1,609 & 1,785 \\\hline\end{tabular}}
+\end{minipage}\hfill\begin{minipage}[c]{0.38\linewidth}\centering
+\begin{tikzpicture}[x=2.3cm,y=1.75cm]\draw[-{Stealth[length=5pt]},line width=0.6pt](0,0)--(2.45,0)node[below,font=\small]{$x$};\draw[-{Stealth[length=5pt]},line width=0.6pt](0,0)--(0,2)node[left,font=\small]{$y$};
+\foreach\x/\y/\i in{0/0/0,0.462/0.45/1,0.869/0.823/2,1.233/1.135/3,1.565/1.394/4,1.869/1.609/5,2.152/1.785/6}{\fill(\x,\y)circle(1.8pt);\node[font=\footnotesize,anchor=north west,inner sep=2pt]at(\x,\y){$M_{\i}$};}\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\q{Q1.}{Calculer les coordonnées des vecteurs vitesse \vv{2} et \vv{3}.}{}
+\q{Q2.}{En déduire les coordonnées du vecteur \vdv{} au point $M_3$, puis montrer que sa valeur est voisine de \mbox{1,2 \ms}.}{}
+\q{Q3.}{Calculer les coordonnées de la somme des forces au point $M_3$. Le volant est-il en chute libre ?}{}
+\q{Q4.}{Déterminer la valeur de la force exercée par l'air sur le volant au point $M_3$. La comparer au poids et comparer sa direction à celle de la vitesse. \initia}{}
+\begin{minipage}[c]{0.47\linewidth}\setlength{\parskip}{2.6pt}
+\q{Q5.}{Le programme ci-contre calcule la somme des forces à chaque position. Recopier et compléter les lignes 9 et 11.}{}
+\q{Q6.}{L'incertitude-type sur chaque coordonnée est $u(x)$ = 2 mm. Celle sur chaque coordonnée de \vdv{} vaut $u(\Delta v) = \dfrac{\sqrt{6} \times u(x)}{\Dt}$. La calculer et la comparer à la valeur trouvée en Q2. Aurait-on intérêt à choisir \Dt{} = 0,005 s ?}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.50\linewidth}
+\begin{tcolorbox}[colback=black!4,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\ttfamily\footnotesize]
+\mbox{~1}~~x = [0.000, 0.462, 0.869, 1.233, \ldots]\\ \mbox{~2}~~y = [0.000, 0.450, 0.823, 1.135, \ldots]\\ \mbox{~3}~~dt = 0.050~~~\# en s\\ \mbox{~4}~~m = 0.0050~~~\# en kg\\ \mbox{~5}~~vx = [(x[i+1]-x[i])/dt for i in range(6)]\\ \mbox{~6}~~vy = [(y[i+1]-y[i])/dt for i in range(6)]\\ \mbox{~7}~~for i in range(1, 6):\\ \mbox{~8}~~~~~~dvx = vx[i] - vx[i-1]\\ \mbox{~9}~~~~~~dvy = \ldots\\ 10~~~~~~Fx = m * dvx / dt\\ 11~~~~~~Fy = \ldots\\ 12~~~~~~print(i, Fx, Fy)
+\end{tcolorbox}
+\end{minipage}
+\q{Q7.}{\ouv À la fin de sa chute, le volant tombe verticalement à vitesse constante. Que vaut alors la force exercée par l'air ?}{}
+
+\clearpage\fpartie{5}{Pour aller plus loin : la Lune tombe-t-elle ?}{facultatif}
+{\small\itshape Exercice plus difficile, facultatif et non évaluable. Les notions nouvelles sont introduites dans l'énoncé. Une barre dans la marge signale une question non guidée : toute piste pertinente a de la valeur.\par}
+\begin{docu}{Document. L'idée de Newton}
+\begin{minipage}[c]{0.56\linewidth}\setlength{\parskip}{2.6pt}
+Au XVII\textsuperscript{e} siècle, Isaac Newton se demande si la force qui fait tomber une pomme est aussi celle qui retient la Lune. Pour le savoir, il compare les variations de vitesse de la pomme et de la Lune pendant une même durée.\par
+La Lune décrit autour du centre O de la Terre un cercle de rayon $R$, à la vitesse de valeur constante $v$. Entre deux instants voisins, séparés par une durée \Dt{} très courte, elle passe de $M_1$ à $M_2$. Son vecteur vitesse tourne alors du même angle $\theta$ que le rayon : les deux triangles isocèles ci-contre sont \textbf{semblables}.
+\end{minipage}\hfill\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[densely dotted,line width=0.5pt](55:3.1)arc(55:125:3.1);\fill(0,0)circle(1.5pt)node[below]{O};\draw[line width=0.8pt](0,0)--(105:3.1)node[midway,left,font=\small]{$R$};\draw[line width=0.8pt](0,0)--(75:3.1)node[midway,right,font=\small]{$R$};\draw[line width=0.8pt](105:3.1)--(75:3.1);\fill(105:3.1)circle(1.6pt)node[above left,font=\small]{$M_1$}(75:3.1)circle(1.6pt)node[above right,font=\small]{$M_2$};\draw[line width=0.5pt](75:0.75)arc(75:105:0.75);\node[font=\small]at(90:0.98){$\theta$};
+\begin{scope}[shift={(2.35,1.9)}]\draw[fo,bleu](0,0)--(15:2.3)node[right,font=\small]{$\vec{v}_1$};\draw[fo,corail](0,0)--(-15:2.3)node[right,font=\small]{$\vec{v}_2$};\draw[fo](15:2.3)--(-15:2.3)node[midway,right,font=\small]{\vdv};\draw[line width=0.5pt](-15:0.8)arc(-15:15:0.8);\node[font=\small]at(0:1.05){$\theta$};\end{scope}\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\begin{donnees}\begin{liste}
+\item Lune : rayon de l'orbite $R$ = \pdix{3{,}84}{8} m, durée d'un tour $T$ = 27,3 jours. Rayon de la Terre : $R_{\mathrm{T}}$ = \pdix{6{,}37}{6} m.
+\item Un objet en chute libre près du sol a une variation de vitesse telle que $\dfrac{\Delta v}{\Dt} = g$.
+\end{liste}\end{donnees}
+\q{Q1.}{Calculer la valeur $v$ de la vitesse de la Lune sur son orbite.}{}
+\q{Q2.}{Pendant une durée très courte, la distance $M_1 M_2$ est voisine de $v \times \Dt$. En utilisant les triangles semblables, montrer que $\dfrac{\Delta v}{\Dt} = \dfrac{v^2}{R}$. Préciser la direction et le sens de \vdv.}{}
+\q{Q3.}{Calculer $\dfrac{\Delta v}{\Dt}$ pour la Lune. De combien de fois est-il plus petit que pour la pomme ? Comparer ce nombre au rapport $\dfrac{R}{R_{\mathrm{T}}}$. Quelle propriété de la force de gravitation retrouve-t-on ?}{}
+\q{Q4.}{Montrer que la masse de la Terre est donnée par $M_{\mathrm{T}} = \dfrac{v^2 \times R}{G}$, puis la calculer. Pourquoi la masse de la Lune n'intervient-elle pas ?}{}
+\q{Q5.}{Répondre à la question du titre : la Lune tombe-t-elle ? Pourquoi ne s'écrase-t-elle pas sur la Terre ?}{}
+\begin{barre}
+\q{Q6.}{Un satellite géostationnaire reste toujours au-dessus du même point de l'équateur. La Terre tourne sur elle-même en \pdix{8{,}62}{4} s. Déterminer l'altitude de ce satellite.}{}
+\q{Q7.}{Au centre de notre galaxie, une étoile, S2, tourne en 16 ans autour d'un point où l'on ne voit rien. On modélise son orbite par un cercle de rayon \pdix{1{,}55}{14} m. Déterminer la masse de cet objet invisible, puis la comparer à celle du Soleil, \pdix{1{,}99}{30} kg. De quoi peut-il s'agir ?}{}
+\end{barre}
+\end{document}

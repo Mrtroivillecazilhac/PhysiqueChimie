@@ -143,7 +143,8 @@ def inline(node, math=False):
     if "vec" in c:
         letters = "".join(str(k) for k in node.children if isinstance(k, NavigableString)).replace("'", "").strip()
         v = "".join(inline(k, True) for k in node.children).strip()
-        f = f"\\vec{{{v}}}" if len(letters) <= 1 else f"\\overrightarrow{{{v}}}"
+        # une seule lettre avec un indice : la flèche ne couvre que la lettre
+        f = f"\\vec{{{v[0]}}}{v[1:]}" if len(letters) == 1 and v[:1] == letters else f"\\vec{{{v}}}" if len(letters) <= 1 else f"\\overrightarrow{{{v}}}"
         return f if math else f"${f}$"
     if "vw" in c:
         v = node.find(class_="vec"); sb = node.find("sub")
