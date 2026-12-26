@@ -1,0 +1,124 @@
+\newcommand{\chap}{Chapitre 11 · Forces et champs}
+\input{pre}\begin{document}
+\fontsize{10.5}{12.9}\selectfont\setlength{\parskip}{2.6pt}
+\entete{Série d'entraînement}{270f}{À chercher en classe, sur copie.}{}{Forces et champs}
+\begin{consignes}
+\textbf{Exercices 1 et 2 :} le socle, à savoir faire sans hésiter. \textbf{Exercices 3 et 4 :} type baccalauréat ; comme le jour de l'épreuve, seul le total de l'exercice est indiqué. \textbf{Exercice 5 :} pour aller plus loin, plus difficile, facultatif et non évaluable.\par
+Chaque réponse est justifiée et rédigée. Dans chaque exercice noté, 1 point récompense la langue et la clarté du raisonnement.
+\end{consignes}
+\begin{donnees}[Données communes à tous les exercices]
+\begin{liste}
+\item Constante universelle de gravitation : $G$ = \pdix{6{,}67}{-11} $\mathrm{N \cdot m^2 \cdot kg^{-2}}$. Constante de Coulomb : $k$ = \pdix{9{,}0}{9} $\mathrm{N \cdot m^2 \cdot C^{-2}}$.
+\item Charge élémentaire : $e$ = \pdix{1{,}60}{-19} C. Champ de pesanteur terrestre au sol : $g$ = 9,81 \Nkg.
+\end{liste}
+\end{donnees}
+
+\fpartie{1}{Les ballons d'anniversaire}{10 points}
+Deux ballons de baudruche, 1 et 2, de même masse $m$ = 3,0 g, sont frottés avec un pull en laine, puis suspendus au plafond par de longs fils. Ils portent alors les charges $q_1$ = \pdix{-48}{-9} C et $q_2$ = \pdix{-60}{-9} C. La distance entre leurs centres est $d$ = 30 cm.
+\q{Q1.}{Expliquer comment le ballon 1 s'est chargé. Donner la valeur et le signe de la charge que la laine a prise pendant ce frottement.}{}
+\q{Q2.}{Calculer le nombre d'électrons gagnés par le ballon 1.}{}
+\q{Q3.}{Représenter les deux ballons et les forces électrostatiques $\vF{1/2}$ et $\vF{2/1}$, sans souci d'échelle. Comparer ces deux forces.}{}
+\q{Q4.}{Donner l'expression vectorielle de la force $\vF{1/2}$ exercée par le ballon 1 sur le ballon 2, puis calculer sa valeur.}{}
+\q{Q5.}{Sans refaire le calcul complet, indiquer ce que devient cette valeur si la distance $d$ est multipliée par trois, puis si, à la distance de départ, la charge $q_1$ est divisée par deux.}{}
+\q{Q6.}{Calculer la valeur de la force de gravitation entre les deux ballons. La comparer à celle de la force électrostatique et conclure.}{}
+\q{Q7.}{Approché d'un mur électriquement neutre, le ballon 1 reste collé. Expliquer cette observation. Un schéma de la répartition des charges dans le mur est attendu.}{}
+
+\fpartie{2}{Se poser sur une comète}{10 points}
+Le 12 novembre 2014, le robot Philae s'est posé sur la comète 67P, surnommée « Tchouri ». Les harpons qui devaient l'accrocher au sol n'ont pas fonctionné : il a rebondi jusqu'à environ 1 km d'altitude avant de retomber.
+\begin{donnees}\begin{liste}
+\item Masse de la comète : $M$ = \pdix{1{,}0}{13} kg. Masse de Philae : $m$ = 100 kg.
+\item Distance entre le centre C de la comète et le point P du premier contact : $d$ = 2,5 km.
+\end{liste}\end{donnees}
+Dans tout l'exercice, on admet que la comète se comporte comme un corps à répartition sphérique de masse.
+\q{Q1.}{Donner l'expression vectorielle de la force de gravitation $\vF{C/P}$ exercée par la comète sur Philae au point P. La représenter sur un schéma, avec le vecteur unitaire \vu{C \to P}.}{}
+\q{Q2.}{Calculer la valeur de cette force.}{}
+\q{Q3.}{En déduire l'expression vectorielle du champ de gravitation \vcG{} de la comète au point P. Donner sa direction, son sens et sa valeur.}{}
+\q{Q4.}{Comparer ce champ au champ de pesanteur terrestre. Quelle est la masse d'un objet qui aurait, sur Terre, le même poids que Philae sur la comète ?}{}
+\q{Q5.}{Montrer que, à 1,0 km au-dessus du point P, la valeur du champ de gravitation est environ deux fois plus petite qu'en P.}{}
+\q{Q6.}{\ouv Représenter quelques lignes de champ autour de la comète. En réalité, son noyau est formé de deux lobes, comme un canard de bain. Ce modèle de lignes de champ convient-il mieux loin de la comète ou près de sa surface ?}{}
+
+\fpartie{3}{Le bourdon et la fleur}{10 points}
+En 2013, des chercheurs de l'université de Bristol ont montré que les bourdons perçoivent le champ électrostatique des fleurs. Cet exercice étudie les interactions électrostatiques entre un bourdon, une fleur et des grains de pollen.
+\begin{docu}{Document 1. Un insecte chargé}
+\begin{minipage}[c]{0.67\linewidth}
+En vol, le bourdon frotte contre l'air et les poussières, qui lui arrachent des électrons. Les chercheurs ont mesuré la charge de 51 bourdons : en moyenne, $q_{\text{b}}$ = \pdix{+32}{-12} C.\par
+La fleur, elle, est reliée au sol par sa tige, qui laisse passer les charges. Quand un corps chargé positivement s'approche, la fleur prend une charge négative.
+\end{minipage}\hfill\begin{minipage}[c]{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]\foreach\a in{22.5,67.5,...,337.5}{\draw[line width=0.9pt](\a:0.55)--(\a:1.9);}
+\draw[fill=corailF,line width=0.9pt](0,0)circle(0.5);\node at(0,0){$-$};\end{tikzpicture}\par\legende{Lignes de champ, non orientées, d'une fleur modélisée par une charge ponctuelle négative.}
+\end{minipage}
+\end{docu}
+\begin{docu}{Document 2. Le pollen}
+Un grain de pollen a une masse $m$ = \pdix{1{,}4}{-11} kg. Dans le modèle étudié, posé sur la fleur, il porte une charge $q_{\text{p}}$ = \pdix{-4{,}0}{-14} C. D'autres grains sont électriquement neutres.
+\end{docu}
+\q{Q1.}{Justifier le signe de la charge du bourdon et calculer le nombre d'électrons qu'il a perdus.}{}
+\q{Q2.}{Expliquer, en termes de déplacement d'électrons, pourquoi la fleur se charge négativement à l'approche du bourdon, sans qu'il y ait contact.}{}
+\q{Q3.}{Le bourdon est modélisé par une charge ponctuelle placée en B. Donner l'expression vectorielle du champ électrostatique \vE{} qu'il crée en un point N, à la distance $d$ de B. Préciser le sens de ce champ.}{}
+\q{Q4.}{Montrer que la valeur de ce champ est voisine de 720 \NC{} à 2,0 cm du bourdon.}{}
+\q{Q5.}{Reproduire le schéma du document 1 et orienter les lignes de champ. Justifier.}{}
+\q{Q6.}{Le bourdon vole à la verticale d'un grain de pollen chargé, à 5,0 mm de lui. Déterminer si le grain peut décoller de la fleur avant que le bourdon ne se pose. \initia}{}
+\q{Q7.}{Les grains de pollen neutres sont eux aussi attirés par le bourdon. Expliquer pourquoi.}{}
+\q{Q8.}{On admet qu'un bourdon perçoit un champ électrostatique dont la valeur est d'au moins 60 \NC. La fleur est modélisée par une charge ponctuelle de $-40 \times 10^{-12}$ C. Déterminer la distance maximale à laquelle le bourdon perçoit cette fleur, puis commenter le résultat.}{}
+
+\clearpage\fpartie{4}{La plus petite charge du monde}{10 points}
+Entre 1909 et 1913, le physicien américain Robert Millikan a mesuré la charge de minuscules gouttes d'huile. Cet exercice reprend le principe de son expérience, puis exploite une série de mesures.
+\spart{Partie A. Une goutte immobile}
+\begin{docu}{Document 1. Le dispositif simplifié}
+\begin{minipage}[c]{0.60\linewidth}
+De fines gouttes d'huile, électrisées par frottement, tombent entre deux plaques métalliques horizontales. On règle la tension $U$ entre les plaques pour qu'une goutte reste \textbf{immobile}. Entre les plaques, séparées par une distance $D$, le champ électrostatique est uniforme. Sa valeur est $E = \dfrac{U}{D}$.\par
+On néglige l'action de l'air sur la goutte immobile.
+\end{minipage}\hfill\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[fill=black!18,line width=0.7pt](0,1.75)rectangle(4,1.92);\draw[fill=black!18,line width=0.7pt](0,0)rectangle(4,0.17);
+\foreach\x in{0.4,1.2,2,2.8,3.6}{\node[font=\small]at(\x,2.1){$+$};\node[font=\small]at(\x,-0.18){$-$};}
+\fill[orange](2,0.96)circle(0.1);\node[font=\small,anchor=west]at(2.12,0.96){goutte};\draw[cote](4.25,0.17)--(4.25,1.75)node[midway,right]{$D$};\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\begin{donnees}
+Pour la goutte étudiée : rayon $r$ = 1,00 µm ; tension $U$ = 570 V. Distance entre les plaques : $D$ = 5,0 mm. Masse volumique de l'huile : $\rho$ = 885 $\mathrm{kg \cdot m^{-3}}$. Volume d'une boule de rayon $r$ : $V = \dfrac{4}{3} \pi r^3$.
+\end{donnees}
+\q{Q1.}{Reproduire le schéma des plaques. Représenter trois lignes de champ et le vecteur champ \vE{} en un point.}{}
+\q{Q2.}{Justifier que la goutte immobile porte une charge négative.}{}
+\q{Q3.}{Représenter les deux forces qui s'exercent sur la goutte. Montrer que la valeur absolue de sa charge est $|q| = \dfrac{m \times g}{E}$.}{}
+\q{Q4.}{Montrer que la masse de la goutte est voisine de \pdix{3{,}7}{-15} kg.}{}
+\q{Q5.}{Calculer la valeur du champ électrostatique, puis celle de la charge. Combien d'électrons la goutte a-t-elle en excès ?}{}
+\q{Q6.}{Sous l'effet d'un rayonnement, la goutte perd un électron. Dans quel sens se met-elle en mouvement ? Justifier.}{}
+\spart{Partie B. Une charge qui se compte}
+Des élèves utilisent une simulation de l'expérience. Ils obtiennent les valeurs suivantes pour huit gouttes.
+\begin{centre}\begin{tabular}{|l|*{8}{c|}}\hline Goutte & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\hline $|q|$ ($10^{-19}$ C) & 1,62 & 3,19 & 4,85 & 6,36 & 8,07 & 3,23 & 4,76 & 9,66 \\\hline\end{tabular}\end{centre}
+\q{Q7.}{Montrer que ces résultats suggèrent l'existence d'une plus petite charge électrique, et en proposer une estimation. \initia}{}
+\begin{minipage}[c]{0.47\linewidth}\setlength{\parskip}{2.6pt}
+\q{Q8.}{Les élèves traitent leurs mesures avec le programme ci-contre. Recopier et compléter la ligne 4, qui calcule une valeur de $e$ pour chaque goutte.}{}
+\q{Q9.}{Le programme donne une moyenne de \pdix{1{,}606}{-19} C et un écart-type $s$ = \pdix{0{,}013}{-19} C. L'incertitude-type sur la moyenne de $N$ mesures est $u = \dfrac{s}{\sqrt{N}}$. Calculer $u$, puis dire si le résultat est compatible avec la valeur de référence \pdix{1{,}602}{-19} C.}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.50\linewidth}
+\begin{tcolorbox}[colback=black!4,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\ttfamily\small]
+1~~import numpy as np\\ 2~~q = np.array([1.62, 3.19, 4.85,\\ \mbox{~~~~~~~6.36, 8.07, 3.23, 4.76, 9.66])}\\ 3~~n = np.round(q / 1.6)\\ 4~~e = \ldots\\ 5~~print(np.mean(e), np.std(e, ddof=1))
+\end{tcolorbox}
+\legende{\texttt{np.round} arrondit à l'entier le plus proche. Les charges sont en $10^{-19}$ C.}
+\end{minipage}
+
+\clearpage\fpartie{5}{Pour aller plus loin : peser la Terre avec une montagne}{facultatif}
+{\small\itshape Exercice plus difficile, facultatif et non évaluable. Les notions nouvelles sont introduites dans l'énoncé. Une barre dans la marge signale une question non guidée : toute piste pertinente a de la valeur.\par}
+\begin{docu}{Document. L'expérience du Schiehallion (Écosse, 1774)}
+\begin{minipage}[c]{0.60\linewidth}\setlength{\parskip}{2.6pt}
+Quand deux corps créent chacun un champ de gravitation en un même point, le champ total est la \textbf{somme vectorielle} des deux champs. Un fil à plomb s'aligne avec ce champ total. Près d'une montagne isolée, il est donc très légèrement dévié vers elle, d'un angle $\theta$.\par
+L'astronome Nevil Maskelyne a comparé les directions de deux fils à plomb, au nord et au sud de la montagne, en visant des étoiles. Il a trouvé entre eux un angle de 54,6\ensuremath{''}. La rondeur de la Terre, à elle seule, explique un angle de 43,0\ensuremath{''}. Le reste est dû aux deux déviations.
+\end{minipage}\hfill\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]\draw[line width=0.9pt](-2.7,0)--(2.7,0);\draw[fill=black!10,line width=0.9pt](-1.45,0)..controls(-0.9,0.5)and(-0.5,1.75)..(0,1.8)..controls(0.5,1.75)and(0.9,0.5)..(1.45,0);
+\fill(0,0.62)circle(1.4pt);\node[font=\footnotesize,anchor=south]at(0,0.66){C};
+\foreach\s in{-1,1}{\draw[densely dashed,line width=0.6pt](\s*2.1,1.9)--(\s*2.1,0.35);\draw[line width=0.9pt](\s*2.1,1.9)--(\s*1.83,0.55);\fill(\s*1.81,0.47)circle(2.2pt);\draw[line width=0.9pt](\s*2.35,1.9)--(\s*1.85,1.9);}
+\node[font=\footnotesize]at(-2.27,1.0){$\theta$};\node[font=\footnotesize]at(2.27,1.0){$\theta$};\node[font=\footnotesize]at(-2.1,-0.25){sud};\node[font=\footnotesize]at(2.1,-0.25){nord};\end{tikzpicture}\par\legende{Les angles sont très exagérés. En pointillés : direction du fil sans la montagne.}
+\end{minipage}
+\end{docu}
+\begin{donnees}\begin{liste}
+\item 1° = 3 600\ensuremath{''} (secondes d'angle). Rayon de la Terre : $R$ = \pdix{6{,}37}{6} m.
+\item Modèle de la montagne : corps à répartition sphérique de masse, de volume \pdix{7{,}2}{8} m$^3$, de masse volumique \pdix{2{,}5}{3} $\mathrm{kg \cdot m^{-3}}$, dont le centre C est à $d$ = 660 m de chaque fil, à la même altitude.
+\end{liste}\end{donnees}
+\q{Q1.}{Au niveau du fil placé au sud, représenter les champs \vcG{T} de la Terre et \vcG{M} de la montagne, puis le champ total. Placer l'angle $\theta$ et justifier que $\tan \theta = \dfrac{\cG_{\mathrm{M}}}{\cG_{\mathrm{T}}}$.}{}
+\q{Q2.}{On note $M_{\mathrm{T}}$ la masse de la Terre et $m$ celle de la montagne. Montrer que $M_{\mathrm{T}} = \dfrac{m}{\tan \theta} \times \left(\dfrac{R}{d}\right)^2$. En 1774, la valeur de $G$ était inconnue : pourquoi cette relation était-elle précieuse ?}{}
+\q{Q3.}{Déterminer $\theta$ à partir des mesures de Maskelyne, puis la masse de la Terre.}{}
+\q{Q4.}{En déduire la masse volumique moyenne de la Terre. Que suggère sa comparaison avec celle de la montagne ?}{}
+\begin{barre}
+\q{Q5.}{On modélise la Terre par un noyau de masse volumique \pdix{11}{3} $\mathrm{kg \cdot m^{-3}}$, entouré d'une couche de masse volumique \pdix{4{,}5}{3} $\mathrm{kg \cdot m^{-3}}$. Estimer le rayon du noyau.}{}
+\q{Q6.}{La Lune est 81 fois moins massive que la Terre. Leurs centres sont distants de \pdix{3{,}84}{5} km. Existe-t-il un point où leurs champs de gravitation se compensent ? Si oui, le situer.}{}
+\end{barre}
+\end{document}

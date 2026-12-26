@@ -99,6 +99,8 @@ def tex_text(s, math=False):
             while j < len(s) and s[j] in SUB: j += 1
             r = "".join(SUB[x] for x in s[i:j])
             out.append(("raw", f"_{{{r}}}" if math else f"\\textsubscript{{{r}}}")); i = j; continue
+        if c == "𝒢":  # champ de gravitation
+            out.append(("raw", "\\mathscr{G}" if math else "$\\mathscr{G}$")); i += 1; continue
         if c == "\u20d7":  # flèche combinante
             out.append(("raw", "")); i += 1; continue
         if math:

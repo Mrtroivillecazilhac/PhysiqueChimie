@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="styles.css?v=latex4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <script src="animations-common.js"></script>
-<script src="animations-ch11.js?v=latex1"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-ch1.js?v=design4"></script>
+<script src="animations-ch11.js?v=design1"></script>
 <script src="modules-common.js"></script>
 <style>
   /* ---------- Lien vers les slides du cours (page-head) ---------- */
@@ -18,12 +20,13 @@
     padding:6px 14px; transition:background 0.2s ease, color 0.2s ease;
   }
   .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
-  /* Blocs d'animation grand format, mis à l'échelle de la page */
-  .ch11-stage{ width:100%; position:relative; overflow:hidden; margin:10px 0 26px; border-radius:14px; }
-  .ch11-stage-inner{ position:absolute; top:0; left:0; width:1780px; box-sizing:border-box; padding:36px 50px 40px; transform-origin:0 0; background:#16261f; border:2px solid rgba(242,237,225,0.14); border-radius:30px; font-family:'Space Grotesk',sans-serif; color:#f2ede1; }
-  .ch11-stage-inner *{ box-sizing:border-box; }
-  .ch11-stage-inner button{ margin:0; box-shadow:none; }
-  .ch11-stage-inner input[type=range]{ height:auto; }
+  /* Flèche au-dessus des grandeurs vectorielles */
+  .vec { position: relative; display: inline-block; line-height: 1.15; padding-top: 0.22em; }
+  .vec::before { content: ""; position: absolute; top: 0.16em; left: 0; right: 3px; border-top: 1.4px solid currentColor; }
+  .vec::after { content: ""; position: absolute; top: calc(0.16em - 2.4px); right: -2px; width: 0; height: 0; border-style: solid; border-width: 3px 0 3px 5px; border-color: transparent transparent transparent currentColor; }
+  .course-text table{ width:100%; border-collapse:collapse; font-size:0.94rem; }
+  .course-text th, .course-text td{ text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .course-text th{ color:var(--yellow); }
 </style>
 </head>
 <body>
@@ -41,7 +44,11 @@
   <h1><span class="ch-num">Chapitre 11</span> Forces et champs</h1>
 </header>
 
-<nav class="ressources seul" aria-label="Ressources du chapitre">
+<nav class="ressources" aria-label="Ressources du chapitre">
+  <div class="res-groupe" data-g="classe">
+    <p class="res-titre">En classe</p>
+    <a class="res res-serie" href="imprimables/serie-champs-1ere.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">✏️</span><span class="res-tx"><b>Série d'exercices</b><span>Forces et champs, PDF</span></span></a>
+  </div>
   <div class="res-groupe" data-g="cours">
     <p class="res-titre">Pour suivre le cours</p>
     <a class="res res-slides" href="slides/ch11-1ere.html" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">📽️</span><span class="res-tx"><b>Slides</b><span>Revoir le cours projeté</span></span></a>
@@ -77,9 +84,10 @@
     <div class="objectifs-box">
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
-        <li>Connaître les lois de gravitation et de Coulomb, et savoir les comparer</li>
-        <li>Comprendre la notion de champ (vectoriel) et de ligne de champ</li>
-        <li>Savoir relier un champ à la force qu'il exerce sur un système</li>
+        <li>Interpréter une expérience d'électrisation : frottement, contact, influence</li>
+        <li>Utiliser la loi de gravitation et la loi de Coulomb, et savoir les comparer</li>
+        <li>Utiliser l'expression vectorielle d'un champ et la relier à la force subie par un système</li>
+        <li>Cartographier un champ et caractériser une ligne de champ</li>
       </ul>
     </div>
   </section>
@@ -94,14 +102,14 @@
       Un corps A de masse <em>m</em><sub>A</sub> exerce sur un corps B de masse <em>m</em><sub>B</sub>, situé à la distance <em>d</em> du corps A, une force appelée <strong>force de gravitation</strong>.
     </p>
     <div class="formula">
-      F<sub>A/B</sub> = −G × <span class="frac"><span class="num">m<sub>A</sub> × m<sub>B</sub></span><span class="den">d²</span></span> × u<sub>A→B</sub>
+      <span class="vec">F</span><sub>A/B</sub> = −G × <span class="frac"><span class="num">m<sub>A</sub> × m<sub>B</sub></span><span class="den">d²</span></span> × <span class="vec">u</span><sub>A→B</sub>
     </div>
     <p class="course-text">
-      où <em>G</em> est la <strong>constante universelle de gravitation</strong> (G ≈ 6,67 × 10⁻¹¹ N·m²·kg⁻²).
+      La force s'exprime en newton (N), les masses en kilogramme (kg) et la distance en mètre (m). <em>G</em> est la <strong>constante universelle de gravitation</strong> : G = 6,67 × 10⁻¹¹ N·m²·kg⁻². <span class="vec">u</span><sub>A→B</sub> est un vecteur unitaire (de valeur 1) orienté de A vers B.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      La force de gravitation est <strong>toujours attractive</strong> : deux masses s'attirent toujours, jamais ne se repoussent.
+      La force de gravitation est <strong>toujours attractive</strong>. C'est le sens du signe − : la force exercée par A sur B est orientée de B vers A.
     </div>
   </section>
 
@@ -109,67 +117,55 @@
     <h2>b. Force électrostatique</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      Un corps peut être électrisé par frottement, par influence ou par contact. Les corps chargés sont en interaction sous l'effet de leurs charges électriques : c'est l'interaction <strong>électrostatique</strong>, décrite par la <strong>loi de Coulomb</strong>.
-    </div>
-    <div class="formula">
-      F<sub>A/B</sub> = k × <span class="frac"><span class="num">q<sub>A</sub> × q<sub>B</sub></span><span class="den">d²</span></span> × u<sub>A→B</sub>
+      La <strong>charge électrique</strong> <em>q</em> d'un corps s'exprime en coulomb (C). Un corps est électrisé quand il porte un excès d'électrons (<em>q</em> &lt; 0) ou un défaut d'électrons (<em>q</em> &gt; 0). Seuls les électrons se déplacent, et la charge totale est conservée.
     </div>
     <p class="course-text">
-      où <em>k</em> est la constante de Coulomb (k ≈ 9,0 × 10⁹ N·m²·C⁻²).
+      <strong>Trois façons d'électriser un corps</strong>
+    </p>
+    <div class="course-text"><table>
+      <tr><th>Électrisation</th><th>Ce que font les électrons</th><th>Résultat</th></tr>
+      <tr><td>par frottement</td><td>ils passent d'un corps à l'autre</td><td>les deux corps portent des charges opposées</td></tr>
+      <tr><td>par contact</td><td>ils passent du corps chargé au corps neutre, ou l'inverse</td><td>les deux corps portent des charges de même signe</td></tr>
+      <tr><td>par influence</td><td>ils se déplacent à l'intérieur du corps neutre, sans contact</td><td>le corps reste neutre, mais ses charges sont réparties autrement : il est attiré</td></tr>
+    </table></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis une expérience et prévois le résultat avant de la regarder.</p>
+    <div id="elecCours"></div>
+    <div class="definition-box">
+      <span class="box-label">📘 Définition</span>
+      Deux corps chargés sont en interaction sous l'effet de leurs charges : c'est l'interaction <strong>électrostatique</strong>, décrite par la <strong>loi de Coulomb</strong>.
+    </div>
+    <div class="formula">
+      <span class="vec">F</span><sub>A/B</sub> = k × <span class="frac"><span class="num">q<sub>A</sub> × q<sub>B</sub></span><span class="den">d²</span></span> × <span class="vec">u</span><sub>A→B</sub>
+    </div>
+    <p class="course-text">
+      Les charges s'expriment en coulomb (C), avec leur signe. <em>k</em> est la constante de Coulomb : k = 9,0 × 10⁹ N·m²·C⁻².
     </p>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention</span>
-      Contrairement à la gravitation, l'interaction électrostatique n'est pas toujours attractive : elle est <strong>répulsive</strong> si les deux charges sont de même signe, et <strong>attractive</strong> si les charges sont de signes opposés.
+      L'interaction électrostatique est <strong>répulsive</strong> si les deux charges sont de même signe, et <strong>attractive</strong> si elles sont de signes opposés.
     </div>
   </section>
 
   <section>
     <h2>c. Comparaison entre ces deux forces</h2>
     <p class="course-text">
-      La force de gravitation est toujours attractive. La force électrostatique, elle, dépend du signe des charges : attractive si elles sont de signes contraires, répulsive si elles sont de même signe.
+      <strong>Points communs :</strong> les deux forces sont dirigées selon la droite qui joint les <strong>centres</strong> des deux corps. Leur valeur est proportionnelle au produit des masses ou des charges, et <strong>inversement proportionnelle au carré de la distance</strong>.
     </p>
     <p class="course-text">
-      Les deux forces sont dirigées selon la droite qui joint les <strong>centres</strong> des deux corps, et leur valeur est <strong>inversement proportionnelle au carré de la distance</strong> qui les sépare.
+      <strong>Différences :</strong> la gravitation est toujours attractive, alors que l'interaction électrostatique est attractive ou répulsive. À l'échelle de l'atome, la force électrostatique est environ 10³⁹ fois plus grande que la force de gravitation. À l'échelle des astres, qui sont pratiquement neutres, c'est la gravitation qui domine.
     </p>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre gravitation et électrostatique : observe le sens de la force (et son intensité) dans chaque cas.</p>
-    <div class="ch11-stage"><div class="ch11-stage-inner">
-      <svg id="c11FsSvgCours" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:center;">
-      <button id="c11FsGravCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Gravitation</button>
-      <button id="c11FsElecCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Électrostatique</button>
-      <button id="c11FsSignACours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;min-width:110px;">A : +</button>
-      <button id="c11FsSignBCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;min-width:110px;">B : +</button>
-      <div style="flex:1;"></div>
-      <div style="display:flex;align-items:center;gap:8px;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">A</span><button id="c11FsAmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c11FsAvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:52px;text-align:center;">2</span><button id="c11FsApCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div>
-      <div style="display:flex;align-items:center;gap:8px;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">B</span><button id="c11FsBmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c11FsBvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:52px;text-align:center;">2</span><button id="c11FsBpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div>
-      <div style="display:flex;align-items:center;gap:8px;"><span style="font-family:LMRoman,Georgia,serif;font-size:30px;color:#c9c2b0;margin-right:4px;">d</span><button id="c11FsDmCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">−</button><span id="c11FsDvCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;color:#e8c468;min-width:52px;text-align:center;">2</span><button id="c11FsDpCours" style="font-family:LMRoman,Georgia,serif;font-size:32px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;width:52px;height:52px;padding:0;cursor:pointer;line-height:1;">+</button></div>
-      </div>
-      <div id="c11FsReadoutCours" style="margin-top:14px;"></div>
-    </div></div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem; margin-top:20px;">👉 Les deux forces suivent la même loi en 1/d² : voici à quelle vitesse ça diminue avec la distance.</p>
-    <div class="ch11-stage"><div class="ch11-stage-inner">
-      <svg id="c11FdSvgCours" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center;">
-      <button id="c11FdP0Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 24px;cursor:pointer;">d</button>
-      <button id="c11FdP1Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 24px;cursor:pointer;">2d</button>
-      <button id="c11FdP2Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 24px;cursor:pointer;">3d</button>
-      <button id="c11FdP3Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 24px;cursor:pointer;">4d</button>
-      <button id="c11FdP4Cours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 24px;cursor:pointer;">5d</button>
-      </div>
-      <div id="c11FdReadoutCours" style="margin-top:14px;"></div>
-    </div></div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Passe de la gravitation à l'électrostatique, puis change le signe d'une charge : que devient la force ? et sa valeur ?</p>
+    <div id="interCours"></div>
   </section>
 
   <section>
     <h2>d. La notion de champ</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      Un objet, de par ses propriétés physiques (masse, charge...), modifie les propriétés de l'espace autour de lui : il en résulte un <strong>champ</strong>.
+      Un objet, par sa masse ou sa charge, modifie les propriétés de l'espace autour de lui : il y crée un <strong>champ</strong>. Un autre objet placé dans ce champ subit une force.
     </div>
     <p class="course-text">
-      Un champ vectoriel est représenté par un <strong>vecteur</strong> en chaque point de l'espace. Cartographier un champ consiste à déterminer ses caractéristiques en plusieurs points, puis à le représenter.
+      Un champ vectoriel est représenté par un <strong>vecteur</strong> en chaque point de l'espace. <strong>Cartographier</strong> un champ, c'est déterminer sa direction, son sens et sa valeur en plusieurs points, puis le représenter.
     </p>
     <p class="course-text">
       Une <strong>ligne de champ</strong> est une ligne <strong>tangente</strong>, en chacun de ses points, au vecteur champ. Elle est orientée par une flèche dans le sens du champ.
@@ -178,33 +174,40 @@
 
   <section>
     <h2>e. Champs de gravitation et électrostatique</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      Au niveau du sol, le champ de gravitation terrestre est assimilé au <strong>champ de pesanteur</strong> terrestre.
+    <p class="course-text">
+      La force exercée par A sur B peut s'écrire de deux façons : <span class="vec">F</span><sub>A/B</sub> = m<sub>B</sub> × <span class="vec">𝒢</span> pour la gravitation, et <span class="vec">F</span><sub>A/B</sub> = q<sub>B</sub> × <span class="vec">E</span> pour l'électrostatique. En comparant avec les lois précédentes, on obtient le champ créé par A, à la distance <em>d</em> de son centre.
+    </p>
+    <div class="formula">
+      <span class="vec">𝒢</span> = −G × <span class="frac"><span class="num">m<sub>A</sub></span><span class="den">d²</span></span> × <span class="vec">u</span><sub>A→B</sub>
+    </div>
+    <div class="formula">
+      <span class="vec">E</span> = k × <span class="frac"><span class="num">q<sub>A</sub></span><span class="den">d²</span></span> × <span class="vec">u</span><sub>A→B</sub>
     </div>
     <p class="course-text">
-      La force subie par un système de masse <em>m</em><sub>B</sub> placé dans un champ de gravitation s'écrit F<sub>g</sub> = m<sub>B</sub> × G. La force subie par un système de charge <em>q</em><sub>B</sub> placé dans un champ électrostatique s'écrit F<sub>e</sub> = q<sub>B</sub> × E.
+      <em>𝒢</em> s'exprime en N·kg⁻¹. <em>E</em> s'exprime en N·C⁻¹ ou en V·m⁻¹, deux unités équivalentes. Le champ ne dépend que de la source A et de la distance : il existe même si aucun corps B n'est là pour subir une force.
+    </p>
+    <div class="warning-box">
+      <span class="box-label">⚠️ Attention</span>
+      Ne pas confondre <em>G</em>, constante universelle, et <em>𝒢</em>, valeur du champ de gravitation, qui dépend du point où l'on se place.
+    </div>
+    <div class="recall-box">
+      <span class="box-label">📌 À retenir</span>
+      Au niveau du sol, le champ de gravitation terrestre est assimilé au <strong>champ de pesanteur</strong> <span class="vec">g</span>, de valeur 9,8 N·kg⁻¹.
+    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Au sol, le champ vaut 9,8 N/kg. Que vaut-il deux fois plus loin du centre de la Terre ?</p>
+    <div id="distCours"></div>
+    <p class="course-text">
+      <strong>Sens de la force électrostatique :</strong> comme <span class="vec">F</span> = q × <span class="vec">E</span>, une charge positive subit une force de même sens que le champ, et une charge négative une force de sens opposé.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      Les lignes de champ électrostatique <strong>divergent</strong> depuis une charge positive, et <strong>convergent</strong> vers une charge négative.
+      Les lignes de champ électrostatique <strong>divergent</strong> depuis une charge positive et <strong>convergent</strong> vers une charge négative. Les lignes de champ de gravitation convergent vers la masse.
     </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis la source : observe si les lignes de champ convergent ou divergent, puis la force subie par un objet test.</p>
-    <div class="ch11-stage"><div class="ch11-stage-inner">
-      <svg id="c11FmSvgCours" viewBox="0 0 1780 600" style="width:100%;height:auto;display:block;flex:none;"></svg>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center;">
-      <button id="c11FmMasseCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Masse</button>
-      <button id="c11FmPosCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Charge +</button>
-      <button id="c11FmNegCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Charge −</button>
-      <div style="width:30px;"></div>
-      <button id="c11FmVecCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Vecteurs champ</button>
-      <button id="c11FmLinesCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">Lignes de champ</button>
-      <div style="flex:1;"></div>
-      <button id="c11FmTestCours" style="font-family:LMRoman,Georgia,serif;font-size:28px;background:transparent;color:#f2ede1;border:2px solid rgba(242,237,225,0.35);border-radius:10px;padding:8px 20px;cursor:pointer;">objet test : q &gt; 0</button>
-      </div>
-      <div id="c11FmReadoutCours" style="margin-top:14px;"></div>
-    </div></div>
+    <p class="course-text">
+      <strong>Cas du condensateur plan :</strong> entre deux plaques parallèles portant des charges opposées, le champ électrostatique est <strong>uniforme</strong> : même direction, même sens et même valeur en tout point. Il est perpendiculaire aux plaques et orienté de la plaque positive vers la plaque négative. Ses lignes de champ sont parallèles.
+    </p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Clique sur la carte pour déplacer le point M. Compare le vecteur champ et la ligne de champ qui passe par M.</p>
+    <div id="carteCours"></div>
   </section>
 
 </div>
@@ -226,21 +229,21 @@
         Un corps A de masse <em>m</em><sub>A</sub> exerce sur un corps B de masse <em>m</em><sub>B</sub>, situé à la distance <em>d</em> du corps A, une force appelée force de <input class="blank" data-answer="gravitation" size="12">.
       </p>
       <div class="formula">
-        F<sub>A/B</sub> = −G × <span class="frac"><span class="num">m<sub>A</sub> × m<sub>B</sub></span><span class="den">d²</span></span> × u<sub>A→B</sub>
+        <span class="vec">F</span><sub>A/B</sub> = −G × <span class="frac"><span class="num">m<sub>A</sub> × m<sub>B</sub></span><span class="den">d²</span></span> × <span class="vec">u</span><sub>A→B</sub>
       </div>
       <p>
-        où G est la <input class="blank" data-answer="constante universelle de gravitation|constante de gravitation" size="24"> (G ≈ 6,67 × 10⁻¹¹ N·m²·kg⁻²).
+        où G est la <input class="blank" data-answer="constante universelle de gravitation|constante de gravitation" size="24"> (G = 6,67 × 10⁻¹¹ N·m²·kg⁻²).
       </p>
 
       <h3>b. Force électrostatique</h3>
       <p>
-        Un corps peut être électrisé par frottement, par influence ou par contact. Les corps chargés sont en interaction sous l'effet de leurs charges électriques : c'est l'interaction <input class="blank" data-answer="électrostatique|electrostatique" size="16">. Elle est décrite par la loi de <input class="blank" data-answer="coulomb" size="12">.
+        Un corps peut être électrisé par frottement, par contact ou par <input class="blank" data-answer="influence" size="12">, quand un corps chargé est approché sans le toucher. Les corps chargés sont en interaction sous l'effet de leurs charges électriques : c'est l'interaction <input class="blank" data-answer="électrostatique|electrostatique" size="16">. Elle est décrite par la loi de <input class="blank" data-answer="coulomb" size="12">.
       </p>
       <div class="formula">
-        F<sub>A/B</sub> = k × <span class="frac"><span class="num">q<sub>A</sub> × q<sub>B</sub></span><span class="den">d²</span></span> × u<sub>A→B</sub>
+        <span class="vec">F</span><sub>A/B</sub> = k × <span class="frac"><span class="num">q<sub>A</sub> × q<sub>B</sub></span><span class="den">d²</span></span> × <span class="vec">u</span><sub>A→B</sub>
       </div>
       <p>
-        où k est la constante de Coulomb (k ≈ 9,0 × 10⁹ N·m²·C⁻²).
+        où k est la constante de Coulomb (k = 9,0 × 10⁹ N·m²·C⁻²).
       </p>
       <p>
         L'interaction électrostatique est <input class="blank" data-answer="répulsive|repulsive" size="12"> si les deux charges sont de même signe, et <input class="blank" data-answer="attractive" size="12"> si les charges sont de signes opposés.
@@ -270,10 +273,16 @@
         Au niveau du sol, le champ de gravitation terrestre est assimilé au champ de <input class="blank" data-answer="pesanteur" size="12"> terrestre.
       </p>
       <p>
-        La force subie par un système de masse <em>m</em><sub>B</sub> placé dans un champ de gravitation s'écrit F<sub>g</sub> = m<sub>B</sub> × G. La force subie par un système de charge <em>q</em><sub>B</sub> placé dans un champ électrostatique s'écrit F<sub>e</sub> = q<sub>B</sub> × E.
+        La force subie par un système de masse <em>m</em><sub>B</sub> placé dans un champ de gravitation s'écrit <span class="vec">F</span> = m<sub>B</sub> × <span class="vec">𝒢</span>. La force subie par un système de charge <em>q</em><sub>B</sub> placé dans un champ électrostatique s'écrit <span class="vec">F</span> = q<sub>B</sub> × <span class="vec">E</span>.
+      </p>
+      <p>
+        La force subie par une charge négative est de sens <input class="blank" data-answer="opposé|oppose|contraire" size="10"> à celui du champ.
       </p>
       <p>
         Les lignes de champ électrostatique divergent depuis une charge <input class="blank" data-answer="positive" size="10">, et convergent vers une charge <input class="blank" data-answer="négative|negative" size="10">.
+      </p>
+      <p>
+        Entre les plaques d'un condensateur plan, le champ électrostatique est <input class="blank" data-answer="uniforme" size="10">.
       </p>
 
     </div>
@@ -283,57 +292,23 @@
   </section>
 
   <section>
-    <h2>Simulateur d'interaction</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Ajuste les masses (ou charges) et la distance : observe le sens et l'intensité de la force.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="fsMode">⚛️ Gravitation</button>
-      <button class="toggle-btn" id="fsSignA">A: +</button>
-      <button class="toggle-btn" id="fsSignB">B: +</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="fsSvg" viewBox="0 0 260 140"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Masse / charge A</label>
-        <input type="range" id="fsA" min="1" max="10" value="5" step="1">
-        <label>Masse / charge B</label>
-        <input type="range" id="fsB" min="1" max="10" value="5" step="1">
-        <label>Distance d</label>
-        <input type="range" id="fsD" min="20" max="100" value="50" step="5">
-        <div class="anim-readout" id="fsReadout"></div>
-      </div>
-    </div>
+    <h2>Deux interactions, une même loi</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Change une masse, une charge ou la distance : observe le sens et la valeur de la force.</p>
+    <div id="inter"></div>
     <div class="activity-block"><div id="actForceSim"></div></div>
   </section>
 
   <section>
     <h2>Le champ diminue avec la distance</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Cinq points à distances croissantes de la source : observe à quelle vitesse le champ (donc la force) diminue.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:340px;">
-        <svg id="fdSvg" viewBox="0 0 300 140"></svg>
-      </div>
-    </div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Éloigne la sonde de la Terre : à quelle vitesse le champ diminue-t-il ?</p>
+    <div id="dist"></div>
     <div class="activity-block"><div id="actFieldDist"></div></div>
   </section>
 
   <section>
-    <h2>Cartographie des lignes de champ</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis la source : observe si les lignes de champ convergent ou divergent.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="flMasse">⚪ Masse</button>
-      <button class="toggle-btn" id="flPos">➕ Charge positive</button>
-      <button class="toggle-btn" id="flNeg">➖ Charge négative</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="flSvg" viewBox="0 0 260 200"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="anim-readout" id="flReadout"></div>
-      </div>
-    </div>
+    <h2>Cartographier un champ</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis la source, puis affiche les lignes de champ.</p>
+    <div id="carte"></div>
     <div class="activity-block"><div id="actFieldLines"></div></div>
   </section>
 
@@ -362,13 +337,13 @@
           </tr>
           <tr style="border-bottom:1px solid var(--line);">
             <td style="padding:10px 8px; color:var(--chalk-dim);">Formule</td>
-            <td style="padding:10px 8px;">F = −G × m<sub>A</sub>m<sub>B</sub>/d² × u</td>
-            <td style="padding:10px 8px;">F = k × q<sub>A</sub>q<sub>B</sub>/d² × u</td>
+            <td style="padding:10px 8px;"><span class="vec">F</span> = −G × m<sub>A</sub>m<sub>B</sub>/d² × <span class="vec">u</span></td>
+            <td style="padding:10px 8px;"><span class="vec">F</span> = k × q<sub>A</sub>q<sub>B</sub>/d² × <span class="vec">u</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--line);">
             <td style="padding:10px 8px; color:var(--chalk-dim);">Constante</td>
-            <td style="padding:10px 8px;">G ≈ 6,67 × 10⁻¹¹ N·m²·kg⁻²</td>
-            <td style="padding:10px 8px;">k ≈ 9,0 × 10⁹ N·m²·C⁻²</td>
+            <td style="padding:10px 8px;">G = 6,67 × 10⁻¹¹ N·m²·kg⁻²</td>
+            <td style="padding:10px 8px;">k = 9,0 × 10⁹ N·m²·C⁻²</td>
           </tr>
           <tr style="border-bottom:1px solid var(--line);">
             <td style="padding:10px 8px; color:var(--chalk-dim);">Sens de la force</td>
@@ -378,6 +353,11 @@
           <tr style="border-bottom:1px solid var(--line);">
             <td style="padding:10px 8px; color:var(--chalk-dim);">Direction</td>
             <td style="padding:10px 8px;" colspan="2">Droite qui joint les <strong>centres</strong> des deux corps (pour les deux forces)</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--line);">
+            <td style="padding:10px 8px; color:var(--chalk-dim);">Champ créé par A</td>
+            <td style="padding:10px 8px;"><span class="vec">𝒢</span> = −G × m<sub>A</sub>/d² × <span class="vec">u</span><br>en N·kg⁻¹</td>
+            <td style="padding:10px 8px;"><span class="vec">E</span> = k × q<sub>A</sub>/d² × <span class="vec">u</span><br>en N·C⁻¹ ou V·m⁻¹</td>
           </tr>
           <tr>
             <td style="padding:10px 8px; color:var(--chalk-dim);">Variation avec <em>d</em></td>
@@ -390,9 +370,10 @@
     <div class="method-box" style="margin-top:20px;">
       <span class="box-label">🔧 Champs associés</span>
       <ul style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
-        <li>Champ de gravitation (= champ de pesanteur au sol) : F<sub>g</sub> = m<sub>B</sub> × G</li>
-        <li>Champ électrostatique : F<sub>e</sub> = q<sub>B</sub> × E</li>
+        <li>Champ de gravitation (champ de pesanteur au sol) : <span class="vec">F</span> = m<sub>B</sub> × <span class="vec">𝒢</span></li>
+        <li>Champ électrostatique : <span class="vec">F</span> = q<sub>B</sub> × <span class="vec">E</span>, de même sens que <span class="vec">E</span> si q<sub>B</sub> &gt; 0</li>
         <li>Lignes de champ électrostatique : <strong>divergent</strong> depuis une charge positive, <strong>convergent</strong> vers une charge négative</li>
+        <li>Condensateur plan : champ <strong>uniforme</strong>, perpendiculaire aux plaques, de la plaque + vers la plaque −</li>
       </ul>
     </div>
   </section>
@@ -431,19 +412,14 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
   if (correct === blanks.length) ProgressStore.record("ch11-1ere", "trous-complet", true);
 });
 
-/* ---------- Animations — instance "Cours" (grand format) ---------- */
-initCh11Interaction({ svgId: "c11FsSvgCours", readoutId: "c11FsReadoutCours", gravId: "c11FsGravCours", elecId: "c11FsElecCours", signAId: "c11FsSignACours", signBId: "c11FsSignBCours", steppers: { A: ["c11FsAmCours", "c11FsApCours", "c11FsAvCours"], B: ["c11FsBmCours", "c11FsBpCours", "c11FsBvCours"], D: ["c11FsDmCours", "c11FsDpCours", "c11FsDvCours"] } });
-initCh11Decay({ svgId: "c11FdSvgCours", readoutId: "c11FdReadoutCours", ptIds: ["c11FdP0Cours", "c11FdP1Cours", "c11FdP2Cours", "c11FdP3Cours", "c11FdP4Cours"] });
-initCh11FieldMap({ svgId: "c11FmSvgCours", readoutId: "c11FmReadoutCours", srcIds: ["c11FmMasseCours", "c11FmPosCours", "c11FmNegCours"], viewIds: ["c11FmVecCours", "c11FmLinesCours"], testId: "c11FmTestCours" });
-initCh11Stages();
-
-/* ---------- Animations — instance "Entraînement" (avec activité) ---------- */
-initForceSimulator({
-  svgId: "fsSvg", modeBtnId: "fsMode", sliderAId: "fsA", sliderBId: "fsB",
-  sliderDId: "fsD", signABtnId: "fsSignA", signBBtnId: "fsSignB", readoutId: "fsReadout"
-});
-initFieldDistance({ svgId: "fdSvg" });
-initFieldLines({ svgId: "flSvg", btnMasseId: "flMasse", btnPosId: "flPos", btnNegId: "flNeg", readoutId: "flReadout" });
+/* ---------- Animations ---------- */
+initCh11Electrisation({ containerId: "elecCours" });
+initCh11Interaction({ containerId: "interCours" });
+initCh11Distance({ containerId: "distCours" });
+initCh11Carte({ containerId: "carteCours" });
+initCh11Interaction({ containerId: "inter" });
+initCh11Distance({ containerId: "dist" });
+initCh11Carte({ containerId: "carte" });
 
 /* ---------- Activités liées à chaque animation ---------- */
 initQCM({
