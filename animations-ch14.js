@@ -10,7 +10,17 @@ var CH14_VERSION = 2;
 var C14 = { g: 9.81, c: "#d4492f", p: "#3178b4", m: "#2f8463", f: "#b4500f", ciel: "#d8e7ee", ciel2: "#eaf3f7", herbe: "#a9cf9b", herbe2: "#86b57a", neige: "#ffffff", neige2: "#dfeaf0" };
 
 function c14E(i, size, o) { return c16s(c1i("E"), i, size); }
-function c14vec(x, y, a, b, o) { o = o || {}; return c16v(x, y, [[a, b || ""]], { size: o.size || 46, fill: o.fill || LAB.ink, anchor: o.anchor || "middle" }); }
+/* largeurs des lettres dans LMRoman ; la flèche couvre la lettre */
+var C14_LARG = { v: 0.53, F: 0.65, P: 0.68, R: 0.74, f: 0.31, A: 0.75, B: 0.71 };
+function c14vec(x, y, a, b, o) {
+  o = o || {};
+  const size = o.size || 46, col = o.fill || LAB.ink; let w = 0;
+  for (const l of a) w += (C14_LARG[l] || 0.6) * size;
+  const x0 = o.anchor === "start" ? x : x - w / 2, m = size * (a === "f" ? 0.14 : 0.04), ya = y - size * (a === "v" ? 0.62 : 0.86);
+  return c16t(x0, y, a, { size: size, fill: col }) + c16arrow(x0 - m, ya, x0 + w + m * 2, ya, col, Math.max(2, size * 0.07), size * 0.26);
+}
+/* même chose dans le texte ; la flèche de f déborde, la lettre est trop étroite */
+function c14vh(x) { return x === "f" ? c16vh(x).replace("left:0.04em", "left:-0.12em").replace("right:0.14em", "right:0.02em").replace("right:0;top:0", "right:-0.12em;top:0") : c16vh(x); }
 /* décor extérieur : ciel, nuages, sol à y = ys */
 function c14dehors(h, ys, sol, bord) {
   const nu = (x, y, k) => labG(x, y, k, labP("M-80 20 Q-104 20 -104 -4 Q-100 -30 -70 -28 Q-56 -62 -14 -54 Q18 -76 48 -46 Q92 -50 92 -12 Q94 20 66 20Z", "#fff", null, 0, ' opacity="0.85"'));
@@ -20,7 +30,7 @@ function c14dehors(h, ys, sol, bord) {
 function c14axe(x, yb, yt, Y, grad, o) {
   o = o || {};
   let s = c16arrow(x, yb, x, yt, LAB.ink, 5, 22) + labT(x + 22, yt + 24, c1i("z") + " (m)", { size: 36, hand: 1 });
-  grad.forEach((v) => { s += c16line(x - 11, Y(v), x + 11, Y(v), LAB.ink, 4) + labT(x - 20, Y(v) + 11, c1nb(v, o.d || 0), { size: 32, anchor: "end", weight: 600 }); });
+  grad.forEach((v) => { s += c16line(x - 11, Y(v), x + 11, Y(v), LAB.ink, 4) + labT(x - 20, Y(v) + (v ? 11 : -6), c1nb(v, o.d || 0), { size: 32, anchor: "end", weight: 600 }); });
   return s;
 }
 /* jauge horizontale d'un travail, centrée sur 0 */
@@ -89,8 +99,8 @@ function initCh14Ec(cfg) {
       { type: "pas", nom: "Masse", aria: "la masse", val: () => c1nb(1000 * m) + " kg", go: (d) => { m = Math.max(1, Math.min(3, m + d)); }, lim: () => [m <= 1, m >= 3] },
       { type: "pas", nom: "Vitesse", aria: "la vitesse", val: () => 10 * v + " m·s⁻¹", go: (d) => { v = Math.max(1, Math.min(3, v + d)); }, lim: () => [v <= 1, v >= 3] }
     ],
-    texte: () => m === 1 && v === 1 ? c1texte("Vaut-il mieux doubler la masse ou la vitesse ?", "Prévois le nombre de briques d'énergie dans chaque cas, puis vérifie.")
-      : v === 1 ? c1texte("Masse × " + m + " : énergie × " + m, "L'énergie cinétique est proportionnelle à la masse. Reviens à 1 000 kg et change maintenant la vitesse.")
+    texte: () => m === 1 && v === 1 ? c1texte("Quel changement augmente le plus l'énergie cinétique ?", "Prévois le nombre de briques d'énergie si on double la masse, puis si on double la vitesse, puis vérifie.")
+      : v === 1 ? c1texte("Masse × " + m + " : énergie × " + m, "L'énergie cinétique est proportionnelle à la masse. Reviens à 1 000 kg et change maintenant la vitesse.")
       : m === 1 ? c1texte("Vitesse × " + v + " : énergie × " + v * v, "L'énergie cinétique est proportionnelle au carré de la vitesse : les briques forment un carré de côté " + v + ".")
       : c1texte("Masse × " + m + " et vitesse × " + v + " : énergie × " + m * v * v, "Il y a " + m + " carrés de " + v + " × " + v + " briques.")
   });
@@ -134,9 +144,9 @@ function initCh14Travail(cfg) {
       { type: "pas", nom: "Angle α", aria: "l'angle", val: () => al + "°", go: (d) => { al = Math.max(0, Math.min(180, al + 30 * d)); t0 = null; }, lim: () => [al <= 0, al >= 180] },
       { type: "btn", nom: "▶ Aller de A à B", go1: 1, go: () => { t0 = null; } }
     ],
-    texte: () => al < 90 ? c1texte("La force aide le mouvement", "La partie de " + c16vh("F") + " portée par le déplacement (bande verte) est dans le sens de " + c16vh("AB") + ". " + (al ? "Plus α est grand, plus elle est petite." : "Ici α = 0° : toute la force agit dans le sens du mouvement."))
+    texte: () => al < 90 ? c1texte("La force aide le mouvement", "La partie de " + c14vh("F") + " portée par le déplacement (bande verte) est dans le sens de " + c14vh("AB") + ". " + (al ? "Plus α est grand, plus elle est petite." : "Ici α = 0° : toute la force agit dans le sens du mouvement."))
       : al === 90 ? c1texte("Force perpendiculaire au déplacement : travail nul", "cos 90° = 0 : cette force ne donne ni ne prend d'énergie au système. C'est le cas du poids ou de la réaction normale sur une route horizontale.")
-      : c1texte("La force s'oppose au mouvement", "La partie de " + c16vh("F") + " portée par le déplacement est dans le sens contraire de " + c16vh("AB") + " : la force prend de l'énergie au système. Le chariot avance grâce à son élan ou à d'autres forces.")
+      : c1texte("La force s'oppose au mouvement", "La partie de " + c14vh("F") + " portée par le déplacement est dans le sens contraire de " + c14vh("AB") + " : la force prend de l'énergie au système. Le chariot avance grâce à son élan ou à d'autres forces.")
   });
 }
 
@@ -170,7 +180,7 @@ function initCh14Poids(cfg) {
       s += c16arrow(XA, 330, XB, 330, C14.p, 9, 30) + c14vec((XA + XB) / 2, 300, "AB", "", { fill: "#1f5a8c", size: 46 }) + labT((XA + XB) / 2, 386, "5,0 m", { size: 36, anchor: "middle", weight: 600, fill: "#1f5a8c" });
       s += caisse(x, YS) + c16arrow(x, YS - 48, x - 160, YS - 48, C14.f, 11, 34) + c16dot(x, YS - 48, 10, LAB.ink) + c14vec(x - 136, YS - 72, "f", "", { fill: C14.f, size: 56 });
     }
-    s += labT(1150, H - 22, "caisse : 20 kg", { size: 32, weight: 600, anchor: "end" });
+    if (k < 2) s += labT(1150, H - 22, "caisse : 20 kg", { size: 32, weight: 600, anchor: "end" });
     return s;
   }
   function fiche(now) {
@@ -233,10 +243,10 @@ function initCh14Theoreme(cfg) {
     ctl: [{ type: "btn", nom: "◀ Précédent", go: () => { e = Math.max(0, e - 1); t0 = null; }, off: () => e === 0 }, { type: "btn", nom: "Suivant ▶", go1: 1, go: () => { e = Math.min(4, e + 1); t0 = null; }, off: () => e === 4 }, { type: "btn", nom: "↺ Rejouer la descente", go: () => { t0 = null; }, off: () => e < 4 }],
     texte: () => [
       c1texte("Quelle sera la vitesse de la luge en B ?", "Elle part de A sans vitesse. On cherche les forces qui s'exercent sur elle, puis le travail de chacune."),
-      c1texte("1. Le poids : travail moteur", "La luge descend de 5,0 m : 40 × 9,81 × 5,0 = +1 962 J. La longueur de la pente n'intervient pas."),
+      c1texte("1. Le poids : travail moteur", "La luge descend de 5,0 m : 40 × 9,81 × 5,0 = +1 962 J. La longueur de la pente n'intervient pas."),
       c1texte("2. La réaction normale : travail nul", "Elle est perpendiculaire à la piste, donc au déplacement : α = 90°."),
-      c1texte("3. Les frottements : travail résistant", "Ils s'opposent au mouvement sur toute la longueur : −40 × 20 = −800 J."),
-      c1texte("4. Le théorème : ΔE<sub>c</sub> = 1 962 + 0 − 800 = 1 162 J", "E<sub>c</sub>(A) = 0, donc ½ × 40 × v<sub>B</sub>² = 1 162 et v<sub>B</sub> = 7,6 m·s⁻¹. Aucun calcul de durée n'a été nécessaire.")][e]
+      c1texte("3. Les frottements : travail résistant", "Ils s'opposent au mouvement sur toute la longueur : −40 × 20 = −800 J."),
+      c1texte("4. Le théorème : ΔE<sub>c</sub> = 1 962 + 0 − 800 = 1 162 J", "E<sub>c</sub>(A) = 0, donc ½ × 40 × v<sub>B</sub>² = 1 162 et v<sub>B</sub> = 7,6 m·s⁻¹. Aucun calcul de durée n'a été nécessaire.")][e]
   });
 }
 
@@ -271,14 +281,14 @@ function initCh14Chemins(cfg) {
     s += labR(120, 130, 124, 16, 4, "#8a5a33");
     [0, 1, 2].filter((j) => j !== k).concat(k).forEach((j) => { s += labP(D[j], null, COL[j], j === k ? 24 : 12, j === k ? "" : ' opacity="0.3"'); if (j === k) s += labP(D[j], null, "#fff", 7, ' opacity="0.55"'); });
     s += c16line(1080, 130, 1080, 520, LAB.ink, 4) + c16arrow(1080, 325, 1080, 130, LAB.ink, 4, 20) + c16arrow(1080, 325, 1080, 520, LAB.ink, 4, 20) + labT(1064, 236, "10 m", { size: 36, weight: 700, anchor: "end" });
-    s += labT(228, 104, "A", { size: 48, anchor: "middle", hand: 1 }) + labT(1010, 596, "B", { size: 48, anchor: "middle", hand: 1 });
+    s += labT(146, 108, "A", { size: 48, anchor: "middle", hand: 1 }) + labT(1010, 596, "B", { size: 48, anchor: "middle", hand: 1 });
     const p = T[k].pt[i], n = T[k].pt[Math.min(240, i + 2)], o = T[k].pt[Math.max(0, i - 2)], a = Math.atan2(n[1] - o[1], n[0] - o[0]) * 180 / Math.PI;
     s += '<g transform="translate(' + c16f(p[0]) + " " + c16f(p[1]) + ") rotate(" + c16f(a) + ')">' + '<ellipse cx="0" cy="-20" rx="46" ry="16" fill="#f3c343" stroke="' + LAB.ink + '" stroke-width="4"/>' + labP("M-22 -26 Q-24 -62 -4 -64 Q14 -62 12 -30Z", C14.c) + c16dot(-4, -80, 18, "#f2c9a4") + "</g>";
     return s;
   }
   function fiche(now) {
     const i = idx(now), l = T[k].l * i / 240, z = (T[k].pt[i][1] - A[1]) / PX;
-    let b = labT(34, 46, "de A jusqu'à la position actuelle", { size: 26, weight: 600, fill: LAB.soft }) + c14vec(48, 108, "P", "", { size: 44, anchor: "start", fill: C14.f }) + labT(478, 108, "+" + c1nb(M * g * z) + " J", { size: 42, anchor: "end", weight: 700, fill: C14.f }) + c14vec(48, 174, "f", "", { size: 46, anchor: "start", fill: C14.c }) + labT(478, 174, (l > 0.1 ? "−" : "") + c1nb(f * l) + " J", { size: 42, anchor: "end", weight: 700, fill: C14.c }) + c16line(34, 206, 478, 206, LAB.ink, 4);
+    let b = labT(34, 46, "de A jusqu'à la position actuelle", { size: 26, weight: 600, fill: LAB.soft }) + c14vec(48, 108, "P", "", { size: 44, anchor: "start", fill: C14.f }) + labT(478, 108, (z > 0.05 ? "+" : "") + c1nb(M * g * z) + " J", { size: 42, anchor: "end", weight: 700, fill: C14.f }) + c14vec(48, 174, "f", "", { size: 46, anchor: "start", fill: C14.c }) + labT(478, 174, (l > 0.05 ? "−" : "") + c1nb(f * l) + " J", { size: 42, anchor: "end", weight: 700, fill: C14.c }) + c16line(34, 206, 478, 206, LAB.ink, 4);
     b += labT(34, 256, "bilan en B", { size: 28, weight: 600, fill: LAB.soft }) + labT(226, 256, "W(", { size: 32, hand: 1 }) + c14vec(287, 256, "P", "", { size: 32 }) + labT(306, 256, ")", { size: 32, hand: 1 }) + labT(398, 256, "W(", { size: 32, hand: 1 }) + c14vec(455, 256, "f", "", { size: 34 }) + labT(470, 256, ")", { size: 32, hand: 1 });
     T.forEach((q, j) => { const y = 316 + j * 62, on = vus.indexOf(j) >= 0; b += labR(34, y - 34, 18, 40, 4, COL[j]) + labT(64, y, q.l + " m", { size: 36, weight: 700 }) + labT(316, y, on ? "+4 905 J" : "…", { size: 34, anchor: "end", fill: C14.f, weight: 700 }) + labT(478, y, on ? "−" + c1nb(f * q.l) + " J" : "…", { size: 34, anchor: "end", fill: C14.c, weight: 700 }); });
     return c1fiche(560, "Bilan des travaux", b);
@@ -287,7 +297,7 @@ function initCh14Chemins(cfg) {
     titre: "Travail du poids et des frottements sur trois toboggans", h: H, hf: 560, deckW: "92%", repos: 9, relance: () => { t0 = null; }, scene: scene, fiche: fiche,
     ctl: [{ type: "choix", noms: ["Direct", "Bosse", "Boucle"], val: () => k, set: (i) => { k = i; t0 = null; } }, { type: "btn", nom: "▶ Rejouer", go1: 1, go: () => { t0 = null; } }],
     texte: () => vus.length < 3
-      ? c1texte("Même départ, même arrivée, trois chemins", "Une personne de 50 kg descend avec des frottements de valeur constante, 40 N. Essaie les trois toboggans : quel travail change, quel travail reste le même ?")
+      ? c1texte("Même départ, même arrivée, trois chemins", "Une personne de 50 kg descend avec des frottements de valeur constante, 40 N. Essaie les trois toboggans : quel travail change, quel travail reste le même ?")
       : c1texte("Le poids est conservatif, les frottements ne le sont pas", "Le travail du poids est le même sur les trois trajets : il ne dépend que des altitudes de A et de B. Celui des frottements dépend de la longueur du trajet.")
   });
 }
@@ -329,13 +339,13 @@ function initCh14Ep(cfg) {
   c1scene(cfg, {
     titre: "Énergie potentielle de pesanteur selon l'altitude et l'origine choisie", h: H, hf: 570, deckW: "94%", repos: 4, scene: scene, fiche: fiche,
     ctl: [
-      { type: "pas", nom: "Hauteur au-dessus du sol", aria: "la hauteur", val: () => c1nb(z, 1) + " m", go: (d) => { z = Math.round(Math.max(0, Math.min(2.4, z + 0.4 * d)) * 10) / 10; }, lim: () => [z <= 0, z >= 2.4] },
+      { type: "pas", nom: "Hauteur du pot", aria: "la hauteur", val: () => c1nb(z, 1) + " m", go: (d) => { z = Math.round(Math.max(0, Math.min(2.4, z + 0.4 * d)) * 10) / 10; }, lim: () => [z <= 0, z >= 2.4] },
       { type: "choix", nom: "Origine", noms: ["Sol", "Table"], val: () => o, set: (i) => { o = i; } }
     ],
     texte: () => {
       const q = Math.round((z - o * TAB) * 10) / 10;
       return q < 0 ? c1texte("Sous l'origine, l'énergie potentielle est négative", "Ce n'est pas une erreur : z est négatif. Seules les variations d'énergie potentielle ont un sens physique.")
-        : q === 0 ? c1texte("À l'origine des altitudes, E<sub>p</sub> = 0 J", "Le pot a pourtant la même masse et la même position : zéro est un choix, pas une propriété du pot.")
+        : q === 0 ? c1texte("À l'origine des altitudes, E<sub>p</sub> = 0 J", "Le pot a pourtant la même masse et la même position : zéro est un choix, pas une propriété du pot.")
         : c1texte("Plus le pot est haut, plus son énergie potentielle est grande", "Change l'origine sans toucher au pot : que devient E<sub>p</sub> ? Et sa variation depuis le sol ?");
     }
   });
@@ -375,8 +385,8 @@ function initCh14Em(cfg) {
     ],
     texte: () => !v && !z ? c1texte("Immobile au sol : énergie mécanique nulle", "L'origine des altitudes est prise au sol. Donne au ballon de la vitesse ou de l'altitude.")
       : !v ? c1texte("Vitesse nulle : l'énergie mécanique est uniquement potentielle", "C'est ce qui se passe au point le plus haut d'un tir vertical.")
-      : !z ? c1texte("Altitude nulle : l'énergie mécanique est uniquement cinétique", "Le ballon (0,40 kg) roule au ras du sol. Trouve une altitude, à vitesse nulle, qui donne à peu près la même énergie mécanique.")
-      : c1texte("Le ballon possède les deux formes d'énergie", "Ballon de 0,40 kg. Cherche deux situations très différentes qui ont à peu près la même énergie mécanique.")
+      : !z ? c1texte("Altitude nulle : l'énergie mécanique est uniquement cinétique", "Le ballon (0,40 kg) roule au ras du sol. Trouve une altitude, à vitesse nulle, qui donne à peu près la même énergie mécanique.")
+      : c1texte("Le ballon possède les deux formes d'énergie", "Ballon de 0,40 kg. Cherche deux situations très différentes qui ont à peu près la même énergie mécanique.")
   });
 }
 
@@ -407,7 +417,7 @@ function initCh14Conserve(cfg) {
       s = c14dehors(H, YS, C14.herbe, C14.herbe2) + c14axe(190, YS, 40, Y, [0, 1, 2, 3, 4]);
       s += labR(430, 90, 14, YS - 90, 3, LAB.metal2) + labR(830, 90, 14, YS - 90, 3, LAB.metal2) + c16line(437, Y(4) + 14, 837, Y(4) + 14, C14.c, 9) + labR(470, YS - 22, 330, 40, 12, LAB.bl);
       s += labG(x, Math.min(y, YS - 26) - 6, 1, labP("M-86 -16 Q-40 -44 24 -34 Q66 -28 92 -46", null, "#f2c9a4", 21) + labP("M-34 -34 Q0 -48 34 -36", null, C14.c, 34) + c16dot(-104, -20, 21, "#f2c9a4") + labP("M-122 -24 Q-116 -50 -94 -40", null, "#8a5a33", 11) + labP("M-24 -40 Q-58 -78 -92 -76", null, "#f2c9a4", 13));
-      const v = q.v(t); if (v > 0.4) s += c16arrow(x + 130, y - 34, x + 130, Math.min(H - 14, y - 34 + 22 + 14 * v), C14.f, 10, 30) + c14vec(x + 172, Math.min(H - 60, y + 14 * v - 10), "v", "", { size: 54, fill: C14.f });
+      const v = q.v(t); if (v > 2.5) s += c16arrow(x + 130, y - 34, x + 130, Math.min(H - 14, y - 34 + 22 + 14 * v), C14.f, 10, 30) + c14vec(x + 172, Math.min(H - 60, y + 14 * v - 10), "v", "", { size: 54, fill: C14.f });
       s += labT(960, 640, "ralenti × 5", { size: 30, weight: 600, fill: LAB.ink });
     } else {
       const O = [600, 70], K = 470, a = C14_PEND(t)[0], w = C14_PEND(t)[1], x = O[0] - K * Math.sin(a), y = O[1] + K * Math.cos(a), yb = O[1] + K, yh = O[1] + K * Math.cos(40 * Math.PI / 180), xm = K * Math.sin(40 * Math.PI / 180);
@@ -420,8 +430,8 @@ function initCh14Conserve(cfg) {
     return s;
   }
   function fiche() {
-    const q = CAS[c], f = (v) => c === 0 ? c1nb(Math.round(v / 10) * 10) + " J" : c1nb(v, 2) + " J";
-    const b = c14graphe({ y: 26, h: 296, T: q.T, E: Em() * 1.06, t: t, u: q.u, n: 120, f: [{ v: Ep, col: C14.p }, { v: Ec, col: C14.c }, { v: Em, col: C14.m }] }) + c14lignes(410, [[c14E("c", 42), f(Ec(t)), C14.c], [c14E("p", 42), f(Ep(t)), C14.p], [c14E("m", 42), f(Em()), C14.m]], 54);
+    const q = CAS[c], f = (v) => c === 0 ? c1nb(arr(v)) + " J" : c1nb(arr(v), 2) + " J", arr = (v) => c === 0 ? Math.round(v / 10) * 10 : Math.round(v * 100) / 100;
+    const b = c14graphe({ y: 26, h: 296, T: q.T, E: Em() * 1.06, t: t, u: q.u, n: 120, f: [{ v: Ep, col: C14.p }, { v: Ec, col: C14.c }, { v: Em, col: C14.m }] }) + c14lignes(410, [[c14E("c", 42), f(Ec(t)), C14.c], [c14E("p", 42), f(arr(Em()) - arr(Ec(t))), C14.p], [c14E("m", 42), f(Em()), C14.m]], 54);
     return c1fiche(622, "Suivi des énergies", b);
   }
   const deb = () => { t = 0; on = true; der = null; };
@@ -477,8 +487,8 @@ function initCh14Varie(cfg) {
     return s;
   }
   function fiche() {
-    const q = CAS[c], e = q.c(t), p = q.p(t), f = (v) => c1nb(q.d ? v : Math.round(v), q.d) + " " + q.u;
-    const b = c14graphe({ y: 26, h: 296, T: q.T, E: q.max * 1.06, t: t, u: q.u, n: q.nn || 60, f: [{ v: q.p, col: C14.p }, { v: q.c, col: C14.c }, { v: (s) => q.c(s) + q.p(s), col: C14.m }] }) + c14lignes(410, [[c14E("c", 42), f(e), C14.c], [c14E("p", 42), f(p), C14.p], [c14E("m", 42), f(e + p), C14.m]], 54);
+    const q = CAS[c], e = q.c(t), p = q.p(t), d10 = Math.pow(10, q.d), arr = (v) => Math.round(v * d10) / d10, f = (v) => c1nb(arr(v), q.d) + " " + q.u;
+    const b = c14graphe({ y: 26, h: 296, T: q.T, E: q.max * 1.06, t: t, u: q.u, n: q.nn || 60, f: [{ v: q.p, col: C14.p }, { v: q.c, col: C14.c }, { v: (s) => q.c(s) + q.p(s), col: C14.m }] }) + c14lignes(410, [[c14E("c", 42), f(e), C14.c], [c14E("p", 42), f(arr(e + p) - arr(e)), C14.p], [c14E("m", 42), f(e + p), C14.m]], 54);
     return c1fiche(622, "Suivi des énergies", b);
   }
   const deb = () => { t = 0; fini = false; der = null; };
@@ -486,8 +496,8 @@ function initCh14Varie(cfg) {
     titre: "Variation de l'énergie mécanique : rebond, luge et fusée", h: H, hf: 622, deckW: "92%", repos: 10, relance: () => { deb(); if (S) S.maj(); }, scene: scene, fiche: fiche,
     ctl: [{ type: "choix", noms: CAS.map((q) => q.n), val: () => c, set: (i) => { c = i; deb(); } }, { type: "btn", nom: "▶ Rejouer", go1: 1, go: deb }],
     texte: () => [
-      c1texte("À chaque choc, une marche d'escalier", "En l'air, E<sub>m</sub> se conserve (l'air est négligé). Pendant chaque choc, très bref, une partie de l'énergie mécanique est dissipée : la balle se déforme, s'échauffe un peu et fait du bruit. Ici, 40 % sont perdus à chaque rebond."),
-      c1texte("Les frottements dissipent de l'énergie", "E<sub>m</sub> passe de 1 962 J à 1 162 J : ΔE<sub>m</sub> = −800 J, le travail des frottements. Connaître les deux énergies permet donc de retrouver f."),
-      c1texte("La poussée fait gagner de l'énergie", "La poussée " + c16vh("F") + " (30 kN) est une force non conservative et son travail est moteur : E<sub>m</sub> augmente. Modèle : masse constante (2 000 kg), air négligé, 4 premières secondes.")][c]
+      c1texte("À chaque choc, une marche d'escalier", "En l'air, E<sub>m</sub> se conserve (l'air est négligé). Pendant chaque choc, très bref, une partie de l'énergie mécanique est dissipée : la balle se déforme, s'échauffe un peu et fait du bruit. Ici, 40 % sont perdus à chaque rebond."),
+      c1texte("Les frottements dissipent de l'énergie", "E<sub>m</sub> passe de 1 962 J à 1 162 J : ΔE<sub>m</sub> = −800 J, le travail des frottements. Connaître les deux énergies permet donc de retrouver f."),
+      c1texte("La poussée fait gagner de l'énergie", "La poussée " + c14vh("F") + " (30 kN) est une force non conservative et son travail est moteur : E<sub>m</sub> augmente. Modèle : masse constante (2 000 kg), air négligé, 4 premières secondes.")][c]
   });
 }

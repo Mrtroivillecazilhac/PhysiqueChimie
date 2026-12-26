@@ -7,34 +7,18 @@
 <link rel="stylesheet" href="styles.css?v=latex4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-  /* Notation vectorielle : flèche au-dessus des grandeurs vectorielles
-     (ex. v_i, Δv, ΣF, M_iM_i+1). À terme, ce bloc peut être déplacé dans
-     styles.css pour être réutilisé par les autres chapitres. */
-  .vec { position: relative; display: inline-block; padding-top: 0.55em; }
-  .vec::before {
-    content: "";
-    position: absolute;
-    top: 0.18em;
-    left: 0;
-    right: 6px;
-    border-top: 1.4px solid currentColor;
-  }
-  .vec::after {
-    content: "";
-    position: absolute;
-    top: -0.03em;
-    right: -1px;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 3px 0 3px 5px;
-    border-color: transparent transparent transparent currentColor;
-  }
+  /* Notation vectorielle : la flèche couvre la lettre, l'indice reste en dehors */
+  .vec { position: relative; display: inline-block; line-height: 1.15; padding-top: 0.22em; }
+  .vec::before { content: ""; position: absolute; top: 0.2em; left: 0.02em; right: 0.12em; border-top: 0.07em solid currentColor; }
+  .vec::after { content: ""; position: absolute; top: 0.075em; right: -0.04em; border-style: solid; border-width: 0.16em 0 0.16em 0.26em; border-color: transparent transparent transparent currentColor; }
+  .vec.f::before { left: -0.14em; right: 0; }
+  .vec.f::after { right: -0.16em; }
+  main sub { font-size: 0.68em; line-height: 0; }
 </style>
 <script src="animations-common.js"></script>
 <script src="animations-ch16.js?v=1"></script>
-<script src="animations-ch1.js?v=design4"></script>
-<script src="animations-ch14.js?v=design1"></script>
+<script src="animations-ch1.js?v=design5"></script>
+<script src="animations-ch14.js?v=design2"></script>
 <script src="modules-common.js"></script>
 <style>
   /* ---------- Lien vers les slides du cours (page-head) ---------- */
@@ -148,8 +132,8 @@
     <div class="formula">W<sub>A→B</sub>(<span class="vec">P</span>) = m × g × (z<sub>A</sub> − z<sub>B</sub>)<div class="unites">W en J ; m en kg ; g en N·kg⁻¹ ; z<sub>A</sub> et z<sub>B</sub> en m (axe vers le haut)</div></div>
     <h3>Travail d'une force de frottement constante</h3>
     <div class="print-only"><svg width="430" height="110" viewBox="0 0 430 110" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="17"><line x1="90" y1="60" x2="339.0" y2="60.0" stroke="var(--blue)" stroke-width="2.4"/><polygon points="350,60 339.0,65.0 339.0,55.0" fill="var(--blue)"/><line x1="220" y1="60" x2="151.0" y2="60.0" stroke="var(--coral)" stroke-width="2.4"/><polygon points="140,60 151.0,55.0 151.0,65.0" fill="var(--coral)"/><circle cx="220" cy="60" r="4" fill="#f2ede1"/><path d="M242 60 A22 22 0 0 0 198 60" fill="none" stroke="#f2ede1" stroke-width="1.4"/><text x="220" y="30" fill="#f2ede1" text-anchor="middle">α = 180°</text><text x="148" y="46" fill="var(--coral)" text-anchor="middle">f</text><path d="M142.5 30 H155.5 m-4 -3 l4 3 l-4 3" fill="none" stroke="var(--coral)" stroke-width="1.3"/><text x="320" y="46" fill="var(--blue)" text-anchor="middle">AB</text><path d="M310.0 30 H332.0 m-4 -3 l4 3 l-4 3" fill="none" stroke="var(--blue)" stroke-width="1.3"/><text x="90" y="84" fill="#f2ede1" text-anchor="middle">A</text><text x="356" y="84" fill="#f2ede1" text-anchor="middle">B</text><text x="220" y="84" fill="#f2ede1" text-anchor="middle">M</text></svg></div>
-    <p class="course-text">Sur un trajet rectiligne, la force de frottement <span class="vec">f</span> est de sens opposé au déplacement : α = 180° et cos α = −1.</p>
-    <div class="formula">W<sub>A→B</sub>(<span class="vec">f</span>) = −f × AB<div class="unites">W en J ; f en N ; AB en m</div></div>
+    <p class="course-text">Sur un trajet rectiligne, la force de frottement <span class="vec f">f</span> est de sens opposé au déplacement : α = 180° et cos α = −1.</p>
+    <div class="formula">W<sub>A→B</sub>(<span class="vec f">f</span>) = −f × AB<div class="unites">W en J ; f en N ; AB en m</div></div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Compare le signe du travail dans les trois situations.</p>
     <div id="c14FoCours"></div>
   </section>
@@ -159,9 +143,9 @@
       Entre deux positions A et B, la <strong>variation</strong> de l'énergie cinétique d'un système est égale à la <strong>somme des travaux</strong> de toutes les forces qui s'exercent sur lui.
     </div>
     <div class="formula">ΔE<sub>c</sub> = E<sub>c</sub>(B) − E<sub>c</sub>(A) = ΣW<sub>A→B</sub>(<span class="vec">F</span>)<div class="unites">E<sub>c</sub> et W en J</div></div>
-    <p class="course-text">Si cette somme est positive, l'énergie cinétique augmente : le système va plus vite en B qu'en A. Si elle est négative, il va moins vite. Le <strong>chapitre 13</strong> reliait déjà les forces à la variation de vitesse, avec <span class="vec">ΣF</span> = m × <span class="vec">Δv</span> / Δt.</p>
+    <p class="course-text">Si cette somme est positive, l'énergie cinétique augmente : le système va plus vite en B qu'en A. Si elle est négative, il va moins vite. Le <strong>chapitre 13</strong> reliait déjà les forces à la variation de vitesse, avec <span class="vec">ΣF</span> = m × <span class="vec">Δv</span> / Δt.</p>
     <div class="method-box"><span class="box-label">✏️ Exemple</span>
-      Une luge (m = 40 kg avec son passager) part de A sans vitesse. Elle descend 20 m de pente, pour un dénivelé de 5,0 m, avec des frottements f = 40 N.<br>Poids : 40 × 9,81 × 5,0 = 1 962 J. Réaction normale : 0 J (perpendiculaire au déplacement). Frottements : −40 × 20 = −800 J.<br>Donc E<sub>c</sub>(B) − 0 = 1 162 J, v<sub>B</sub>² = 2 × 1 162 / 40 = 58,1 et v<sub>B</sub> = <strong>7,6 m·s⁻¹</strong>.
+      Une luge (m = 40 kg avec son passager) part de A sans vitesse. Elle descend 20 m de pente, pour un dénivelé de 5,0 m, avec des frottements f = 40 N.<br>Poids : 40 × 9,81 × 5,0 = 1 962 J. Réaction normale : 0 J (perpendiculaire au déplacement). Frottements : −40 × 20 = −800 J.<br>Donc E<sub>c</sub>(B) − 0 = 1 162 J, v<sub>B</sub>² = 2 × 1 162 / 40 = 58,1 et v<sub>B</sub> = <strong>7,6 m·s⁻¹</strong>.
     </div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Avance étape par étape, du bilan des forces à la vitesse en B.</p>
     <div id="c14TeCours"></div>
@@ -187,7 +171,7 @@
     <p class="course-text">Pour le poids, cela donne ΔE<sub>p</sub> = −m × g × (z<sub>A</sub> − z<sub>B</sub>) = m × g × z<sub>B</sub> − m × g × z<sub>A</sub>. On reconnaît la même expression en B et en A : c'est l'énergie potentielle <strong>de pesanteur</strong>.</p>
     <div class="formula">E<sub>p</sub> = m × g × z<div class="unites">E<sub>p</sub> en J ; m en kg ; g en N·kg⁻¹ ; z en m</div></div>
     <div class="recall-box"><span class="box-label">📌 À retenir</span>
-      L'axe Oz est orienté <strong>vers le haut</strong>. On choisit l'origine des altitudes : à z = 0 m, E<sub>p</sub> = 0 J.
+      L'axe Oz est orienté <strong>vers le haut</strong>. On choisit l'origine des altitudes : à z = 0 m, E<sub>p</sub> = 0 J.
     </div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Change la hauteur du pot de fleurs, puis l'origine des altitudes.</p>
     <div id="c14EpCours"></div>
@@ -215,7 +199,7 @@
       Une perchiste retombe après avoir passé la barre. Si l'action de l'air est négligeable, elle est en chute libre : seul son poids agit, et il est conservatif. E<sub>p</sub> se convertit entièrement en E<sub>c</sub>.
     </div>
     <div class="method-box"><span class="box-label">✏️ Exemple</span>
-      Un pendule est lâché sans vitesse d'une hauteur h = 23 cm au-dessus de sa position la plus basse. Sans frottements, seul le poids travaille : la tension du fil est perpendiculaire au mouvement. En bas, m × g × h = ½ × m × v², donc v = √(2 × 9,81 × 0,23) = <strong>2,1 m·s⁻¹</strong>. La masse se simplifie.
+      Un pendule est lâché sans vitesse d'une hauteur h = 23 cm au-dessus de sa position la plus basse. Sans frottements, seul le poids travaille : la tension du fil est perpendiculaire au mouvement. En bas, m × g × h = ½ × m × v², donc v² = 2 × 9,81 × 0,23 = 4,5 et v = <strong>2,1 m·s⁻¹</strong>. La masse se simplifie.
     </div>
     <div class="print-only"><svg width="430" height="200" viewBox="0 0 430 200" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="17"><line x1="60" y1="170" x2="60.0" y2="29.0" stroke="#f2ede1" stroke-width="2.4"/><polygon points="60,18 65.0,29.0 55.0,29.0" fill="#f2ede1"/><line x1="60" y1="170" x2="334.0" y2="170.0" stroke="#f2ede1" stroke-width="2.4"/><polygon points="345,170 334.0,175.0 334.0,165.0" fill="#f2ede1"/><text x="68" y="22" fill="#f2ede1" text-anchor="start">E (J)</text><text x="350" y="190" fill="#f2ede1" text-anchor="end">t (s)</text><text x="50" y="186" fill="#f2ede1" text-anchor="middle">0</text><path d="M60.0 40.0 L68.3 40.0 L76.7 40.0 L85.0 40.0 L93.3 40.0 L101.7 40.0 L110.0 40.0 L118.3 40.0 L126.7 40.0 L135.0 40.0 L143.3 40.0 L151.7 40.0 L160.0 40.0 L168.3 40.0 L176.7 40.0 L185.0 40.0 L193.3 40.0 L201.7 40.0 L210.0 40.0 L218.3 40.0 L226.7 40.0 L235.0 40.0 L243.3 40.0 L251.7 40.0 L260.0 40.0 L268.3 40.0 L276.7 40.0 L285.0 40.0 L293.3 40.0 L301.7 40.0 L310.0 40.0" fill="none" stroke="var(--teal)" stroke-width="2.6"/><text x="320" y="34" fill="var(--teal)" text-anchor="start">E<tspan dy="4" font-size="12">m</tspan></text><path d="M60.0 170.0 L68.3 169.9 L76.7 169.4 L85.0 168.7 L93.3 167.7 L101.7 166.4 L110.0 164.8 L118.3 162.9 L126.7 160.8 L135.0 158.3 L143.3 155.6 L151.7 152.5 L160.0 149.2 L168.3 145.6 L176.7 141.7 L185.0 137.5 L193.3 133.0 L201.7 128.3 L210.0 123.2 L218.3 117.9 L226.7 112.2 L235.0 106.3 L243.3 100.1 L251.7 93.6 L260.0 86.8 L268.3 79.7 L276.7 72.4 L285.0 64.7 L293.3 56.8 L301.7 48.5 L310.0 40.0" fill="none" stroke="var(--coral)" stroke-width="2.6"/><text x="320" y="60" fill="var(--coral)" text-anchor="start">E<tspan dy="4" font-size="12">c</tspan></text><path d="M60.0 40.0 L68.3 40.1 L76.7 40.6 L85.0 41.3 L93.3 42.3 L101.7 43.6 L110.0 45.2 L118.3 47.1 L126.7 49.2 L135.0 51.7 L143.3 54.4 L151.7 57.5 L160.0 60.8 L168.3 64.4 L176.7 68.3 L185.0 72.5 L193.3 77.0 L201.7 81.7 L210.0 86.8 L218.3 92.1 L226.7 97.8 L235.0 103.7 L243.3 109.9 L251.7 116.4 L260.0 123.2 L268.3 130.3 L276.7 137.6 L285.0 145.3 L293.3 153.2 L301.7 161.5 L310.0 170.0" fill="none" stroke="var(--blue)" stroke-width="2.6"/><text x="320" y="160" fill="var(--blue)" text-anchor="start">E<tspan dy="4" font-size="12">p</tspan></text></svg></div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Suis les trois courbes, pendant la chute puis pour le pendule.</p>
@@ -232,7 +216,7 @@
       Au décollage, une fusée subit son poids et la <strong>poussée</strong> de ses moteurs, une force non conservative dont le travail est moteur. E<sub>c</sub> et E<sub>p</sub> augmentent toutes les deux, donc E<sub>m</sub> augmente.
     </div>
     <div class="method-box"><span class="box-label">✏️ Exemple</span>
-      Une balle de 57 g lâchée de 1,50 m remonte à 0,90 m. Aux deux points les plus hauts, E<sub>c</sub> = 0, donc ΔE<sub>m</sub> = 0,057 × 9,81 × (0,90 − 1,50) = <strong>−0,34 J</strong>. Cette énergie est <strong>dissipée</strong> pendant le choc : la balle se déforme, s'échauffe un peu et fait du bruit.
+      Une balle de 57 g lâchée de 1,50 m remonte à 0,90 m. Aux deux points les plus hauts, E<sub>c</sub> = 0, donc ΔE<sub>m</sub> = 0,057 × 9,81 × (0,90 − 1,50) = <strong>−0,34 J</strong>. Cette énergie est <strong>dissipée</strong> pendant le choc : la balle se déforme, s'échauffe un peu et fait du bruit.
     </div>
     <div class="print-only"><svg width="430" height="200" viewBox="0 0 430 200" xmlns="http://www.w3.org/2000/svg" font-family="Latin Modern Roman, serif" font-size="17"><line x1="60" y1="170" x2="60.0" y2="29.0" stroke="#f2ede1" stroke-width="2.4"/><polygon points="60,18 65.0,29.0 55.0,29.0" fill="#f2ede1"/><line x1="60" y1="170" x2="334.0" y2="170.0" stroke="#f2ede1" stroke-width="2.4"/><polygon points="345,170 334.0,175.0 334.0,165.0" fill="#f2ede1"/><text x="68" y="22" fill="#f2ede1" text-anchor="start">E (J)</text><text x="350" y="190" fill="#f2ede1" text-anchor="end">t (s)</text><text x="50" y="186" fill="#f2ede1" text-anchor="middle">0</text><path d="M60.0 170.0 L68.3 169.9 L76.7 169.4 L85.0 168.7 L93.3 167.7 L101.7 166.4 L110.0 164.8 L118.3 162.9 L126.7 160.8 L135.0 158.3 L143.3 155.6 L151.7 152.5 L160.0 149.2 L168.3 145.6 L176.7 141.7 L185.0 137.5 L193.3 133.0 L201.7 128.3 L210.0 123.2 L218.3 117.9 L226.7 112.2 L235.0 106.3 L243.3 100.1 L251.7 93.6 L260.0 86.8 L268.3 79.7 L276.7 72.4 L285.0 64.7 L293.3 56.8 L301.7 48.5 L310.0 40.0" fill="none" stroke="var(--teal)" stroke-width="2.6"/><text x="320" y="44" fill="var(--teal)" text-anchor="start">E<tspan dy="4" font-size="12">m</tspan></text><path d="M60.0 170.0 L68.3 170.0 L76.7 169.8 L85.0 169.6 L93.3 169.2 L101.7 168.8 L110.0 168.2 L118.3 167.6 L126.7 166.8 L135.0 166.0 L143.3 165.0 L151.7 164.0 L160.0 162.8 L168.3 161.6 L176.7 160.2 L185.0 158.8 L193.3 157.2 L201.7 155.6 L210.0 153.8 L218.3 152.0 L226.7 150.0 L235.0 148.0 L243.3 145.8 L251.7 143.6 L260.0 141.2 L268.3 138.8 L276.7 136.2 L285.0 133.6 L293.3 130.8 L301.7 128.0 L310.0 125.0" fill="none" stroke="var(--coral)" stroke-width="2.6"/><text x="320" y="130" fill="var(--coral)" text-anchor="start">E<tspan dy="4" font-size="12">c</tspan></text><path d="M60.0 170.0 L68.3 169.9 L76.7 169.6 L85.0 169.1 L93.3 168.5 L101.7 167.6 L110.0 166.6 L118.3 165.4 L126.7 164.0 L135.0 162.3 L143.3 160.6 L151.7 158.6 L160.0 156.4 L168.3 154.0 L176.7 151.5 L185.0 148.7 L193.3 145.8 L201.7 142.7 L210.0 139.4 L218.3 135.9 L226.7 132.2 L235.0 128.3 L243.3 124.3 L251.7 120.0 L260.0 115.6 L268.3 111.0 L276.7 106.1 L285.0 101.1 L293.3 95.9 L301.7 90.6 L310.0 85.0" fill="none" stroke="var(--blue)" stroke-width="2.6"/><text x="320" y="90" fill="var(--blue)" text-anchor="start">E<tspan dy="4" font-size="12">p</tspan></text></svg></div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Une force non conservative peut faire augmenter ou diminuer l'énergie mécanique.</p>
@@ -323,20 +307,20 @@
   </section>
   <section>
     <h2>Exercices</h2>
-    <p class="course-text"><strong>Données pour les trois exercices :</strong> g = 9,81 N·kg⁻¹ ; E<sub>c</sub> = ½ × m × v² ; W<sub>A→B</sub>(<span class="vec">F</span>) = F × AB × cos α ; E<sub>p</sub> = m × g × z.</p>
+    <p class="course-text"><strong>Données pour les trois exercices :</strong> g = 9,81 N·kg⁻¹ ; E<sub>c</sub> = ½ × m × v² ; W<sub>A→B</sub>(<span class="vec">F</span>) = F × AB × cos α ; E<sub>p</sub> = m × g × z.</p>
     <h3>⭐ Exercice 1. Un scooter en ville</h3>
-    <p class="course-text">Un scooter et sa conductrice ont une masse totale de 150 kg. Ils roulent à 45 km·h⁻¹ sur une route horizontale.</p>
+    <p class="course-text">Un scooter et sa conductrice ont une masse totale de 150 kg. Ils roulent à 45 km·h⁻¹ sur une route horizontale.</p>
     <div class="activity-block"><div id="exo1"></div></div>
-    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text">v = 45 / 3,6 = 12,5 m·s⁻¹.<br>E<sub>c</sub> = ½ × 150 × 12,5² = 11 719 J, soit environ <strong>12 kJ</strong>.</p></details>
+    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text">v = 45 / 3,6 = 12,5 m·s⁻¹.<br>E<sub>c</sub> = ½ × 150 × 12,5² = 11 719 J, soit environ <strong>12 kJ</strong>.</p></details>
     <h3>⭐⭐ Exercice 2. Le freinage</h3>
-    <p class="course-text">Le même scooter freine jusqu'à l'arrêt sur la route horizontale. Les freins et la route exercent une force de frottement constante f = 600 N, opposée au mouvement.</p>
+    <p class="course-text">Le même scooter freine jusqu'à l'arrêt sur la route horizontale. Les freins et la route exercent une force de frottement constante f = 600 N, opposée au mouvement.</p>
     <div class="activity-block"><div id="exo2"></div></div>
-    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text">Le poids et la réaction normale sont perpendiculaires au déplacement : leurs travaux sont nuls.<br>Théorème de l'énergie cinétique : 0 − 11 719 = −f × AB.<br>AB = 11 719 / 600 = <strong>19,5 m</strong>.</p></details>
+    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text">Le poids et la réaction normale sont perpendiculaires au déplacement : leurs travaux sont nuls.<br>Théorème de l'énergie cinétique : 0 − 11 719 = −f × AB.<br>AB = 11 719 / 600 = <strong>19,5 m</strong>.</p></details>
     <h3>⭐⭐⭐ Exercice 3. Le toboggan</h3>
-    <p class="course-text">Un enfant de masse m = 30 kg part sans vitesse du haut d'un toboggan rectiligne, à 3,0 m au-dessus de l'arrivée. La piste mesure 6,0 m de long. On prend l'arrivée B comme origine des altitudes.</p>
+    <p class="course-text">Un enfant de masse m = 30 kg part sans vitesse du haut d'un toboggan rectiligne, à 3,0 m au-dessus de l'arrivée. La piste mesure 6,0 m de long. On prend l'arrivée B comme origine des altitudes.</p>
     <div class="activity-block"><div id="exo3a"></div></div>
     <div class="activity-block"><div id="exo3b"></div></div>
-    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text"><strong>a.</strong> Sans frottements, E<sub>m</sub> se conserve : m × g × z<sub>A</sub> = ½ × m × v<sub>B</sub>². Donc v<sub>B</sub> = √(2 × 9,81 × 3,0) = <strong>7,7 m·s⁻¹</strong>. La masse n'intervient pas.<br><strong>b.</strong> E<sub>m</sub>(A) = 30 × 9,81 × 3,0 = 883 J et E<sub>m</sub>(B) = ½ × 30 × 5,0² = 375 J. Donc ΔE<sub>m</sub> = −508 J = −f × AB, et f = 508 / 6,0 = <strong>85 N</strong>.</p></details>
+    <details class="corrige"><summary>Voir la correction détaillée</summary><p class="course-text"><strong>a.</strong> Sans frottements, E<sub>m</sub> se conserve : m × g × z<sub>A</sub> = ½ × m × v<sub>B</sub>². Donc v<sub>B</sub> = √(2 × 9,81 × 3,0) = <strong>7,7 m·s⁻¹</strong>. La masse n'intervient pas.<br><strong>b.</strong> E<sub>m</sub>(A) = 30 × 9,81 × 3,0 = 883 J et E<sub>m</sub>(B) = ½ × 30 × 5,0² = 375 J. Donc ΔE<sub>m</sub> = −508 J = −f × AB, et f = 508 / 6,0 = <strong>85 N</strong>.</p></details>
   </section>
 
 </div>
@@ -352,7 +336,7 @@
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Énergie cinétique</td><td style="padding:10px 8px; color:var(--yellow);">E<sub>c</sub> = ½ × m × v²</td><td style="padding:10px 8px; color:var(--chalk-dim);">v en m·s⁻¹ ; vitesse × 2 donne énergie × 4</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Travail d'une force constante</td><td style="padding:10px 8px; color:var(--yellow);">W<sub>A→B</sub>(<span class="vec">F</span>) = F × AB × cos α</td><td style="padding:10px 8px; color:var(--chalk-dim);">moteur si α &lt; 90°, nul si α = 90°, résistant si α &gt; 90°</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Travail du poids</td><td style="padding:10px 8px; color:var(--yellow);">W<sub>A→B</sub>(<span class="vec">P</span>) = m × g × (z<sub>A</sub> − z<sub>B</sub>)</td><td style="padding:10px 8px; color:var(--chalk-dim);">ne dépend que des altitudes</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Travail des frottements</td><td style="padding:10px 8px; color:var(--yellow);">W<sub>A→B</sub>(<span class="vec">f</span>) = −f × AB</td><td style="padding:10px 8px; color:var(--chalk-dim);">toujours résistant ici ; trajet rectiligne</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Travail des frottements</td><td style="padding:10px 8px; color:var(--yellow);">W<sub>A→B</sub>(<span class="vec f">f</span>) = −f × AB</td><td style="padding:10px 8px; color:var(--chalk-dim);">toujours résistant ici ; trajet rectiligne</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Théorème de l'énergie cinétique</td><td style="padding:10px 8px; color:var(--yellow);">ΔE<sub>c</sub> = ΣW<sub>A→B</sub>(<span class="vec">F</span>)</td><td style="padding:10px 8px; color:var(--chalk-dim);">toutes les forces</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Énergie potentielle de pesanteur</td><td style="padding:10px 8px; color:var(--yellow);">E<sub>p</sub> = m × g × z</td><td style="padding:10px 8px; color:var(--chalk-dim);">axe vers le haut ; ΔE<sub>p</sub> = −W<sub>A→B</sub>(<span class="vec">P</span>)</td></tr>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Énergie mécanique</td><td style="padding:10px 8px; color:var(--yellow);">E<sub>m</sub> = E<sub>c</sub> + E<sub>p</sub></td><td style="padding:10px 8px; color:var(--chalk-dim);">dépend de la vitesse et de la position</td></tr>

@@ -30,7 +30,7 @@ Un carton de masse $m$ = 15 kg est posé sur une plaque à roulettes, de masse n
 \fpartie{2}{Des stations de métro sur une bosse}{10 points}
 Sur certaines lignes du métro de Londres, les stations sont construites un peu plus haut que les tunnels. Le train monte une petite pente pour entrer en station et la redescend en partant. Cet exercice étudie l'intérêt de cette forme.
 \begin{docu}{Document. Modèle étudié}
-\begin{minipage}[c]{0.46\linewidth}
+\begin{minipage}[c]{0.46\linewidth}\raggedright
 \begin{liste}
 \item Masse du train : $m$ = \pdix{1{,}5}{5} kg.
 \item Vitesse en A, dans le tunnel : $v_{\mathrm{A}}$ = \mbox{54 $\mathrm{km \cdot h^{-1}}$}.
@@ -107,7 +107,7 @@ Critère retenu ici : un acier de coque doit absorber au moins \textbf{27 J} à 
 \q{Q6.}{Comparer le comportement de ces deux aciers dans l'eau où naviguait le Titanic. Prévoir, pour chacun, la hauteur à laquelle remonterait le marteau. \initia}{}
 \spart{Partie C. Suivre les énergies avec Python}
 \begin{minipage}[c]{0.50\linewidth}\setlength{\parskip}{2.6pt}
-Une vidéo de l'essai à vide donne l'altitude $z$ et la vitesse $v$ du marteau à différents instants, rangées dans les listes \texttt{z} et \texttt{v}.
+Une vidéo de l'essai à vide donne l'altitude $z$ et la vitesse $v$ du marteau à différents instants, rangées dans les listes \texttt{t}, \texttt{z} et \texttt{v}.
 \q{Q7.}{Recopier et compléter les lignes 4 à 6.}{}
 \q{Q8.}{Décrire l'allure attendue de la troisième courbe, d'abord sans frottement, puis pendant un essai où une éprouvette est cassée.}{}
 \end{minipage}\hfill\begin{minipage}[c]{0.47\linewidth}\begin{code}
@@ -117,7 +117,7 @@ Une vidéo de l'essai à vide donne l'altitude $z$ et la vitesse $v$ du marteau 
 \clearpage\fpartie{5}{Pour aller plus loin : partir sans jamais retomber}{facultatif}
 {\small\itshape Exercice plus difficile, facultatif et non évaluable. Les notions nouvelles sont introduites dans l'énoncé. Une barre dans la marge signale une question non guidée : toute piste pertinente a de la valeur.\par}
 \begin{docu}{Document. Une énergie potentielle valable partout}
-L'expression $\Ep = m \times g \times z$ ne convient qu'au voisinage du sol. Pour un objet de masse $m$ situé à la distance $r$ du centre d'un astre de masse $M$, à l'extérieur de cet astre, l'énergie potentielle de gravitation s'écrit :\quad $\Ep = -\,G \times \dfrac{M \times m}{r}$.\par
+L'expression $\Ep = m \times g \times z$ ne convient qu'au voisinage du sol. Pour un objet de masse $m$ situé à la distance $r$ du centre d'un astre de masse $M$, à l'extérieur de cet astre, l'énergie potentielle de gravitation s'écrit :\quad $\Ep = -\,G \times \dfrac{M \times m}{r}$.\par\vspace{4pt}
 Elle est nulle quand l'objet est infiniment loin de l'astre. On dit que l'objet s'est libéré de l'astre s'il peut s'en éloigner indéfiniment.
 \end{docu}
 \begin{donnees}
