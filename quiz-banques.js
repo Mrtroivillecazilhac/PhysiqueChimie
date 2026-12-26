@@ -4444,7 +4444,7 @@ const QUIZ_BANQUES = [
   "titre": "Chapitre 11. Forces et champs",
   "questions": [
    {
-    "prompt": "Si on double À LA FOIS les deux masses (ou charges) A et B, sans changer la distance, par quel facteur l'intensité de la force est-elle multipliée ?",
+    "prompt": "Si on double À LA FOIS les deux masses (ou charges) A et B, sans changer la distance, par quel facteur la valeur de la force est-elle multipliée ?",
     "explanation": "F est proportionnelle au produit m_A × m_B (ou q_A × q_B). Si les deux doublent, le produit est multiplié par 2×2 = 4.",
     "options": [
      {

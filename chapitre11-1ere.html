@@ -9,7 +9,7 @@
 <script src="animations-common.js"></script>
 <script src="animations-ch16.js?v=1"></script>
 <script src="animations-ch1.js?v=design4"></script>
-<script src="animations-ch11.js?v=design1"></script>
+<script src="animations-ch11.js?v=design2"></script>
 <script src="modules-common.js"></script>
 <style>
   /* ---------- Lien vers les slides du cours (page-head) ---------- */
@@ -21,9 +21,9 @@
   }
   .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
   /* Flèche au-dessus des grandeurs vectorielles */
-  .vec { position: relative; display: inline-block; line-height: 1.15; padding-top: 0.22em; }
-  .vec::before { content: ""; position: absolute; top: 0.16em; left: 0; right: 3px; border-top: 1.4px solid currentColor; }
-  .vec::after { content: ""; position: absolute; top: calc(0.16em - 2.4px); right: -2px; width: 0; height: 0; border-style: solid; border-width: 3px 0 3px 5px; border-color: transparent transparent transparent currentColor; }
+  .vec { position: relative; display: inline-block; line-height: 1.15; padding-top: 0.32em; }
+  .vec::before { content: ""; position: absolute; top: 0.12em; left: 0; right: 3px; border-top: 1.4px solid currentColor; }
+  .vec::after { content: ""; position: absolute; top: calc(0.12em - 2.4px); right: -2px; width: 0; height: 0; border-style: solid; border-width: 3px 0 3px 5px; border-color: transparent transparent transparent currentColor; }
   .course-text table{ width:100%; border-collapse:collapse; font-size:0.94rem; }
   .course-text th, .course-text td{ text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   .course-text th{ color:var(--yellow); }
@@ -237,7 +237,7 @@
 
       <h3>b. Force électrostatique</h3>
       <p>
-        Un corps peut être électrisé par frottement, par contact ou par <input class="blank" data-answer="influence" size="12">, quand un corps chargé est approché sans le toucher. Les corps chargés sont en interaction sous l'effet de leurs charges électriques : c'est l'interaction <input class="blank" data-answer="électrostatique|electrostatique" size="16">. Elle est décrite par la loi de <input class="blank" data-answer="coulomb" size="12">.
+        Un corps peut être électrisé par frottement, par contact ou par <input class="blank" data-answer="influence" size="12">, quand un corps chargé est approché sans le toucher. Les corps chargés sont en interaction sous l'effet de leurs charges électriques : c'est l'interaction <input class="blank" data-answer="électrostatique|electrostatique" size="16">. Elle est décrite par la loi de <input class="blank" data-answer="Coulomb" size="12">.
       </p>
       <div class="formula">
         <span class="vec">F</span><sub>A/B</sub> = k × <span class="frac"><span class="num">q<sub>A</sub> × q<sub>B</sub></span><span class="den">d²</span></span> × <span class="vec">u</span><sub>A→B</sub>
@@ -424,7 +424,7 @@ initCh11Carte({ containerId: "carte" });
 /* ---------- Activités liées à chaque animation ---------- */
 initQCM({
   containerId: "actForceSim", chapterId: "ch11-1ere", activityId: "qcm-force-sim",
-  prompt: "Sur l'animation ci-dessus, si tu doubles À LA FOIS les deux masses (ou charges) A et B, sans changer la distance, par quel facteur l'intensité de la force est-elle multipliée ?",
+  prompt: "Sur l'animation ci-dessus, pars de A = B = 1. Si tu doubles À LA FOIS les deux masses (ou charges) A et B, sans changer la distance, par quel facteur la valeur de la force est-elle multipliée ?",
   options: [
     { text: "Par 2", correct: false },
     { text: "Par 4", correct: true },
@@ -435,7 +435,7 @@ initQCM({
 
 initEstimation({
   containerId: "actFieldDist", chapterId: "ch11-1ere", activityId: "est-field-dist",
-  prompt: "Le champ varie en 1/d². Si on triple la distance à la source (facteur 3), par quel facteur l'intensité du champ est-elle divisée ?",
+  prompt: "Le champ varie en 1/d². Si on triple la distance à la source (facteur 3), par quel facteur la valeur du champ est-elle divisée ?",
   answer: 9, tolerance: 0.5, unit: "(sans unité)",
   explanation: "1/d² : en remplaçant d par 3d, on obtient 1/(3d)² = 1/9 × (1/d²). Le champ est donc divisé par 9."
 });

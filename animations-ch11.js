@@ -15,7 +15,7 @@ function c11q(x, y, s, r, op) {
 function c11vec(x, y, a, b, o) { o = o || {}; return c16v(x, y, [[a, b]], { size: o.size || 44, fill: o.fill || LAB.ink, anchor: o.anchor }); }
 function c11ciel(h) {
   let s = labR(0, 0, 1780, h, 26, C11.nuit);
-  for (let i = 0; i < 46; i++) s += '<circle cx="' + c16f(20 + 1740 * c1alea(i, 0)) + '" cy="' + c16f(16 + (h - 32) * c1alea(i, 1)) + '" r="' + (1.5 + 2 * c1alea(i, 3)).toFixed(1) + '" fill="#fff" opacity="' + (0.25 + 0.5 * c1alea(i, 5)).toFixed(2) + '"/>';
+  for (let i = 0; i < 46; i++) { const X = 20 + 1740 * c1alea(i, 0), Y = 16 + (h - 32) * c1alea(i, 1); if (Y < 230 && X < 1200) continue; s += '<circle cx="' + c16f(X) + '" cy="' + c16f(Y) + '" r="' + (1.5 + 2 * c1alea(i, 3)).toFixed(1) + '" fill="#fff" opacity="' + (0.25 + 0.5 * c1alea(i, 5)).toFixed(2) + '"/>'; }
   return s;
 }
 function c11terre(x, y, r, id) {
@@ -135,8 +135,9 @@ function initCh11Interaction(cfg) {
     s += c16line(60, y, 1130, y, ink, 3, "3 14", 0.5);
     /* forces : même valeur, sens opposés */
     const max = vS > 0 ? sep / 2 - 14 : 190, L0 = 100 * f, L = Math.min(L0, Math.max(30, max)) * vS, cF = elec ? LAB.ink : "#ffd08a";
+    if (!elec) { const g = Math.sign(L) * 9; s += c16arrow(xb + g, y, xb - L - g, y, C11.nuit, 20, 48) + c16arrow(xa - g, y, xa + L + g, y, C11.nuit, 20, 48); }
     s += c16arrow(xb, y, xb - L, y, cF, 9, 30) + c16arrow(xa, y, xa + L, y, cF, 9, 30) + c16dot(xa, y, 9, cF) + c16dot(xb, y, 9, cF);
-    const ly = y - Math.max(ra, rb) - 34;
+    const ly = y - Math.max(ra, rb) - 46;
     s += c11vec(xb, ly, "F", "A/B", { anchor: "middle", fill: cF, size: 48 }) + c11vec(xa, ly, "F", "B/A", { anchor: "middle", fill: cF, size: 48 });
     /* cotes en haut */
     const yc = 74;
@@ -148,7 +149,7 @@ function initCh11Interaction(cfg) {
   function fiche() {
     const c = elec ? "q" : "m", at = attr(), sup = (x, y, a, b) => labT(x, y, a, { size: 46, hand: 1 }) + labT(x, y, b, { size: 46, hand: 1 });
     let b = c11vec(30, 104, "F", "A/B", { size: 46 }) + labT(142, 104, "= " + (elec ? c1i("k") : "−" + c1i("G")), { size: 40, hand: 1 });
-    b += c1frac(330, 92, c16s(c1i(c), "A", 38) + " " + c16s(c1i(c), "B", 38), c1i("d") + "²", 36, 112) + c11vec(398, 104, "u", "A→B", { size: 38, fill: "#b4500f" });
+    b += c1frac(elec ? 292 : 330, 92, c16s(c1i(c), "A", 38) + " " + c16s(c1i(c), "B", 38), c1i("d") + "²", 36, 112) + c11vec(elec ? 362 : 398, 104, "u", "A→B", { size: 38, fill: "#b4500f" });
     b += c16line(34, 160, 478, 160, LAB.paper2, 4) + labT(34, 206, "valeur commune des deux forces", { size: 28, weight: 600, fill: LAB.soft });
     b += labT(34, 284, c1i("F") + " = ", { size: 46, hand: 1 }) + c1frac(206, 268, A + " × " + B, c1nb(D, 1) + "²", 40, 130) + labT(290, 284, c16s(c1i("F"), "0", 46), { size: 46, hand: 1 });
     b += labT(34, 378, "= " + c1nb(F(), 2) + " " + c16s(c1i("F"), "0", 58), { size: 58, hand: 1, fill: C1.brun });
@@ -267,7 +268,7 @@ function initCh11Carte(cfg) {
         s += c16arrow(x - e[0] * a, y - e[1] * a, x + e[0] * a, y + e[1] * a, col, 4, Math.min(17, L * 0.55), 0.85);
       }
     } else if (c.c) {
-      for (let y = 140; y <= 580; y += 63) s += c16line(PG + 14, y, PD - 14, y, col, 4) + c16arrow(560, y, 610, y, col, 4, 24);
+      for (let y = 136; y <= 590; y += 56) s += c16line(PG + 14, y, PD - 14, y, col, 4) + c16arrow(560, y, 610, y, col, 4, 24);
     } else {
       const N = c.s.length > 1 ? 16 : 14;
       c.s.forEach((p, j) => {
@@ -297,12 +298,13 @@ function initCh11Carte(cfg) {
     });
     c.s.forEach((p) => { s += c.m ? c11terre(p[0], p[1], 46, U + "m") : c16dot(p[0], p[1], 40, p[2] > 0 ? C11.plus : C11.moins, null, LAB.ink) + c16line(p[0] - 19, p[1], p[0] + 19, p[1], "#fff", 9) + (p[2] > 0 ? c16line(p[0], p[1] - 19, p[0], p[1] + 19, "#fff", 9) : ""); });
     /* point M : champ, puis force subie par la charge ou la masse test */
-    if (nul) s += labT(M[0] + 30, M[1] - 24, c.c ? "champ négligeable" : "champ nul", { size: 34, weight: 700, fill: LAB.red });
+    if (nul) s += labT(M[0], M[1] - 40, c.c ? c1i("E") + " ≈ 0" : "champ nul", { size: 34, weight: 700, fill: LAB.ink, anchor: "middle" }).replace("<text", '<text stroke="' + LAB.paper + '" stroke-width="12" paint-order="stroke"');
     else {
-      const L = c.c ? 130 : Math.min(150, 60 + 90 * n), ux = e[0] / n, uy = e[1] / n, sg = c.m ? 1 : q, nx = -uy, ny = ux, o = sg > 0 ? 15 : 0;
+      const pr = Math.min.apply(null, c.s.map((p) => Math.hypot(M[0] - p[0], M[1] - p[1])).concat(999)), L = c.c ? 130 : Math.min(150, 60 + 90 * n, Math.max(64, pr - 52)), ux = e[0] / n, uy = e[1] / n, sg = c.m ? 1 : q, nx = -uy, ny = ux, o = sg > 0 ? 15 : 0;
       s += c16arrow(M[0] + nx * o, M[1] + ny * o, M[0] + nx * o + ux * sg * L * 0.72, M[1] + ny * o + uy * sg * L * 0.72, C11.force, 10, 32) + c16arrow(M[0] - nx * o, M[1] - ny * o, M[0] - nx * o + ux * L, M[1] - ny * o + uy * L, C11.champ, 10, 32);
       const lab = (x, y, a, col) => { x = Math.max(44, Math.min(1140, x)); y = Math.max(66, Math.min(H - 34, y)); return c11vec(x, y, a, "", { size: 52, fill: col, anchor: "middle" }).replace(/<text/g, '<text stroke="' + LAB.paper + '" stroke-width="12" paint-order="stroke"'); };
-      s += lab(M[0] + ux * (L + 34) - nx * o * 1.6, M[1] + uy * (L + 34) - ny * o * 1.6 + 16, c.m ? "𝒢" : "E", C11.champ) + lab(M[0] + ux * sg * (L * 0.72 + (sg > 0 ? -10 : 38)) + nx * (sg > 0 ? 54 : 0), M[1] + uy * sg * (L * 0.72 + (sg > 0 ? -10 : 38)) + ny * (sg > 0 ? 54 : 0) + 16, "F", C11.force);
+      const e1 = 50 + o, a1 = Math.max(46, L * 0.62), a2 = Math.max(44, L * 0.5);
+      s += lab(M[0] + ux * a1 - nx * e1, M[1] + uy * a1 - ny * e1 + 20, c.m ? "𝒢" : "E", C11.champ) + lab(M[0] + ux * sg * a2 + nx * e1, M[1] + uy * sg * a2 + ny * e1 + 20, "F", C11.force);
     }
     s += c.m ? c16dot(M[0], M[1], 17, "#fff", null, LAB.ink) + c16dot(M[0], M[1], 7, LAB.ink) : c11q(M[0], M[1], q, 19).replace("<circle", '<circle stroke="#fff" stroke-width="4"');
     return s + "</g>";
@@ -310,11 +312,11 @@ function initCh11Carte(cfg) {
   function fiche() {
     const c = C11_SRC[k], e = E(M[0], M[1]), n = Math.hypot(e[0], e[1]), a = c.m ? "𝒢" : "E", pres = c.s.some((p) => Math.hypot(M[0] - p[0], M[1] - p[1]) < 46);
     let b = labT(34, 58, "Champ en M", { size: 34, weight: 700, fill: "#b4500f" });
-    b += labT(34, 124, c1i(a) + " = " + (pres ? "?" : n < 0.03 ? "0" : c1cs(n, 2) + " " + c16s(c1i(a), "0", 50)), { size: 50, hand: 1 }) + labT(34, 170, c.c ? "même valeur en tout point" : "tangent à la ligne de champ orange", { size: 26, fill: LAB.soft, weight: 600 });
+    b += labT(34, 124, c1i(a) + (!pres && n < 0.03 && c.c ? " " : " = ") + (pres ? "?" : n < 0.03 ? (c.c ? "≈ 0" : "0") : c1cs(n, 2) + " " + c16s(c1i(a), "0", 50)), { size: 50, hand: 1 }) + labT(34, 170, n < 0.03 ? (c.c ? "M n'est pas entre les plaques" : "les deux champs se compensent") : c.c ? "même valeur entre les plaques" : "tangent à la ligne de champ orange", { size: 26, fill: LAB.soft, weight: 600 });
     b += c16line(34, 206, 478, 206, LAB.paper2, 4) + labT(34, 262, c.m ? "Force sur une masse test" : "Force sur la charge test", { size: 34, weight: 700 });
-    b += c11vec(96, 346, "F", "", { size: 56 }) + labT(146, 346, "= " + c1i(c.m ? "m" : "q") + " ×", { size: 54, hand: 1 }) + c11vec(330, 346, a, "", { size: 56, fill: C11.champ });
-    const bon = c.m || q > 0;
-    b += labR(34, 388, 444, 84, 12, bon ? "#cfe6d2" : "#f6cfc4", ' stroke="' + LAB.ink + '" stroke-width="4"') + labT(256, 442, bon ? "même sens que le champ" : "sens opposé au champ", { size: 34, anchor: "middle", weight: 700 });
+    b += c11vec(96, 346, "F", "", { size: 56 }) + labT(146, 346, "= " + c1i(c.m ? "m" : "q") + " ×", { size: 54, hand: 1 }) + c11vec(c.m ? 344 : 330, 346, a, "", { size: 56, fill: C11.champ });
+    const bon = c.m || q > 0, zero = n < 0.03;
+    b += labR(34, 388, 444, 84, 12, zero ? LAB.paper2 : bon ? "#cfe6d2" : "#f6cfc4", ' stroke="' + LAB.ink + '" stroke-width="4"') + labT(256, 442, zero ? (c.c ? "force négligeable" : "aucune force") : bon ? "même sens que le champ" : "sens opposé au champ", { size: 34, anchor: "middle", weight: 700 });
     return c1fiche(574, c.n === "Masse" ? "Champ de gravitation" : "Champ électrostatique", b);
   }
   S = c1scene(cfg, {
@@ -332,9 +334,12 @@ function initCh11Carte(cfg) {
     const m = S.svg.getScreenCTM(); if (!m) return;
     const x = (ev.clientX - m.e) / m.a, y = (ev.clientY - m.f) / m.d;
     if (x < 14 || x > X1 || y < 14 || y > H - 14) return;
-    M = [Math.max(40, Math.min(1150, x)), Math.max(40, Math.min(H - 40, y))]; bouge = true;
+    M = [Math.max(110, Math.min(1080, x)), Math.max(100, Math.min(H - 100, y))]; bouge = true;
+    /* M reste hors des charges ; entre les plaques, il laisse la place aux flèches */
+    C11_SRC[k].s.forEach((p) => { const dx = M[0] - p[0], dy = M[1] - p[1], d = Math.hypot(dx, dy); if (d < 116) M = d < 1 ? [p[0], p[1] - 116] : [p[0] + dx * 116 / d, p[1] + dy * 116 / d]; });
+    if (C11_SRC[k].c) M[0] = x < PG ? 110 : x > PD ? 1070 : Math.max(PG + 115, Math.min(PD - 150, M[0]));
     /* près du milieu de deux charges +, on accroche le point où le champ est nul */
-    if (k === 4 && Math.hypot(M[0] - 590, M[1] - 360) < 16) M = [590, 360];
+    if (k === 4 && Math.hypot(M[0] - 590, M[1] - 360) < 22) M = [590, 360];
     S.maj();
   };
   S.svg.style.cursor = "crosshair";
