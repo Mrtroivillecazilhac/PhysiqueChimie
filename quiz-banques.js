@@ -4561,7 +4561,7 @@ const QUIZ_BANQUES = [
   "titre": "Chapitre 13. Mouvements d'un système",
   "questions": [
    {
-    "prompt": "Quand l'écart temporel Δt devient très petit, le vecteur déplacement M_iM_{i+1} devient…",
+    "prompt": "Quand l'écart temporel Δt devient très petit, le vecteur déplacement devient…",
     "explanation": "C'est la définition même du vecteur vitesse instantané : pour Δt extrêmement court, le déplacement devient tangent à la trajectoire au point considéré.",
     "options": [
      {
