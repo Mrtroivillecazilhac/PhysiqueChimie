@@ -1,0 +1,123 @@
+\newcommand{\chap}{Chapitre 12 · Description d'un fluide au repos}
+\input{pre}\begin{document}
+\fontsize{11}{13.4}\selectfont\setlength{\parskip}{3pt}
+\entete{Série d'entraînement}{270f}{À chercher en classe, sur copie.}{}{Description d'un fluide au repos}
+\begin{consignes}
+\textbf{Exercices 1 et 2 :} le socle, à savoir faire sans hésiter. \textbf{Exercices 3 et 4 :} type baccalauréat ; comme le jour de l'épreuve, seul le total de l'exercice est indiqué. \textbf{Exercice 5 :} pour aller plus loin, plus difficile, facultatif et non évaluable.\par
+Chaque réponse est justifiée et rédigée. Dans chaque exercice noté, 1 point récompense la langue et la clarté du raisonnement.
+\end{consignes}
+\begin{donnees}[Données communes à tous les exercices]
+\begin{liste}
+\item Pression atmosphérique : \Px{atm} = \pdix{1{,}013}{5} Pa. 1 bar = \pdix{1}{5} Pa. Intensité de la pesanteur : $g$ = 9,81 \Nkg. Masse volumique de l'eau : $\rho$ = \pdix{1{,}00}{3} \kgm.
+\item Loi fondamentale de la statique des fluides, axe vertical orienté vers le haut : $\Px{B} - \Px{A} = \rho \times g \times (\zx{A} - \zx{B})$.
+\end{liste}
+\end{donnees}
+
+\fpartie{1}{La pompe à vélo}{10 points}
+\begin{minipage}[c]{0.63\linewidth}
+De l'air est enfermé dans le corps d'une pompe à vélo : le piston est tiré et un doigt bouche la sortie. L'air occupe un volume $V_1$ = 150 mL, à la pression $P_1 = \Px{atm}$. On pousse lentement le piston, à température constante, jusqu'au volume $V_2$ = 60 mL, puis on le maintient immobile. La surface du piston est $S$ = 5,0 cm$^2$.
+\end{minipage}\hfill\begin{minipage}[c]{0.34\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt]\draw(3.7,0.8)--(0.3,0.8)--(0.3,0.5)--(0,0.5)(0,0.3)--(0.3,0.3)--(0.3,0)--(3.7,0);\draw[fill=black!55](-0.12,0.2)rectangle(0,0.6);\fill[black!8](0.32,0.03)rectangle(1.8,0.77);\draw[fill=black!35](1.8,0.02)rectangle(2,0.78);\draw[line width=2pt](2,0.4)--(4.4,0.4);\draw[line width=2.4pt](4.4,0.05)--(4.4,0.75);\node[font=\footnotesize]at(1.06,0.4){air};\node[font=\footnotesize]at(1.9,1.02){piston};\node[font=\footnotesize]at(-0.1,-0.12){doigt};\end{tikzpicture}
+\end{minipage}
+\q{Q1.}{L'air de la pompe est « au repos ». Que signifie cette expression à l'échelle macroscopique ? Que font les entités à l'échelle microscopique ?}{}
+\q{Q2.}{Nommer les trois grandeurs macroscopiques qui reflètent l'agitation, la proximité et les chocs des entités. Donner leurs unités.}{}
+\q{Q3.}{Énoncer la loi de Mariotte, puis calculer la pression $P_2$ de l'air comprimé.}{}
+\q{Q4.}{Expliquer cette augmentation de pression à l'échelle microscopique.}{}
+\q{Q5.}{Calculer la valeur de la force pressante exercée par l'air comprimé sur le piston. La représenter à l'échelle 1 cm pour 50 N.}{}
+\q{Q6.}{L'air extérieur appuie sur l'autre face du piston. On néglige le poids du piston et les frottements. Quelle force la main doit-elle exercer pour le maintenir immobile ?}{}
+\q{Q7.}{On remplit la pompe d'eau à la place de l'air. Peut-on encore enfoncer le piston ? Justifier à l'échelle microscopique.}{}
+\q{Q8.}{Un élève affirme : « Dans un pneu gonflé, les entités sont plus serrées, donc l'air y est forcément plus chaud. » Discuter cette affirmation.}{}
+
+\fpartie{2}{L'eau du château d'eau}{10 points}
+\begin{minipage}[c]{0.61\linewidth}\setlength{\parskip}{3pt}
+Un château d'eau alimente un village. L'eau du réservoir et des canalisations est au repos quand tous les robinets sont fermés. Les altitudes sont repérées sur le schéma. L'air au-dessus du réservoir est à la pression \Px{atm}.
+\q{Q1.}{Donner la valeur de la pression \Px{A} à la surface libre A. Justifier.}{}
+\q{Q2.}{Calculer la pression \Px{B} de l'eau au niveau du robinet B.}{}
+\q{Q3.}{Le manomètre du plombier, branché en B, affiche 4,1 bar. Cet appareil indique l'écart entre la pression de l'eau et la pression atmosphérique. L'affichage est-il cohérent ?}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.36\linewidth}\centering
+\begin{tikzpicture}[x=0.87cm,y=0.95cm,line width=0.8pt]\draw[line width=1pt](-0.2,0)--(5.4,0);\fill[black!14](0.55,2.75)--(1.95,2.75)--(1.95,3.2)--(0.55,3.2)--cycle;\draw(1.05,0)--(1.05,2.3)--(0.5,2.7)--(0.5,3.75)--(2,3.75)--(2,2.7)--(1.45,2.3)--(1.45,0);\fill[black!14](0.55,2.71)--(1.1,2.32)--(1.4,2.32)--(1.95,2.71)--(1.95,2.8)--(0.55,2.8)--cycle;\draw(0.5,3.2)--(2,3.2);
+\draw[line width=2pt,black!45](1.25,2.4)--(1.25,-0.3)--(4.1,-0.3)--(4.1,0.45)--(3.8,0.45);\draw(3.45,0)rectangle(5,1.3);\draw(3.3,1.3)--(4.22,1.95)--(5.15,1.3)--cycle;
+\fill(1.25,3.2)circle(1.6pt)node[above right,font=\footnotesize,inner sep=1.5pt]{A};\fill(3.8,0.45)circle(1.6pt)node[left,font=\footnotesize,inner sep=2pt]{B};
+\draw[-{Stealth[length=5pt]}](5.7,-0.4)--(5.7,3.9)node[right,font=\footnotesize]{$z$};\draw[densely dotted](1.25,3.2)--(5.7,3.2)node[right,font=\footnotesize]{62 m};\draw[densely dotted](4.1,0.45)--(5.7,0.45)node[right,font=\footnotesize]{20 m};\end{tikzpicture}\par\legende{Schéma sans souci d'échelle.}
+\end{minipage}
+\q{Q4.}{Un enfant bouche la sortie du robinet ouvert avec son pouce. La surface de contact avec l'eau est de \mbox{1,2 cm$^2$}. Représenter la force pressante exercée par l'eau sur le pouce et calculer sa valeur.}{}
+\q{Q5.}{Pour qu'une douche fonctionne, l'écart $\Delta P$ entre la pression de l'eau et la pression atmosphérique doit être d'au moins 1,0 bar. Montrer que le pommeau doit se trouver à une distance $h = \dfrac{\Delta P}{\rho \times g}$, au moins, sous la surface de l'eau du réservoir. Une résidence de 12 étages est en projet à côté de la maison. Chaque étage mesure 3,0 m de haut, et l'altitude du pommeau de douche au rez-de-chaussée est de 21 m. Tous les étages auront-ils une douche correcte ?}{}
+\q{Q6.}{\ouv Le maire propose de construire un réservoir deux fois plus large pour augmenter la pression. Qu'en penser ?}{}
+
+\fpartie{3}{Respirer sous l'eau avec un long tuba}{10 points}
+Dans les dessins animés, un héros se cache au fond d'un étang et respire par une longue paille. Cet exercice montre pourquoi c'est impossible, puis étudie d'autres façons de descendre sous l'eau.
+\begin{docu}{Document 1. Le tuba}
+\begin{minipage}[c]{0.66\linewidth}
+Le nageur respire l'air de la surface : l'air de ses poumons reste à la pression \Px{atm}. L'eau, elle, appuie sur sa cage thoracique, modélisée par une surface plane d'aire $S$ = \pdix{6{,}0}{-2} m$^2$, à la profondeur $h$.\par
+Pour inspirer, les muscles doivent repousser l'eau. Dans la durée, ils ne peuvent pas compenser un écart de pression supérieur à \pdix{4{,}0}{3} Pa environ. En Europe, la norme EN 1972 limite la longueur d'un tuba d'adulte à 38 cm.
+\end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt]\fill[black!9](0,-1.75)rectangle(4,0);\draw(0,0)sin(0.25,0.06)cos(0.5,0)sin(0.75,-0.06)cos(1,0)sin(1.25,0.06)cos(1.5,0)sin(1.75,-0.06)cos(2,0)sin(2.25,0.06)cos(2.5,0)sin(2.75,-0.06)cos(3,0)sin(3.25,0.06)cos(3.5,0)sin(3.75,-0.06)cos(4,0);
+\draw[line width=2.4pt,black!60](1.25,0.45)--(1.25,-0.95)--(1.42,-1.05);\draw[fill=white](1.62,-1.08)circle(0.23);\draw[fill=white,rounded corners=4pt](1.9,-1.32)rectangle(3.2,-0.88);\draw[densely dashed](2.05,-1.22)rectangle(2.75,-0.98);\node[font=\scriptsize]at(2.4,-1.52){air des poumons};\draw[cote](3.6,0)--(3.6,-1.1)node[midway,right,font=\footnotesize]{$h$};\node[font=\footnotesize]at(0.45,-0.35){eau};\node[font=\footnotesize]at(0.45,0.35){air};\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\begin{docu}{Document 2. L'apnée}
+Un apnéiste descend avec l'air qu'il a inspiré en surface : $V_0$ = 6,0 L à la pression \Px{atm}. La cage thoracique est souple : l'air des poumons est à tout moment à la même pression que l'eau, et sa température ne varie pas. On a longtemps cru que les poumons ne pouvaient pas être comprimés au-dessous de leur volume résiduel, voisin de 1,5 L. En 1976, Jacques Mayol a pourtant atteint \mbox{100 m} de profondeur.
+\end{docu}
+\q{Q1.}{Sur un schéma de la paroi de la cage thoracique, représenter la force pressante exercée par l'eau et celle exercée par l'air des poumons, dans le cas du tuba. Laquelle a la plus grande valeur ?}{}
+\q{Q2.}{Montrer que l'ensemble de ces deux forces équivaut à une force de valeur $F = \rho \times g \times h \times S$. Préciser son sens.}{}
+\q{Q3.}{Calculer cette valeur pour un tuba qui permettrait de descendre à $h$ = 1,0 m. La comparer au poids d'un objet familier.}{}
+\q{Q4.}{Déterminer la profondeur maximale à laquelle on peut respirer durablement avec un tuba. La norme est-elle justifiée ?}{}
+\q{Q5.}{Calculer le volume de l'air des poumons d'un apnéiste à 10 m de profondeur. Pourquoi sa poitrine n'est-elle pas écrasée comme celle du héros des dessins animés ?}{}
+\q{Q6.}{À quelle profondeur maximale s'attendait-on avant 1976 ? Confronter ce résultat à la plongée de Jacques Mayol et critiquer le modèle. \initia}{}
+\q{Q7.}{Un plongeur avec bouteille respire, à 10 m de profondeur, un air à la pression de l'eau. Il remplit ses poumons (6,0 L), puis remonte sans souffler. Expliquer, à l'aide d'un calcul, le danger de cette remontée.}{}
+
+\clearpage\fpartie{4}{Le volume oublié}{10 points}
+Une classe teste la loi de Mariotte avec une seringue, un capteur de pression et un microcontrôleur. Les produits $P \times V$ ne sont pas constants. La loi est-elle fausse ?
+\begin{docu}{Document 1. Le montage et le capteur}
+\begin{minipage}[c]{0.6\linewidth}
+La seringue graduée est reliée au capteur par un tuyau souple de longueur 30 cm et de diamètre intérieur 4,0 mm. Le capteur délivre une tension $U$ qui est une fonction affine de la pression : $P = a \times U + b$. D'après la notice, $U$ = 0,50 V pour 500 hPa et $U$ = 4,50 V pour 2 500 hPa. L'incertitude-type sur la pression est de 5 hPa.
+\end{minipage}\hfill\begin{minipage}[c]{0.38\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt]\draw[fill=black!12](0,0)rectangle(1.15,0.75);\node[font=\scriptsize]at(0.57,0.38){capteur};\draw[line width=2.4pt,black!45](1.15,0.38)..controls(1.6,0.38)and(1.5,1)..(2,1)..controls(2.3,1)and(2.2,0.4)..(2.55,0.4);\node[font=\scriptsize]at(1.95,1.22){tuyau};\draw(5.1,0.75)--(2.7,0.75)--(2.7,0.5)--(2.5,0.5)(2.5,0.3)--(2.7,0.3)--(2.7,0.05)--(5.1,0.05);\fill[black!8](2.73,0.08)rectangle(4.1,0.72);\draw[fill=black!35](4.1,0.07)rectangle(4.25,0.73);\draw[line width=1.8pt](4.25,0.4)--(5.6,0.4)(5.6,0.1)--(5.6,0.7);\node[font=\scriptsize]at(3.4,0.4){air};\node[font=\scriptsize]at(4,-0.2){seringue};\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\begin{docu}{Document 2. Les mesures}
+\begin{minipage}[c]{0.56\linewidth}
+On enfonce le piston lentement, à température constante. $V$ est le volume lu sur la seringue.\par\vspace{3pt}
+{\small\setlength{\tabcolsep}{4.4pt}\begin{tabular}{|l|c|c|c|c|c|}\hline $V$ (mL) & 60 & 50 & 40 & 30 & 25 \\\hline $P$ (hPa) & 1 013 & 1 203 & 1 470 & 1 910 & 2 230 \\\hline $1/P$ ($10^{-4}$ hPa$^{-1}$) & 9,87 & 8,31 & 6,80 & 5,24 & 4,48 \\\hline\end{tabular}}\par\vspace{4pt}
+Quand on ramène ensuite le piston sur la graduation \mbox{60 mL}, le capteur affiche de nouveau 1 013 hPa.
+\end{minipage}\hfill\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}\begin{axis}[width=7.2cm,height=5.1cm,xmin=0,xmax=11,ymin=-10,ymax=65,xtick distance=2,ytick distance=20,minor x tick num=1,minor y tick num=3,papier,axis lines=box,extra x ticks={},xlabel={$1/P$ ($10^{-4}$ hPa$^{-1}$)},ylabel={$V$ (mL)},tick label style={font=\scriptsize},label style={font=\footnotesize}]
+\addplot[only marks,mark=x,mark size=3.4pt,line width=1.1pt]coordinates{(9.87,60)(8.31,50)(6.80,40)(5.24,30)(4.48,25)};\addplot[line width=0.8pt,domain=0:10.6]{6.483*x-4};\end{axis}\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\q{Q1.}{Déterminer les constantes $a$ et $b$. Recopier et compléter l'instruction du microcontrôleur : \mbox{\texttt{pression = \ldots\ * tension + \ldots}}}{}
+\q{Q2.}{Avant l'expérience, le capteur mesure 1,53 V dans l'air de la salle. La station météo voisine annonce \mbox{1 013 hPa}. Le capteur est-il fiable ?}{}
+\q{Q3.}{Calculer les produits $P \times V$. Avec le matériel utilisé, une erreur de mesure peut les faire varier d'environ 1 \%, dans un sens ou dans l'autre. Les écarts observés s'expliquent-ils ainsi ?}{}
+\q{Q4.}{Deux élèves proposent une explication. Aya : « De l'air s'échappe quand on appuie. » Marc : « On a oublié l'air du tuyau. » Quelle observation du document 2 écarte l'une des deux hypothèses ?}{}
+\q{Q5.}{On note $v$ le volume d'air du tuyau. Montrer que, si la loi de Mariotte est vraie, $V = \dfrac{k}{P} - v$, où $k$ est une constante. Le graphique est-il en accord avec cette relation ?}{}
+\q{Q6.}{L'incertitude-type sur la valeur de $v$ lue sur le graphique est de 0,3 mL. Déterminer si la valeur de $v$ confirme l'hypothèse de Marc. \initia}{}
+\begin{minipage}[c]{0.45\linewidth}\setlength{\parskip}{3pt}
+\q{Q7.}{Les élèves reprennent leurs calculs avec le programme ci-contre. Recopier et compléter la ligne 5.}{}
+\q{Q8.}{Le programme affiche \texttt{64817} et \texttt{139}, en hPa·mL : la moyenne et l'écart-type. Répondre à la question de l'introduction.}{}
+\end{minipage}\hfill\begin{minipage}[c]{0.53\linewidth}
+\begin{tcolorbox}[colback=black!4,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=4pt,top=3pt,bottom=3pt,fontupper=\ttfamily\small]
+1~~import numpy as np\\ 2~~V = np.array([60, 50, 40, 30, 25])\\ 3~~P = np.array([1013, 1203, 1470, 1910, 2230])\\ 4~~v = 4.0\\ 5~~produit = \ldots\\ 6~~print(np.mean(produit),\\ \mbox{~~~~~~~~~np.std(produit, ddof=1))}
+\end{tcolorbox}
+\end{minipage}
+
+\clearpage\fpartie{5}{Pour aller plus loin : jusqu'où monte l'air ?}{facultatif}
+{\small\itshape Exercice plus difficile, facultatif et non évaluable. Une barre dans la marge signale une question non guidée : toute piste pertinente a de la valeur.\par}
+\begin{docu}{Document. Découper l'atmosphère en tranches}
+\begin{minipage}[c]{0.7\linewidth}
+L'air est compressible : sa masse volumique $\rho$ diminue avec l'altitude. La loi fondamentale de la statique des fluides ne s'applique donc pas à toute l'atmosphère. Mais, dans une \textbf{tranche assez mince}, $\rho$ varie très peu et on peut utiliser cette loi. On découpe l'atmosphère en tranches d'épaisseur $e$, numérotées à partir du sol. On note $P_n$ la pression en bas de la tranche $n$ ; $P_0$ = \Px{atm} est la pression au sol. On suppose que la température est la même partout.
+\end{minipage}\hfill\begin{minipage}[c]{0.27\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.7pt]\foreach\i/\c in{0/26,1/18,2/11,3/6}{\draw[fill=black!\c](0,\i*0.52)rectangle(2.1,\i*0.52+0.52);}\foreach\i/\t in{0/P_0,1/P_1,2/P_2,3/P_3}{\node[font=\footnotesize,anchor=west]at(2.15,\i*0.52){$\t$};}\draw[cote](-0.25,0)--(-0.25,0.52)node[midway,left,font=\footnotesize]{$e$};\node[font=\scriptsize]at(1.05,0.26){tranche 0};\node[font=\scriptsize]at(1.05,0.78){tranche 1};\draw[line width=1.2pt](-0.4,0)--(2.2,0);\end{tikzpicture}
+\end{minipage}
+\end{docu}
+\begin{donnees}
+Au sol : $\rho_0$ = 1,20 \kgm. Sommet de l'Everest : altitude 8 849 m, pression mesurée en octobre 1981 : 337 hPa. Rayon de la Terre : \pdix{6{,}37}{6} m. Aire d'une sphère de rayon $R$ : $4 \pi R^2$.
+\end{donnees}
+\q{Q1.}{Si l'air était incompressible, de masse volumique $\rho_0$, quelle serait la hauteur $H$ de l'atmosphère ? Commenter.}{}
+\q{Q2.}{À l'aide de la loi de Mariotte, montrer que la masse volumique de l'air à la pression $P$ est $\rho = \rho_0 \times \dfrac{P}{P_0}$.}{}
+\q{Q3.}{En appliquant la loi fondamentale à la tranche $n$, montrer que $P_{n+1} = P_n \times \left(1 - \dfrac{e}{H}\right)$. Quelle est la nature de la suite $(P_n)$ ?}{}
+\q{Q4.}{On choisit $e$ = 100 m. Calculer la pression à 5 500 m d'altitude et la comparer à la pression au sol.}{}
+\begin{barre}
+\q{Q5.}{Estimer la pression au sommet de l'Everest avec $e$ = 100 m, puis avec $e$ = 1 000 m. Le second résultat est plus proche de la mesure : est-ce un meilleur choix ? Quelle hypothèse du modèle faut-il plutôt remettre en cause ?}{}
+\q{Q6.}{Estimer la masse totale de l'atmosphère.}{}
+\end{barre}
+\end{document}

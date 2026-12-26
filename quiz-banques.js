@@ -4485,8 +4485,8 @@ const QUIZ_BANQUES = [
   "titre": "Chapitre 12. Fluide au repos",
   "questions": [
    {
-    "prompt": "Sur l'animation microscopique, si on augmente la température sans changer la masse volumique, qu'est-ce qui augmente ?",
-    "explanation": "Une température plus élevée signifie une agitation plus grande des entités : elles se déplacent plus vite, donc heurtent la paroi plus souvent — la pression augmente.",
+    "prompt": "On chauffe un gaz enfermé dans une bouteille rigide. Qu'est-ce qui augmente ?",
+    "explanation": "Une température plus élevée signifie une agitation plus grande des entités : elles se déplacent plus vite, donc heurtent la paroi plus souvent : la pression augmente.",
     "options": [
      {
       "text": "La fréquence des chocs sur la paroi (donc la pression)",
@@ -4500,8 +4500,43 @@ const QUIZ_BANQUES = [
       "text": "La taille des particules",
       "correct": false
      }
-    ],
-    "contexte": true
+    ]
+   },
+   {
+    "prompt": "Dans un lac, la pression à la surface vaut 1,0 × 10⁵ Pa. À quelle profondeur vaut-elle environ 4,0 × 10⁵ Pa ?",
+    "explanation": "La différence de pression est de 3,0 × 10⁵ Pa. Elle augmente d'environ 1,0 × 10⁵ Pa tous les 10 m : il faut descendre à 30 m.",
+    "options": [
+     {
+      "text": "30 m",
+      "correct": true
+     },
+     {
+      "text": "40 m",
+      "correct": false
+     },
+     {
+      "text": "4 m",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Quel est le sens de la force pressante exercée par un fluide sur une paroi ?",
+    "explanation": "La force pressante est perpendiculaire à la paroi et orientée du fluide vers la paroi : le fluide pousse, il n'aspire jamais.",
+    "options": [
+     {
+      "text": "Du fluide vers la paroi",
+      "correct": true
+     },
+     {
+      "text": "De la paroi vers le fluide",
+      "correct": false
+     },
+     {
+      "text": "Toujours vers le bas",
+      "correct": false
+     }
+    ]
    },
    {
     "prompt": "D'après la loi de Mariotte, si la pression P d'un gaz double (à T et n constantes), son volume V double aussi.",
