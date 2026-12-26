@@ -5,16 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 15. Structure des entités organiques (1ère spé PC)</title>
 <link rel="stylesheet" href="styles.css?v=latex4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <script src="animations-common.js"></script>
-<script src="animations-ch15.js?v=latex1"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-ch1.js?v=design5"></script>
+<script src="animations-ch15.js?v=design1"></script>
 <script src="modules-common.js"></script>
-<style>
-  .nomen-name{
-    text-align:center; font-family:var(--font-display); font-size:1.4rem;
-    color:var(--yellow); background:rgba(0,0,0,0.18); border:1px solid var(--line);
-    border-radius:10px; padding:12px; margin:10px 0;
-  }
-</style>
 <style>
   /* ---------- Lien vers les slides du cours (page-head) ---------- */
   .slides-link{
@@ -24,6 +20,11 @@
     padding:6px 14px; transition:background 0.2s ease, color 0.2s ease;
   }
   .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
+  .course-text table{ width:100%; border-collapse:collapse; font-size:0.94rem; }
+  .course-text th, .course-text td{ text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .course-text th{ color:var(--yellow); }
+  .course-text:has(> table){ overflow-x:auto; }
+  .mode-panel section{ min-width:0; }
 </style>
 </head>
 <body>
@@ -41,7 +42,11 @@
   <h1><span class="ch-num">Chapitre 15</span> Structure des entités organiques</h1>
 </header>
 
-<nav class="ressources seul" aria-label="Ressources du chapitre">
+<nav class="ressources" aria-label="Ressources du chapitre">
+  <div class="res-groupe" data-g="classe">
+    <p class="res-titre">En classe</p>
+    <a class="res res-serie" href="imprimables/serie-organique-1ere.pdf" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">✏️</span><span class="res-tx"><b>Série d'exercices</b><span>Entités organiques, PDF</span></span></a>
+  </div>
   <div class="res-groupe" data-g="cours">
     <p class="res-titre">Pour suivre le cours</p>
     <a class="res res-slides" href="slides/ch15-1ere.html" target="_blank" rel="noopener"><span class="res-ic" aria-hidden="true">📽️</span><span class="res-tx"><b>Slides</b><span>Revoir le cours projeté</span></span></a>
@@ -77,9 +82,10 @@
     <div class="objectifs-box">
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
-        <li>Savoir identifier un groupe caractéristique et la famille de composés associée</li>
-        <li>Savoir nommer une molécule organique oxygénée (préfixe-racine-suffixe)</li>
-        <li>Savoir exploiter un spectre infrarouge pour identifier des groupes caractéristiques</li>
+        <li>Passer d'un modèle moléculaire à une formule brute ou semi-développée, et décrire la géométrie d'une molécule organique</li>
+        <li>Identifier un groupe caractéristique et la famille de composés associée : alcool, aldéhyde, cétone, acide carboxylique</li>
+        <li>Justifier le nom d'une molécule simple à partir de sa formule semi-développée, et inversement</li>
+        <li>Exploiter un spectre infrarouge à partir de valeurs de référence</li>
       </ul>
     </div>
   </section>
@@ -88,121 +94,155 @@
     <h2>1a. Modélisation des molécules</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      Dans un modèle moléculaire, chaque atome est modélisé par une boule de taille et de couleur <strong>déterminées</strong>. La formule <strong>brute</strong> indique la nature et le nombre des atomes de la molécule.
+      Une molécule <strong>organique</strong> est formée d'atomes de <strong>carbone</strong> et d'hydrogène, souvent accompagnés d'autres atomes, comme l'oxygène.
     </div>
     <p class="course-text">
-      Dans une formule semi-développée, les liaisons sont représentées par des tirets, sauf celles engagées par les atomes d'<strong>hydrogène</strong>.
+      Dans un <strong>modèle moléculaire</strong>, chaque atome est représenté par une boule de taille et de couleur <strong>déterminées</strong> : noir pour C, blanc pour H, rouge pour O. Le modèle éclaté montre les liaisons et les angles ; le modèle compact montre la place occupée.
+    </p>
+    <div class="course-text"><table>
+      <tr><th>Écriture</th><th>Ce qu'elle montre</th><th>Exemple : l'éthanol</th></tr>
+      <tr><td>formule brute</td><td>la nature et le nombre des atomes</td><td>C<sub>2</sub>H<sub>6</sub>O</td></tr>
+      <tr><td>formule semi-développée</td><td>l'enchaînement des atomes : toutes les liaisons, sauf celles des atomes d'hydrogène</td><td>CH<sub>3</sub> − CH<sub>2</sub> − OH</td></tr>
+    </table></div>
+    <div class="warning-box">
+      <span class="box-label">⚠️ Attention</span>
+      La formule brute ne suffit pas pour identifier une molécule. La propanone et le propanal ont la même formule brute, C<sub>3</sub>H<sub>6</sub>O, mais ce sont deux molécules différentes.
+    </div>
+    <p class="course-text">
+      <strong>Géométrie.</strong> Autour d'un atome de carbone qui forme <strong>quatre liaisons simples</strong>, la géométrie est <strong>tétraédrique</strong> (angles voisins de 109°). Autour du carbone d'une liaison C=O, elle est <strong>triangulaire plane</strong> (angles voisins de 120°).
+    </p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Compte les atomes, écris les deux formules, puis vérifie. Fais tourner le modèle pour voir sa géométrie.</p>
+    <div id="molCours"></div>
+  </section>
+
+  <section>
+    <h2>1b. Le squelette carboné</h2>
+    <div class="definition-box">
+      <span class="box-label">📘 Définition</span>
+      Le <strong>squelette carboné</strong> d'une molécule est l'enchaînement de ses atomes de carbone. Il est <strong>saturé</strong> si toutes les liaisons entre atomes de carbone sont <strong>simples</strong>.
+    </div>
+    <div class="course-text"><table>
+      <tr><th>Squelette saturé</th><th>Description</th><th>Exemple</th></tr>
+      <tr><td>linéaire</td><td>les atomes C se suivent en une seule chaîne</td><td>butane : CH<sub>3</sub> − CH<sub>2</sub> − CH<sub>2</sub> − CH<sub>3</sub></td></tr>
+      <tr><td>ramifié</td><td>un ou plusieurs groupes sont fixés sur la chaîne</td><td>2-méthylpropane : CH<sub>3</sub> − CH(CH<sub>3</sub>) − CH<sub>3</sub></td></tr>
+    </table></div>
+    <p class="course-text">
+      Un squelette peut aussi se refermer en anneau : il est <strong>cyclique</strong> (exemple : le cyclobutane). Savoir nommer ces molécules n'est pas demandé en première.
+    </p>
+    <p class="course-text">
+      Les molécules formées uniquement de C et H, à squelette saturé non cyclique, sont les <strong>alcanes</strong>. Leur formule brute est de la forme C<sub>n</sub>H<sub>2n+2</sub>.
     </p>
   </section>
 
   <section>
-    <h2>1b. Groupes caractéristiques et familles de composés</h2>
+    <h2>1c. Groupes caractéristiques et familles de composés</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      Un groupe caractéristique est un groupement spécifique d'atomes qui ne contient pas uniquement des atomes de C et <strong>H</strong>.
+      Un <strong>groupe caractéristique</strong> est un groupe d'atomes qui ne contient pas uniquement des atomes de C et <strong>H</strong>. Il donne à la molécule des propriétés particulières. Les molécules qui possèdent le même groupe forment une <strong>famille</strong>.
     </div>
-    <div class="recall-box">
-      <span class="box-label">📌 À retenir</span>
-      Groupe hydroxyle → famille <strong>alcool</strong> → R−OH. Groupe carbonyle terminal → famille <strong>aldéhyde</strong>. Groupe carbonyle interne → famille <strong>cétone</strong>. Groupe carboxyle → famille acide <strong>carboxylique</strong>.
-    </div>
+    <div class="course-text"><table>
+      <tr><th>Groupe caractéristique</th><th>Famille</th><th>Formule générale</th><th>Exemple</th></tr>
+      <tr><td>hydroxyle −OH, sur un C à quatre liaisons simples</td><td><strong>alcool</strong></td><td>R − OH</td><td>éthanol</td></tr>
+      <tr><td>carbonyle C=O, dont le C porte au moins un atome <strong>H</strong></td><td><strong>aldéhyde</strong></td><td>R − CHO</td><td>éthanal</td></tr>
+      <tr><td>carbonyle C=O, dont le C est lié à <strong>deux atomes C</strong></td><td><strong>cétone</strong></td><td>R − CO − R'</td><td>propanone</td></tr>
+      <tr><td>carboxyle : C=O et −OH sur le <strong>même</strong> atome C</td><td><strong>acide carboxylique</strong></td><td>R − COOH</td><td>acide éthanoïque</td></tr>
+    </table></div>
     <p class="course-text">
-      R n'est pas le symbole d'un atome mais désigne un groupe <strong>hydrocarboné</strong> constitué d'atomes de carbone et d'hydrogène.
+      R n'est pas le symbole d'un atome : il désigne un groupe <strong>hydrocarboné</strong>, formé d'atomes C et H. Pour un aldéhyde ou un acide, R peut aussi être un simple atome H.
     </p>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 4 familles, 4 groupes — tous avec un O, mais bien différents.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="fgAlcoolCours">Alcool</button>
-      <button class="toggle-btn" id="fgAldehydeCours">Aldéhyde</button>
-      <button class="toggle-btn" id="fgCetoneCours">Cétone</button>
-      <button class="toggle-btn" id="fgAcideCours">Acide carboxylique</button>
+    <div class="warning-box">
+      <span class="box-label">⚠️ Attention</span>
+      Le −OH d'un groupe carboxyle ne compte pas comme un groupe hydroxyle : l'acide éthanoïque n'est pas un alcool. Une molécule peut porter plusieurs groupes caractéristiques séparés, et appartenir à plusieurs familles.
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="fgSvgCours" viewBox="0 0 220 150"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="anim-readout" id="fgReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Sept flacons du quotidien : trouve la famille de chaque molécule.</p>
+    <div id="famCours"></div>
   </section>
 
   <section>
     <h2>2. Le nom et la formule semi-développée</h2>
     <p class="course-text">
-      Le nom des molécules organiques oxygénées est de la forme : préfixe – <strong>racine</strong> – <strong>suffixe</strong>.
+      Le nom d'une molécule organique se construit en trois morceaux : préfixe – <strong>racine</strong> – <strong>suffixe</strong>.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      Le suffixe indique la <strong>famille</strong> de composés. La racine indique le nombre d'atomes de <strong>carbone</strong> dans la chaîne principale. Le préfixe indique la position et la nature du groupe <strong>alkyle</strong>.
+      Le <strong>suffixe</strong> indique la famille. La <strong>racine</strong> indique le nombre d'atomes de <strong>carbone</strong> de la chaîne principale. Le <strong>préfixe</strong> indique la position et la nature des groupes <strong>alkyle</strong>.
     </div>
+    <div class="course-text"><table>
+      <tr><th>Atomes C</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+      <tr><td><strong>Racine</strong></td><td>méthan</td><td>éthan</td><td>propan</td><td>butan</td><td>pentan</td><td>hexan</td><td>heptan</td><td>octan</td></tr>
+    </table></div>
+    <div class="course-text"><table>
+      <tr><th>Famille</th><th>alcane</th><th>alcool</th><th>aldéhyde</th><th>cétone</th><th>acide carboxylique</th></tr>
+      <tr><td><strong>Suffixe</strong></td><td>-e</td><td>-ol</td><td>-al</td><td>-one</td><td>acide … -oïque</td></tr>
+    </table></div>
+    <div class="course-text"><table>
+      <tr><th>Groupe alkyle</th><th>−CH<sub>3</sub></th><th>−CH<sub>2</sub>−CH<sub>3</sub></th><th>−CH<sub>2</sub>−CH<sub>2</sub>−CH<sub>3</sub></th></tr>
+      <tr><td><strong>Préfixe</strong></td><td>méthyl</td><td>éthyl</td><td>propyl</td></tr>
+    </table></div>
+    <div class="method-box">
+      <span class="box-label">🔧 Méthode : nommer une molécule</span>
+      <ul>
+        <li><strong>Suffixe :</strong> repérer le groupe caractéristique et l'atome de carbone <strong>fonctionnel</strong> (celui du groupe C=O, ou celui qui porte −OH).</li>
+        <li><strong>Racine :</strong> chercher la chaîne la plus longue qui <strong>contient</strong> le carbone fonctionnel : c'est la chaîne principale.</li>
+        <li><strong>Numéros :</strong> numéroter cette chaîne pour que le carbone fonctionnel ait le <strong>plus petit</strong> numéro possible.</li>
+        <li><strong>Préfixe :</strong> nommer les groupes alkyle et donner leur numéro.</li>
+      </ul>
+    </div>
+    <p class="course-text">
+      <strong>Exemple.</strong> CH<sub>3</sub> − CH(CH<sub>3</sub>) − CH(OH) − CH<sub>3</sub>. Le groupe hydroxyle indique un alcool : suffixe -ol. La chaîne principale contient 4 atomes C : racine butan. En numérotant à partir de la droite, le carbone fonctionnel porte le numéro 2 (il aurait le numéro 3 dans l'autre sens). Un groupe méthyle est fixé sur le carbone 3. Le nom est <strong>3-méthylbutan-2-ol</strong>.
+    </p>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention</span>
-      La chaîne principale est numérotée de sorte que le numéro de l'atome de carbone <strong>fonctionnel</strong> soit le plus petit possible.
+      Le carbone fonctionnel d'un aldéhyde ou d'un acide carboxylique est toujours en bout de chaîne : il porte le numéro 1, qu'on n'écrit pas. Pour un alcane, on donne le plus petit numéro possible au groupe alkyle.
     </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis la famille, le nombre de carbones et la position : construis le nom toi-même.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="nbAlcaneCours">Alcane</button>
-      <button class="toggle-btn" id="nbAlcoolCours">Alcool</button>
-      <button class="toggle-btn" id="nbAldehydeCours">Aldéhyde</button>
-      <button class="toggle-btn" id="nbCetoneCours">Cétone</button>
-      <button class="toggle-btn" id="nbAcideCours">Acide carboxylique</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:280px;">
-        <svg id="nbSvgCours" viewBox="0 0 220 140"></svg>
-        <div class="nomen-name" id="nbNameCours"></div>
-      </div>
-      <div class="anim-controls">
-        <label>Nombre de carbones</label>
-        <input type="range" id="nbNCours" min="1" max="8" value="4" step="1">
-        <label>Position du groupe fonctionnel</label>
-        <input type="range" id="nbPosCours" min="1" max="4" value="1" step="1">
-        <div class="actions" style="justify-content:flex-start; margin-top:12px;">
-          <button id="nbBranchBtnCours" style="background:var(--coral); color:var(--board); border:none; font-family:var(--font-display); font-size:0.9rem; padding:8px 14px; border-radius:8px; cursor:pointer;">+ Ajouter une ramification</button>
-        </div>
-        <div id="nbBranchZoneCours" style="display:none; gap:8px; align-items:center; margin-top:10px;">
-          <span style="font-size:0.78rem; color:var(--chalk-dim);">position</span>
-          <select id="nbBranchPosCours" style="font-family:var(--font-body); font-size:0.8rem; background:var(--board-2); color:var(--chalk); border:1px solid var(--line); border-radius:6px; padding:2px 4px;"></select>
-          <select id="nbBranchAlkylCours" style="font-family:var(--font-body); font-size:0.8rem; background:var(--board-2); color:var(--chalk); border:1px solid var(--line); border-radius:6px; padding:2px 4px;">
-            <option value="methyl">méthyl</option>
-            <option value="ethyl">éthyl</option>
-            <option value="propyl">propyl</option>
-            <option value="butyl">butyl</option>
-          </select>
-        </div>
-        <div class="anim-readout" id="nbReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text">
+      <strong>Du nom à la formule :</strong> dessiner la chaîne principale (racine), placer le groupe caractéristique (suffixe), puis les groupes alkyle (préfixe). Compléter enfin avec des atomes H, pour que chaque atome C forme <strong>quatre</strong> liaisons.
+    </p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Écris le nom, puis choisis un sens de numérotation : est-ce le bon ?</p>
+    <div id="nomCours"></div>
   </section>
 
   <section>
     <h2>3a. Le spectre infrarouge</h2>
+    <p class="course-text">
+      Les liaisons d'une molécule <strong>vibrent</strong>. Quand un rayonnement infrarouge a le bon nombre d'ondes, une liaison l'absorbe et vibre davantage. Ce nombre d'ondes dépend de la liaison : il permet de la reconnaître.
+    </p>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      Un spectre infrarouge présente en abscisse le nombre d'ondes σ (en cm⁻¹), et en ordonnée la <strong>transmittance</strong> T en pourcent. Plus une onde est <strong>absorbée</strong>, plus T est faible.
+      Un <strong>spectre infrarouge</strong> présente la <strong>transmittance</strong> T (en %) en fonction du <strong>nombre d'ondes</strong> σ (en cm⁻¹). L'axe des abscisses est gradué de droite à gauche.
+    </div>
+    <div class="formula">σ = <span class="frac"><span class="num">1</span><span class="den">λ</span></span></div>
+    <p class="course-text">
+      <em>σ</em> s'exprime en cm⁻¹ si la longueur d'onde <em>λ</em> est en cm. Rappel : 1 µm = 10⁻⁴ cm.
+    </p>
+    <div class="recall-box">
+      <span class="box-label">📌 À retenir</span>
+      Plus le rayonnement est <strong>absorbé</strong>, plus T est <strong>faible</strong> : une bande d'absorption pointe vers le bas. Une bande est <strong>forte</strong> si T y est faible, <strong>large</strong> si elle s'étale sur un grand intervalle de nombres d'ondes.
     </div>
   </section>
 
   <section>
     <h2>3b. Bandes d'absorption caractéristiques</h2>
+    <div class="course-text"><table>
+      <tr><th>Liaison</th><th>Nombre d'ondes (cm⁻¹)</th><th>Allure de la bande</th></tr>
+      <tr><td>O−H d'un alcool</td><td>3 200 à 3 400</td><td>forte et large</td></tr>
+      <tr><td>O−H d'un acide carboxylique</td><td>2 600 à 3 200</td><td>forte et très large</td></tr>
+      <tr><td>C=O</td><td>1 700 à 1 760</td><td>forte et fine</td></tr>
+    </table></div>
+    <div class="print-only"><svg viewBox="0 0 715 210" width="715" height="210" data-print-width="1.0" font-family="Latin Modern Roman, serif"><rect x="87.9" y="20" width="17.6" height="150" fill="#e8c468" opacity="0.45"/><text x="96.8" y="15" font-size="12" font-weight="700" text-anchor="middle" fill="black">O−H</text><path d="M35 20 V170 H335" fill="none" stroke="black" stroke-width="1.2"/><text x="30" y="174.0" font-size="11" text-anchor="end" fill="black">0</text><text x="30" y="99.0" font-size="11" text-anchor="end" fill="black">50</text><text x="30" y="24.0" font-size="11" text-anchor="end" fill="black">100</text><path d="M35.0 170 v4" stroke="black" stroke-width="1"/><text x="35.0" y="187" font-size="11" text-anchor="middle" fill="black">4 000</text><path d="M123.2 170 v4" stroke="black" stroke-width="1"/><text x="123.2" y="187" font-size="11" text-anchor="middle" fill="black">3 000</text><path d="M211.5 170 v4" stroke="black" stroke-width="1"/><text x="211.5" y="187" font-size="11" text-anchor="middle" fill="black">2 000</text><path d="M299.7 170 v4" stroke="black" stroke-width="1"/><text x="299.7" y="187" font-size="11" text-anchor="middle" fill="black">1 000</text><path d="M35.0 30.1 L35.9 30.1 L36.8 30.1 L37.6 30.1 L38.5 30.1 L39.4 30.1 L40.3 30.1 L41.2 30.1 L42.1 30.1 L42.9 30.1 L43.8 30.1 L44.7 30.1 L45.6 30.1 L46.5 30.1 L47.4 30.1 L48.2 30.1 L49.1 30.1 L50.0 30.1 L50.9 30.1 L51.8 30.1 L52.6 30.1 L53.5 30.1 L54.4 30.1 L55.3 30.2 L56.2 30.2 L57.1 30.2 L57.9 30.2 L58.8 30.2 L59.7 30.2 L60.6 30.2 L61.5 30.3 L62.4 30.3 L63.2 30.4 L64.1 30.5 L65.0 30.6 L65.9 30.8 L66.8 31.2 L67.6 31.6 L68.5 32.2 L69.4 33.1 L70.3 34.2 L71.2 35.7 L72.1 37.7 L72.9 40.2 L73.8 43.4 L74.7 47.3 L75.6 52.0 L76.5 57.5 L77.4 63.9 L78.2 71.0 L79.1 78.7 L80.0 86.8 L80.9 95.2 L81.8 103.5 L82.6 111.5 L83.5 119.1 L84.4 125.9 L85.3 132.0 L86.2 137.3 L87.1 141.8 L87.9 145.4 L88.8 148.4 L89.7 150.6 L90.6 152.3 L91.5 153.5 L92.4 154.1 L93.2 154.4 L94.1 154.1 L95.0 153.5 L95.9 152.3 L96.8 150.7 L97.6 148.4 L98.5 145.5 L99.4 141.9 L100.3 137.4 L101.2 132.2 L102.1 126.1 L102.9 119.3 L103.8 111.8 L104.7 103.9 L105.6 95.6 L106.5 87.4 L107.4 79.4 L108.2 71.9 L109.1 65.0 L110.0 58.8 L110.9 53.5 L111.8 49.1 L112.6 45.5 L113.5 42.7 L114.4 40.6 L115.3 39.2 L116.2 38.3 L117.1 38.0 L117.9 38.3 L118.8 39.1 L119.7 40.7 L120.6 43.4 L121.5 47.8 L122.4 55.3 L123.2 68.8 L124.1 93.1 L125.0 125.1 L125.9 130.5 L126.8 105.5 L127.6 90.1 L128.5 95.9 L129.4 111.4 L130.3 101.9 L131.2 86.7 L132.1 89.2 L132.9 103.6 L133.8 101.3 L134.7 78.8 L135.6 60.8 L136.5 50.4 L137.4 44.4 L138.2 40.8 L139.1 38.4 L140.0 36.7 L140.9 35.6 L141.8 34.7 L142.6 34.0 L143.5 33.5 L144.4 33.0 L145.3 32.7 L146.2 32.4 L147.1 32.2 L147.9 31.9 L148.8 31.8 L149.7 31.6 L150.6 31.5 L151.5 31.4 L152.4 31.3 L153.2 31.2 L154.1 31.1 L155.0 31.0 L155.9 31.0 L156.8 30.9 L157.6 30.9 L158.5 30.8 L159.4 30.8 L160.3 30.7 L161.2 30.7 L162.1 30.7 L162.9 30.7 L163.8 30.6 L164.7 30.6 L165.6 30.6 L166.5 30.6 L167.4 30.5 L168.2 30.5 L169.1 30.5 L170.0 30.5 L170.9 30.5 L171.8 30.5 L172.6 30.5 L173.5 30.4 L174.4 30.4 L175.3 30.4 L176.2 30.4 L177.1 30.4 L177.9 30.4 L178.8 30.4 L179.7 30.4 L180.6 30.4 L181.5 30.4 L182.4 30.4 L183.2 30.4 L184.1 30.4 L185.0 30.4 L185.9 30.4 L186.8 30.3 L187.6 30.3 L188.5 30.3 L189.4 30.3 L190.3 30.3 L191.2 30.3 L192.1 30.3 L192.9 30.3 L193.8 30.3 L194.7 30.3 L195.6 30.3 L196.5 30.3 L197.4 30.3 L198.2 30.3 L199.1 30.3 L200.0 30.3 L200.9 30.3 L201.8 30.3 L202.6 30.3 L203.5 30.4 L204.4 30.4 L205.3 30.4 L206.2 30.4 L207.1 30.4 L207.9 30.4 L208.8 30.4 L209.7 30.4 L210.6 30.4 L211.5 30.4 L212.4 30.4 L213.2 30.4 L214.1 30.4 L215.0 30.4 L215.9 30.4 L216.8 30.4 L217.6 30.4 L218.5 30.5 L219.4 30.5 L220.3 30.5 L221.2 30.5 L222.1 30.5 L222.9 30.5 L223.8 30.5 L224.7 30.6 L225.6 30.6 L226.5 30.6 L227.4 30.6 L228.2 30.6 L229.1 30.7 L230.0 30.7 L230.9 30.7 L231.8 30.7 L232.6 30.8 L233.5 30.8 L234.4 30.8 L235.3 30.9 L236.2 30.9 L237.1 31.0 L237.9 31.0 L238.8 31.1 L239.7 31.1 L240.6 31.2 L241.5 31.3 L242.4 31.4 L243.2 31.5 L244.1 31.6 L245.0 31.8 L245.9 31.9 L246.8 32.1 L247.6 32.4 L248.5 32.6 L249.4 33.0 L250.3 33.4 L251.2 33.9 L252.1 34.6 L252.9 35.5 L253.8 36.6 L254.7 38.3 L255.6 40.7 L256.5 44.3 L257.4 49.7 L258.2 57.6 L259.1 66.9 L260.0 72.0 L260.9 68.5 L261.8 61.5 L262.6 57.2 L263.5 57.7 L264.4 65.0 L265.3 80.4 L266.2 89.8 L267.1 75.3 L267.9 58.7 L268.8 49.5 L269.7 44.9 L270.6 42.8 L271.5 42.4 L272.4 43.5 L273.2 46.7 L274.1 52.8 L275.0 60.6 L275.9 61.6 L276.8 54.0 L277.6 46.9 L278.5 42.6 L279.4 40.3 L280.3 39.1 L281.2 38.6 L282.1 38.6 L282.9 39.0 L283.8 39.8 L284.7 41.0 L285.6 42.9 L286.5 45.6 L287.4 49.8 L288.2 56.3 L289.1 67.2 L290.0 86.2 L290.9 115.7 L291.8 136.3 L292.6 128.0 L293.5 127.1 L294.4 147.2 L295.3 159.1 L296.2 144.3 L297.1 111.0 L297.9 84.0 L298.8 67.2 L299.7 57.1 L300.6 50.8 L301.5 46.7 L302.4 44.1 L303.2 42.4 L304.1 41.6 L305.0 41.5 L305.9 42.4 L306.8 45.0 L307.6 50.8 L308.5 64.1 L309.4 92.1 L310.3 112.6 L311.2 84.8 L312.1 59.3 L312.9 47.2 L313.8 41.4 L314.7 38.2 L315.6 36.3 L316.5 35.1 L317.4 34.2 L318.2 33.6 L319.1 33.1 L320.0 32.7 L320.9 32.4 L321.8 32.2 L322.6 32.0 L323.5 31.8 L324.4 31.7 L325.3 31.5 L326.2 31.4 L327.1 31.3 L327.9 31.2 L328.8 31.2 L329.7 31.1 L330.6 31.0 L331.5 31.0 L332.4 30.9 L333.2 30.9 L334.1 30.8 L335.0 30.8" fill="none" stroke="black" stroke-width="1.4"/><text x="30" y="10" font-size="12" text-anchor="middle" fill="black">T (%)</text><text x="335" y="202" font-size="12" text-anchor="end" fill="black">σ (cm⁻¹)</text><text x="165.0" y="204" font-size="13" font-weight="700" text-anchor="middle" fill="black">Éthanol</text><rect x="460.6" y="20" width="52.9" height="150" fill="#e8c468" opacity="0.45"/><text x="487.1" y="15" font-size="12" font-weight="700" text-anchor="middle" fill="black">O−H</text><rect x="587.6" y="20" width="5.3" height="150" fill="#e8c468" opacity="0.45"/><text x="590.3" y="15" font-size="12" font-weight="700" text-anchor="middle" fill="black">C=O</text><path d="M390 20 V170 H690" fill="none" stroke="black" stroke-width="1.2"/><text x="385" y="174.0" font-size="11" text-anchor="end" fill="black">0</text><text x="385" y="99.0" font-size="11" text-anchor="end" fill="black">50</text><text x="385" y="24.0" font-size="11" text-anchor="end" fill="black">100</text><path d="M390.0 170 v4" stroke="black" stroke-width="1"/><text x="390.0" y="187" font-size="11" text-anchor="middle" fill="black">4 000</text><path d="M478.2 170 v4" stroke="black" stroke-width="1"/><text x="478.2" y="187" font-size="11" text-anchor="middle" fill="black">3 000</text><path d="M566.5 170 v4" stroke="black" stroke-width="1"/><text x="566.5" y="187" font-size="11" text-anchor="middle" fill="black">2 000</text><path d="M654.7 170 v4" stroke="black" stroke-width="1"/><text x="654.7" y="187" font-size="11" text-anchor="middle" fill="black">1 000</text><path d="M390.0 30.1 L390.9 30.1 L391.8 30.1 L392.6 30.1 L393.5 30.1 L394.4 30.1 L395.3 30.1 L396.2 30.1 L397.1 30.1 L397.9 30.1 L398.8 30.1 L399.7 30.1 L400.6 30.1 L401.5 30.1 L402.4 30.1 L403.2 30.1 L404.1 30.1 L405.0 30.1 L405.9 30.1 L406.8 30.1 L407.6 30.1 L408.5 30.1 L409.4 30.1 L410.3 30.1 L411.2 30.1 L412.1 30.1 L412.9 30.1 L413.8 30.1 L414.7 30.1 L415.6 30.1 L416.5 30.1 L417.4 30.1 L418.2 30.1 L419.1 30.1 L420.0 30.1 L420.9 30.1 L421.8 30.1 L422.6 30.2 L423.5 30.2 L424.4 30.2 L425.3 30.2 L426.2 30.2 L427.1 30.2 L427.9 30.2 L428.8 30.3 L429.7 30.3 L430.6 30.4 L431.5 30.5 L432.4 30.5 L433.2 30.7 L434.1 30.8 L435.0 31.0 L435.9 31.3 L436.8 31.6 L437.6 31.9 L438.5 32.4 L439.4 33.0 L440.3 33.7 L441.2 34.5 L442.1 35.5 L442.9 36.6 L443.8 38.0 L444.7 39.5 L445.6 41.4 L446.5 43.4 L447.4 45.8 L448.2 48.4 L449.1 51.4 L450.0 54.6 L450.9 58.1 L451.8 61.8 L452.6 65.9 L453.5 70.1 L454.4 74.5 L455.3 79.0 L456.2 83.6 L457.1 88.2 L457.9 92.8 L458.8 97.3 L459.7 101.7 L460.6 105.9 L461.5 109.8 L462.4 113.6 L463.2 117.0 L464.1 120.2 L465.0 123.0 L465.9 125.6 L466.8 127.8 L467.6 129.7 L468.5 131.3 L469.4 132.6 L470.3 133.7 L471.2 134.4 L472.1 134.8 L472.9 135.0 L473.8 134.9 L474.7 134.5 L475.6 133.9 L476.5 132.9 L477.4 131.8 L478.2 130.3 L479.1 128.6 L480.0 126.7 L480.9 124.5 L481.8 122.1 L482.6 119.5 L483.5 116.8 L484.4 114.1 L485.3 111.3 L486.2 108.5 L487.1 105.9 L487.9 103.5 L488.8 101.3 L489.7 99.5 L490.6 98.0 L491.5 97.0 L492.4 96.4 L493.2 96.3 L494.1 96.5 L495.0 97.2 L495.9 98.1 L496.8 99.3 L497.6 100.7 L498.5 102.2 L499.4 103.7 L500.3 105.2 L501.2 106.6 L502.1 107.8 L502.9 108.9 L503.8 109.7 L504.7 110.2 L505.6 110.4 L506.5 110.3 L507.4 109.9 L508.2 109.1 L509.1 108.0 L510.0 106.5 L510.9 104.6 L511.8 102.4 L512.6 99.9 L513.5 97.1 L514.4 93.9 L515.3 90.5 L516.2 86.9 L517.1 83.1 L517.9 79.2 L518.8 75.2 L519.7 71.2 L520.6 67.3 L521.5 63.4 L522.4 59.7 L523.2 56.2 L524.1 52.9 L525.0 49.8 L525.9 47.1 L526.8 44.6 L527.6 42.4 L528.5 40.4 L529.4 38.7 L530.3 37.3 L531.2 36.1 L532.1 35.0 L532.9 34.2 L533.8 33.5 L534.7 33.0 L535.6 32.5 L536.5 32.2 L537.4 31.9 L538.2 31.7 L539.1 31.5 L540.0 31.4 L540.9 31.3 L541.8 31.3 L542.6 31.3 L543.5 31.3 L544.4 31.3 L545.3 31.3 L546.2 31.3 L547.1 31.3 L547.9 31.4 L548.8 31.4 L549.7 31.5 L550.6 31.5 L551.5 31.6 L552.4 31.6 L553.2 31.7 L554.1 31.8 L555.0 31.8 L555.9 31.9 L556.8 32.0 L557.6 32.1 L558.5 32.2 L559.4 32.3 L560.3 32.4 L561.2 32.5 L562.1 32.7 L562.9 32.8 L563.8 33.0 L564.7 33.1 L565.6 33.3 L566.5 33.5 L567.4 33.7 L568.2 34.0 L569.1 34.3 L570.0 34.6 L570.9 34.9 L571.8 35.3 L572.6 35.8 L573.5 36.3 L574.4 36.8 L575.3 37.5 L576.2 38.3 L577.1 39.2 L577.9 40.2 L578.8 41.5 L579.7 43.0 L580.6 44.9 L581.5 47.2 L582.4 50.0 L583.2 53.6 L584.1 58.2 L585.0 64.3 L585.9 72.2 L586.8 82.9 L587.6 97.0 L588.5 114.9 L589.4 135.1 L590.3 152.6 L591.2 161.7 L592.1 162.5 L592.9 155.2 L593.8 139.1 L594.7 119.1 L595.6 100.7 L596.5 86.1 L597.4 75.0 L598.2 66.8 L599.1 60.7 L600.0 56.2 L600.9 52.7 L601.8 50.1 L602.6 48.1 L603.5 46.6 L604.4 45.5 L605.3 44.7 L606.2 44.2 L607.1 44.0 L607.9 44.1 L608.8 44.5 L609.7 45.3 L610.6 46.5 L611.5 48.3 L612.4 50.9 L613.2 54.7 L614.1 60.4 L615.0 69.1 L615.9 82.1 L616.8 99.9 L617.6 117.1 L618.5 121.3 L619.4 109.4 L620.3 93.3 L621.2 81.8 L622.1 76.2 L622.9 75.4 L623.8 78.6 L624.7 85.8 L625.6 97.1 L626.5 112.1 L627.4 128.0 L628.2 138.9 L629.1 139.8 L630.0 130.2 L630.9 113.9 L631.8 96.9 L632.6 82.6 L633.5 71.7 L634.4 63.6 L635.3 57.6 L636.2 53.1 L637.1 49.7 L637.9 47.1 L638.8 45.1 L639.7 43.6 L640.6 42.4 L641.5 41.4 L642.4 40.7 L643.2 40.2 L644.1 39.9 L645.0 39.8 L645.9 39.8 L646.8 40.0 L647.6 40.5 L648.5 41.4 L649.4 42.8 L650.3 45.2 L651.2 49.5 L652.1 57.9 L652.9 72.3 L653.8 76.4 L654.7 66.6 L655.6 63.0 L656.5 65.8 L657.4 72.9 L658.2 83.7 L659.1 95.9 L660.0 104.8 L660.9 104.6 L661.8 95.3 L662.6 82.2 L663.5 70.2 L664.4 60.9 L665.3 54.1 L666.2 49.1 L667.1 45.5 L667.9 42.8 L668.8 40.8 L669.7 39.2 L670.6 38.0 L671.5 37.0 L672.4 36.2 L673.2 35.5 L674.1 35.0 L675.0 34.5 L675.9 34.1 L676.8 33.8 L677.6 33.5 L678.5 33.2 L679.4 33.0 L680.3 32.8 L681.2 32.6 L682.1 32.5 L682.9 32.3 L683.8 32.2 L684.7 32.1 L685.6 32.0 L686.5 31.9 L687.4 31.8 L688.2 31.7 L689.1 31.6 L690.0 31.5" fill="none" stroke="black" stroke-width="1.4"/><text x="385" y="10" font-size="12" text-anchor="middle" fill="black">T (%)</text><text x="690" y="202" font-size="12" text-anchor="end" fill="black">σ (cm⁻¹)</text><text x="520.0" y="204" font-size="13" font-weight="700" text-anchor="middle" fill="black">Acide éthanoïque</text></svg><p class="course-text">Spectres simplifiés de deux espèces. L'alcool présente une bande au-dessus de 1 600 cm⁻¹ (en plus des bandes C−H) ; l'acide carboxylique en présente deux.</p></div>
     <p class="course-text">
-      Chaque bande d'absorption est associée à la <strong>vibration</strong> d'une liaison. Un groupe carboxyle est identifié par la présence de <strong>deux</strong> bandes caractéristiques (O−H et C=O), alors qu'un groupe hydroxyle n'en présente qu'<strong>une</strong> seule (O−H).
+      Ces valeurs de référence sont toujours données. On étudie seulement la zone σ &gt; 1 600 cm⁻¹. Presque toutes les molécules organiques présentent aussi des bandes C−H vers 2 900 cm⁻¹ : elles ne renseignent pas sur la famille.
     </p>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Clique une bande d'absorption pour l'identifier.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="irAlcoolCours">Spectre d'un alcool</button>
-      <button class="toggle-btn" id="irAcideCours">Spectre d'un acide carboxylique</button>
+    <div class="recall-box">
+      <span class="box-label">📌 À retenir</span>
+      Groupe hydroxyle : <strong>une</strong> bande, O−H. Groupe carbonyle : une bande, C=O. Groupe carboxyle : <strong>deux</strong> bandes, O−H (très large) et C=O.
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:280px;">
-        <svg id="irSvgCours" viewBox="0 0 260 165"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="anim-readout" id="irReadoutCours"></div>
-      </div>
+    <div class="warning-box">
+      <span class="box-label">⚠️ Attention</span>
+      Le spectre donne les groupes caractéristiques, pas le nom de la molécule. Avec cette table, il ne permet pas de distinguer un aldéhyde d'une cétone. Il faut le croiser avec une autre information : formule brute, test chimique, température d'ébullition…
     </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Clique sur les bandes du spectre pour voir quelle liaison vibre. Quels groupes contiennent les inconnus X et Y ?</p>
+    <div id="irCours"></div>
   </section>
 
 </div>
@@ -221,12 +261,21 @@
         Dans un modèle moléculaire, chaque atome est modélisé par une boule de taille et de couleur <input class="blank" data-answer="déterminées|determinees" size="16">. La formule <input class="blank" data-answer="brute" size="12"> indique la nature et le nombre des atomes de la molécule. Dans une formule semi-développée, les liaisons sont représentées par des tirets, sauf celles engagées par les atomes d'<input class="blank" data-answer="hydrogène|hydrogene" size="16">.
       </p>
 
-      <h3>1b. Groupes caractéristiques et familles de composés</h3>
+      <p>
+        Autour d'un atome de carbone qui forme quatre liaisons simples, la géométrie est <input class="blank" data-answer="tétraédrique|tetraedrique" size="14">. Autour du carbone d'une liaison C=O, elle est triangulaire <input class="blank" data-answer="plane" size="10">.
+      </p>
+
+      <h3>1b. Le squelette carboné</h3>
+      <p>
+        Un squelette carboné est <input class="blank" data-answer="saturé|sature" size="12"> si toutes les liaisons entre atomes de carbone sont simples. Il peut être linéaire ou <input class="blank" data-answer="ramifié|ramifie" size="12">.
+      </p>
+
+      <h3>1c. Groupes caractéristiques et familles de composés</h3>
       <p>
         Un groupe caractéristique est un groupement spécifique d'atomes qui ne contient pas uniquement des atomes de C et <input class="blank" data-answer="H" size="6">.
       </p>
       <p>
-        Groupe hydroxyle → famille <input class="blank" data-answer="alcool" size="14"> → R−OH. Groupe carbonyle terminal → famille <input class="blank" data-answer="aldéhyde|aldehyde" size="16">. Groupe carbonyle interne → famille <input class="blank" data-answer="cétone|cetone" size="14">. Groupe carboxyle → famille acide <input class="blank" data-answer="carboxylique" size="18">.
+        Groupe hydroxyle → famille <input class="blank" data-answer="alcool" size="14"> → R−OH. Groupe carbonyle dont le C porte un atome H → famille <input class="blank" data-answer="aldéhyde|aldehyde" size="16">. Groupe carbonyle dont le C est lié à deux atomes C → famille <input class="blank" data-answer="cétone|cetone" size="14">. Groupe carboxyle → famille acide <input class="blank" data-answer="carboxylique" size="18">.
       </p>
       <p>
         R n'est pas le symbole d'un atome mais désigne un groupe <input class="blank" data-answer="hydrocarboné|hydrocarbone" size="18"> constitué d'atomes de carbone et d'hydrogène.
@@ -234,7 +283,7 @@
 
       <h3>2. Le nom et la formule semi-développée</h3>
       <p>
-        Le nom des molécules organiques oxygénées est de la forme : préfixe – <input class="blank" data-answer="racine" size="14"> – <input class="blank" data-answer="suffixe" size="14">.
+        Le nom des molécules organiques oxygénées est de la forme : préfixe – <input class="blank" data-answer="racine" size="14"> – <input class="blank" data-answer="suffixe" size="14">.
       </p>
       <p>
         Le suffixe indique la <input class="blank" data-answer="famille" size="14"> de composés. La racine indique le nombre d'atomes de <input class="blank" data-answer="carbone" size="14"> dans la chaîne principale. Le préfixe indique la position et la nature du groupe <input class="blank" data-answer="alkyle" size="14">.
@@ -260,79 +309,30 @@
   </section>
 
   <section>
-    <h2>Explorateur de groupes caractéristiques</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">4 familles, 4 groupes — tous avec un O, mais bien différents.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="fgAlcool">Alcool</button>
-      <button class="toggle-btn" id="fgAldehyde">Aldéhyde</button>
-      <button class="toggle-btn" id="fgCetone">Cétone</button>
-      <button class="toggle-btn" id="fgAcide">Acide carboxylique</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="fgSvg" viewBox="0 0 220 150"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="anim-readout" id="fgReadout"></div>
-      </div>
-    </div>
+    <h2>Du modèle aux formules</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Écris la formule brute et la formule semi-développée des quatre molécules avant de vérifier.</p>
+    <div id="mol"></div>
+    <div class="activity-block"><div id="actModel"></div></div>
+  </section>
+
+  <section>
+    <h2>Sept flacons, quatre familles</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Obtiens les sept pastilles vertes, sans te tromper si possible.</p>
+    <div id="fam"></div>
     <div class="activity-block"><div id="actFunctionalGroup"></div></div>
   </section>
 
   <section>
-    <h2>Constructeur de nomenclature</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis la famille, le nombre de carbones et la position : construis le nom toi-même. Ajoute une ramification si besoin.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="nbAlcane">Alcane</button>
-      <button class="toggle-btn" id="nbAlcool">Alcool</button>
-      <button class="toggle-btn" id="nbAldehyde">Aldéhyde</button>
-      <button class="toggle-btn" id="nbCetone">Cétone</button>
-      <button class="toggle-btn" id="nbAcide">Acide carboxylique</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:280px;">
-        <svg id="nbSvg" viewBox="0 0 220 140"></svg>
-        <div class="nomen-name" id="nbName"></div>
-      </div>
-      <div class="anim-controls">
-        <label>Nombre de carbones</label>
-        <input type="range" id="nbN" min="1" max="8" value="4" step="1">
-        <label>Position du groupe fonctionnel</label>
-        <input type="range" id="nbPos" min="1" max="4" value="1" step="1">
-        <div class="actions" style="justify-content:flex-start; margin-top:12px;">
-          <button id="nbBranchBtn" style="background:var(--coral); color:var(--board); border:none; font-family:var(--font-display); font-size:0.9rem; padding:8px 14px; border-radius:8px; cursor:pointer;">+ Ajouter une ramification</button>
-        </div>
-        <div id="nbBranchZone" style="display:none; gap:8px; align-items:center; margin-top:10px;">
-          <span style="font-size:0.78rem; color:var(--chalk-dim);">position</span>
-          <select id="nbBranchPos" style="font-family:var(--font-body); font-size:0.8rem; background:var(--board-2); color:var(--chalk); border:1px solid var(--line); border-radius:6px; padding:2px 4px;"></select>
-          <select id="nbBranchAlkyl" style="font-family:var(--font-body); font-size:0.8rem; background:var(--board-2); color:var(--chalk); border:1px solid var(--line); border-radius:6px; padding:2px 4px;">
-            <option value="methyl">méthyl</option>
-            <option value="ethyl">éthyl</option>
-            <option value="propyl">propyl</option>
-            <option value="butyl">butyl</option>
-          </select>
-        </div>
-        <div class="anim-readout" id="nbReadout"></div>
-      </div>
-    </div>
+    <h2>Construire un nom</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis une famille, une chaîne et un groupe alkyle. Écris le nom avant de choisir le sens de numérotation.</p>
+    <div id="nom"></div>
     <div class="activity-block"><div id="actNomenclature"></div></div>
   </section>
 
   <section>
-    <h2>Lecteur de spectre infrarouge</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Clique une bande d'absorption pour l'identifier.</p>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="irAlcool">Spectre d'un alcool</button>
-      <button class="toggle-btn" id="irAcide">Spectre d'un acide carboxylique</button>
-    </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:280px;">
-        <svg id="irSvg" viewBox="0 0 260 165"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="anim-readout" id="irReadout"></div>
-      </div>
-    </div>
+    <h2>Lire un spectre infrarouge</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Identifie les groupes caractéristiques des cinq échantillons.</p>
+    <div id="ir"></div>
     <div class="activity-block"><div id="actIRSpectrum"></div></div>
   </section>
 
@@ -354,21 +354,30 @@
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Hydroxyle (−OH)</td><td style="padding:10px 8px;">Alcool</td><td style="padding:10px 8px; color:var(--chalk-dim);">1 bande (O−H)</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Carbonyle terminal</td><td style="padding:10px 8px;">Aldéhyde</td><td style="padding:10px 8px; color:var(--chalk-dim);">1 bande (C=O)</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Carbonyle interne</td><td style="padding:10px 8px;">Cétone</td><td style="padding:10px 8px; color:var(--chalk-dim);">1 bande (C=O)</td></tr>
-          <tr><td style="padding:10px 8px;">Carboxyle</td><td style="padding:10px 8px;">Acide carboxylique</td><td style="padding:10px 8px; color:var(--chalk-dim);">2 bandes (O−H et C=O)</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Hydroxyle (−OH)</td><td style="padding:10px 8px;">Alcool</td><td style="padding:10px 8px; color:var(--chalk-dim);">1 bande : O−H, 3 200 à 3 400 cm⁻¹, large</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Carbonyle C=O, avec un H sur le C</td><td style="padding:10px 8px;">Aldéhyde</td><td style="padding:10px 8px; color:var(--chalk-dim);">1 bande : C=O, 1 700 à 1 760 cm⁻¹, fine</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Carbonyle C=O, entre deux C</td><td style="padding:10px 8px;">Cétone</td><td style="padding:10px 8px; color:var(--chalk-dim);">1 bande : C=O, 1 700 à 1 760 cm⁻¹, fine</td></tr>
+          <tr><td style="padding:10px 8px;">Carboxyle</td><td style="padding:10px 8px;">Acide carboxylique</td><td style="padding:10px 8px; color:var(--chalk-dim);">2 bandes : O−H, 2 600 à 3 200 cm⁻¹, très large, et C=O</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="method-box" style="margin-top:20px;">
-      <span class="box-label">🔧 Nommer une molécule : préfixe – racine – suffixe</span>
+      <span class="box-label">🔧 Nommer une molécule : préfixe – racine – suffixe</span>
       <ul style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
-        <li><strong>Racine</strong> : nombre d'atomes de carbone de la chaîne principale</li>
-        <li><strong>Suffixe</strong> : indique la famille (groupe caractéristique)</li>
-        <li><strong>Préfixe</strong> : position et nature du groupe alkyle (ramification)</li>
+        <li><strong>Racine</strong> : nombre d'atomes de carbone de la chaîne principale</li>
+        <li><strong>Suffixe</strong> : indique la famille (groupe caractéristique)</li>
+        <li><strong>Préfixe</strong> : position et nature du groupe alkyle (ramification)</li>
         <li>Numéroter pour que le carbone fonctionnel ait le plus petit numéro possible</li>
+      </ul>
+    </div>
+    <div class="method-box">
+      <span class="box-label">🔧 Repères</span>
+      <ul style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
+        <li>Un atome C forme toujours quatre liaisons</li>
+        <li>C à quatre liaisons simples : tétraédrique ; C de C=O : triangulaire plane</li>
+        <li>Squelette saturé : uniquement des liaisons simples entre atomes C</li>
+        <li>Spectre infrarouge : regarder σ &gt; 1 600 cm⁻¹, puis croiser avec une autre information</li>
       </ul>
     </div>
   </section>
@@ -407,39 +416,22 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
   if (correct === blanks.length) ProgressStore.record("ch15-1ere", "trous-complet", true);
 });
 
-/* ---------- Animations — instance "Cours" (exploration libre) ---------- */
-initFunctionalGroupExplorer({
-  svgId: "fgSvgCours", readoutId: "fgReadoutCours",
-  buttonIds: ["fgAlcoolCours", "fgAldehydeCours", "fgCetoneCours", "fgAcideCours"],
-  familyKeys: ["alcool", "aldehyde", "cetone", "acide"]
-});
-initNomenclatureBuilder({
-  svgId: "nbSvgCours", readoutId: "nbReadoutCours", nameId: "nbNameCours",
-  nRangeId: "nbNCours", posRangeId: "nbPosCours",
-  familyBtnIds: ["nbAlcaneCours", "nbAlcoolCours", "nbAldehydeCours", "nbCetoneCours", "nbAcideCours"],
-  familyKeys: ["alcane", "alcool", "aldehyde", "cetone", "acide"],
-  branchBtnId: "nbBranchBtnCours", branchZoneId: "nbBranchZoneCours",
-  branchPosId: "nbBranchPosCours", branchAlkylId: "nbBranchAlkylCours"
-});
-initIRSpectrumReader({ svgId: "irSvgCours", readoutId: "irReadoutCours", btnAlcoolId: "irAlcoolCours", btnAcideId: "irAcideCours" });
-
-/* ---------- Animations — instance "Entraînement" (avec activité) ---------- */
-initFunctionalGroupExplorer({
-  svgId: "fgSvg", readoutId: "fgReadout",
-  buttonIds: ["fgAlcool", "fgAldehyde", "fgCetone", "fgAcide"],
-  familyKeys: ["alcool", "aldehyde", "cetone", "acide"]
-});
-initNomenclatureBuilder({
-  svgId: "nbSvg", readoutId: "nbReadout", nameId: "nbName",
-  nRangeId: "nbN", posRangeId: "nbPos",
-  familyBtnIds: ["nbAlcane", "nbAlcool", "nbAldehyde", "nbCetone", "nbAcide"],
-  familyKeys: ["alcane", "alcool", "aldehyde", "cetone", "acide"],
-  branchBtnId: "nbBranchBtn", branchZoneId: "nbBranchZone",
-  branchPosId: "nbBranchPos", branchAlkylId: "nbBranchAlkyl"
-});
-initIRSpectrumReader({ svgId: "irSvg", readoutId: "irReadout", btnAlcoolId: "irAlcool", btnAcideId: "irAcide" });
+/* ---------- Animations : cours, puis entraînement ---------- */
+[["molCours", initCh15Molecule], ["famCours", initCh15Familles], ["nomCours", initCh15Nom], ["irCours", initCh15Infrarouge],
+ ["mol", initCh15Molecule], ["fam", initCh15Familles], ["nom", initCh15Nom], ["ir", initCh15Infrarouge]].forEach((a) => a[1]({ containerId: a[0] }));
 
 /* ---------- Activités liées à chaque animation ---------- */
+initQCM({
+  containerId: "actModel", chapterId: "ch15-1ere", activityId: "qcm-formule-brute",
+  prompt: "Quelle est la formule brute de CH₃ − CH(CH₃) − CH₂ − OH ?",
+  options: [
+    { text: "C₄H₁₀O", correct: true },
+    { text: "C₄H₉O", correct: false },
+    { text: "C₃H₇O", correct: false }
+  ],
+  explanation: "Il y a 4 atomes C, avec celui du groupe CH₃ entre parenthèses, et 3 + 1 + 3 + 2 + 1 = 10 atomes H, avec celui du groupe OH."
+});
+
 initQCM({
   containerId: "actFunctionalGroup", chapterId: "ch15-1ere", activityId: "qcm-functional-group",
   prompt: "Quelle est la différence entre un aldéhyde et une cétone ?",
@@ -453,25 +445,29 @@ initQCM({
 
 initQCM({
   containerId: "actNomenclature", chapterId: "ch15-1ere", activityId: "qcm-nomenclature",
-  prompt: "Comment doit-on numéroter la chaîne principale d'une molécule organique oxygénée ?",
+  prompt: "Quel est le nom de CH₃ − CO − CH(CH₃) − CH₂ − CH₃ ?",
   options: [
-    { text: "De sorte que le carbone fonctionnel ait le plus petit numéro possible", correct: true },
-    { text: "Toujours en partant de la gauche", correct: false },
-    { text: "Le sens de numérotation n'a pas d'importance", correct: false }
+    { text: "3-méthylpentan-2-one", correct: true },
+    { text: "3-méthylpentan-4-one", correct: false },
+    { text: "2-méthylpentan-3-one", correct: false }
   ],
-  explanation: "C'est la règle de numérotation : le numéro attribué au carbone portant le groupe caractéristique doit être le plus petit possible."
+  explanation: "La chaîne principale a 5 atomes C. On la numérote à partir de la gauche, pour que le carbone du groupe C=O ait le plus petit numéro, 2. Le groupe méthyle est alors sur le carbone 3."
 });
 
-initVraiFaux({
-  containerId: "actIRSpectrum", chapterId: "ch15-1ere", activityId: "vf-ir-spectrum",
-  prompt: "Un groupe carboxyle présente une seule bande d'absorption caractéristique, comme un groupe hydroxyle.",
-  correct: false,
-  explanation: "Faux : le groupe carboxyle présente deux bandes caractéristiques (O−H et C=O), alors que l'hydroxyle n'en présente qu'une seule (O−H)."
+initQCM({
+  containerId: "actIRSpectrum", chapterId: "ch15-1ere", activityId: "qcm-ir",
+  prompt: "Un spectre présente une bande large centrée sur 3 330 cm⁻¹ et aucune bande entre 1 700 et 1 760 cm⁻¹. L'espèce peut être :",
+  options: [
+    { text: "le butan-1-ol", correct: true },
+    { text: "l'acide butanoïque", correct: false },
+    { text: "la butanone", correct: false }
+  ],
+  explanation: "La bande O−H entre 3 200 et 3 400 cm⁻¹ est celle d'un alcool. L'absence de bande C=O élimine l'acide carboxylique et la cétone."
 });
 
 /* ---------- Onglets + barre de progression ---------- */
 initModeTabs("ch15-1ere");
-initProgressBar("ch15-1ere", 4); // texte à trous complet + 3 activités liées aux animations
+initProgressBar("ch15-1ere", 5); // texte à trous complet + 4 activités liées aux animations
 </script>
 </body>
 </html>

@@ -201,3 +201,9 @@ Une phrase qui annonce ce que l'on calcule ; l'expression littérale, avant tout
 \newcommand{\Dt}{\ensuremath{\Delta t}}
 % fractions dans les encadrés : garder un écart avec les lignes voisines
 \makeatletter\normallineskiplimit=1.5pt\normallineskip=2.5pt\makeatother
+% ---- Entités organiques (chapitre 15) : \lb liaison ; \CdO : C=O vertical ; \Cx{CH}{OH} : substituant au-dessus ; \Cy{CH}{CH3} : au-dessous
+\newcommand{\lb}{\,--\,}
+\newcommand{\CdO}{\tikz[baseline=(c.base)]{\node[inner sep=0.8pt](c)at(0,0){C};\node[inner sep=0.8pt](o)at(0,0.68){O};\draw[line width=0.6pt](-0.045,0.17)--(-0.045,0.51)(0.045,0.17)--(0.045,0.51);}}
+\newcommand{\Cx}[2]{\tikz[baseline=(c.base)]{\node[inner sep=0.8pt,anchor=base west](c)at(0,0){\ce{#1}};\node[overlay,inner sep=0.8pt,anchor=base west](o)at(0,0.62){\ce{#2}};\path(0,0.95);\draw[line width=0.6pt](0.42em,0.29)--(0.42em,0.57);}}
+\newcommand{\Cy}[2]{\tikz[baseline=(c.base)]{\node[inner sep=0.8pt,anchor=base west](c)at(0,0){\ce{#1}};\node[overlay,inner sep=0.8pt,anchor=base west](o)at(0,-0.68){\ce{#2}};\path(0,-0.8);\draw[line width=0.6pt](0.42em,-0.07)--(0.42em,-0.39);}}
+\newcommand{\cmm}{\ensuremath{\mathrm{cm^{-1}}}}

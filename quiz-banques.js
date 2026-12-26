@@ -4795,10 +4795,10 @@ const QUIZ_BANQUES = [
   "questions": [
    {
     "prompt": "Quelle est la différence entre un aldéhyde et une cétone ?",
-    "explanation": "Les deux familles partagent le même groupe carbonyle C=O : il est en bout de chaîne pour l'aldéhyde, à l'intérieur de la chaîne pour la cétone.",
+    "explanation": "Les deux familles partagent le groupe carbonyle C=O. Son atome C porte un atome H dans un aldéhyde (bout de chaîne) ; il est lié à deux atomes C dans une cétone.",
     "options": [
      {
-      "text": "Le groupe carbonyle est terminal (aldéhyde) ou interne (cétone)",
+      "text": "L'atome C du groupe C=O porte un H (aldéhyde) ou est lié à deux atomes C (cétone)",
       "correct": true
      },
      {
@@ -4812,8 +4812,8 @@ const QUIZ_BANQUES = [
     ]
    },
    {
-    "prompt": "Comment doit-on numéroter la chaîne principale d'une molécule organique oxygénée ?",
-    "explanation": "C'est la règle de numérotation : le numéro attribué au carbone portant le groupe caractéristique doit être le plus petit possible.",
+    "prompt": "Comment numéroter la chaîne principale d'un alcool ou d'une cétone ?",
+    "explanation": "Le numéro de l'atome de carbone fonctionnel doit être le plus petit possible, quel que soit le sens d'écriture de la formule.",
     "options": [
      {
       "text": "De sorte que le carbone fonctionnel ait le plus petit numéro possible",
@@ -4824,14 +4824,14 @@ const QUIZ_BANQUES = [
       "correct": false
      },
      {
-      "text": "Le sens de numérotation n'a pas d'importance",
+      "text": "De sorte que le groupe alkyle ait le plus petit numéro possible",
       "correct": false
      }
     ]
    },
    {
     "prompt": "Un groupe carboxyle présente une seule bande d'absorption caractéristique, comme un groupe hydroxyle.",
-    "explanation": "Faux : le groupe carboxyle présente deux bandes caractéristiques (O−H et C=O), alors que l'hydroxyle n'en présente qu'une seule (O−H).",
+    "explanation": "Faux : le groupe carboxyle présente deux bandes caractéristiques, O−H (très large) et C=O.",
     "vf": true,
     "options": [
      {
@@ -4841,6 +4841,144 @@ const QUIZ_BANQUES = [
      {
       "text": "Faux",
       "correct": true
+     }
+    ]
+   },
+   {
+    "prompt": "Quelle est la formule brute de CH₃ − CH₂ − CH₂ − OH ?",
+    "explanation": "3 atomes C, 3 + 2 + 2 + 1 = 8 atomes H et 1 atome O.",
+    "options": [
+     {
+      "text": "C₃H₈O",
+      "correct": true
+     },
+     {
+      "text": "C₃H₇O",
+      "correct": false
+     },
+     {
+      "text": "C₂H₈O",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "À quelle famille appartient CH₃ − CH₂ − COOH ?",
+    "explanation": "Les groupes C=O et −OH sont portés par le même atome C : ils forment un groupe carboxyle.",
+    "options": [
+     {
+      "text": "Aux acides carboxyliques",
+      "correct": true
+     },
+     {
+      "text": "Aux alcools",
+      "correct": false
+     },
+     {
+      "text": "Aux cétones",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Le propanal et la propanone ont la même formule brute.",
+    "explanation": "Vrai : C₃H₆O pour les deux. Leurs formules semi-développées sont différentes.",
+    "vf": true,
+    "options": [
+     {
+      "text": "Vrai",
+      "correct": true
+     },
+     {
+      "text": "Faux",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Quel est le nom de CH₃ − CH₂ − CH(OH) − CH₃ ?",
+    "explanation": "4 atomes C : butan. En numérotant à partir de la droite, le carbone fonctionnel porte le numéro 2.",
+    "options": [
+     {
+      "text": "butan-2-ol",
+      "correct": true
+     },
+     {
+      "text": "butan-3-ol",
+      "correct": false
+     },
+     {
+      "text": "butan-2-al",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Combien d'atomes de carbone possède une molécule de 2-méthylbutanal ?",
+    "explanation": "4 atomes C dans la chaîne principale (butan) et 1 dans le groupe méthyle.",
+    "options": [
+     {
+      "text": "5",
+      "correct": true
+     },
+     {
+      "text": "4",
+      "correct": false
+     },
+     {
+      "text": "6",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Quelle est la géométrie autour de l'atome de carbone d'un groupe C=O ?",
+    "explanation": "Cet atome C a trois atomes voisins, dans un même plan, avec des angles voisins de 120°.",
+    "options": [
+     {
+      "text": "Triangulaire plane",
+      "correct": true
+     },
+     {
+      "text": "Tétraédrique",
+      "correct": false
+     },
+     {
+      "text": "Linéaire",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Sur un spectre infrarouge, une bande large entre 3 200 et 3 400 cm⁻¹, sans bande vers 1 730 cm⁻¹, révèle :",
+    "explanation": "C'est la bande O−H d'un alcool. Un acide carboxylique aurait aussi une bande C=O.",
+    "options": [
+     {
+      "text": "un alcool",
+      "correct": true
+     },
+     {
+      "text": "un acide carboxylique",
+      "correct": false
+     },
+     {
+      "text": "une cétone",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Un squelette carboné saturé ne contient que des liaisons simples entre atomes de carbone.",
+    "explanation": "Vrai : c'est la définition. Il peut être linéaire ou ramifié.",
+    "vf": true,
+    "options": [
+     {
+      "text": "Vrai",
+      "correct": true
+     },
+     {
+      "text": "Faux",
+      "correct": false
      }
     ]
    }
