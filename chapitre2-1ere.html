@@ -6,7 +6,9 @@
 <title>Chapitre 2. Spectrophotométrie UV-visible (1ère spé PC)</title>
 <link rel="stylesheet" href="styles.css?v=latex4">
 <script src="animations-common.js"></script>
-<script src="animations-ch2.js?v=latex1"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-ch1.js?v=design4"></script>
+<script src="animations-ch2.js?v=design1"></script>
 <script src="modules-common.js"></script>
 <style>
   /* ---------- Lien de téléchargement des slides (page-head) ---------- */
@@ -93,17 +95,8 @@
       Pour une solution donnée (ℓ et λ fixées), l'absorbance est <strong>proportionnelle</strong> à la concentration : A = k × C.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier la concentration : observe le faisceau qui ressort atténué, et la valeur de A qui évolue.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="beerSvgCours" viewBox="0 0 260 180"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Concentration C (× 10⁻⁴ mol/L)</label>
-        <input type="range" id="beerCCours" min="0" max="70" value="30" step="1">
-        <div class="anim-readout" id="beerReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais varier la concentration, puis l'épaisseur de la cuve : que devient l'absorbance ?</p>
+    <div id="cuveCours"></div>
   </section>
 
   <section>
@@ -113,8 +106,11 @@
       Le spectrophotomètre permet de tracer le <strong>spectre d'absorption</strong> d'une solution, c'est-à-dire le graphe de l'absorbance en fonction de la longueur d'onde.
     </div>
     <p class="course-text">
-      Un maximum d'absorption dans le domaine visible indique la présence d'une espèce colorée dans la solution. La couleur perçue est la couleur <strong>complémentaire</strong> de celle qui est absorbée — on la détermine à l'aide du cercle chromatique.
+      Un maximum d'absorption dans le domaine visible indique la présence d'une espèce colorée dans la solution. La couleur perçue est la couleur <strong>complémentaire</strong> de celle qui est absorbée : on la détermine à l'aide du cercle chromatique.
     </p>
+
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Lance le balayage : d'après le spectre, de quelle couleur sera la solution ?</p>
+    <div id="spectreCours"></div>
   </section>
 
   <section>
@@ -128,27 +124,18 @@
       <ol style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
         <li>Préparer une gamme de solutions étalons par dilution à partir d'une solution mère</li>
         <li>Mesurer l'absorbance de chaque solution étalon</li>
-        <li>Tracer la courbe d'étalonnage A = f(C) — une droite qui passe par l'origine</li>
+        <li>Tracer la courbe d'étalonnage A = f(C) : une droite qui passe par l'origine</li>
         <li>Mesurer l'absorbance de la solution inconnue</li>
         <li>Lire graphiquement sa concentration sur la courbe</li>
       </ol>
     </div>
     <div class="warning-box">
-      <span class="box-label">⚠️ Attention — limite du modèle</span>
+      <span class="box-label">⚠️ Attention : limite du modèle</span>
       Pour des solutions trop concentrées, la loi de Beer-Lambert ne s'applique plus : A et C ne sont plus proportionnelles (on sort du domaine de linéarité).
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Déplace le curseur "A mesurée" : observe comment on lit graphiquement la concentration inconnue.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:280px;">
-        <svg id="calibSvgCours" viewBox="0 0 260 205"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Absorbance mesurée A</label>
-        <input type="range" id="calibACours" min="0" max="130" value="70" step="1">
-        <div class="anim-readout" id="calibReadoutCours"></div>
-      </div>
-    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Suis les cinq étapes du dosage, de la gamme étalon à la concentration inconnue.</p>
+    <div id="etalonnageCours"></div>
   </section>
 
 </div>
@@ -200,33 +187,15 @@
 
   <section>
     <h2>Cuve interactive : loi de Beer-Lambert</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais varier la concentration : observe le faisceau qui ressort atténué, et la valeur de A qui évolue.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap">
-        <svg id="beerSvg" viewBox="0 0 260 180"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Concentration C (× 10⁻⁴ mol/L)</label>
-        <input type="range" id="beerC" min="0" max="70" value="30" step="1">
-        <div class="anim-readout" id="beerReadout"></div>
-      </div>
-    </div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais varier la concentration, puis l'épaisseur de la cuve : que devient l'absorbance ?</p>
+    <div id="cuve"></div>
     <div class="activity-block"><div id="actBeer"></div></div>
   </section>
 
   <section>
     <h2>Courbe d'étalonnage : lecture graphique</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Déplace le curseur "A mesurée" : les pointillés montrent comment on lit la concentration inconnue sur la droite d'étalonnage.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:280px;">
-        <svg id="calibSvg" viewBox="0 0 260 205"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Absorbance mesurée A</label>
-        <input type="range" id="calibA" min="0" max="130" value="70" step="1">
-        <div class="anim-readout" id="calibReadout"></div>
-      </div>
-    </div>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Va directement à l'étape 5, puis change l'absorbance de la solution inconnue.</p>
+    <div id="etalonnage"></div>
     <div class="activity-block"><div id="actCalib"></div></div>
   </section>
 
@@ -300,13 +269,12 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
   if (correct === blanks.length) ProgressStore.record("ch2-1ere", "trous-complet", true);
 });
 
-/* ---------- Animations — instance "Cours" (exploration libre) ---------- */
-initBeerLambert({ svgId: "beerSvgCours", cRangeId: "beerCCours", readoutId: "beerReadoutCours" });
-initCalibrationCurve({ svgId: "calibSvgCours", sliderId: "calibACours", readoutId: "calibReadoutCours" });
-
-/* ---------- Animations — instance "Entraînement" (avec activité) ---------- */
-initBeerLambert({ svgId: "beerSvg", cRangeId: "beerC", readoutId: "beerReadout" });
-initCalibrationCurve({ svgId: "calibSvg", sliderId: "calibA", readoutId: "calibReadout" });
+/* ---------- Animations ---------- */
+initCh2Cuve({ containerId: "cuveCours" });
+initCh2Spectre({ containerId: "spectreCours" });
+initCh2Etalonnage({ containerId: "etalonnageCours" });
+initCh2Cuve({ containerId: "cuve" });
+initCh2Etalonnage({ containerId: "etalonnage" });
 
 /* ---------- Activités liées à chaque animation ---------- */
 initEstimation({
