@@ -95,7 +95,7 @@ function c1styles() {
   const s = document.createElement("style");
   s.id = "c1Styles";
   s.textContent = ".c1{border:1px solid rgba(242,237,225,.14);background:rgba(0,0,0,.18);border-radius:14px;padding:18px 20px;margin:12px 0 24px;font-family:'Space Grotesk',sans-serif;color:#f2ede1;font-size:15px;line-height:1.5}"
-    + ".c1 svg{display:block;width:100%;height:auto}.c1-f{display:none!important}.c1.etroit .c1-f{display:block!important;margin-top:12px}"
+    + ".c1 sub{font-size:.68em;line-height:0;vertical-align:baseline;position:relative;top:.28em}.c1 svg{display:block;width:100%;height:auto}.c1-f{display:none!important}.c1.etroit .c1-f{display:block!important;margin-top:12px}"
     + ".c1-ctl{display:flex;flex-wrap:wrap;gap:.7em 1.7em;align-items:center;margin-top:.9em}.c1-g{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}.c1-g>span{color:#c9c2b0;margin-right:.2em}"
     + ".c1 button{font:inherit;font-family:LMRoman,Georgia,serif;background:transparent;color:#f2ede1;border:1.5px solid rgba(242,237,225,.35);border-radius:.55em;padding:.25em .75em;margin:0;cursor:pointer;box-shadow:none}"
     + ".c1 button:hover:not(:disabled){border-color:#f2ede1}.c1 button:focus-visible{outline:2px solid #e8c468;outline-offset:2px}.c1 button:disabled{opacity:.35;cursor:default}"
@@ -131,7 +131,7 @@ function c1scene(cfg, o) {
       const m = bt("−", () => c.go(-1), "", "Diminuer " + c.aria), v = document.createElement("b");
       v.className = "c1-v"; g.appendChild(v);
       const p = bt("+", () => c.go(1), "", "Augmenter " + c.aria);
-      maj.push(() => { v.textContent = c.val(); const L = c.lim(); m.disabled = L[0]; p.disabled = L[1]; });
+      maj.push(() => { v.innerHTML = c.val(); const L = c.lim(); m.disabled = L[0]; p.disabled = L[1]; });
       if (c.vu) maj.push(() => { g.style.display = c.vu() ? "" : "none"; });
     } else {
       const b = bt(c.nom, c.go, c.go1 ? "c1-go" : "");

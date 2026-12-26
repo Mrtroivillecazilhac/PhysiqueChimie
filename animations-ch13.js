@@ -11,8 +11,13 @@
 var C13 = { v1: "#2f74ad", v2: "#c9600f", dv: "#c8321a", f: "#21343d", pt: "#21343d", g: 9.8, herbe: "#a9cf9a", herbe2: "#7fb06f", balle: "#cfe05a" };
 
 /* vecteur nommé, avec un halo pour rester lisible sur le décor */
+/* la flèche ne couvre que la lettre, pas l'indice ; largeurs des lettres dans LMRoman */
+var C13_LARG = { "Δ": 0.83, "Σ": 0.72, v: 0.53, F: 0.65, P: 0.68, R: 0.74, f: 0.31 };
 function c13vec(x, y, a, b, col, size, anchor, halo) {
-  return c16v(x, y, [[a, b]], { size: size || 44, fill: col, anchor: anchor || "middle" }).replace(/<text/g, '<text stroke="' + (halo || "#eef5f8") + '" stroke-width="10" paint-order="stroke" stroke-linejoin="round"');
+  size = size || 44; b = b == null ? "" : String(b);
+  let w = 0; for (const l of a) w += (C13_LARG[l] || 0.6) * size;
+  const t = w + b.length * size * 0.31, x0 = anchor === "start" ? x : anchor === "end" ? x - t : x - t / 2, ya = y - size * (a === "v" ? 0.62 : 0.86), m = size * 0.04;
+  return (c16t(x0, y, b ? c16s(a, b, size) : a, { size: size, fill: col }) + c16arrow(x0 - m, ya, x0 + w + m * 2, ya, col, Math.max(2, size * 0.07), size * 0.26)).replace(/<text/g, '<text stroke="' + (halo || "#eef5f8") + '" stroke-width="10" paint-order="stroke" stroke-linejoin="round"');
 }
 function c13M(x, y, i, o) { o = o || {}; return labT(x, y, c16s("M", i, o.size || 36), { size: o.size || 36, anchor: "middle", hand: 1, fill: o.fill }); }
 function c13pt(x, y, on) { return c16dot(x, y, on ? 11 : 8, on ? LAB.or : C13.pt, null, on ? LAB.ink : null); }
@@ -125,7 +130,7 @@ function initCh13DeltaV(cfg) {
       if (D.p) s += '<g opacity="' + (near ? 1 : 0.55) + '">' + c13balle(p[0], p[1], 17) + "</g>";
       else s += c13pt(p[0], p[1] + (D.l ? 96 : 0), on);
       if (D.l) s += c13M(p[0], p[1] + 148, j, { fill: "#fff" });
-      else if (D.c) { if (near || e === 0) { const g = Math.PI / 6 * (j - (e ? 0.42 : 0)), z = D.r - 62; s += c13M(D.cx - z * Math.cos(g), D.cy - z * Math.sin(g) + 12, j); } }
+      else if (D.c) { if (near || e === 0) { const hors = e && j <= i, g = Math.PI / 6 * (j - (hors ? 0.3 : 0)), z = hors ? D.r + 66 : D.r - (e ? 66 : 80); s += c13M(D.cx - z * Math.cos(g), D.cy - z * Math.sin(g) + 12, j); } }
       else if (near || e === 0) { const u = D.V(Math.min(j, D.n - 1)), n = Math.hypot(u[0], u[1]) * (j === i + 1 && e ? -1 : 1); s += c13M(p[0] - u[1] / n * 54, p[1] - u[0] / n * 46 + 12, j); }
     }
     if (D.l) s += labG(b[0], 520, 0.92, c13velo(b[0] / 30));
@@ -174,12 +179,12 @@ function initCh13DeltaV(cfg) {
     return c1fiche(666, "Construction", b);
   }
   const aller = (n) => { e = n; t0 = performance.now(); };
-  const V = (a, b) => c16vh(a + (b === undefined ? "" : "<sub>" + b + "</sub>"));
+  const V = (a, b) => c16vh(a) + (b === undefined ? "" : "<sub>" + b + "</sub>");
   S = c1scene(cfg, {
     titre: "Construction du vecteur variation de vitesse", h: H, hf: 666, deckW: "95%", repos: 3, scene: scene, fiche: fiche,
     ctl: [
       { type: "choix", noms: M.map((D) => D.n0), val: () => m, set: (j) => { m = j; i = 2; aller(0); } },
-      { type: "pas", nom: "Position", aria: "la position", val: () => "M" + i, go: (d) => { i += d; t0 = -1e9; }, lim: () => [i <= 1, i >= M[m].n - 1] },
+      { type: "pas", nom: "Position", aria: "la position", val: () => "M<sub>" + i + "</sub>", go: (d) => { i += d; t0 = -1e9; }, lim: () => [i <= 1, i >= M[m].n - 1] },
       { type: "btn", nom: "◀", go: () => aller(Math.max(0, e - 1)), off: () => e === 0 },
       { type: "btn", nom: "Étape suivante ▶", go1: 1, go: () => aller(e + 1), off: () => e === 4 }
     ],
@@ -189,7 +194,7 @@ function initCh13DeltaV(cfg) {
         : e === 1 ? c1texte("Étape 1 : la vitesse en M<sub>" + (i - 1) + "</sub>", V("v", i - 1) + " a la direction et le sens du déplacement de M<sub>" + (i - 1) + "</sub> à M<sub>" + i + "</sub>. Sa valeur est la distance parcourue divisée par " + dt + ".")
         : e === 2 ? c1texte("Étape 2 : la vitesse en M<sub>" + i + "</sub>", "Même méthode avec M<sub>" + i + "</sub> et M<sub>" + (i + 1) + "</sub>, et la même échelle de vitesse.")
         : e === 3 ? c1texte("Étape 3 : donner la même origine aux deux vecteurs", "On reporte " + V("v", i - 1) + " en M<sub>" + i + "</sub>, sans changer sa direction, son sens ni sa longueur.")
-        : c1texte(c13h(D.t), V("Δv") + " = " + V("v", i) + " − " + V("v", i - 1) + " va de la pointe de " + V("v", i - 1) + " à la pointe de " + V("v", i) + ". " + c13h(D.b));
+        : c1texte(c13h(D.t), "(" + V("Δv") + ")<sub>" + (i - 1) + "→" + i + "</sub> = " + V("v", i) + " − " + V("v", i - 1) + " va de la pointe de " + V("v", i - 1) + " à la pointe de " + V("v", i) + ". " + c13h(D.b));
     }
   });
 }
