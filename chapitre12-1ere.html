@@ -9,7 +9,7 @@
 <script src="animations-common.js"></script>
 <script src="animations-ch16.js?v=1"></script>
 <script src="animations-ch1.js?v=design4"></script>
-<script src="animations-ch12.js?v=design1"></script>
+<script src="animations-ch12.js?v=design2"></script>
 <script src="modules-common.js"></script>
 <style>
   /* ---------- Lien vers les slides du cours (page-head) ---------- */
@@ -24,6 +24,9 @@
   .vec { position: relative; display: inline-block; line-height: 1.15; padding-top: 0.22em; }
   .vec::before { content: ""; position: absolute; top: 0.16em; left: 0; right: 3px; border-top: 1.4px solid currentColor; }
   .vec::after { content: ""; position: absolute; top: calc(0.16em - 2.4px); right: -2px; width: 0; height: 0; border-style: solid; border-width: 3px 0 3px 5px; border-color: transparent transparent transparent currentColor; }
+  main section, .mode-panel{ min-width:0; }
+  .course-text:has(> table){ overflow-x:auto; }
+  @media (max-width:640px){ .course-text table{ min-width:480px; line-height:1.5; } }
   .course-text table{ width:100%; border-collapse:collapse; font-size:0.94rem; }
   .course-text th, .course-text td{ text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   .course-text th{ color:var(--yellow); }
@@ -93,7 +96,7 @@
   </section>
 
   <section>
-    <h2>a. Les fluides au repos : échelles macro/micro</h2>
+    <h2>a. Les fluides au repos : échelles macro/micro</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
       Un <strong>fluide</strong> est un liquide ou un gaz. À l'échelle <strong>macroscopique</strong>, un fluide au repos n'a pas de mouvement d'ensemble. À l'échelle <strong>microscopique</strong> pourtant, les entités qui le constituent sont en mouvement incessant et <strong>désordonné</strong>.
@@ -108,11 +111,11 @@
       <tr><td>masse volumique ρ = <span class="frac"><span class="num">m</span><span class="den">V</span></span></td><td>en kg·m⁻³, avec une balance et un volume connu</td><td>la <strong>proximité</strong> des entités</td></tr>
     </table></div>
     <p class="course-text">
-      Quand on chauffe un gaz enfermé dans un récipient rigide, ses entités vont plus vite. Leurs chocs sur les parois sont plus fréquents et plus violents : la pression augmente.
+      Quand on chauffe un gaz enfermé dans un récipient rigide, ses entités vont plus vite. Leurs chocs sur les parois sont plus fréquents et plus violents : la pression augmente.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      Dans un gaz, les entités sont éloignées : les gaz sont <strong>compressibles</strong>. Dans un liquide, elles sont presque au contact : les liquides sont <strong>incompressibles</strong>, leur masse volumique ne dépend presque pas de la pression.
+      Dans un gaz, les entités sont éloignées : les gaz sont <strong>compressibles</strong>. Dans un liquide, elles sont presque au contact : les liquides sont <strong>incompressibles</strong>, leur masse volumique ne dépend presque pas de la pression.
     </div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Prévois l'effet d'un chauffage, puis d'un ajout de gaz. Compare ensuite avec un liquide.</p>
     <div id="microCours"></div>
@@ -122,23 +125,23 @@
     <h2>b. La force pressante</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      Un fluide appuie sur toute paroi avec laquelle il est en contact : ce sont les chocs de ses entités. Cette action est modélisée par une <strong>force pressante</strong> <span class="vec">F</span>.
+      Un fluide appuie sur toute paroi avec laquelle il est en contact : ce sont les chocs de ses entités. Cette action est modélisée par une <strong>force pressante</strong> <span class="vec">F</span>.
     </div>
     <p class="course-text">
-      <strong>Direction :</strong> perpendiculaire à la paroi. <strong>Sens :</strong> du fluide vers la paroi. <strong>Valeur :</strong> elle dépend de la pression P du fluide et de la surface de contact S.
+      <strong>Direction :</strong> perpendiculaire à la paroi. <strong>Sens :</strong> du fluide vers la paroi. <strong>Valeur :</strong> elle dépend de la pression P du fluide et de la surface de contact S.
     </p>
     <div class="formula">F = P × S</div>
     <p class="course-text">
-      <em>F</em> s'exprime en newton (N), <em>P</em> en pascal (Pa) et <em>S</em> en mètre carré (m²). 1 Pa = 1 N·m⁻².
+      <em>F</em> s'exprime en newton (N), <em>P</em> en pascal (Pa) et <em>S</em> en mètre carré (m²). 1 Pa = 1 N·m⁻².
     </p>
     <p class="course-text">
-      <strong>Unités courantes :</strong> 1 hPa = 10² Pa (météo) et 1 bar = 10⁵ Pa (plongée, pneus). Au niveau de la mer, la pression atmosphérique vaut en moyenne 1,013 × 10⁵ Pa, soit 1 013 hPa.
+      <strong>Unités courantes :</strong> 1 hPa = 10² Pa (météo) et 1 bar = 10⁵ Pa (plongée, pneus). Au niveau de la mer, la pression atmosphérique vaut en moyenne 1,013 × 10⁵ Pa, soit 1 013 hPa.
     </p>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention</span>
-      Toujours convertir la surface en m² : 1 cm² = 10⁻⁴ m² et 1 mm² = 10⁻⁶ m².
+      Toujours convertir la surface en m² : 1 cm² = 10⁻⁴ m² et 1 mm² = 10⁻⁶ m².
     </div>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 L'avion décolle : les deux forces exercées sur le hublot se compensent-elles encore ?</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 L'avion décolle : les deux forces exercées sur le hublot se compensent-elles encore ?</p>
     <div id="forceCours"></div>
   </section>
 
@@ -157,50 +160,50 @@
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      Dans un même liquide au repos, deux points à la <strong>même profondeur</strong> sont à la <strong>même pression</strong>, quelle que soit la forme du récipient. Dans l'eau, la pression augmente d'environ 1 bar tous les 10 m.
+      Dans un même liquide au repos, deux points à la <strong>même profondeur</strong> sont à la <strong>même pression</strong>, quelle que soit la forme du récipient. Dans l'eau, la pression augmente d'environ 1 bar tous les 10 m.
     </div>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention</span>
       Cette loi suppose que ρ est constante. Elle ne s'applique pas à l'atmosphère sur de grandes hauteurs, car la masse volumique de l'air diminue avec l'altitude.
     </div>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Le point C est sous un rocher, à la même profondeur que B. La pression y est-elle plus faible ?</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Le point C est sous un rocher, à la même profondeur que B. La pression y est-elle plus faible ?</p>
     <div id="profCours"></div>
   </section>
 
   <section>
-    <h2>d. La pression dans un gaz au repos : loi de Mariotte</h2>
+    <h2>d. La pression dans un gaz au repos : loi de Mariotte</h2>
     <div class="definition-box">
       <span class="box-label">📘 Loi de Mariotte</span>
       À température <strong>constante</strong> et à quantité de matière <strong>constante</strong>, le produit de la pression P d'un gaz par le volume V qu'il occupe est <strong>constant</strong>.
     </div>
     <div class="formula">P × V = constante</div>
     <p class="course-text">
-      Entre deux états 1 et 2 du même gaz : P<sub>1</sub> × V<sub>1</sub> = P<sub>2</sub> × V<sub>2</sub>. Les deux pressions doivent avoir la même unité, les deux volumes aussi.
+      Entre deux états 1 et 2 du même gaz : P<sub>1</sub> × V<sub>1</sub> = P<sub>2</sub> × V<sub>2</sub>. Les deux pressions doivent avoir la même unité, les deux volumes aussi.
     </p>
     <p class="course-text">
-      <strong>Interprétation microscopique :</strong> quand on diminue le volume, les entités gardent la même agitation, mais elles ont moins de place. Elles heurtent les parois plus souvent : la pression augmente.
+      <strong>Interprétation microscopique :</strong> quand on diminue le volume, les entités gardent la même agitation, mais elles ont moins de place. Elles heurtent les parois plus souvent : la pression augmente.
     </p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
       La loi de Mariotte est un <strong>modèle</strong>. Elle décrit correctement le comportement des gaz aux faibles pressions. Aux fortes pressions, il faut d'autres modèles.
     </div>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Le volume de l'air est divisé par 2. Que devient la pression ? Trace ensuite P en fonction de 1/V.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Le volume de l'air est divisé par 2. Que devient la pression ? Trace ensuite P en fonction de 1/V.</p>
     <div id="marioCours"></div>
   </section>
 
   <section>
-    <h2>e. Tester une loi : vérifier une proportionnalité</h2>
+    <h2>e. Tester une loi : vérifier une proportionnalité</h2>
     <p class="course-text">
-      Les deux lois du chapitre peuvent être testées de la même façon : on fait varier une grandeur, on mesure l'autre, puis on cherche une proportionnalité.
+      Les deux lois du chapitre peuvent être testées de la même façon : on fait varier une grandeur, on mesure l'autre, puis on cherche une proportionnalité.
     </p>
     <div class="course-text"><table>
       <tr><th>Loi testée</th><th>On calcule</th><th>On trace</th></tr>
-      <tr><td>statique des fluides</td><td>le quotient (P<sub>B</sub> − P<sub>A</sub>) / (z<sub>A</sub> − z<sub>B</sub>) : il doit être constant, égal à ρ × g</td><td>P<sub>B</sub> − P<sub>A</sub> en fonction de z<sub>A</sub> − z<sub>B</sub> : une droite qui passe par l'origine</td></tr>
-      <tr><td>loi de Mariotte</td><td>le produit P × V : il doit être constant</td><td>P en fonction de 1/V : une droite qui passe par l'origine</td></tr>
+      <tr><td>statique des fluides</td><td>le quotient (P<sub>B</sub> − P<sub>A</sub>) / (z<sub>A</sub> − z<sub>B</sub>) : il doit être constant, égal à ρ × g</td><td>P<sub>B</sub> − P<sub>A</sub> en fonction de z<sub>A</sub> − z<sub>B</sub> : une droite qui passe par l'origine</td></tr>
+      <tr><td>loi de Mariotte</td><td>le produit P × V : il doit être constant</td><td>P en fonction de 1/V : une droite qui passe par l'origine</td></tr>
     </table></div>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      Les mesures ont une incertitude : le quotient ou le produit n'est jamais parfaitement constant. La loi est validée si les écarts sont compatibles avec les incertitudes de mesure.
+      Les mesures ont une incertitude : le quotient ou le produit n'est jamais parfaitement constant. La loi est validée si les écarts sont compatibles avec les incertitudes de mesure.
     </div>
   </section>
 
@@ -215,7 +218,7 @@
     <h2>Cours à trous</h2>
     <div class="course-text" id="courseText">
 
-      <h3>a. Les fluides au repos : échelles macro/micro</h3>
+      <h3>a. Les fluides au repos : échelles macro/micro</h3>
       <p>
         À l'échelle <input class="blank" data-answer="macroscopique" size="16">, un fluide au repos n'a pas de mouvement d'ensemble. À l'échelle <input class="blank" data-answer="microscopique" size="16"> pourtant, les entités qui le constituent sont en mouvement incessant et <input class="blank" data-answer="désordonné|desordonne" size="14">.
       </p>
@@ -250,7 +253,7 @@
         Dans un même liquide au repos, deux points à la même <input class="blank" data-answer="profondeur|hauteur|altitude" size="14"> sont à la même pression.
       </p>
 
-      <h3>d. La pression dans un gaz au repos : loi de Mariotte</h3>
+      <h3>d. La pression dans un gaz au repos : loi de Mariotte</h3>
       <p>
         À température <input class="blank" data-answer="constante" size="14"> et à quantité de matière <input class="blank" data-answer="constante" size="14">, le produit de la pression P d'un gaz par le volume V qu'il occupe est <input class="blank" data-answer="constant" size="14">.
       </p>
@@ -259,7 +262,7 @@
         La loi de Mariotte est un <input class="blank" data-answer="modèle|modele" size="12"> qui décrit correctement le comportement des gaz aux faibles pressions.
       </p>
       <p>
-        Pour la tester, on trace P en fonction de 1/V : les points doivent être alignés avec l'<input class="blank" data-answer="origine" size="10">.
+        Pour la tester, on trace P en fonction de 1/V : les points doivent être alignés avec l'<input class="blank" data-answer="origine" size="10">.
       </p>
 
     </div>
@@ -270,7 +273,7 @@
 
   <section>
     <h2>De l'échelle macroscopique à l'échelle microscopique</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Change la température, puis la quantité de gaz : quelle grandeur macroscopique change, et pourquoi ?</p>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Change la température, puis la quantité de gaz : quelle grandeur macroscopique change, et pourquoi ?</p>
     <div id="micro"></div>
     <div class="activity-block"><div id="actMicroFluid"></div></div>
   </section>
@@ -284,7 +287,7 @@
 
   <section>
     <h2>Plus profond, plus de pression</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais descendre le plongeur dans les trois lieux : quelle droite est la plus pentue ?</p>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais descendre le plongeur dans les trois lieux : quelle droite est la plus pentue ?</p>
     <div id="prof"></div>
     <div class="activity-block"><div id="actDepth"></div></div>
   </section>
@@ -315,8 +318,8 @@
         </thead>
         <tbody>
           <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Force pressante</td><td style="padding:10px 8px; color:var(--yellow);">F = P × S</td><td style="padding:10px 8px; color:var(--chalk-dim);">F (N) • P (Pa) • S (m²)</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Pression et profondeur</td><td style="padding:10px 8px; color:var(--yellow);">P<sub>B</sub> − P<sub>A</sub> = ρ×g×(z<sub>A</sub>−z<sub>B</sub>)</td><td style="padding:10px 8px; color:var(--chalk-dim);">P (Pa) • ρ (kg·m⁻³) • g (N·kg⁻¹) • z (m), vers le haut ; liquide au repos</td></tr>
-          <tr><td style="padding:10px 8px;">Loi de Mariotte (gaz)</td><td style="padding:10px 8px; color:var(--yellow);">P × V = constante</td><td style="padding:10px 8px; color:var(--chalk-dim);">à T et n constantes ; faibles pressions</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Pression et profondeur</td><td style="padding:10px 8px; color:var(--yellow);">P<sub>B</sub> − P<sub>A</sub> = ρ×g×(z<sub>A</sub>−z<sub>B</sub>)</td><td style="padding:10px 8px; color:var(--chalk-dim);">P (Pa) • ρ (kg·m⁻³) • g (N·kg⁻¹) • z (m), vers le haut ; liquide au repos</td></tr>
+          <tr><td style="padding:10px 8px;">Loi de Mariotte (gaz)</td><td style="padding:10px 8px; color:var(--yellow);">P × V = constante</td><td style="padding:10px 8px; color:var(--chalk-dim);">à T et n constantes ; faibles pressions</td></tr>
         </tbody>
       </table>
     </div>
@@ -332,10 +335,10 @@
     <div class="method-box">
       <span class="box-label">🔧 Unités et repères</span>
       <ul style="margin:8px 0 0; padding-left:20px; line-height:1.9;">
-        <li>1 Pa = 1 N·m⁻² ; 1 hPa = 10² Pa ; 1 bar = 10⁵ Pa</li>
-        <li>Pression atmosphérique moyenne : 1,013 × 10⁵ Pa</li>
-        <li>Dans l'eau : environ 1 bar de plus tous les 10 m</li>
-        <li>Même liquide au repos, même profondeur : même pression</li>
+        <li>1 Pa = 1 N·m⁻² ; 1 hPa = 10² Pa ; 1 bar = 10⁵ Pa</li>
+        <li>Pression atmosphérique moyenne : 1,013 × 10⁵ Pa</li>
+        <li>Dans l'eau : environ 1 bar de plus tous les 10 m</li>
+        <li>Même liquide au repos, même profondeur : même pression</li>
       </ul>
     </div>
   </section>
@@ -381,38 +384,38 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 /* ---------- Activités liées à chaque animation ---------- */
 initQCM({
   containerId: "actMicroFluid", chapterId: "ch12-1ere", activityId: "qcm-micro-fluid",
-  prompt: "On chauffe un gaz enfermé dans une bouteille rigide. Qu'est-ce qui augmente ?",
+  prompt: "On chauffe un gaz enfermé dans une bouteille rigide. Qu'est-ce qui augmente ?",
   options: [
     { text: "La fréquence des chocs sur la paroi, donc la pression", correct: true },
     { text: "La masse volumique du gaz", correct: false },
     { text: "La taille des entités", correct: false }
   ],
-  explanation: "Une température plus élevée signifie une agitation plus grande : les entités vont plus vite et heurtent la paroi plus souvent et plus violemment. La masse et le volume n'ont pas changé, donc la masse volumique non plus."
+  explanation: "Une température plus élevée signifie une agitation plus grande : les entités vont plus vite et heurtent la paroi plus souvent et plus violemment. La masse et le volume n'ont pas changé, donc la masse volumique non plus."
 });
 
 initEstimation({
   containerId: "actPressureForce", chapterId: "ch12-1ere", activityId: "est-pressure-force",
-  prompt: "Un masque de plongée a une surface de 0,020 m². La pression de l'eau vaut 2,0 × 10⁵ Pa. Quelle est la valeur de la force pressante exercée par l'eau, en N ?",
+  prompt: "Un masque de plongée a une surface de 0,020 m². La pression de l'eau vaut 2,0 × 10⁵ Pa. Quelle est la valeur de la force pressante exercée par l'eau, en N ?",
   answer: 4000, tolerance: 100, unit: "N",
-  explanation: "F = P × S = 2,0 × 10⁵ × 0,020 = 4,0 × 10³ N."
+  explanation: "F = P × S = 2,0 × 10⁵ × 0,020 = 4,0 × 10³ N."
 });
 
 initQCM({
   containerId: "actDepth", chapterId: "ch12-1ere", activityId: "qcm-profondeur",
-  prompt: "Dans un lac, la pression à la surface vaut 1,0 × 10⁵ Pa. À quelle profondeur vaut-elle environ 4,0 × 10⁵ Pa ?",
+  prompt: "Dans un lac, la pression à la surface vaut 1,0 × 10⁵ Pa. À quelle profondeur vaut-elle environ 4,0 × 10⁵ Pa ?",
   options: [
-    { text: "30 m", correct: true },
-    { text: "40 m", correct: false },
-    { text: "4 m", correct: false }
+    { text: "30 m", correct: true },
+    { text: "40 m", correct: false },
+    { text: "4 m", correct: false }
   ],
-  explanation: "La différence de pression est de 3,0 × 10⁵ Pa. Elle augmente d'environ 1,0 × 10⁵ Pa tous les 10 m : il faut descendre à 30 m."
+  explanation: "La différence de pression est de 3,0 × 10⁵ Pa. Elle augmente d'environ 1,0 × 10⁵ Pa tous les 10 m : il faut descendre à 30 m."
 });
 
 initVraiFaux({
   containerId: "actMariotte", chapterId: "ch12-1ere", activityId: "vf-mariotte",
   prompt: "D'après la loi de Mariotte, si la pression P d'un gaz double (à T et n constantes), son volume V double aussi.",
   correct: false,
-  explanation: "Faux : P × V = constante. Si P double, V est divisé par 2 pour que le produit reste inchangé."
+  explanation: "Faux : P × V = constante. Si P double, V est divisé par 2 pour que le produit reste inchangé."
 });
 
 /* ---------- Onglets + barre de progression ---------- */

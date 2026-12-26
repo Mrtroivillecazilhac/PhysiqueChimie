@@ -8,14 +8,14 @@ Chaque réponse est justifiée et rédigée. Dans chaque exercice noté, 1 point
 \end{consignes}
 \begin{donnees}[Données communes à tous les exercices]
 \begin{liste}
-\item Pression atmosphérique : \Px{atm} = \pdix{1{,}013}{5} Pa. 1 bar = \pdix{1}{5} Pa. Intensité de la pesanteur : $g$ = 9,81 \Nkg. Masse volumique de l'eau : $\rho$ = \pdix{1{,}00}{3} \kgm.
-\item Loi fondamentale de la statique des fluides, axe vertical orienté vers le haut : $\Px{B} - \Px{A} = \rho \times g \times (\zx{A} - \zx{B})$.
+\item Pression atmosphérique : \Px{atm} = \pdix{1{,}013}{5} Pa. 1 bar = \pdix{1}{5} Pa. Intensité de la pesanteur : \mbox{$g$ = 9,81 \Nkg}. Masse volumique de l'eau : $\rho$ = \pdix{1{,}00}{3} \kgm.
+\item {\raggedright Loi fondamentale de la statique des fluides, axe vertical orienté vers le haut : \mbox{$\Px{B} - \Px{A} = \rho \times g \times (\zx{A} - \zx{B})$}.\par}
 \end{liste}
 \end{donnees}
 
 \fpartie{1}{La pompe à vélo}{10 points}
 \begin{minipage}[c]{0.63\linewidth}
-De l'air est enfermé dans le corps d'une pompe à vélo : le piston est tiré et un doigt bouche la sortie. L'air occupe un volume $V_1$ = 150 mL, à la pression $P_1 = \Px{atm}$. On pousse lentement le piston, à température constante, jusqu'au volume $V_2$ = 60 mL, puis on le maintient immobile. La surface du piston est $S$ = 5,0 cm$^2$.
+De l'air est enfermé dans le corps d'une pompe à vélo : le piston est tiré et un doigt bouche la sortie. L'air occupe un volume \mbox{$V_1$ = 150 mL}, à la pression $P_1 = \Px{atm}$. On pousse lentement le piston, à température constante, jusqu'au volume \mbox{$V_2$ = 60 mL}, puis on le maintient immobile. La surface du piston est $S$ = 5,0 cm$^2$.
 \end{minipage}\hfill\begin{minipage}[c]{0.34\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt]\draw(3.7,0.8)--(0.3,0.8)--(0.3,0.5)--(0,0.5)(0,0.3)--(0.3,0.3)--(0.3,0)--(3.7,0);\draw[fill=black!55](-0.12,0.2)rectangle(0,0.6);\fill[black!8](0.32,0.03)rectangle(1.8,0.77);\draw[fill=black!35](1.8,0.02)rectangle(2,0.78);\draw[line width=2pt](2,0.4)--(4.4,0.4);\draw[line width=2.4pt](4.4,0.05)--(4.4,0.75);\node[font=\footnotesize]at(1.06,0.4){air};\node[font=\footnotesize]at(1.9,1.02){piston};\node[font=\footnotesize]at(-0.1,-0.12){doigt};\end{tikzpicture}
 \end{minipage}
@@ -37,7 +37,7 @@ Un château d'eau alimente un village. L'eau du réservoir et des canalisations 
 \end{minipage}\hfill\begin{minipage}[c]{0.36\linewidth}\centering
 \begin{tikzpicture}[x=0.87cm,y=0.95cm,line width=0.8pt]\draw[line width=1pt](-0.2,0)--(5.4,0);\fill[black!14](0.55,2.75)--(1.95,2.75)--(1.95,3.2)--(0.55,3.2)--cycle;\draw(1.05,0)--(1.05,2.3)--(0.5,2.7)--(0.5,3.75)--(2,3.75)--(2,2.7)--(1.45,2.3)--(1.45,0);\fill[black!14](0.55,2.71)--(1.1,2.32)--(1.4,2.32)--(1.95,2.71)--(1.95,2.8)--(0.55,2.8)--cycle;\draw(0.5,3.2)--(2,3.2);
 \draw[line width=2pt,black!45](1.25,2.4)--(1.25,-0.3)--(4.1,-0.3)--(4.1,0.45)--(3.8,0.45);\draw(3.45,0)rectangle(5,1.3);\draw(3.3,1.3)--(4.22,1.95)--(5.15,1.3)--cycle;
-\fill(1.25,3.2)circle(1.6pt)node[above right,font=\footnotesize,inner sep=1.5pt]{A};\fill(3.8,0.45)circle(1.6pt)node[left,font=\footnotesize,inner sep=2pt]{B};
+\fill(1.25,3.2)circle(1.6pt)node[above right,font=\footnotesize,inner sep=1.5pt]{A};\fill(3.8,0.45)circle(1.6pt)node[above,font=\footnotesize,inner sep=3pt]{B};
 \draw[-{Stealth[length=5pt]}](5.7,-0.4)--(5.7,3.9)node[right,font=\footnotesize]{$z$};\draw[densely dotted](1.25,3.2)--(5.7,3.2)node[right,font=\footnotesize]{62 m};\draw[densely dotted](4.1,0.45)--(5.7,0.45)node[right,font=\footnotesize]{20 m};\end{tikzpicture}\par\legende{Schéma sans souci d'échelle.}
 \end{minipage}
 \q{Q4.}{Un enfant bouche la sortie du robinet ouvert avec son pouce. La surface de contact avec l'eau est de \mbox{1,2 cm$^2$}. Représenter la force pressante exercée par l'eau sur le pouce et calculer sa valeur.}{}
@@ -47,7 +47,7 @@ Un château d'eau alimente un village. L'eau du réservoir et des canalisations 
 \fpartie{3}{Respirer sous l'eau avec un long tuba}{10 points}
 Dans les dessins animés, un héros se cache au fond d'un étang et respire par une longue paille. Cet exercice montre pourquoi c'est impossible, puis étudie d'autres façons de descendre sous l'eau.
 \begin{docu}{Document 1. Le tuba}
-\begin{minipage}[c]{0.66\linewidth}
+\vspace{4pt}\begin{minipage}[c]{0.66\linewidth}
 Le nageur respire l'air de la surface : l'air de ses poumons reste à la pression \Px{atm}. L'eau, elle, appuie sur sa cage thoracique, modélisée par une surface plane d'aire $S$ = \pdix{6{,}0}{-2} m$^2$, à la profondeur $h$.\par
 Pour inspirer, les muscles doivent repousser l'eau. Dans la durée, ils ne peuvent pas compenser un écart de pression supérieur à \pdix{4{,}0}{3} Pa environ. En Europe, la norme EN 1972 limite la longueur d'un tuba d'adulte à 38 cm.
 \end{minipage}\hfill\begin{minipage}[c]{0.31\linewidth}\centering
@@ -69,14 +69,14 @@ Un apnéiste descend avec l'air qu'il a inspiré en surface : $V_0$ = 6,0 L à l
 \clearpage\fpartie{4}{Le volume oublié}{10 points}
 Une classe teste la loi de Mariotte avec une seringue, un capteur de pression et un microcontrôleur. Les produits $P \times V$ ne sont pas constants. La loi est-elle fausse ?
 \begin{docu}{Document 1. Le montage et le capteur}
-\begin{minipage}[c]{0.6\linewidth}
+\vspace{4pt}\begin{minipage}[c]{0.6\linewidth}
 La seringue graduée est reliée au capteur par un tuyau souple de longueur 30 cm et de diamètre intérieur 4,0 mm. Le capteur délivre une tension $U$ qui est une fonction affine de la pression : $P = a \times U + b$. D'après la notice, $U$ = 0,50 V pour 500 hPa et $U$ = 4,50 V pour 2 500 hPa. L'incertitude-type sur la pression est de 5 hPa.
 \end{minipage}\hfill\begin{minipage}[c]{0.38\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm,line width=0.8pt]\draw[fill=black!12](0,0)rectangle(1.15,0.75);\node[font=\scriptsize]at(0.57,0.38){capteur};\draw[line width=2.4pt,black!45](1.15,0.38)..controls(1.6,0.38)and(1.5,1)..(2,1)..controls(2.3,1)and(2.2,0.4)..(2.55,0.4);\node[font=\scriptsize]at(1.95,1.22){tuyau};\draw(5.1,0.75)--(2.7,0.75)--(2.7,0.5)--(2.5,0.5)(2.5,0.3)--(2.7,0.3)--(2.7,0.05)--(5.1,0.05);\fill[black!8](2.73,0.08)rectangle(4.1,0.72);\draw[fill=black!35](4.1,0.07)rectangle(4.25,0.73);\draw[line width=1.8pt](4.25,0.4)--(5.6,0.4)(5.6,0.1)--(5.6,0.7);\node[font=\scriptsize]at(3.4,0.4){air};\node[font=\scriptsize]at(4,-0.2){seringue};\end{tikzpicture}
 \end{minipage}
 \end{docu}
 \begin{docu}{Document 2. Les mesures}
-\begin{minipage}[c]{0.56\linewidth}
+\vspace{4pt}\begin{minipage}[c]{0.56\linewidth}
 On enfonce le piston lentement, à température constante. $V$ est le volume lu sur la seringue.\par\vspace{3pt}
 {\small\setlength{\tabcolsep}{4.4pt}\begin{tabular}{|l|c|c|c|c|c|}\hline $V$ (mL) & 60 & 50 & 40 & 30 & 25 \\\hline $P$ (hPa) & 1 013 & 1 203 & 1 470 & 1 910 & 2 230 \\\hline $1/P$ ($10^{-4}$ hPa$^{-1}$) & 9,87 & 8,31 & 6,80 & 5,24 & 4,48 \\\hline\end{tabular}}\par\vspace{4pt}
 Quand on ramène ensuite le piston sur la graduation \mbox{60 mL}, le capteur affiche de nouveau 1 013 hPa.
@@ -103,7 +103,7 @@ Quand on ramène ensuite le piston sur la graduation \mbox{60 mL}, le capteur af
 \clearpage\fpartie{5}{Pour aller plus loin : jusqu'où monte l'air ?}{facultatif}
 {\small\itshape Exercice plus difficile, facultatif et non évaluable. Une barre dans la marge signale une question non guidée : toute piste pertinente a de la valeur.\par}
 \begin{docu}{Document. Découper l'atmosphère en tranches}
-\begin{minipage}[c]{0.7\linewidth}
+\vspace{4pt}\begin{minipage}[c]{0.7\linewidth}
 L'air est compressible : sa masse volumique $\rho$ diminue avec l'altitude. La loi fondamentale de la statique des fluides ne s'applique donc pas à toute l'atmosphère. Mais, dans une \textbf{tranche assez mince}, $\rho$ varie très peu et on peut utiliser cette loi. On découpe l'atmosphère en tranches d'épaisseur $e$, numérotées à partir du sol. On note $P_n$ la pression en bas de la tranche $n$ ; $P_0$ = \Px{atm} est la pression au sol. On suppose que la température est la même partout.
 \end{minipage}\hfill\begin{minipage}[c]{0.27\linewidth}\centering
 \begin{tikzpicture}[x=1cm,y=1cm,line width=0.7pt]\foreach\i/\c in{0/26,1/18,2/11,3/6}{\draw[fill=black!\c](0,\i*0.52)rectangle(2.1,\i*0.52+0.52);}\foreach\i/\t in{0/P_0,1/P_1,2/P_2,3/P_3}{\node[font=\footnotesize,anchor=west]at(2.15,\i*0.52){$\t$};}\draw[cote](-0.25,0)--(-0.25,0.52)node[midway,left,font=\footnotesize]{$e$};\node[font=\scriptsize]at(1.05,0.26){tranche 0};\node[font=\scriptsize]at(1.05,0.78){tranche 1};\draw[line width=1.2pt](-0.4,0)--(2.2,0);\end{tikzpicture}
