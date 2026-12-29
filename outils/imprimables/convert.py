@@ -1,6 +1,6 @@
 # Convertit le panneau « Cours » d'une page du site en document LaTeX imprimable
 import re, sys, os, subprocess, html
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag, Comment
 
 REPO = os.environ.get("REPO", "/home/claude/physiquechimie")
 OUT = os.environ.get("OUT", "/home/claude/imprim/build")
@@ -24,6 +24,7 @@ def kept(t):
 
 # ---------------------------------------------------------------- nettoyage (comme printCours)
 def clean(panel):
+    for c in panel.find_all(string=lambda x: isinstance(x, Comment)): c.extract()
     for s in panel.find_all(["script", "style", "button"]): s.decompose()
     for sel in WIDGETS:
         for el in panel.select(sel):
@@ -176,7 +177,6 @@ def inline(node, math=False):
 PAL = {"--chalk": "#1e1e1e", "--chalk-dim": "#555555", "--yellow": "#b8860b", "--teal": "#2a7f6f", "--coral": "#c4573f",
        "--board": "#ffffff", "--board-2": "#f3f3f3", "--line": "#999999", "--blue": "#3e6fa8", "--purple": "#7a5ba6"}
 def recolor(svg):
-    svg = re.sub(r"var\((--[a-z0-9-]+)\s*(?:,\s*([^)]+))?\)", lambda m: PAL.get(m.group(1), m.group(2) or "#333"), svg)
     def flip(m):
         h = m.group(1)
         if len(h) == 3: h = "".join(x * 2 for x in h)
@@ -187,18 +187,30 @@ def recolor(svg):
             L = max(30, min(245, L))
             return "#%02x%02x%02x" % (L, L, L)
         return "#" + h
-    return re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", flip, svg)
+    svg = re.sub(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", flip, svg)
+    # les variables ensuite : PAL donne déjà des couleurs d'impression
+    svg = re.sub(r"var\((--[a-z0-9-]+)\s*(?:,\s*([^)]+))?\)", lambda m: PAL.get(m.group(1), m.group(2) or "#333"), svg)
+    return svg
 SVGN = [0]
 def svg_pdf(svg, base):
     SVGN[0] += 1
     name = f"{base}-fig{SVGN[0]}"
     s = str(svg)
+    # html.parser met tout en minuscules : on rétablit les noms SVG sensibles à la casse
+    for nom in ("viewBox", "markerWidth", "markerHeight", "markerUnits", "refX", "refY", "preserveAspectRatio", "gradientUnits",
+                "gradientTransform", "patternUnits", "patternTransform", "clipPathUnits", "textLength", "lengthAdjust"):
+        s = re.sub(rf"(?<=\s){nom.lower()}=", nom + "=", s)
+    for nom in ("linearGradient", "radialGradient", "clipPath"): s = re.sub(rf"(</?){nom.lower()}\b", rf"\1{nom}", s)
     if "xmlns=" not in s: s = s.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
-    s = recolor(s)
+    if 'data-brut' not in s: s = recolor(s)  # schémas de schemas.py : déjà en couleurs d'impression
     vb = re.search(r'viewBox="([\d.\s-]+)"', s)
     w = float(vb.group(1).split()[2]) if vb else 300
+    if vb:  # taille explicite en points : sans elle, certaines versions de rsvg-convert rognent la figure
+        tete = re.match(r"<svg[^>]*>", s).group(0)
+        neuf = re.sub(r'\s(width|height)="[^"]*"', "", tete)
+        s = s.replace(tete, neuf.replace("<svg", f'<svg width="{vb.group(1).split()[2]}pt" height="{vb.group(1).split()[3]}pt"', 1), 1)
     open(f"{OUT}/{name}.svg", "w").write(s)
-    subprocess.run(["rsvg-convert", "-f", "pdf", "-o", f"{OUT}/{name}.pdf", f"{OUT}/{name}.svg"], check=True)
+    subprocess.run(["rsvg-convert", "-f", "pdf", "--dpi-x", "72", "--dpi-y", "72", "-o", f"{OUT}/{name}.pdf", f"{OUT}/{name}.svg"], check=True)
     return name, w
 
 # ---------------------------------------------------------------- blocs
@@ -210,10 +222,12 @@ def block(node, base):
     c = classes(node); n = node.name
     if n == "section": return "".join(block(k, base) for k in node.children)
     if n == "h2":
+        if node.get("data-print-page"): saut = "\\clearpage\n"  # commence une nouvelle page dans le PDF
+        else: saut = ""
         t = node.get_text(" ", strip=True)
         m = re.match(r"^([A-Za-z0-9]{1,3})[.)]\s+(.*)$", t)
-        if m: return f"\\partie{{{m.group(1)}}}{{{tex_text(m.group(2))}}}\n"
-        return f"\\partie{{}}{{{tex_text(t)}}}\n"
+        if m: return saut + f"\\partie{{{m.group(1)}}}{{{tex_text(m.group(2))}}}\n"
+        return saut + f"\\partie{{}}{{{tex_text(t)}}}\n"
     if n in ("h3", "h4", "h5"): return f"\\souspartie{{{inline(node)}}}\n"
     for k, (col, bg) in BOXES.items():
         if k in c:
@@ -232,6 +246,7 @@ def block(node, base):
         r = re.sub(r"\\ (?=[=×+−<>≈(),~]|\\dfrac)|(?<=[=×+−<>≈(,])\\ ", "", r)
         if re.search(r"→|⇌|⟶|\(aq\)|\(s\)|\(g\)|\(l\)", node.get_text()) and "dfrac" not in r and "vec" not in r and "overrightarrow" not in r:
             r = r"\mathrm{" + r + "}"
+        r = r.replace(r"\text{ou}\dfrac", r"\text{ou}\ \dfrac").replace(r"(\text{\ ", r"\quad(\text{").replace(r"\ }\ \%)", r"\ }\%)")
         return f"\\formule{{{r}}}\n" + extra
     if "prep-steps" in c: return prep(node, base)
     if "doi" in c: return doi(node)
@@ -250,6 +265,8 @@ def block(node, base):
         name, w = svg_pdf(node, base)
         frac = min(0.85, max(0.3, w / 520))
         if node.get("data-print-width"): frac = float(node["data-print-width"])  # largeur imposée dans la page
+        if node.get("data-brut"):  # schéma imprimé : peu d'espace autour, pas de coupure avec ce qui précède
+            return f"\\par\\nopagebreak\\smallskip{{\\centering\\includegraphics[width={frac:.2f}\\linewidth]{{{name}.pdf}}\\par}}\\smallskip\n"
         return f"\\begin{{center}}\\includegraphics[width={frac:.2f}\\linewidth]{{{name}.pdf}}\\end{{center}}\n"
     if n == "p":
         st = node.get("style", "")
