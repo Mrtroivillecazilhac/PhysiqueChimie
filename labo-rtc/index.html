@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes ressources prof</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:LMRoman;font-weight:400;font-display:swap;src:url(../fonts/lmroman10-regular.woff2?v=2) format('woff2')}
+@font-face{font-family:LMRoman;font-weight:700;font-display:swap;src:url(../fonts/lmroman10-bold.woff2?v=2) format('woff2')}
+:root{--board:#16261f;--board-2:#1d3229;--chalk:#f2ede1;--dim:#c9c2b0;--yellow:#e8c468;--teal:#6bbfab;--coral:#e58a73;--line:rgba(242,237,225,.16);--disp:LMRoman,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--board);background-image:linear-gradient(rgba(242,237,225,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,.07) 1px,transparent 1px);background-size:42px 42px;color:var(--chalk);font:16px/1.4 'Space Grotesk','Segoe UI',sans-serif;padding:0 20px 60px}
+main,header{max-width:1100px;margin:auto}
+header{text-align:center;padding:34px 0 6px}
+h1{font:700 clamp(2rem,4.6vw,2.9rem)/1.08 var(--disp);margin:0 0 8px}
+header p{margin:0;color:var(--dim)}
+h2{font:700 1.4rem/1.2 var(--disp);color:var(--yellow);margin:28px 0 12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px}
+a{--c:var(--teal);display:flex;align-items:center;gap:14px;min-height:74px;padding:9px 16px 9px 9px;border-radius:14px;background:var(--board-2);border:1.5px solid var(--line);color:var(--chalk);text-decoration:none;transition:border-color .2s,transform .2s;animation:pose .4s calc(var(--i)*30ms) both cubic-bezier(.2,.9,.3,1.2)}
+a.C{--c:var(--coral)}a.O{--c:var(--yellow)}a.M{--c:var(--teal);--c2:var(--coral)}
+a:hover,a:focus-visible{border-color:var(--c);transform:translateY(-3px);outline:none}
+a i{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font:700 1.55rem var(--disp);background:linear-gradient(90deg,var(--c) 50%,var(--c2,var(--c)) 50%);color:var(--board)}
+a b{display:block;font:700 1.12rem/1.22 var(--disp)}
+a span span{color:var(--dim);font-size:.88rem}
+@keyframes pose{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Mes ressources prof</h1><p>Tout ce qui n'est plus affiché sur le site des élèves.</p></header>
+<main id="m"></main>
+<script>
+{
+/* Ajouter une ressource : une ligne [pastille, couleur, titre, détail, adresse].
+   Couleurs : P physique, C chimie, M les deux, O outil. */
+const S = "../";
+const ch = [["M","Introduction : la précision en physique-chimie"],["C","Corps purs et mélanges"],["C","Solutions aqueuses"],["P","Description des mouvements"],["P","Modéliser une action mécanique sur un système"],["P","Principe d'inertie"],["C","De l'atome à l'élément chimique"],["C","Vers des entités plus stables"],["P","Émission et perception d'un son"],["P","Spectres d'émission"],["C","La quantité de matière"],["C","La transformation chimique"],["C","Transformation physique"],["P","Réfraction et réflexion de la lumière"],["P","Lentilles minces convergentes"],["C","Transformation nucléaire"],["P","Lois de l'électricité"]];
+const nom = {P:"Physique", C:"Chimie", M:"Physique et chimie"};
+const R = [
+  ["Outils", [
+    ["🗺️","O","Notions du BO","De la 2nde à la Terminale, par thème","notions-bo.html"],
+    ["🎮","O","Quiz en direct","Mode professeur",S+"quiz-prof.html"]]],
+  ["Slides de 2nde", ch.map(([c,t],i) => [i+1,c,t,"Chapitre "+(i+1)+" · "+nom[c],S+"slides/ch"+(i+1)+"-2nde.html"])]
+];
+let k = 0;
+document.getElementById("m").innerHTML = R.map(([g,l]) => `<h2>${g}</h2><div class="grille">${l.map(([p,c,t,d,u]) => `<a class="${c}" style="--i:${k++}" href="${u}" target="_blank" rel="noopener"><i aria-hidden="true">${p}</i><span><b>${t}</b><span>${d}</span></span></a>`).join("")}</div>`).join("");
+}
+</script>
+</body>
+</html>

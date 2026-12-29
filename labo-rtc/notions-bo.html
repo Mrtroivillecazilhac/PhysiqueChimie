@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les notions du BO, de la 2nde à la Terminale</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:LMRoman;font-weight:400;font-display:swap;src:url(../fonts/lmroman10-regular.woff2?v=2) format('woff2')}
+@font-face{font-family:LMRoman;font-weight:700;font-display:swap;src:url(../fonts/lmroman10-bold.woff2?v=2) format('woff2')}
+:root{--board:#16261f;--board-2:#1d3229;--chalk:#f2ede1;--dim:#c9c2b0;--yellow:#e8c468;--teal:#6bbfab;--coral:#e58a73;--line:rgba(242,237,225,.16);--disp:LMRoman,Georgia,serif;--gap:84px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--board);background-image:linear-gradient(rgba(242,237,225,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,.07) 1px,transparent 1px);background-size:42px 42px;color:var(--chalk);font:16px/1.45 'Space Grotesk','Segoe UI',sans-serif;overflow-x:clip;padding-bottom:70px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:34px 20px 20px;max-width:900px;margin:auto}
+h1{font:700 clamp(2rem,4.6vw,3rem)/1.08 var(--disp);margin:0 0 10px;text-wrap:balance}
+header p{margin:0 auto;color:var(--dim);max-width:600px}
+.outils{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px 24px}
+.outils button{min-height:44px;border:1.5px dashed rgba(242,237,225,.32);border-radius:99px;background:var(--board);padding:6px 17px;font-weight:600;font-size:.92rem;color:var(--dim);cursor:pointer}
+.outils button:hover{border-color:var(--yellow);color:var(--chalk)}
+.outils button[aria-pressed=true]{background:var(--yellow);border:1.5px solid var(--yellow);color:var(--board)}
+.outils input{min-height:44px;width:min(270px,100%);border:1.5px solid rgba(242,237,225,.32);border-radius:99px;background:var(--board-2);padding:6px 18px}
+.outils input::placeholder{color:var(--dim)}
+#bilan{flex-basis:100%;text-align:center;color:var(--yellow);font:1.1rem var(--disp);min-height:1.5em}
+.retour{display:inline-block;padding:8px;color:var(--yellow)}
+</style>
+<header>
+  <a class="retour" href="./">← Mes ressources prof</a>
+  <h1>Les notions du BO, de la 2nde à la Terminale</h1>
+  <p>Chaque partie du programme a sa petite animation. Les flèches relient une notion à ce qu'elle devient l'année suivante : clique sur une notion marquée d'un point pour suivre son fil.</p>
+</header>
+<div class="outils">
+  <button data-f="" aria-pressed="true">Tout</button>
+  <button data-f="P" aria-pressed="false">Physique</button>
+  <button data-f="C" aria-pressed="false">Chimie</button>
+  <button id="tout">Tout ouvrir</button>
+  <button id="notions" aria-pressed="false">Afficher toutes les notions</button>
+  <input id="cherche" type="search" placeholder="Chercher : énergie, force…" aria-label="Chercher une notion">
+  <div id="bilan" aria-live="polite"></div>
+</div>
+<style>
+#carte{overflow-x:auto;scroll-behavior:smooth;scroll-padding-inline:16px;padding-bottom:10px}
+#in{position:relative;width:max(100%,1080px);max-width:1400px;margin:auto;padding:0 20px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.niv{text-align:center;font:700 1.55rem/1.2 var(--disp);padding-bottom:4px;color:var(--c);border-bottom:3px solid var(--c)}
+.niv small{display:block;font:500 .85rem 'Space Grotesk',sans-serif;color:var(--dim);margin-top:2px}
+.n0{--c:var(--yellow)}.n1{--c:var(--teal)}.n2{--c:var(--coral)}
+h2{font:700 1.4rem/1.2 var(--disp);margin:26px 0 10px;display:flex;align-items:center;gap:10px;width:fit-content;max-width:calc(100vw - 40px);position:sticky;left:20px}
+h2 button{flex:none;font:600 .85rem 'Space Grotesk',sans-serif;color:var(--dim);background:none;border:0;border-bottom:1px dashed;padding:10px 0 3px;cursor:pointer;margin-left:6px}
+h2 button:hover{color:var(--yellow)}
+.case{position:relative;align-self:start;background:var(--board-2);border:1.5px solid var(--line);border-radius:16px;transition:border-color .3s,box-shadow .3s}
+.case:has(>.tete:hover){border-color:var(--c)}
+.case.on{border-color:var(--c);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tete{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;min-height:70px;text-align:left;background:none;border:0;border-radius:16px;padding:12px 16px;cursor:pointer}
+.tete b{font:700 1.12rem/1.2 var(--disp);color:var(--c)}
+.tete span{font-size:.86rem;color:var(--dim)}
+.tete i{grid-area:1/2/3/3;width:30px;height:30px;border:2px solid var(--c);border-radius:50%;position:relative;transition:transform .35s}
+.tete i::before,.tete i::after{content:"";position:absolute;left:6px;right:6px;top:12px;height:2px;background:var(--c)}
+.tete i::after{transform:rotate(90deg);transition:transform .35s}
+.on .tete i{transform:rotate(180deg)}.on .tete i::after{transform:none}
+.pli{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.8,.3,1)}
+.on .pli{grid-template-rows:1fr}
+.pli>div{overflow:hidden;visibility:hidden;transition:visibility .45s}
+.on .pli>div{visibility:visible}
+.corps{padding:0 14px 14px}
+.part{position:relative;z-index:2;margin-top:12px;border-radius:12px;background:#17281f;border:1.5px solid var(--line);transition:opacity .25s,border-color .25s}
+.part.fil{border-color:var(--c)}
+.suit .part:not(.fil){opacity:.35}
+.pt{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:12px}
+.pt svg{display:block;width:100%;aspect-ratio:600/270;border-radius:10px 10px 0 0;background:#d8e7ee}
+.pt .tx{display:block;padding:9px 12px 10px}
+.pt b{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 1.1rem/1.22 var(--disp)}
+.pt em{flex:none;font:700 .8rem 'Space Grotesk',sans-serif;border-radius:99px;padding:2px 9px;color:var(--board);background:var(--teal)}
+.pt em.C{background:var(--coral)}
+.pt .ap{display:block;font-size:.9rem;line-height:1.35;color:var(--dim);margin-top:4px}
+.pt .nb{display:block;font-size:.84rem;font-weight:600;color:var(--c);margin-top:6px}
+.part ul{list-style:none;margin:0;padding:0 10px 11px;display:none;gap:6px}
+.part.ouv ul{display:grid}
+li{position:relative;border:1.5px solid var(--line);border-left:4px solid var(--c);border-radius:9px;background:rgba(242,237,225,.05);padding:7px 11px;font-size:.92rem;line-height:1.35}
+.ouv li{animation:pose .35s calc(var(--i)*22ms) both cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pose{from{opacity:0;transform:translateX(-14px)}}
+li.lien{padding:0}
+li button{display:block;width:100%;min-height:36px;text-align:left;background:none;border:0;padding:7px 24px 7px 11px;cursor:pointer;line-height:1.35}
+li button::after{content:"";position:absolute;right:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--c)}
+li.lien:hover{border-color:var(--c)}
+li.fil{background:rgba(242,237,225,.2);border-color:var(--c);font-weight:600}
+li.oui{background:var(--yellow);color:var(--board);border-color:var(--yellow);font-weight:600}
+.q li:not(.oui){opacity:.38;animation:none}
+.renv{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 11px}
+.renv button{min-height:34px;border:1.5px dashed var(--s);border-radius:17px;background:none;color:var(--s);font-size:.84rem;font-weight:600;padding:4px 12px;cursor:pointer;text-align:left}
+.renv button:hover{background:var(--board-2)}
+svg.fl{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
+svg.fl.haut{z-index:3}
+svg.fl path{fill:none;stroke-linecap:round}
+svg.fl .pointe{stroke:none}
+svg.haut path.va{stroke-dasharray:10 9;animation:coule 1s linear infinite}
+@keyframes coule{to{stroke-dashoffset:-19}}
+.suite{display:block;width:100%;min-height:46px;margin-top:14px;border:0;border-radius:11px;background:var(--s);color:var(--board);font:700 1.08rem var(--disp);cursor:pointer}
+.suite span{display:inline-block;animation:va 1.3s infinite ease-in-out}
+@keyframes va{50%{transform:translateX(7px)}}
+.vide{border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px;color:var(--dim);font-size:.9rem;align-self:start}
+footer{max-width:900px;margin:34px auto 0;padding:0 20px;color:var(--dim);font-size:.88rem;text-align:center}
+footer a{color:var(--yellow)}
+</style>
+<div id="carte"><div id="in">
+  <div class="trois">
+    <div class="niv n0">2nde<small>enseignement commun</small></div>
+    <div class="niv n1">1ère<small>spécialité physique-chimie</small></div>
+    <div class="niv n2">Terminale<small>spécialité physique-chimie</small></div>
+  </div>
+  <div id="themes"></div>
+  <svg class="fl" id="fBas" aria-hidden="true"></svg>
+  <svg class="fl haut" id="fHaut" aria-hidden="true"></svg>
+</div></div>
+<footer>Notions reformulées en étiquettes courtes à partir des programmes officiels de <a href="https://education.gouv.fr/media/11237/download">2nde</a>, de <a href="https://www.snes.edu/IMG/pdf/physique_spe_annexe_1eg_bo.pdf">1ère</a> et de <a href="https://education.gouv.fr/media/11552/download">Terminale</a> (version de mai 2019). Les capacités exigibles ne sont pas détaillées ici. Les flèches, les animations et les phrases de résumé ne viennent pas du BO.</footer>
+<script>
+{
+const {SC, DECOR} = (() => {
+/* Petites animations : même paillasse que les chapitres du site. Scène de 600 × 270, t en secondes. */
+const K={ink:"#21343d",soft:"#54707d",wall:"#d8e7ee",wall2:"#c6dbe5",top:"#f6bd8b",front:"#e8985a",edge:"#cf7c3f",paper:"#fff7ec",line:"#6d92a4",glass:"rgba(255,255,255,.45)",or:"#ee8434",or2:"#f7b477",bl:"#4b91c3",bl2:"#a5cde6",red:"#d4492f",vert:"#3d8b6e",jaune:"#f2cf63",mauve:"#8a6bb8"};
+const f1=v=>(+v).toFixed(1),fr=(v,n=1)=>v.toFixed(n).replace(".",","),PI=Math.PI,sin=Math.sin,cos=Math.cos;
+const cl=v=>Math.max(0,Math.min(1,v)),es=v=>{v=cl(v);return v*v*(3-2*v)},cy=(t,d)=>(t%d)/d,al=(i,k)=>{const x=.5+k*.37+i*(k%2?.7548777:.5698403);return x-Math.floor(x)},tri=x=>{const m=x%2;return m<1?m:2-m};
+const T=(x,y,s,z=28,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${z}" fill="${o.c||K.ink}" text-anchor="${o.a||"middle"}" font-family="${o.h===0?"'Space Grotesk',sans-serif":"LMRoman,Georgia,serif"}" font-weight="${o.w||700}"${o.op!=null?` opacity="${cl(o.op).toFixed(2)}"`:""}>${s}</text>`;
+const P=(d,f,s,w=5,m="")=>`<path d="${d}" fill="${f||"none"}"${s?` stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`:""} ${m}/>`;
+const R=(x,y,w,h,r,f,m="")=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" rx="${r}" fill="${f}" ${m}/>`;
+const C=(x,y,r,f,s,w=3,m="")=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(Math.max(0,r))}" fill="${f}"${s?` stroke="${s}" stroke-width="${w}"`:""} ${m}/>`;
+const L=(a,b,c,d,s=K.ink,w=4,m="")=>`<line x1="${f1(a)}" y1="${f1(b)}" x2="${f1(c)}" y2="${f1(d)}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${m}/>`;
+const G=(x,y,s,m="",op)=>`<g transform="translate(${f1(x)} ${f1(y)}) ${m}"${op!=null?` opacity="${cl(op).toFixed(2)}"`:""}>${s}</g>`;
+const A=(a,b,c,d,s=K.red,w=6)=>{const l=Math.hypot(c-a,d-b);if(l<4)return"";const u=(c-a)/l,v=(d-b)/l,h=Math.min(18,l*.6);return L(a,b,c-u*h*.8,d-v*h*.8,s,w)+P(`M${f1(c)} ${f1(d)} L${f1(c-u*h-v*h*.55)} ${f1(d-v*h+u*h*.55)} L${f1(c-u*h+v*h*.55)} ${f1(d-v*h-u*h*.55)}Z`,s)};
+/* nom de vecteur : lettre avec sa flèche, indice dehors */
+const V=(x,y,n,c=K.red,sub="",z=32)=>{const w=n.length*z*.56;return T(x,y,`<tspan font-style="italic">${n}</tspan>`,z,{c})+T(x+w/2+2,y+8,sub,z*.62,{c,a:"start"})+A(x-w/2-1,y-z*(/[A-ZΔ]/.test(n)?.9:.68),x+w/2+5,y-z*(/[A-ZΔ]/.test(n)?.9:.68),c,2.6)};
+const pl=(f,a,b,n=60)=>{let d="";for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?"L":"M")+f1(x)+" "+f1(f(x))}return d};
+const tab=()=>R(0,222,600,20,0,K.top)+R(0,240,600,30,0,K.front)+L(0,241,600,241,K.edge,3);
+const bo=(x,y,r,c,s="",z)=>C(x,y,r,c,K.ink,3)+P(`M${f1(x-r*.5)} ${f1(y-r*.4)}q${f1(r*.2)} ${f1(-r*.3)} ${f1(r*.5)} ${f1(-r*.3)}`,0,"#fff",r*.14,'opacity=".6"')+(s?T(x,y+r*.36,s,z||r*1.05,{c:c===K.paper||c==="#fff"||c===K.jaune||c===K.bl2?K.ink:"#fff",h:0}):"");
+const bech=(x,y,w,h,fr0,c,inn="")=>R(x-w/2,y-h*fr0,w,h*fr0,8,c)+inn+P(`M${x-w/2-8} ${y-h}q8 2 8 12V${y-10}q0 10 10 10H${x+w/2-10}q10 0 10 -10V${y-h}`,K.glass,K.line,5);
+const axes=(x,y,w,h,lx,ly)=>A(x,y,x+w,y,K.ink,3.5)+A(x,y,x,y-h,K.ink,3.5)+T(x+w-4,y+28,lx,25,{a:"end"})+T(x+10,y-h+14,ly,25,{a:"start"});
+const fiche=(x,y,w,h,s,z=30,c)=>R(x+4,y+5,w,h,8,"rgba(33,52,61,.14)")+R(x,y,w,h,8,K.paper)+T(x+w/2,y+h/2+z*.34,s,z,{c});
+const it=s=>`<tspan font-style="italic">${s}</tspan>`,ind=s=>`<tspan font-size=".68em" dy=".28em">${s}</tspan>`;
+const noy=(x,y,r,n)=>{let s="";for(let i=0;i<n;i++){const a=i*2.4,d=n<2?0:r*1.15*Math.sqrt(i+.35);s+=C(x+d*cos(a),y+d*sin(a),r,i%2?K.bl2:K.red,K.ink,2.5)}return s};
+const eau=(x,y,k,a=0)=>G(x,y,L(0,0,-20,17,K.soft,6)+L(0,0,20,17,K.soft,6)+bo(-22,18,11,"#fff")+bo(22,18,11,"#fff")+bo(0,0,17,K.red),`rotate(${f1(a)}) scale(${k})`);
+
+const RG=Array.from({length:48},(_,i)=>i).map(i=>{const h=k=>{const x=Math.sin(k*12.99+4.1)*43758.5;return x-Math.floor(x)};let n=0;for(let j=0;j<48;j++)if(h(j)<h(i))n++;return n});
+const SC=[[ /* ---------- MATIÈRE ---------- */
+[ t=>{ // échelle de teintes
+  let s=tab();const k=es(tri(t/2.2))*4;
+  for(let i=0;i<5;i++){const x=60+i*66;s+=R(x-18,120,36,100,16,`rgba(47,127,189,${.12+i*.2})`)+P(`M${x-18} 70V204q0 18 18 18t18 -18V70`,K.glass,K.line,4)+T(x,262,["1","2","3","4","5"][i],25,{h:0})}
+  const x=60+k*66;s+=P(`M${f1(x-27)} 58h54v170h-54z`,0,K.or,5);
+  return s+bech(480,220,130,130,.6,"rgba(47,127,189,.72)")+T(480,66,"concentration ?",26)},
+  t=>{ // configuration électronique de l'oxygène
+  const n=Math.min(8,Math.floor(cy(t,7)*11)),c=[["1s",2],["2s",2],["2p",4]];let s=C(150,132,112,"rgba(75,145,195,.16)")+C(150,132,62,"rgba(75,145,195,.25)")+noy(150,132,9,16),k=0;
+  for(let i=0;i<n;i++){const a=i*2.4+t*(i<2?.9:.5),r=i<2?56:98+6*sin(t+i);s+=C(150+r*cos(a),132+r*sin(a),8,K.jaune,K.ink,2.5)}
+  c.forEach(([l,m],j)=>{const nb=j<2?1:3,y=54+j*64;s+=T(330,y+36,l,32);for(let b=0;b<nb;b++)s+=R(360+b*56,y,50,50,6,K.paper,`stroke="${K.line}" stroke-width="3"`);for(let e=0;e<m;e++,k++)if(k<n){const b=j<2?0:e%3,d=j<2?e:(e>2?1:0);s+=A(360+b*56+16+d*18,d?y+10:y+40,360+b*56+16+d*18,d?y+40:y+10,K.or,4)}});
+  return s+T(150,34,"O : 8 électrons",26)},
+  t=>{ // fusion de la glace
+  const p=cy(t,8),m=es((p-.25)/.4);let s="";
+  for(let i=0;i<20;i++){const gx=52+(i%5)*38,gy=90+Math.floor(i/5)*34,lx=34+al(i,2)*190,ly=128+al(i,3)*82,j=2+m*7;s+=C(gx+(lx-gx)*m+j*sin(t*5+i*2),gy+(ly-gy)*m+j*cos(t*4+i*3),13,m>.5?K.bl:K.bl2,K.ink,2.5)}
+  s=R(18,106-0,220,118,8,"rgba(165,205,230,.35)")+s+P("M14 60V212q0 12 12 12H226q12 0 12 -12V60",0,K.line,5)+T(126,46,m<.05?"solide":m>.95?"liquide":"fusion",30);
+  const F=x=>x<370?200-(x-300)*.95:x<450?133.5:133.5-(x-450)*.75,x=300+p*240;
+  return s+axes(290,226,280,190,"temps","T")+P(pl(F,300,x),0,K.or,6)+L(300,133,560,133,K.soft,2,'stroke-dasharray="6 7"')+C(x,F(x),9,K.or,K.ink)+T(560,122,"0 °C",25,{a:"end"})},
+  t=>{ // CH4 + 2 O2 -> CO2 + 2 H2O
+  const p=cy(t,6),o=1-es((p-.36)/.12),q=es((p-.5)/.12),e=es(p/.4);
+  const ch4=(x,y)=>[[-26,-22],[26,-22],[-26,22],[26,22]].map(a=>L(x,y,x+a[0],y+a[1],K.soft,6)+bo(x+a[0],y+a[1],12,"#fff")).join("")+bo(x,y,20,K.ink),o2=(x,y)=>L(x-15,y-4,x+15,y-4,K.soft,5)+L(x-15,y+4,x+15,y+4,K.soft,5)+bo(x-18,y,17,K.red)+bo(x+18,y,17,K.red);
+  let s=`<g opacity="${o.toFixed(2)}">`+ch4(80+130*e,104)+o2(500-130*e,66)+o2(500-130*e,140)+"</g>";
+  s+=`<g opacity="${q.toFixed(2)}">`+L(125,104,235,104,K.soft,14)+L(125,104,235,104,K.wall,5)+bo(130,104,18,K.red)+bo(230,104,18,K.red)+bo(180,104,20,K.ink)+eau(400,62,1.05)+eau(400,136,1.05)+"</g>";
+  if(p>.38&&p<.6)s+=C(300,104,90*sin((p-.38)/.22*PI),"rgba(238,132,52,.35)");
+  return s+fiche(40,196,520,54,`CH${ind("4")}<tspan dy="-.19em"> + 2 O</tspan>${ind("2")}<tspan dy="-.19em"> → CO</tspan>${ind("2")}<tspan dy="-.19em"> + 2 H</tspan>${ind("2")}<tspan dy="-.19em">O</tspan>`,31)},
+  t=>{ // fusion nucléaire
+  const p=cy(t,5),a=es(p/.42),q=es((p-.45)/.4);let s=R(0,0,600,270,0,"#24384a");
+  for(let i=0;i<14;i++)s+=C(al(i,2)*600,al(i,3)*190,2,"#fff",0,0,`opacity="${(.4+.4*sin(t*2+i)).toFixed(2)}"`);
+  if(p<.45)s+=noy(90+190*a,105,16,2)+noy(510-190*a,105,16,3);else s+=C(300,105,40+130*q,"#f2cf63",0,0,`opacity="${(.75*(1-q)).toFixed(2)}"`)+noy(300-120*q,105,16,4)+C(300+200*q,105,16,K.bl2,K.ink);
+  if(p>.55)s+=T(300,58,"énergie libérée",30,{c:K.jaune,op:(p-.55)*6});
+  return s+fiche(90,196,420,54,"²H + ³H → ⁴He + ¹n",32)} ],
+[ t=>{ // spectrophotométrie
+  const c=.15+.85*es(tri(t/2.6));let s=tab();
+  s+=R(24,96,92,70,10,K.ink)+C(116,131,16,K.jaune)+P("M120 122H236V140H120Z","rgba(61,139,110,.85)")+R(236,66,64,156,6,`rgba(180,60,140,${(.12+.6*c).toFixed(2)})`)+P("M236 52V216q0 6 6 6h52q6 0 6 -6V52",K.glass,K.line,5)+P("M300 122H400V140H300Z",`rgba(61,139,110,${(.85*Math.pow(10,-c*1.2)).toFixed(2)})`);
+  s+=R(400,72,176,150,12,K.paper)+R(418,88,140,54,6,K.ink)+T(488,126,"A = "+fr(c*1.2,2),30,{c:K.or2,h:0})+T(488,192,it("A = ε ℓ C"),32,{c:K.or});return s},
+  t=>{ // avancement
+  const x=es(cy(t,6)/.7),B=[["A",1-x,K.bl],["B",.75*(4/3)-.5*x-.25,K.or],["C",x,K.vert]];let s=tab();
+  B.forEach(([n,v,c],i)=>{const X=90+i*118;s+=R(X-34,222-150*Math.max(0,v),68,150*Math.max(0,v),4,c,`stroke="${K.ink}" stroke-width="3"`)+T(X,262,n,28,{h:0})});
+  s+=T(150,44,x>.99?"A est limitant":"A + ½ B → C",30);
+  return s+R(396,58,180,130,8,K.paper)+R(396,58,180,42,8,K.or2)+T(486,89,"avancement",27)+T(486,150,it("x")+" = "+fr(x*4),36,{c:K.or})+T(486,178,"mmol",24,{c:K.soft})},
+  t=>{ // titrage colorimétrique
+  const p=cy(t,7),v=cl(p/.8),e=v>.7;let s=tab()+R(216,12+92*v,20,100-92*v,0,"#9b4fb0")+P("M214 6V112h24V6",K.glass,K.line,4)+R(206,112,40,12,4,K.ink);
+  if(v<1&&v>0)s+=C(226,130+cy(t,.45)*60,5,"#9b4fb0");
+  const d="M206 140V166L152 212Q150 222 162 222H290Q302 222 300 212L246 166V140Z";s+=P(d,e?"rgba(200,70,160,.7)":"rgba(255,255,255,.55)",K.line,5);
+  s+=L(104,12+92*.7,212,12+92*.7,K.red,3,'stroke-dasharray="6 6"')+T(78,88,it("V")+ind("E"),32,{c:K.red});
+  return s+fiche(340,60,236,64,e?"équivalence !":"on verse…",32,e?K.red:K.soft)+T(458,170,e?"la couleur persiste":"A est encore limitant",24,{c:K.soft,h:0,w:600})},
+  t=>{ // polarité de l'eau
+  const a=18*sin(t*1.4);let s="";s+=G(210,110,P("M-150 0a150 104 0 0 1 300 0z","rgba(212,73,47,.18)")+P("M-150 0a150 104 0 0 0 300 0z","rgba(75,145,195,.2)")+L(0,-12,-72,56,K.soft,14)+L(0,-12,72,56,K.soft,14)+bo(-74,58,30,"#fff","H")+bo(74,58,30,"#fff","H")+bo(0,-18,46,K.red,"O"),`rotate(${f1(a)})`);
+  s+=T(210,32,"2δ−",32,{c:K.red})+T(72,226,"δ+",32,{c:K.bl})+T(350,226,"δ+",32,{c:K.bl});
+  const k=es(tri(t/1.6));return s+fiche(400,60,176,60,"polaire",34,K.or)+T(488,166,"χ(O) > χ(H)",29,{op:.5+.5*k})},
+  t=>{ // dissolution de NaCl
+  const p=cy(t,8);let s=R(0,0,600,270,0,"#bcdcec");
+  for(let i=0;i<13;i++)s+=eau(210+al(i,2)*370+8*sin(t+i),24+al(i,3)*200+8*cos(t*1.2+i),.62,t*20+i*70);
+  for(let i=0;i<20;i++){const c=i%5,r=Math.floor(i/5),X=40+c*42,Y=60+r*44,na=(c+r)%2,o=[4,9,14,3,19,8][0]===i?0:[4,9,14,19,3,8].indexOf(i);let x=X,y=Y;if(o>=0){const m=es((p*1.35-o*.14)/.4);x+=m*(130+al(i,2)*200);y+=m*(al(i,3)*150-70)+m*6*sin(t*2+i)}s+=bo(x,y,na?16:21,na?K.jaune:K.vert,na?"+":"−",28)}
+  return s+fiche(330,206,254,50,"NaCl se dissout",28)},
+  t=>{ // familles
+  const F=[["CH₃–CH₂–","OH","alcool"],["CH₃–","CHO","aldéhyde"],["CH₃–CO–CH₃","","cétone"],["CH₃–","COOH","acide carboxylique"]],i=Math.floor(t/2.2)%4,q=es(cy(t,2.2)*5),[a,g,n]=F[i];
+  let s=R(40,56,520,96,12,K.paper);
+  if(i===2)s+=R(248,70,82,68,10,K.or2,`opacity="${q.toFixed(2)}"`)+T(300,120,a,46);else{const w=a.length*24+g.length*30,x=300-w/2;s+=R(x+a.length*24-4,70,g.length*32+16,68,10,K.or2,`opacity="${q.toFixed(2)}"`)+T(x+a.length*24-6,120,a,46,{a:"end"})+T(x+a.length*24+6,120,g,46,{a:"start",c:K.red})}
+  return s+T(300,208,n,38,{c:K.or,op:q})+T(300,36,"groupe caractéristique",25,{c:K.soft})},
+  t=>{ // chauffage à reflux
+  let s=tab()+R(200,196,120,26,5,K.ink)+C(300,209,5,sin(t*4)>0?K.red:"#7a2b1d");
+  s+=C(260,150,50,K.glass,K.line,5)+P("M213 158A50 50 0 0 0 307 158Z",K.or2)+R(246,20,28,86,4,"rgba(165,205,230,.8)",`stroke="${K.line}" stroke-width="4"`)+R(253,8,14,102,2,K.wall);
+  for(let i=0;i<5;i++){const q=cy(t+i*.5,2);s+=C(236+i*12,190-q*30,3+q*3,"#fff",0,0,'opacity=".8"');}
+  for(let i=0;i<3;i++){const q=cy(t+i*.8,2.4);s+=q<.5?C(260+4*sin(t*4+i),130-q*2*95,5,"#fff",K.line,2):C(256,36+(q-.5)*2*95,5,K.or,0)}
+  s+=A(330,64,282,64,K.bl,4)+T(338,56,"eau froide",25,{a:"start",c:K.bl});
+  return s+fiche(376,120,206,62,"rendement η",29,K.or)},
+  t=>{ // combustion et liaisons
+  const f=i=>1+.12*sin(t*9+i),k=es(cy(t,5)/.4),q=es((cy(t,5)-.45)/.3);let s=tab();
+  s+=R(80,178,70,44,6,K.soft)+P(`M115 ${f1(178-120*f(0))}Q170 130 146 172Q130 184 84 172Q58 130 115 ${f1(178-120*f(0))}Z`,K.or)+P(`M115 ${f1(176-70*f(2))}Q142 146 130 172Q115 180 100 172Q86 146 115 ${f1(176-70*f(2))}Z`,K.jaune);
+  for(let i=0;i<3;i++){const u=cy(t+i*.4,1.2);s+=P(`M${190+u*46} ${90+i*34}q10 -10 20 0t20 0`,0,K.red,5,`opacity="${(1-u).toFixed(2)}"`)}
+  s+=T(440,34,"énergie des liaisons",27)+R(330,196-70*k,84,70*k,4,K.bl,`stroke="${K.ink}" stroke-width="3"`)+R(462,196-140*q,84,140*q,4,K.or,`stroke="${K.ink}" stroke-width="3"`);
+  return s+R(310,196,260,4,0,K.ink)+T(372,258,"rompues",26,{h:0,w:700})+T(504,258,"formées",26,{h:0,w:700})} ],
+[ t=>{ // échange de proton
+  const p=cy(t,5),m=p<.5?es((p-.1)/.3):1-es((p-.6)/.3),x=178+244*m,y=112-70*sin(m*PI);
+  return bo(120,120,54,K.red,"A",50)+bo(480,120,54,K.bl,"B",50)+P("M190 70Q300 -14 410 70",0,K.soft,3,'stroke-dasharray="5 9"')+bo(x,y,25,K.jaune,"H⁺",25)+T(120,212,m<.5?"acide":"base conjuguée",28)+T(480,212,m<.5?"base":"acide conjugué",28)+T(300,250,"transfert d'un ion H⁺",27,{c:K.or})},
+  t=>{ // pH-mètre
+  const pH=3-2*es(tri(t/3)),n=Math.round(4+34*(Math.pow(10,-pH)*10));let s=tab(),b="";
+  for(let i=0;i<Math.min(38,n);i++)b+=C(78+al(i,2)*144+4*sin(t*3+i),116+al(i,3)*94+4*cos(t*2+i),6,K.red,K.ink,2);
+  s+=bech(150,220,170,160,.7,"#bcdcec",b)+R(142,20,18,150,8,K.paper,`stroke="${K.line}" stroke-width="3"`)+C(151,170,12,K.bl2,K.line)+P("M151 20Q160 2 250 12T350 60",0,K.ink,4);
+  return s+R(330,46,246,84,12,K.paper)+R(348,60,210,56,6,K.ink)+T(453,100,"pH = "+fr(pH),36,{c:K.or2,h:0})+T(453,186,"pH = −log[H₃O⁺]",30,{c:K.or})},
+  t=>{ // courbe de titrage pH-métrique
+  const p=cl(cy(t,6)/.85),F=x=>150-62*Math.tanh((x-390)/16)-(x-390)*.09,x=230+p*320;let s=tab();
+  s=R(60,14+100*p,18,120-100*p,0,K.bl2)+P("M58 8V134h22V8",K.glass,K.line,4)+R(50,134,38,12,4,K.ink)+(p<1?C(69,152+cy(t,.4)*18,5,K.bl):"")+bech(69,250,96,76,.5+.25*p,x>390?"rgba(238,132,52,.5)":"rgba(165,205,230,.8)");
+  return s+axes(214,234,366,214,"V","pH")+P(pl(F,230,x,90),0,K.or,6)+C(x,F(x),9,K.or,K.ink)+(x>390?L(390,F(390),390,234,K.red,3,'stroke-dasharray="6 7"')+C(390,F(390),8,K.red)+T(424,F(390)+30,"E",32,{c:K.red}):"")},
+  t=>{ // cinétique
+  const p=cl(cy(t,6)/.85),F=k=>x=>46+158*(1-Math.exp(-(x-70)/k)),x=70+p*340;let s=axes(60,226,390,204,"temps","[A]")+P(pl(F(120),70,x),0,K.bl,6)+P(pl(F(45),70,x),0,K.red,6);
+  const h=70+120*Math.LN2;if(x>h)s+=L(h,226,h,125,K.bl,3,'stroke-dasharray="6 7"')+L(60,125,h,125,K.bl,3,'stroke-dasharray="6 7"')+T(h+34,212,it("t")+ind("1/2"),28,{c:K.bl});
+  return s+T(520,70,"chaud",29,{c:K.red})+T(520,102,"= rapide",25,{c:K.red})+T(520,160,"froid",29,{c:K.bl})+T(520,192,"= lent",25,{c:K.bl})},
+  t=>{ // flèche courbe
+  const p=cy(t,6),a=es(p/.35),m=es((p-.45)/.3),D=260;let s="";
+  const x=110+92*m,cx=330,lx=446+70*m;
+  s+=(m<.5?L(cx+30,130,lx-30,130,K.ink,7):"")+(m>=.5?L(x+36,130,cx-30,130,K.ink,7):"")+bo(cx,130,34,K.ink,"C",36)+bo(lx,130,30,K.vert,"Cl",27)+bo(x,130,32,K.red,"HO",25);
+  if(m<.5)s+=C(x+42,122,5,K.ink)+C(x+42,138,5,K.ink);
+  if(m<.1)s+=P("M158 108Q220 30 306 92",0,K.or,6,`stroke-dasharray="${D}" stroke-dashoffset="${f1(D*(1-a))}"`)+(a>.95?P("M311 96l-20 -2l12 -14z",K.or):"")+P("M388 112Q416 56 440 92",0,K.or,6,`stroke-dasharray="110" stroke-dashoffset="${f1(110*(1-a))}"`)+(a>.95?P("M446 98l-18 -6l14 -10z",K.or):"");
+  return s+T(110,56,m<.5?"⊖":"",30,{c:K.red})+T(lx,84,m>=.5?"⊖":"",30,{c:K.vert})+fiche(110,200,380,52,m<.1?"un doublet attaque…":"acte élémentaire",29,K.or)},
+  t=>{ // décroissance radioactive
+  const u=cy(t,8)*4;let s="";for(let i=0;i<48;i++){const v=-Math.log2(1-(RG[i]+.5)/48),m=u>v;s+=C(38+(i%8)*28,48+Math.floor(i/8)*32,11,m?K.wall2:K.or,K.ink,2.5);if(u>v&&u-v<.3)s+=C(38+(i%8)*28,48+Math.floor(i/8)*32,12+60*(u-v),"none",K.red,3)}
+  const F=x=>40+176*(1-Math.pow(2,-(x-310)/62)),x=310+u*62;s+=axes(300,222,284,206,"t",it("N"))+P(pl(F,310,x),0,K.or,6)+C(x,F(x),8,K.or,K.ink);
+  if(u>1)s+=L(372,222,372,F(372),K.soft,3,'stroke-dasharray="6 7"')+L(300,F(372),372,F(372),K.soft,3,'stroke-dasharray="6 7"')+T(376,254,it("t")+ind("1/2"),28,{c:K.red});return s},
+  t=>{ // pile
+  let s=tab();s+=bech(150,220,150,120,.7,"rgba(200,215,222,.9)")+bech(400,220,150,120,.7,"rgba(47,127,189,.65)")+R(108,78,28,122,3,"#9fb2bc",`stroke="${K.ink}" stroke-width="3"`)+R(414,78,28,122,3,"#c9743c",`stroke="${K.ink}" stroke-width="3"`);
+  s+=P("M186 190V104q0 -14 14 -14H350q14 0 14 14V190",0,K.or2,18)+P("M122 78V30H428V78",0,K.ink,5)+C(275,30,20,K.jaune,K.ink,4)+C(275,30,30+3*sin(t*5),"rgba(242,207,99,.35)");
+  for(let i=0;i<7;i++){const q=cy(t*.35+i/7,1)*402,x=q<48?122:q<354?122+q-48:428,y=q<48?78-q:q<354?30:q-354+30;s+=C(x,y,7,K.bl,"#fff",2)}
+  s+=A(170,12,215,12,K.bl,4)+T(140,20,"e⁻",27,{c:K.bl});return s+T(122,262,"Zn (−)",27,{h:0})+T(428,262,"Cu (+)",27,{h:0})+T(538,130,"spontané",23,{c:K.or})},
+  t=>{ // prédominance et distribution
+  const u=es(tri(t/3.4)),x=60+u*480,F=a=>x=>180-120/(1+Math.pow(10,a*(x-300)/70));let s=axes(50,186,526,160,"","%")+P(pl(F(1),60,550,80),0,K.red,6)+P(pl(F(-1),60,550,80),0,K.bl,6)+L(x,40,x,186,K.or,5)+C(x,F(1)(x),8,K.red,K.ink)+C(x,F(-1)(x),8,K.bl,K.ink)+L(300,120,300,186,K.soft,3,'stroke-dasharray="6 7"');
+  return s+R(50,200,250,46,6,`rgba(212,73,47,${x<300?.85:.3})`)+R(300,200,250,46,6,`rgba(75,145,195,${x>=300?.95:.3})`)+T(175,233,"AH domine",28,{c:x<300?"#fff":K.ink})+T(425,233,"A⁻ domine",28,{c:x>=300?"#fff":K.ink})+T(330,30,"p"+it("K")+ind("A"),28)+T(576,232,"pH",22)},
+  t=>{ // électrolyse de l'eau
+  let s=tab(),b="";for(let i=0;i<14;i++){const q=cy(t*.8+al(i,2)*2,2)/1;b+=C(146+al(i,3)*30,206-q*118,5+al(i,2)*3,"#fff",K.line,2)}for(let i=0;i<7;i++){const q=cy(t*.8+al(i,2)*2,2);b+=C(256+al(i,3)*30,206-q*118,5+al(i,2)*3,"#fff",K.line,2)}
+  s+=bech(215,220,230,150,.82,"rgba(165,205,230,.75)",R(152,110,16,96,3,K.ink)+R(262,110,16,96,3,K.ink)+b)+P("M160 110V34H190M270 110V34H240",0,K.ink,5)+C(215,34,25,K.paper,K.ink,4)+T(215,44,"G",30);
+  return s+T(78,64,"2 H₂",30,{c:K.bl})+T(352,64,"O₂",30,{c:K.red})+fiche(400,96,180,60,"forcé !",32,K.or)+T(490,192,"un courant impose",22,{h:0,w:600,c:K.soft})+T(490,214,"le sens",22,{h:0,w:600,c:K.soft})},
+  t=>{ // stratégie de synthèse
+  const i=Math.floor(t/1.8)%3,N=["protéger","transformer","déprotéger"];
+  let s=P("M150 126L190 102L230 126L270 102L310 126L350 102L384 122",0,K.ink,7)+L(185,100,185,56,K.ink,6)+L(196,100,196,56,K.ink,6)+T(190,48,"O",36,{c:K.red})+T(i<2?404:416,134,i===2?"OH":"O",36,{c:K.red});
+  if(i<2)s+=P("M424 120L456 104L486 120",0,K.ink,7);
+  if(i<2)s+=C(190,72,58,"rgba(61,139,110,.22)",K.vert,5,'stroke-dasharray="10 9"');
+  N.forEach((n,k)=>{s+=R(18+k*192,190,180,54,10,k===i?K.or:K.paper)+T(108+k*192,226,n,28,{c:k===i?"#fff":K.soft})});return s} ]
+],[ /* ---------- MOUVEMENT ---------- */
+[ t=>{ // chronophotographie et vecteur vitesse
+  const p=cy(t,5),X=u=>50+u*480,Y=u=>70+200*Math.pow(u-.5,2)*2.2-10,n=Math.floor(p*9);let s=P(pl(x=>Y((x-50)/480),50,530),0,K.soft,3,'stroke-dasharray="5 9"');
+  for(let i=0;i<=n;i++)s+=C(X(i/9),Y(i/9),8,K.bl,K.ink,2.5);const d=.01,u=p,vx=X(u+d)-X(u),vy=Y(u+d)-Y(u),l=Math.hypot(vx,vy);
+  s+=C(X(u),Y(u),18,K.or,K.ink)+A(X(u),Y(u),X(u)+vx/l*92,Y(u)+vy/l*92)+V(X(u)+vx/l*92,Y(u)+vy/l*92+(vy>0?42:-14),"v");return s+T(300,256,"trajectoire dans un référentiel",27)},
+  t=>{ // poids et réaction
+  const a=es(cy(t,5)*3),b=es(cy(t,5)*3-1);let s=tab()+R(150,150,130,72,8,K.bl,`stroke="${K.ink}" stroke-width="4"`)+L(215,150,215,222,K.or2,12);
+  s+=C(215,186,6,K.ink)+A(215,186,215,186+72*a,K.red)+V(252,266,"P",a>.5?"#fff":"none")+A(215,186,215,186-110*b,K.vert)+(b>.6?V(250,92,"R",K.vert):"");
+  return s+fiche(350,60,226,60,"une force =",30)+T(463,160,"un vecteur",33,{c:K.or})+T(463,196,"direction, sens, valeur",22,{h:0,w:600,c:K.soft})},
+  t=>{ // principe d'inertie : palet
+  const x=20+cy(t,4)*520;let s=R(0,190,600,80,0,"#eaf5fa")+L(0,190,600,190,K.line,4);for(let i=0;i<6;i++){const X=60+i*92;if(X<x)s+=R(X-20,168,40,20,6,"rgba(33,52,61,.22)")}
+  s+=R(x-28,162,56,28,8,K.ink)+A(x,150,x+92,150,K.red)+V(x+60,134,"v");return s+fiche(150,20,300,56,"forces compensées",30)+T(300,246,"vitesse constante, tout droit",29,{c:K.or})} ],
+[ t=>{ // champ électrique
+  let s="";for(let k=-3;k<=3;k++){const h=k*36,d=`M170 135Q300 ${f1(135+h*1.9)} 430 135`;s+=P(d,0,K.soft,4)+P(d,0,K.or,5,`stroke-dasharray="18 60" stroke-dashoffset="${f1(-t*46+k*17)}"`)}
+  for(const a of[120,155,180,205,240]){const r=a*PI/180;s+=A(170+44*cos(r),135+44*sin(r),170+110*cos(r),135+110*sin(r),K.soft,4)+A(430-104*cos(r),135+104*sin(r),430-44*cos(r),135+44*sin(r),K.soft,4)}
+  return s+bo(170,135,36,K.red,"+",52)+bo(430,135,36,K.bl,"−",52)+V(66,74,"E",K.or,"",38)+T(300,265,"lignes de champ",27)},
+  t=>{ // pression et profondeur
+  const u=es(tri(t/3)),y=56+u*166;let s=R(0,44,330,226,0,K.bl2)+R(0,150,330,120,0,"rgba(47,127,189,.28)")+P(pl(x=>44+4*sin(x/22+t*3),0,330),0,K.bl,5);
+  s+=C(130,y,20,K.jaune,K.ink)+[0,1,2,3,4,5,6,7].map(i=>{const r=i*PI/4,l=14+30*u;return A(130+(26+l)*cos(r),y+(26+l)*sin(r),130+24*cos(r),y+24*sin(r),K.red,4)}).join("");
+  s+=L(260,46,260,y,K.ink,3)+T(286,(46+y)/2+10,it("h"),32);return s+R(360,40,220,86,12,K.paper)+R(378,54,184,58,6,K.ink)+T(470,95,fr(1+u,2)+" bar",36,{c:K.or2,h:0})+T(470,176,"plus profond,",28)+T(470,210,"plus de pression",28)},
+  t=>{ // rôle de la masse
+  const u=cl(cy(t,4)/.85),g=(x,y,n)=>{let s=R(x-44,y-34,88,26,4,K.or2,`stroke="${K.ink}" stroke-width="3"`)+C(x-26,y-5,9,K.ink)+C(x+26,y-5,9,K.ink);for(let i=0;i<n;i++)s+=R(x-38+(i%2)*40,y-34-28*(Math.floor(i/2)+1),36,26,3,K.bl,`stroke="${K.ink}" stroke-width="3"`);return s},x1=112+u*u*290,x2=112+u*u*98;
+  let s=L(10,112,590,112,K.soft,4)+L(10,232,590,232,K.soft,4)+g(x1,110,1)+g(x2,230,4)+A(x1-104,88,x1-48,88,K.red)+A(x2-104,208,x2-48,208,K.red);
+  return s+A(x1+52,92,x1+52+104*u,92,K.vert)+A(x2+52,192,x2+52+35*u,192,K.vert)+T(300,30,"même force, même durée",27)+(u>.3?V(x1+52+50*u,78,"Δv",K.vert)+V(x2+70,180,"Δv",K.vert):"")+T(300,264,"plus lourd : la vitesse varie moins",26)} ],
+[ t=>{ // mouvement circulaire uniforme
+  const a=t*1.1,x=200+100*cos(a),y=136+100*sin(a);return C(200,136,100,"none",K.soft,3,'stroke-dasharray="6 9"')+C(200,136,5,K.ink)+A(x,y,x-86*sin(a),y+86*cos(a),K.red)+A(x,y,x-66*cos(a),y-66*sin(a),K.vert)+C(x,y,17,K.or,K.ink)+V(x-100*sin(a)+14*cos(a),y+100*cos(a)+12,"v")+V(200+62*cos(a+.38),146+62*sin(a+.38),"a",K.vert)+fiche(368,50,212,96,"",1)+T(474,112,it("a")+" = "+it("v")+"² / "+it("R"),34,{c:K.vert})+T(474,190,"accélération vers",25)+T(474,220,"le centre",25)},
+  t=>{ // projectile et Kepler
+  const u=cl(cy(t,4)/.9),X=30+u*230,Y=x=>222-4*150*((x-30)/230)*(1-(x-30)/230);let s=R(0,226,290,44,0,K.front)+P(pl(Y,30,X),0,K.soft,4,'stroke-dasharray="4 8"')+C(X,Y(X),13,K.or,K.ink)+(u<.9?A(X,Y(X),X,Y(X)+58,K.vert)+V(X+26,Y(X)+50,"g",K.vert):"")+L(300,10,300,260,K.line,2);
+  let M=t*1.3%(2*PI),E=M;for(let i=0;i<6;i++)E=M+.55*sin(E);const cx=448,a=118,b=a*Math.sqrt(1-.3025),px=cx+a*cos(E),py=130+b*sin(E),fx=cx+a*.55;
+  s+=`<ellipse cx="${cx}" cy="130" rx="${a}" ry="${f1(b)}" fill="none" stroke="${K.soft}" stroke-width="3" stroke-dasharray="6 8"/>`+C(fx,130,26,K.jaune,K.ink)+L(fx,130,px,py,K.or,4)+C(px,py,12,K.bl,K.ink);return s+T(144,258,"projectile",27)+T(448,258,"lois de Kepler",27)},
+  t=>{ // effet Venturi
+  const H=x=>84-46*Math.exp(-Math.pow((x-300)/70,2)),D=pl(x=>125-H(x),0,600)+pl(x=>125+H(600-x),0,600).replace(/([ML])([\d.]+)/g,(m,c,v)=>"L"+f1(600-v))+"Z";
+  let s=P(D,K.bl2,K.line,5);const N=300,I=[];let S=0;for(let i=0;i<=N;i++){I.push(S);S+=H(i*600/N)/84}
+  for(let r=0;r<5;r++)for(let i=0;i<9;i++){const q=((i/9+r*.05+t*.09)%1)*S;let k=I.findIndex(v=>v>q);if(k<0)k=N;const x=k*600/N;s+=C(x,125+(r-2)/2.6*H(x),6,K.bl,"#fff",2)}
+  return s+A(60,125,112,125,K.red)+A(250,125,356,125,K.red)+V(86,32,"v")+V(300,72,"v")+T(300,246,"plus étroit : plus vite, pression plus basse",26)} ]
+],[ /* ---------- ÉNERGIE ---------- */
+[],
+[ t=>{ // source réelle et effet Joule
+  let s=P("M90 60H510V210H90Z",0,K.ink,5)+R(60,92,60,88,6,K.paper,`stroke="${K.ink}" stroke-width="4"`)+T(90,122,"+",34,{c:K.red})+T(90,172,"−",34,{c:K.bl});
+  for(let i=0;i<3;i++){const q=cy(t+i*.5,1.5);s+=P(`M${466+i*34} ${88-q*36}q-9 -9 0 -18t0 -18`,0,K.red,4,`opacity="${(1-q).toFixed(2)}"`)}
+  s+=R(488,100,44,74,4,K.or,`stroke="${K.ink}" stroke-width="4"`);const S=1140;for(let i=0;i<14;i++){let q=(i/14+t*.07)%1*S,x,y;if(q<420){x=90+q;y=60}else if(q<570){x=510;y=60+q-420}else if(q<990){x=510-(q-570);y=210}else{x=90;y=210-(q-990)}if(!(x===90&&y>90&&y<182)&&!(x===510&&y>98&&y<176))s+=C(x,y,7,K.jaune,K.ink,2)}
+  return s+T(300,116,it("P = U × I"),40,{c:K.or})+T(300,162,it("U = E − r I"),34)+T(300,254,"une partie chauffe : effet Joule",26)},
+  t=>{ // énergie mécanique
+  const a=.95*cos(t*2),x=170+150*sin(a),y=18+150*cos(a),h=(168-y)/(150*(1-cos(.95)));let s=R(130,6,80,12,3,K.ink)+L(170,18,x,y,K.soft,4)+P(`M${f1(170-150*sin(.95))} ${f1(18+150*cos(.95))}A150 150 0 0 0 ${f1(170+150*sin(.95))} ${f1(18+150*cos(.95))}`,0,K.soft,2,'stroke-dasharray="5 8"')+C(x,y,20,K.or,K.ink);
+  const b=(X,v,c,n)=>R(X,206-150*v,56,150*v,4,c,`stroke="${K.ink}" stroke-width="3"`)+T(X+28,240,n,26);s+=b(350,1-h,K.red,"E"+ind("c"))+b(430,h,K.bl,"E"+ind("pp"));return s+R(510,56,56,150*(1-h),0,K.red)+R(510,56+150*(1-h),56,150*h,0,K.bl)+R(510,56,56,150,4,"none",`stroke="${K.ink}" stroke-width="3"`)+T(538,240,"E"+ind("m"),26)+T(170,240,"sans frottement",26)+T(538,40,"constante",24,{c:K.or})} ],
+[ t=>{ // gaz parfait
+  const u=es(tri(t/3)),w=230-110*u,n=16;let s=R(40,60,w,130,0,"rgba(165,205,230,.6)");
+  for(let i=0;i<n;i++){const X=54+tri(al(i,2)*2+t*(.5+al(i,3))*200/w)*(w-28),Y=74+tri(al(i,3)*2+t*(.6+al(i,2)*.8))*102;s+=C(X,Y,8,K.or,K.ink,2.5)}
+  s+=P("M280 58H40V192H280",0,K.line,6)+R(40+w,58,16,134,3,K.ink)+R(56+w,116,70,16,3,K.soft);
+  return s+R(400,34,176,92,12,K.paper)+R(414,50,148,58,6,K.ink)+T(488,90,fr(230/w,2)+" bar",31,{c:K.or2,h:0})+T(488,176,it("pV = nRT"),33,{c:K.or})+T(160,238,u>.5?"volume plus petit":"volume plus grand",27)},
+  t=>{ // premier principe : café qui refroidit
+  const p=cl(cy(t,7)/.9),e=Math.exp(-p*3.2),F=x=>54+128*(1-Math.exp(-(x-330)/72)),x=330+p*220;let s=R(0,222,290,20,0,K.top)+R(0,240,290,30,0,K.front);
+  s+=P("M70 110H200V190Q200 220 170 220H100Q70 220 70 190Z",K.paper,K.ink,4)+P("M200 126q40 0 36 30t-40 30",0,K.ink,7)+R(78,116,114,22,4,`rgb(${Math.round(120+90*e)},${Math.round(78-10*e)},50)`);
+  for(let i=0;i<3;i++){const q=cy(t+i*.6,1.8);s+=P(`M${100+i*36} ${100-q*60}q-10 -10 0 -20t0 -20`,0,K.red,5,`opacity="${((1-q)*e).toFixed(2)}"`)}
+  s+=A(62,170,62-44*e-6,170,K.red)+T(32,150,it("Q"),32,{c:K.red});return s+axes(320,222,264,196,"t",it("T"))+L(320,190,570,190,K.bl,3,'stroke-dasharray="6 7"')+P(pl(F,330,x),0,K.or,6)+C(x,F(x),8,K.or,K.ink)+T(462,58,"Δ"+it("U")+" = "+it("W")+" + "+it("Q"),28,{c:K.or})+T(560,212,"T ext.",22,{c:K.bl,a:"end"})} ]
+],[ /* ---------- ONDES ---------- */
+[ t=>{ // son
+  let s=P("M20 90h34l44 -36v150l-44 -36h-34z",K.ink);const w=6*sin(t*8);s+=P(`M98 ${70}q${f1(16+w)} 59 0 118`,K.soft,K.ink,4);
+  for(let i=0;i<34;i++)for(let r=0;r<4;r++){const x=128+i*7.2;s+=C(x+9*sin(t*8-x*.075),84+r*32,3.4,K.bl)}
+  s+=R(392,12,192,196,10,K.ink)+P(pl(x=>88-52*sin((x-392)*.0655),400,576),0,K.jaune,5)+L(416,184,512,184,K.or,4)+L(416,176,416,192,K.or,4)+L(512,176,512,192,K.or,4)+T(464,174,"période T",25,{c:K.or2});
+  return s+T(240,250,"l'air vibre de proche en proche",26)},
+  t=>{ // réfraction + dispersion
+  const i=(25+35*es(tri(t/3)))*PI/180,r=Math.asin(sin(i)/1.5),O=[200,130];let s=R(0,130,400,140,0,"rgba(75,145,195,.35)")+L(0,130,400,130,K.line,4)+L(200,10,200,262,K.soft,3,'stroke-dasharray="7 8"');
+  s+=L(O[0]-140*sin(i)*1,130-140*cos(i),200,130,K.red,7)+L(200,130,200+140*sin(r),130+140*cos(r),K.red,7)+A(200-140*sin(i),130-140*cos(i),200-62*sin(i),130-62*cos(i),K.red,7);
+  s+=T(200-52*sin(i/2)-14,130-62*cos(i/2),it("i")+ind("1"),28)+T(200+66*sin(r/2)+14,130+96,it("i")+ind("2"),28)+T(340,116,"air",25)+T(330,166,"verre",25);
+  const c=["#d4492f","#ee8434","#f2cf63","#3d8b6e","#4b91c3","#8a6bb8"];s+=P("M490 70L540 160H440Z","rgba(255,255,255,.7)",K.line,5)+L(415,140,466,122,"#fff",8);c.forEach((k,j)=>s+=L(512,112,590,120+j*13,k,7));return s+T(505,232,"dispersion",26)},
+  t=>{ // loi des nœuds
+  let s=P("M60 60H540V215H60ZM300 60V215",0,K.ink,5)+R(38,104,44,64,5,K.paper,`stroke="${K.ink}" stroke-width="4"`)+T(60,132,"+",28,{c:K.red})+T(60,162,"−",28,{c:K.bl})+R(281,102,38,72,4,K.or,`stroke="${K.ink}" stroke-width="4"`)+R(521,102,38,72,4,K.bl,`stroke="${K.ink}" stroke-width="4"`)+C(300,60,9,K.red);
+  for(let i=0;i<12;i++){const q=(i/12+t*.12)%1,X=60+q*240;s+=C(X,60,7,K.jaune,K.ink,2)}
+  for(let i=0;i<6;i++){const q=(i/6+t*.12)%1*395,v=(i/6+.08+t*.12)%1*155;s+=q<240?C(300+q,60,7,K.jaune,K.ink,2):(60+q-240<98||60+q-240>178)?C(540,60+q-240,7,K.jaune,K.ink,2):"";s+=(v<38||v>118)?C(300,60+v,7,K.jaune,K.ink,2):""}
+  return s+T(170,42,it("I"),32,{c:K.red})+T(420,42,it("I")+ind("2"),32,{c:K.red})+T(344,98,it("I")+ind("1"),32,{c:K.red})+T(430,196,it("I")+" = "+it("I")+ind("1")+`<tspan dy="-.19em"> + ${it("I")}</tspan>`+ind("2"),34,{c:K.or})+T(170,196,it("U = R I"),32)} ],
+[ t=>{ // onde progressive
+  const F=x=>110-44*sin(x*2*PI/200-t*3);let s=P(pl(F,20,580,90),0,K.or,8);const x0=290;s+=L(x0,F(x0),x0,110,K.soft,2,'stroke-dasharray="4 6"')+C(x0,F(x0),12,K.bl,K.ink);
+  const c=((t*3/(2*PI)*200+50)%200)+60;s+=L(c,198,c+200,198,K.red,5)+L(c,188,c,208,K.red,5)+L(c+200,188,c+200,208,K.red,5)+T(c+100,188,"longueur d'onde λ",26,{c:K.red})+A(470,34,560,34,K.ink,5)+T(436,42,it("v"),30);return s+T(300,248,it("v")+" = λ / "+it("T"),34,{c:K.or})},
+  t=>{ // lentille + synthèse additive
+  const d=100+42*es(tri(t/3)),f=62,q=1/(1/f-1/d),X=175,h=44,H=h*q/d;let s=L(0,130,400,130,K.soft,3)+P(`M${X} 36V224`,0,K.bl,6)+P(`M${X-10} 48L${X} 32L${X+10} 48M${X-10} 212L${X} 228L${X+10} 212`,0,K.bl,6);
+  s+=L(X-d,130-h,X,130-h,K.jaune,5)+L(X,130-h,X+q,130+H,K.jaune,5)+L(X-d,130-h,X+q,130+H,K.jaune,5)+A(X-d,130,X-d,130-h,K.red,7)+A(X+q,130,X+q,130+H,K.vert,7)+C(X+f,130,5,K.ink)+T(X+f,162,"F′",25);
+  const m=16+12*sin(t);s+=R(418,28,172,172,10,"#10181c")+`<g style="mix-blend-mode:screen">${[["#ff0000",0],["#00ff00",1],["#0000ff",2]].map(([c,i])=>C(504+(28+m*.3)*cos(i*2.094-PI/2),118+(28+m*.3)*sin(i*2.094-PI/2),44,c,0,0,'style="mix-blend-mode:screen"')).join("")}</g>`;
+  return s+T(190,260,"image et conjugaison",26)+T(504,234,"couleurs",27)},
+  t=>{ // niveaux d'énergie
+  const p=cy(t,4),up=p<.5,m=es((p-.18)/.16)-es((p-.66)/.12),y=200-120*m;let s=A(60,236,60,20,K.ink,4)+T(96,40,it("E"),32)+L(110,200,330,200,K.ink,6)+L(110,80,330,80,K.ink,6)+T(364,210,it("E")+ind("1"),30)+T(364,90,it("E")+ind("2"),30);
+  const w=(x,o)=>P(pl(X=>140+14*sin((X-x)*.32)*Math.exp(-Math.pow((X-x)/26,2)),x-60,x+60),0,K.red,5,`opacity="${o}"`);if(p<.24)s+=w(20+p/.24*190,1);if(p>.68)s+=w(230+(p-.68)/.32*330,1);
+  return s+C(220,y,15,K.jaune,K.ink)+fiche(410,28,176,60,"Δ"+it("E")+" = "+it("h")+" ν",32,K.or)+T(496,218,up?"absorption":"émission",30,{c:K.red})} ],
+[ t=>{ // fentes d'Young
+  let s="";const ph=(t*34)%26;for(let i=0;i<7;i++){const x=ph+i*26-10;if(x<172&&x>0)s+=L(x,20,x,220,K.bl,4)}
+  for(const y of[92,148])for(let i=0;i<14;i++){const r=ph+i*26;if(r<330&&r>4){const a=PI/2.7;s+=P(`M${f1(180+r*cos(a))} ${f1(y-r*sin(a))}A${f1(r)} ${f1(r)} 0 0 1 ${f1(180+r*cos(a))} ${f1(y+r*sin(a))}`,0,y<100?K.bl:K.vert,3,`opacity="${(.85-r/480).toFixed(2)}"`)}}
+  s+=R(174,0,12,84,0,K.ink)+R(174,100,12,40,0,K.ink)+R(174,156,12,114,0,K.ink)+R(478,0,122,270,0,K.wall)+R(478,8,26,226,0,"#10181c");
+  for(let y=10;y<232;y+=4){const I=Math.pow(cos((y-120)*.075),2)*Math.exp(-Math.pow((y-120)/90,2));s+=R(480,y,22,4.4,0,`rgba(255,90,60,${I.toFixed(2)})`)}
+  s+=R(0,234,600,36,0,K.wall2);
+  return s+T(300,260,"diffraction puis interférences",26)+T(548,130,"franges",24)},
+  t=>{ // lunette afocale
+  const a=.06+.05*sin(t*.9),x1=120,x2=430,f=230,g=80,Y=130+f*a;let s=L(0,130,600,130,K.soft,2,'stroke-dasharray="8 8"');
+  const o=t*60%40;for(const h of[-52,0,52]){const y1=130+h,y0=y1-a*120,k=(Y-y1)/f,y2=y1+k*(x2-x1);s+=L(0,y0,x1,y1,K.or,4)+L(x1,y1,x2,y2,K.or,4);const b=(130-(130+0)-(Y-130))/-g*-1;s+=L(x2,y2,600,y2+(-(Y-130)/g)*170,K.or,4)}
+  s+=L(x1,46,x1,214,K.bl,6)+P("M110 58L120 42L130 58M110 202L120 218L130 202",0,K.bl,6)+L(x2,76,x2,184,K.bl,6)+P("M420 88L430 72L440 88M420 172L430 188L440 172",0,K.bl,6)+C(350,130,5,K.ink);
+  return s+T(120,30,"objectif",26)+T(430,58,"oculaire",26)+T(300,256,"grossissement "+it("G")+" = α′ / α",29,{c:K.or})},
+  t=>{ // effet photoélectrique
+  const b=Math.floor(t/3)%2,p=cy(t,3),c=b?K.mauve:K.red;let s=R(60,176,480,46,8,K.line,`stroke="${K.ink}" stroke-width="4"`);for(let i=0;i<9;i++)s+=C(92+i*52,200,9,K.jaune,K.ink,2.5);
+  if(p<.4){const q=p/.4,x=70+q*200,y=30+q*140;s+=G(x,y,P(pl(X=>12*sin(X*(b?.6:.3))*Math.exp(-X*X/900),-55,55),0,c,6),"rotate(35)")}
+  else if(b){const q=(p-.4)/.6;s+=C(300+q*190,172-q*150,11,K.jaune,K.ink)+A(300+q*190+10,172-q*150-8,300+q*190+48,172-q*150-38,K.red,5)}
+  return s+T(130,130,b?"UV":"rouge",30,{c})+T(300,256,b?"un électron est arraché":"photon pas assez énergétique",27,{c:b?K.or:K.soft})+T(480,130,b&&p>.4?"e⁻":"",30)},
+  t=>{ // charge du condensateur
+  const p=cl(cy(t,6)/.88),u=1-Math.exp(-p*4),F=x=>210-150*(1-Math.exp(-(x-300)/60)),x=300+p*240;let s=P("M50 70H110M176 70H220V118M220 150V214H50V166M50 122V70",0,K.ink,5)+R(110,54,66,32,4,K.or,`stroke="${K.ink}" stroke-width="4"`)+T(143,44,"R",28)+C(50,144,24,K.paper,K.ink,4)+T(50,154,"E",28)+L(186,120,254,120,K.ink,7)+L(186,148,254,148,K.ink,7)+T(168,144,"C",28);
+  for(let i=0;i<Math.round(u*5);i++)s+=T(194+i*13,112,"+",26,{c:K.red})+T(194+i*13,174,"−",26,{c:K.bl});
+  return s+axes(290,226,290,208,"t",it("u")+ind("C"))+L(290,60,560,60,K.soft,3,'stroke-dasharray="6 7"')+T(576,52,it("E"),26)+P(pl(F,300,x),0,K.or,6)+C(x,F(x),8,K.or,K.ink)+L(360,F(360),360,226,K.red,3,'stroke-dasharray="6 7"')+T(372,256,"τ = RC",28,{c:K.red})} ]
+],[ /* ---------- MESURE ---------- */
+[ t=>{ // histogramme
+  const n=Math.floor(cy(t,8)*46),H=Array(9).fill(0),z=[4,3,5,4,2,4,5,6,3,4,5,4,3,1,4,5,3,4,7,5,4,3,6,4,5,2,4,3,5,4,6,4,3,5,4];let s=tab();for(let i=0;i<Math.min(n,35);i++){const k=z[i],y=206-H[k]*17;H[k]++;s+=R(62+k*50,y,44,15,3,K.or,`stroke="${K.ink}" stroke-width="2.5"`)}
+  const x=62+4.1*50+22;return s+(n>34?L(x,18,x,222,K.red,4,'stroke-dasharray="8 7"')+T(x+16,34,"moyenne",27,{c:K.red,a:"start"}):T(300,34,"on répète la mesure",27))+T(290,262,"valeurs mesurées",25,{h:0})} ],
+[ t=>{ // type B : une seule lecture
+  const x=286+3*sin(t*.8);let s=R(30,130,540,86,8,"#fff3d6",`stroke="${K.edge}" stroke-width="4"`);for(let i=0;i<=20;i++)s+=L(60+i*24,132,60+i*24,132+(i%5?20:38),K.ink,i%5?3:5);for(let i=0;i<=4;i++)s+=T(60+i*120,204,i+10,28,{h:0});
+  s+=R(60,88,x-60,40,4,K.bl,`stroke="${K.ink}" stroke-width="3"`);const k=12*es(tri(t/2));s+=R(x-6-k,60,2*k+12,72,3,"rgba(238,132,52,.45)")+L(x,56,x,136,K.red,4);return s+T(300,40,"une seule lecture, mais une incertitude",26)+T(300,254,it("u")+"(ℓ) évaluée avec la graduation",28,{c:K.or})} ],
+[ t=>{ // comparaison à la référence
+  const d=170*sin(t*.7),X=300+d,u=55,z=Math.abs(d)/u,ok=z<=2;let s=L(40,140,560,140,K.ink,4)+L(300,62,300,176,K.red,5)+T(300,50,"référence",27,{c:K.red})+R(X-2*u,122,4*u,36,6,"rgba(238,132,52,.25)")+R(X-u,122,2*u,36,6,"rgba(238,132,52,.55)")+C(X,140,11,K.or,K.ink);
+  return s+fiche(40,190,330,60,"|"+it("x")+" − "+it("x")+ind("ref")+`<tspan dy="-.19em">| / ${it("u")}(${it("x")}) = ${fr(z)}</tspan>`,29)+T(480,230,ok?"compatible":"à discuter",31,{c:ok?K.vert:K.red})} ]
+]];
+const DECOR=R(0,0,600,270,0,K.wall)+R(0,175,600,95,0,K.wall2);
+return {SC, DECOR};
+})();
+/* DONNÉES : une notion par ligne. « # P Titre » ouvre une sous-partie (P = physique, C = chimie, M = les deux).
+   Une chaîne qui commence par « ! » affiche un simple message. */
+const T = [
+{ico:"🧪", nom:"Constitution et transformations de la matière", n:[`
+# C Description macroscopique de la matière
+Espèce chimique, corps pur
+Mélanges homogènes et hétérogènes
+Identification d'une espèce chimique dans un échantillon
+Composition massique d'un mélange
+Composition volumique de l'air
+Solution aqueuse : solvant, soluté
+Concentration en masse, concentration maximale d'un soluté
+Dosage par étalonnage
+# C Modélisation microscopique de la matière
+De l'espèce chimique à l'entité
+Espèces moléculaires, espèces ioniques, électroneutralité
+Entités chimiques : molécules, atomes, ions
+Noyau de l'atome, siège de sa masse et de son identité
+Numéro atomique, nombre de masse, écriture conventionnelle, élément chimique
+Masse et charge du proton, du neutron et de l'électron
+Cortège électronique (1s, 2s, 2p, 3s, 3p) et propriétés chimiques
+Tableau périodique, électrons de valence, familles chimiques
+Stabilité des gaz nobles, ions monoatomiques
+Molécules : schéma de Lewis, doublets liants et non liants
+Approche de l'énergie de liaison
+Nombre d'entités, quantité de matière, mole, constante d'Avogadro
+# P Transformation physique
+Écriture symbolique d'un changement d'état
+Modélisation microscopique d'un changement d'état
+Transformations physiques endothermiques et exothermiques
+Énergie de changement d'état et applications
+# C Transformation chimique
+Modélisation macroscopique par une réaction chimique
+Écriture symbolique d'une réaction chimique
+Espèce spectatrice
+Stœchiométrie, réactif limitant
+Transformations chimiques endothermiques et exothermiques
+Synthèse d'une espèce chimique présente dans la nature
+# P Transformation nucléaire
+Isotopes
+Noyaux stables et instables
+Écriture symbolique d'une réaction nucléaire
+Conversion d'énergie dans le Soleil et dans une centrale nucléaire`,`
+# C Composition du système initial
+Masse molaire et masse des entités, constante d'Avogadro
+Masse molaire atomique d'un élément
+Volume molaire d'un gaz
+Concentration en quantité de matière
+Absorbance, spectre d'absorption, couleur d'une espèce en solution
+Loi de Beer-Lambert
+# C Suivi et modélisation de l'évolution d'un système
+Oxydo-réduction : oxydant, réducteur, couple, demi-équation
+Évolution des quantités de matière
+Avancement, avancement final, avancement maximal
+Transformations totales et non totales
+Mélanges stœchiométriques
+# C Déterminer une quantité de matière par titrage
+Titrage avec suivi colorimétrique
+Réaction d'oxydo-réduction support du titrage
+Changement de réactif limitant au cours du titrage
+Équivalence : définition et repérage
+# C De la structure à la polarité d'une entité
+Schéma de Lewis d'une molécule, d'un ion
+Lacune électronique
+Géométrie des entités
+Électronégativité des atomes
+Polarisation d'une liaison, polarité d'une entité
+# C Cohésion, solubilité, miscibilité
+Cohésion dans un solide
+Interactions entre entités, pont hydrogène
+Dissolution des solides ioniques dans l'eau
+Extraction par un solvant
+Solubilité dans un solvant
+Miscibilité de deux liquides
+Hydrophilie, lipophilie, amphiphilie
+# C Structure des entités organiques
+Formules brutes et semi-développées
+Squelettes carbonés, groupes caractéristiques, familles fonctionnelles
+Lien entre le nom et la formule semi-développée
+Identification des groupes par spectroscopie infrarouge
+# C Synthèse d'espèces organiques
+Étapes d'un protocole de synthèse
+Rendement d'une synthèse
+# C Énergie stockée dans la matière organique
+Combustibles organiques usuels
+Combustion modélisée par une réaction d'oxydo-réduction
+Énergie molaire de réaction, pouvoir calorifique, énergie libérée
+Interprétation microscopique, énergie de liaison
+Combustions et enjeux de société`,`
+# C Transformations acide-base
+Transfert d'ion hydrogène H⁺
+Acide et base de Brönsted
+Couple acide-base, réaction acide-base
+Couples de l'eau et de l'acide carbonique
+Couples des acides carboxyliques et des amines
+Espèce amphotère
+# C Analyser par des méthodes physiques
+pH et concentration en ions oxonium H₃O⁺
+Absorbance, loi de Beer-Lambert
+Conductance, conductivité, loi de Kohlrausch
+Spectroscopies infrarouge et UV-visible
+Identification de groupes caractéristiques et d'espèces
+# C Analyser par des méthodes chimiques
+Titre massique et densité d'une solution
+Titrage avec suivi pH-métrique
+Titrage avec suivi conductimétrique
+# C Cinétique : suivi macroscopique
+Transformations lentes et rapides
+Facteurs cinétiques : température, concentration
+Catalyse, catalyseur
+Vitesse volumique de disparition d'un réactif
+Vitesse volumique d'apparition d'un produit
+Temps de demi-réaction
+Loi de vitesse d'ordre 1
+# C Cinétique : modélisation microscopique
+Mécanisme réactionnel, acte élémentaire
+Intermédiaire réactionnel
+Formalisme de la flèche courbe
+Mécanisme modifié par un catalyseur
+Interprétation microscopique des facteurs cinétiques
+# P Radioactivité
+Stabilité et instabilité des noyaux : diagramme (N, Z)
+Radioactivités alpha et bêta
+Équation d'une réaction nucléaire, lois de conservation
+Radioactivité gamma
+Population de noyaux, constante radioactive
+Loi de décroissance, temps de demi-vie, activité
+Radioactivité naturelle, datation
+Applications médicales, protection contre les rayonnements
+# C Prévoir le sens d'évolution d'un système
+Transformation non totale, état d'équilibre chimique
+Modèle de l'équilibre dynamique
+Quotient de réaction
+Constante d'équilibre K(T)
+Critère d'évolution spontanée
+Transformation spontanée par oxydo-réduction
+Pile : demi-piles, pont salin, tension à vide
+Fonctionnement d'une pile, réactions électrochimiques
+Usure et capacité électrique d'une pile
+Oxydants et réducteurs usuels
+Caractère réducteur des métaux du bloc s
+# C Comparer la force des acides et des bases
+Constante d'acidité, produit ionique de l'eau
+Réaction d'un acide ou d'une base avec l'eau
+Acides forts et bases fortes, acides faibles et bases faibles
+Solutions courantes d'acides et de bases
+Diagrammes de prédominance et de distribution
+Solution tampon
+# C Forcer le sens d'évolution d'un système
+Passage forcé d'un courant
+Électrolyseur : constitution et fonctionnement
+Stockage et conversion d'énergie chimique
+# C Stratégies en synthèse organique
+Formules topologiques
+Familles : esters, amines, amides, halogénoalcanes
+Squelettes carbonés insaturés et cycliques
+Isomérie de constitution
+Polymères, motif
+Optimisation de la vitesse de formation d'un produit
+Optimisation du rendement d'une synthèse
+Synthèse en plusieurs étapes
+Modification de groupe caractéristique ou de chaîne carbonée
+Protection et déprotection
+Synthèses écoresponsables`]},
+{ico:"🚀", nom:"Mouvement et interactions", n:[`
+# P Décrire un mouvement
+Système, échelles caractéristiques
+Référentiel, relativité du mouvement
+Description d'un système par un point, trajectoire
+Vecteur déplacement
+Vecteur vitesse moyenne, vecteur vitesse d'un point
+Mouvement rectiligne
+Variation du vecteur vitesse
+# P Modéliser une action sur un système
+Modélisation d'une action par une force
+Principe des actions réciproques
+Caractéristiques d'une force
+Force d'interaction gravitationnelle
+Poids
+Force exercée par un support, par un fil
+# P Principe d'inertie
+Modèle du point matériel
+Principe d'inertie
+Immobilité et mouvement rectiligne uniforme
+Lien entre variation du vecteur vitesse et somme des forces
+Chute libre à une dimension`,`
+# P Interactions fondamentales et champs
+Charge électrique, interaction électrostatique
+Influence électrostatique
+Loi de Coulomb
+Force de gravitation et champ de gravitation
+Force électrostatique et champ électrostatique
+# P Description d'un fluide au repos
+Échelles de description d'un fluide
+Masse volumique, pression, température
+Modèle de comportement d'un gaz : loi de Mariotte
+Actions exercées par un fluide : forces pressantes
+Loi fondamentale de la statique des fluides
+# P Mouvement d'un système
+Vecteur variation de vitesse
+Lien entre variation du vecteur vitesse et somme des forces
+Rôle de la masse`,`
+# P Décrire un mouvement
+Vecteurs position, vitesse et accélération d'un point
+Coordonnées de la vitesse et de l'accélération dans le repère de Frenet
+Mouvement rectiligne uniformément accéléré
+Mouvement circulaire uniforme
+# P Relier les actions au mouvement
+Centre de masse d'un système
+Référentiel galiléen
+Deuxième loi de Newton
+Équilibre d'un système
+Mouvement dans un champ de pesanteur uniforme
+Champ électrique créé par un condensateur plan
+Mouvement d'une particule chargée dans un champ électrique uniforme
+Principe de l'accélérateur linéaire de particules chargées
+Aspects énergétiques du mouvement dans un champ uniforme
+Mouvement des satellites et des planètes, orbite
+Lois de Kepler
+Période de révolution, satellite géostationnaire
+# P Modéliser l'écoulement d'un fluide
+Poussée d'Archimède
+Écoulement d'un fluide en régime permanent
+Débit volumique d'un fluide incompressible
+Relation de Bernoulli
+Effet Venturi`]},
+{ico:"🔋", nom:"L'énergie : conversions et transferts", n:["!Pas de thème Énergie à part en 2nde : les transferts d'énergie sont dans « Constitution et transformations de la matière ».",`
+# P Phénomènes électriques
+Porteurs de charge électrique
+Intensité du courant et débit de charges
+Modèle d'une source réelle de tension
+Puissance et énergie électriques
+Bilan de puissance dans un circuit
+Effet Joule, dipôles ohmiques
+Rendement d'un convertisseur
+# P Phénomènes mécaniques
+Énergie cinétique d'un point matériel
+Travail d'une force, cas d'une force constante
+Théorème de l'énergie cinétique
+Forces conservatives, énergie potentielle de pesanteur
+Forces non conservatives : les frottements
+Énergie mécanique : conservation et non-conservation
+Gain ou dissipation d'énergie`,`
+# P Décrire un système thermodynamique
+Modèle du gaz parfait
+Équation d'état du gaz parfait
+# P Premier principe et bilans d'énergie
+Énergie interne d'un système, aspects microscopiques
+Premier principe de la thermodynamique
+Capacité thermique d'un système incompressible
+Modes de transfert thermique
+Flux thermique, résistance thermique
+Bilan thermique du système Terre-atmosphère
+Effet de serre
+Loi phénoménologique de Newton, évolution de la température d'un système`]},
+{ico:"🌊", nom:"Ondes et signaux", n:[`
+# P Émission et perception d'un son
+Émission et propagation d'un signal sonore
+Vitesse de propagation d'un signal sonore
+Signal sonore périodique, fréquence et période
+Perception du son : hauteur, timbre, intensité
+Échelle de niveau d'intensité sonore
+# P Vision et image
+Propagation rectiligne de la lumière
+Vitesse de la lumière dans le vide ou dans l'air
+Lumière blanche, lumière colorée
+Spectres d'émission : continus d'origine thermique, de raies
+Longueur d'onde dans le vide ou dans l'air
+Lois de Snell-Descartes, indice optique
+Dispersion de la lumière blanche par un prisme ou un réseau
+Lentille mince convergente : foyers, distance focale
+Image réelle, grandissement
+Modèle de l'œil réduit
+# P Signaux et capteurs
+Loi des nœuds, loi des mailles
+Caractéristique tension-courant d'un dipôle
+Résistance, loi d'Ohm
+Capteurs électriques résistifs`,`
+# P Ondes mécaniques
+Onde mécanique progressive, grandeurs associées
+Célérité d'une onde, retard
+Ondes mécaniques périodiques, ondes sinusoïdales
+Période, longueur d'onde
+Relation entre période, longueur d'onde et célérité
+# P Images et couleurs
+Relation de conjugaison et grandissement d'une lentille mince convergente
+Image réelle, virtuelle, droite, renversée
+Couleur blanche, couleurs complémentaires
+Couleur des objets
+Synthèses additive et soustractive
+Absorption, diffusion, transmission
+Vision des couleurs et trichromie
+# P Modèles ondulatoire et particulaire de la lumière
+Domaines des ondes électromagnétiques
+Relation entre longueur d'onde, célérité et fréquence
+Le photon, énergie d'un photon
+Interaction lumière-matière : absorption et émission
+Quantification des niveaux d'énergie des atomes`,`
+# P Phénomènes ondulatoires
+Intensité sonore, niveau d'intensité sonore
+Atténuation en décibels
+Diffraction d'une onde par une ouverture
+Angle caractéristique de diffraction
+Interférences de deux ondes, conditions d'observation
+Interférences constructives et destructives
+Interférences de deux ondes lumineuses, différence de chemin optique
+Effet Doppler, décalage Doppler
+# P Former des images
+Modèle optique d'une lunette astronomique
+Grossissement d'une lunette afocale
+# P La lumière, un flux de photons
+Le photon : énergie, vitesse, masse
+Effet photoélectrique
+Travail d'extraction
+Absorption et émission de photons
+Rendement d'une cellule photovoltaïque
+# P Dynamique d'un système électrique
+Intensité d'un courant en régime variable
+Comportement capacitif
+Modèle du condensateur, relation entre charge et tension
+Capacité d'un condensateur
+Modèle du circuit RC série : charge, décharge, temps caractéristique
+Capteurs capacitifs`]},
+{ico:"📏", nom:"Mesure et incertitudes", n:[`
+# M Variabilité et incertitude
+Variabilité de la mesure : histogramme, moyenne, écart-type
+Influence de l'instrument et du protocole
+Incertitude-type évaluée par une série de mesures
+Écriture du résultat, chiffres significatifs
+Comparaison qualitative à une valeur de référence`,`
+# M Variabilité et incertitude
+Variabilité de la mesure : histogramme, moyenne, écart-type
+Incertitude-type par approche statistique (type A)
+Incertitude-type par une autre approche que statistique (type B)
+Écriture du résultat, chiffres significatifs
+Comparaison qualitative à une valeur de référence`,`
+# M Variabilité et incertitude
+Variabilité de la mesure : histogramme, moyenne, écart-type
+Incertitudes-types de type A et de type B
+Incertitude-type composée
+Écriture du résultat, chiffres significatifs
+Comparaison à une valeur de référence par un quotient utilisant l'incertitude-type`]}
+];
+/* Ce que chaque chapitre apporte : une phrase par sous-partie, dans l'ordre des données */
+const APPORT = [
+[["On reconnaît les espèces et on mesure une concentration en g/L.","On entre dans l'atome et on compte les entités : la mole arrive.","Changer d'état demande ou libère de l'énergie, sans changer l'espèce.","On équilibre une équation et on repère le réactif limitant.","Le noyau aussi se transforme, avec une énergie énorme."],
+ ["On passe aux moles : masse molaire, concentration en mol/L, absorbance.","L'avancement x décrit toute la transformation, du début à la fin.","On trouve une quantité inconnue grâce à l'équivalence.","La forme et l'électronégativité expliquent pourquoi une molécule est polaire.","La polarité explique ce qui tient ensemble et ce qui se dissout.","On nomme les molécules organiques et on repère leur groupe par infrarouge.","On suit un protocole et on calcule un rendement.","L'énergie d'une combustion se calcule avec les liaisons."],
+ ["Ce n'est plus l'électron qui est échangé, mais l'ion H⁺.","pH, conductivité et spectres : on analyse sans faire réagir.","Le titrage se suit avec une courbe, plus seulement avec une couleur.","On ajoute le temps : une réaction a une vitesse.","On explique la vitesse étape par étape, avec la flèche courbe.","La désintégration devient une loi : décroissance et demi-vie.","On compare Qr et K pour savoir dans quel sens ça évolue.","Un acide est plus ou moins fort : pKA et prédominance.","Avec un courant, on impose le sens inverse.","On construit une molécule en plusieurs étapes choisies."]],
+[["On décrit : référentiel, trajectoire, vecteur vitesse.","Une action devient une force, donc un vecteur.","Forces compensées : la vitesse ne change pas."],
+ ["La force à distance s'explique par un champ présent dans l'espace.","Un fluide appuie aussi : la pression augmente avec la profondeur.","On relie la variation de vitesse aux forces et à la masse."],
+ ["La variation de vitesse devient une accélération, par dérivée.","La deuxième loi de Newton donne la trajectoire exacte.","Le fluide se met en mouvement : débit, Bernoulli, Venturi."]],
+[[],
+ ["Un circuit transfère de l'énergie : puissance, effet Joule, rendement.","Vitesse et hauteur s'échangent : l'énergie mécanique."],
+ ["Un seul modèle relie pression, volume et température d'un gaz.","On compte toute l'énergie échangée, chaleur comprise."]],
+[["Un son est une vibration qui se propage, avec une période.","La lumière va droit, se réfracte, se disperse et forme des images.","Nœuds, mailles, loi d'Ohm : on calcule un circuit et on lit un capteur."],
+ ["L'onde se répète dans le temps et dans l'espace : v = λ / T.","On calcule la position de l'image et on explique les couleurs.","La lumière est une onde et aussi des photons."],
+ ["Les ondes contournent, s'ajoutent et changent de fréquence perçue.","Deux lentilles ensemble : la lunette astronomique.","Un photon peut arracher un électron.","Le courant varie dans le temps : le condensateur se charge."]],
+[["Une mesure varie : moyenne et écart-type."],["On évalue une incertitude même avec une seule mesure."],["On combine les incertitudes et on juge l'écart à la référence."]]
+];
+/* FLÈCHES : « début de la notion > début de la notion », par thème et par années.
+   Il suffit du début du texte. Ajouter ou retirer une flèche = une ligne. */
+const FL = [
+[0,0,1,`Concentration en masse > Concentration en quantité
+Concentration en masse > Solubilité dans
+Dosage par étalonnage > Loi de Beer-Lambert
+Nombre d'entités > Masse molaire et masse
+Stœchiométrie > Avancement,
+Écriture symbolique d'une réaction chimique > Avancement,
+Molécules : schéma > Schéma de Lewis
+Tableau périodique > Électronégativité
+Approche de l'énergie > Interprétation microscopique, énergie
+Transformations chimiques endo > Énergie molaire
+Synthèse d'une espèce > Étapes d'un protocole
+Espèces moléculaires > Dissolution des solides
+Identification d'une espèce > Identification des groupes
+Mélanges homogènes > Miscibilité
+Modélisation microscopique d'un changement > Cohésion dans un solide`],
+[0,1,2,`Loi de Beer-Lambert > Absorbance, loi
+Concentration en quantité > pH et concentration
+Oxydo-réduction : > Couple acide-base
+Oxydo-réduction : > Transformation spontanée
+Transformations totales > Transformation non totale
+Évolution des quantités > Vitesse volumique de disparition
+Titrage avec suivi color > Titrage avec suivi pH
+Équivalence : > Titrage avec suivi cond
+Polarisation d'une liaison > Formalisme de la flèche
+Dissolution des solides > Conductance
+Squelettes carbonés, groupes > Familles : esters
+Formules brutes > Formules topologiques
+Identification des groupes > Spectroscopies
+Rendement d'une synthèse > Optimisation du rendement
+Étapes d'un protocole > Synthèse en plusieurs
+Combustions et enjeux > Stockage et conversion`],
+[0,0,2,`Noyaux stables > Stabilité et instabilité
+Écriture symbolique d'une réaction nucléaire > Équation d'une réaction nucléaire
+Isotopes > Population de noyaux`],
+[1,0,1,`Variation du vecteur > Vecteur variation
+Lien entre variation > Lien entre variation
+Force d'interaction > Force de gravitation
+Force d'interaction > Loi de Coulomb
+Modélisation d'une action > Actions exercées par un fluide`],
+[1,1,2,`Vecteur variation > Vecteurs position
+Lien entre variation > Deuxième loi
+Rôle de la masse > Deuxième loi
+Force de gravitation > Mouvement des satellites
+Force électrostatique > Champ électrique créé
+Force électrostatique > Mouvement d'une particule
+Actions exercées > Poussée d'Archimède
+Loi fondamentale > Relation de Bernoulli`],
+[1,0,2,`Référentiel, > Référentiel galiléen
+Principe d'inertie > Référentiel galiléen
+Mouvement rectiligne > Mouvement rectiligne uniformément
+Chute libre > Mouvement dans un champ de pesanteur`],
+[2,1,2,`Travail d'une force > Premier principe
+Énergie mécanique > Premier principe
+Gain ou dissipation > Énergie interne`],
+[3,0,1,`Émission et propagation > Onde mécanique progressive
+Vitesse de propagation > Célérité
+Signal sonore périodique > Ondes mécaniques périodiques
+Longueur d'onde dans > Relation entre longueur d'onde
+Lentille mince > Relation de conjugaison
+Image réelle, grandissement > Image réelle, virtuelle
+Lumière blanche > Couleur blanche
+Modèle de l'œil > Vision des couleurs
+Spectres d'émission > Quantification`],
+[3,1,2,`Ondes mécaniques périodiques > Interférences de deux ondes, conditions
+Période, longueur > Diffraction
+Relation entre période > Effet Doppler
+Relation de conjugaison > Modèle optique
+Le photon, énergie > Le photon :
+Le photon, énergie > Effet photoélectrique
+Interaction lumière > Absorption et émission de photons`],
+[3,0,2,`Échelle de niveau > Intensité sonore
+Loi des nœuds > Modèle du circuit RC
+Résistance, loi d'Ohm > Modèle du circuit RC
+Capteurs électriques résistifs > Capteurs capacitifs`],
+[4,0,1,`Variabilité > Variabilité
+Incertitude-type évaluée > Incertitude-type par approche
+Écriture du résultat > Écriture du résultat
+Comparaison > Comparaison`],
+[4,1,2,`Variabilité > Variabilité
+Incertitude-type par approche > Incertitudes-types
+Incertitude-type par une autre > Incertitude-type composée
+Écriture du résultat > Écriture du résultat
+Comparaison > Comparaison`]
+];
+/* RENVOIS vers un autre thème : [thème, année, début, thème, année, début] */
+const RV = [
+[0,0,"Énergie de changement",2,2,"Énergie interne"],
+[1,1,"Modèle de comportement d'un gaz",2,2,"Équation d'état"],
+[2,1,"Énergie mécanique",1,2,"Aspects énergétiques"],
+[2,1,"Intensité du courant",3,2,"Intensité d'un courant"],
+[2,1,"Rendement d'un convertisseur",3,2,"Rendement d'une cellule"],
+[3,0,"Loi des nœuds",2,1,"Bilan de puissance"],
+[3,0,"Résistance, loi d'Ohm",2,1,"Effet Joule"]
+];
+const NIV = ["2nde","1ère","Terminale"], COUL = ["--yellow","--teal","--coral"];
+const lire = s => s[0] === "!" ? s.slice(1) : s.trim().split("\n").reduce((a, l) => { l[0] === "#" ? a.push({g:l[2], t:l.slice(4), l:[]}) : a[a.length-1].l.push(l); return a; }, []);
+T.forEach(t => t.n = t.n.map(lire));
+const $ = s => document.querySelector(s), carte = $("#carte"), champ = $("#cherche");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe");
+let ouvert = new Set(), filtre = "", q = "";
+let toutesNotions = false, deplie = new Set(), fil = null;
+const garde = p => !filtre || p.g === "M" || p.g === filtre;
+/* parties visibles, avec leur rang d'origine (il donne l'animation et la phrase) */
+const parts = (t, n) => Array.isArray(T[t].n[n]) ? T[t].n[n].map((p, r) => ({...p, r})).filter(garde) : [];
+/* identifiant d'une notion : thème-année-partie-rang */
+const trouve = (t, n, deb) => { const l = T[t].n[n]; for (let r = 0; r < l.length; r++) { const k = l[r].l.findIndex(x => x.startsWith(deb)); if (k >= 0) return [t, n, r, k].join("-"); } console.warn("Flèche sans notion :", deb); return null; };
+const ARCS = FL.flatMap(([t, a, b, s]) => s.split("\n").map(l => l.split(" > ")).map(([x, y]) => [trouve(t, a, x), trouve(t, b, y)])).filter(a => a[0] && a[1]);
+const RENV = RV.map(([t, n, x, u, m, y]) => [trouve(t, n, x), trouve(u, m, y)]);
+const partie = id => id.split("-").slice(0, 3).join("-"), niveau = id => id.split("-").slice(0, 2).join("-");
+const relie = new Set(ARCS.flat());
+/* tout ce qui mène à ces notions, puis tout ce qui en découle */
+function suivre(dep) {
+  const s = new Set(dep), va = (i, j) => { let p = [...dep]; while (p.length) { const x = p.pop(); ARCS.forEach(a => { if (a[i] === x && !s.has(a[j])) { s.add(a[j]); p.push(a[j]); } }); } };
+  va(1, 0); const am = [...s]; va(0, 1); return new Set([...am, ...s]);
+}
+const TEINTE = ["#e8c468","#6bbfab","#ec957e","#8fc3e6","#c3a6e0","#b9d27a","#f2a65a","#e79ac0"];
+const teinte = id => { const [t, n, r] = id.split("-").map(Number); return TEINTE[(r + n * 3 + t) % TEINTE.length]; };
+
+function dessine() {
+  const mot = norm(q.trim()), actif = mot.length > 1, compte = [0,0,0];
+  if (actif) { ouvert = new Set(); deplie = new Set(); fil = null; }
+  $("#themes").innerHTML = T.map((t, i) => {
+    if (!NIV.some((_, n) => parts(i, n).length)) return "";
+    return `<h2>${t.ico} ${t.nom}<button data-ligne="${i}"></button></h2><div class="trois">` + NIV.map((nom, n) => {
+      const L0 = parts(i, n), id = i + "-" + n;
+      if (!L0.length) return `<div class="vide">${typeof t.n[n] === "string" ? t.n[n] : `Rien en ${filtre === "P" ? "physique" : "chimie"} dans ce thème en ${nom}.`}</div>`;
+      const total = L0.reduce((s, p) => s + p.l.length, 0);
+      const corps = L0.map(p => {
+        const pid = id + "-" + p.r;
+        const lis = p.l.map((x, k) => {
+          const nid = pid + "-" + k, oui = actif && norm(x + " " + p.t).includes(mot), li = relie.has(nid);
+          if (oui) { compte[n]++; ouvert.add(id); deplie.add(pid); }
+          return `<li id="n${nid}" style="--i:${k}" class="${li ? "lien " : ""}${oui ? "oui" : ""}">${li ? `<button data-fil="${nid}">${x}</button>` : x}</li>`;
+        }).join("");
+        const rv = RENV.filter(a => partie(a[0]) === pid).map(a => { const [u, m, r] = a[1].split("-").map(Number); return garde(T[u].n[m][r]) ? `<button data-renvoi="${a[1]}" style="--s:var(${COUL[m]})">En ${NIV[m]} : ${T[u].n[m][r].t} (${T[u].ico}) ↗</button>` : ""; }).join("");
+        return `<div class="part" id="p${pid}"><button class="pt" data-part="${pid}"><svg viewBox="0 0 600 270" data-sc="${pid}" aria-hidden="true"></svg><span class="tx"><b>${p.t}${p.g === "M" ? "" : `<em class="${p.g}">${p.g === "P" ? "Physique" : "Chimie"}</em>`}</b><span class="ap">${APPORT[i][n][p.r]}</span><span class="nb"></span></span></button><ul>${lis}</ul>${rv ? `<div class="renv">${rv}</div>` : ""}</div>`;
+      }).join("");
+      const s = n < 2 && parts(i, n + 1).length ? `<button class="suite" data-va="${i}-${n+1}" style="--s:var(${COUL[n+1]})">Et en ${NIV[n+1]} ? <span>→</span></button>` : "";
+      return `<div class="case n${n}" id="c${id}"><button class="tete" data-id="${id}" aria-controls="z${id}"><b>${nom}</b><span>${L0.length} ${L0.length > 1 ? "parties" : "partie"} · ${total} notions</span><i></i></button><div class="pli" id="z${id}"><div><div class="corps">${corps}${s}</div></div></div></div>`;
+    }).join("") + "</div>";
+  }).join("");
+  carte.classList.toggle("q", actif);
+  $("#bilan").textContent = !actif ? "" : compte.some(x => x) ? NIV.map((x, n) => `${x} : ${compte[n]}`).join("   ·   ") : "Aucune notion trouvée avec ce mot.";
+  vus.clear(); oeil.disconnect(); document.querySelectorAll("[data-sc]").forEach(x => oeil.observe(x));
+  maj();
+}
+/* n'écrit que les classes : les animations ne repartent pas sur les cases déjà ouvertes */
+function maj() {
+  document.querySelectorAll(".case").forEach(c => { const on = ouvert.has(c.id.slice(1)); c.classList.toggle("on", on); c.firstChild.setAttribute("aria-expanded", on); });
+  const fp = fil && new Set([...fil].map(partie));
+  document.querySelectorAll(".part").forEach(c => {
+    const id = c.id.slice(1), on = toutesNotions || deplie.has(id), nb = c.querySelectorAll("li").length;
+    c.classList.toggle("ouv", on); c.classList.toggle("fil", !!fp && fp.has(id));
+    c.firstChild.setAttribute("aria-expanded", on);
+    c.querySelector(".nb").textContent = (on ? "Masquer les " : "Voir les ") + nb + " notions";
+  });
+  document.querySelectorAll("#themes li").forEach(l => l.classList.toggle("fil", !!fil && fil.has(l.id.slice(1))));
+  carte.classList.toggle("suit", !!fil);
+  document.querySelectorAll("[data-ligne]").forEach(b => b.textContent = ligne(b.dataset.ligne).every(x => ouvert.has(x)) ? "tout replier" : "voir les 3 niveaux");
+  $("#tout").textContent = toutes().every(x => ouvert.has(x)) ? "Tout fermer" : "Tout ouvrir";
+  $("#notions").textContent = toutesNotions ? "Masquer les notions" : "Afficher toutes les notions"; $("#notions").setAttribute("aria-pressed", toutesNotions);
+  fleches();
+}
+/* ---------- flèches : de notion à notion si les chapitres sont dépliés, sinon de chapitre à chapitre ---------- */
+function fleches() {
+  const base = $("#in").getBoundingClientRect(), bas = $("#fBas"), haut = $("#fHaut"), E = new Map();
+  const bout = id => { const p = document.getElementById("p" + partie(id)); if (!p || !ouvert.has(niveau(id))) return null; return p.classList.contains("ouv") ? "n" + id : "p" + partie(id); };
+  ARCS.forEach(([a, b]) => { const x = bout(a), y = bout(b); if (!x || !y) return; const k = x + ">" + y, vif = !!fil && fil.has(a) && fil.has(b), e = E.get(k); e ? e.vif = e.vif || vif : E.set(k, {x, y, vif, c: teinte(a), saut: b.split("-")[1] - a.split("-")[1] > 1}); });
+  const L0 = [...E.values()], pos = id => { const e = document.getElementById(id), r = e.getBoundingClientRect(); return {g: r.left - base.left, d: r.right - base.left, y: r.top - base.top + (id[0] === "p" ? e.querySelector("svg").getBoundingClientRect().height * .5 : r.height / 2)}; };
+  const P0 = new Map(), pt = id => { if (!P0.has(id)) P0.set(id, pos(id)); return P0.get(id); };
+  /* plusieurs flèches au même endroit : on les écarte, dans l'ordre de leur autre bout */
+  const range = (k, o, w) => { const g = {}; L0.forEach(e => (g[e[k]] ||= []).push(e)); Object.entries(g).forEach(([id, l]) => { l.sort((a, b) => pt(a[o]).y - pt(b[o]).y); const m = Math.min(id[0] === "p" ? 17 : 6, 100 / l.length); l.forEach((e, i) => e[w] = (i - (l.length - 1) / 2) * m); }); };
+  range("x", "y", "dx"); range("y", "x", "dy");
+  let sb = "", sh = "";
+  L0.forEach(e => {
+    const a = pt(e.x), b = pt(e.y), x1 = a.d + 2, y1 = a.y + e.dx, x2 = b.g - 4, y2 = b.y + e.dy, w = e.saut ? (x2 - x1) * .4 : Math.max(36, (x2 - x1) * .55), op = fil && !e.vif ? .1 : e.saut ? .75 : .9;
+    const s = `<g opacity="${op}"><path class="va" d="M${x1} ${y1}C${x1 + w} ${y1} ${x2 - w - 12} ${y2} ${x2 - 11} ${y2}" stroke="${e.c}" stroke-width="${e.vif ? 5 : 3}"/><circle cx="${x1}" cy="${y1}" r="4.5" fill="${e.c}"/><path class="pointe" style="fill:${e.c}" d="M${x2 + 2} ${y2}l-15 -7.5v15z"/></g>`;
+    e.vif ? sh += s : sb += s;
+  });
+  [bas, haut].forEach(x => { x.setAttribute("width", base.width); x.setAttribute("height", base.height); });
+  bas.innerHTML = sb; haut.innerHTML = sh;
+}
+/* ---------- animations : seules celles à l'écran sont redessinées, 25 images par seconde ---------- */
+const vus = new Set(), calme = matchMedia("(prefers-reduced-motion:reduce)");
+const oeil = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { vus.add(e.target); peint(e.target, performance.now()); } else vus.delete(e.target); }), {rootMargin: "80px"});
+function peint(s, now) { const [t, n, r] = s.dataset.sc.split("-").map(Number); s.innerHTML = DECOR + SC[t][n][r](calme.matches ? 2.4 : now / 1000 + 1.7 * r); }
+let der = 0;
+requestAnimationFrame(function boucle(now) { if (now - der > 39 && !calme.matches) { der = now; vus.forEach(s => peint(s, now)); } requestAnimationFrame(boucle); });
+
+const ligne = i => [0,1,2].filter(n => parts(i, n).length).map(n => i + "-" + n);
+const toutes = () => T.flatMap((_, i) => ligne(i));
+const bascule = l => { const f = l.every(x => ouvert.has(x)); l.forEach(x => f ? ouvert.delete(x) : ouvert.add(x)); if (f) fil = null; maj(); };
+/* amène un élément à l'écran : vers la droite si besoin, et en haut s'il a défilé */
+function montre(el, centre) {
+  const r = el.getBoundingClientRect(), b = carte.getBoundingClientRect();
+  if (r.right > b.right || r.left < b.left) carte.scrollBy({left: r.left - b.left - 20});
+  if (r.top < 0 || centre) scrollBy({top: r.top - (centre ? 120 : 60), behavior: calme.matches ? "auto" : "smooth"});
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) { if (fil && !e.target.closest("input,a")) { fil = null; maj(); } return; }
+  const d = b.dataset;
+  if (d.id) { bascule([d.id]); if (ouvert.has(d.id)) montre($("#c" + CSS.escape(d.id))); }
+  else if (d.va) { ouvert.add(d.va); maj(); const c = document.getElementById("c" + d.va); montre(c); c.firstChild.focus({preventScroll:true}); }
+  else if (d.part) {
+    const ids = [...relie].filter(x => partie(x) === d.part), meme = deplie.has(d.part);
+    if (toutesNotions) { toutesNotions = false; document.querySelectorAll(".part").forEach(p => deplie.add(p.id.slice(1))); deplie.delete(d.part); fil = null; }
+    else { meme ? deplie.delete(d.part) : deplie.add(d.part); fil = meme || !ids.length ? null : suivre(ids); }
+    maj();
+  }
+  else if (d.fil) { const s = suivre([d.fil]), meme = fil && fil.size === s.size && [...s].every(x => fil.has(x)); fil = meme ? null : s; if (fil) fil.forEach(x => { ouvert.add(niveau(x)); deplie.add(partie(x)); }); maj(); }
+  else if (d.renvoi) { ouvert.add(niveau(d.renvoi)); deplie.add(partie(d.renvoi)); fil = new Set([d.renvoi]); maj(); setTimeout(() => montre(document.getElementById("p" + partie(d.renvoi)), true), 480); }
+  else if (d.ligne) bascule(ligne(d.ligne));
+  else if (b.id === "tout") bascule(toutes());
+  else if (b.id === "notions") { toutesNotions = !toutesNotions; deplie = new Set(); fil = null; maj(); }
+  else if ("f" in d) { filtre = d.f; fil = null; boutons(); dessine(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && fil) { fil = null; maj(); } });
+const boutons = () => document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filtre));
+champ.addEventListener("input", () => { const avant = q; q = champ.value; if (!q && avant) { ouvert = new Set(["1-0","1-1","1-2"]); deplie = new Set(); } dessine(); });
+const suitTaille = new ResizeObserver(() => fleches()); suitTaille.observe($("#in"));
+document.fonts?.ready.then(() => fleches());
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({o:[...ouvert], d:[...deplie], a:toutesNotions, f:filtre, q}));
+const go = d => { filtre = d?.f || ""; q = champ.value = d?.q || ""; ouvert = new Set(d?.o || ["1-0","1-1","1-2"]); deplie = new Set(d?.d || []); toutesNotions = !!d?.a; boutons(); dessine(); };
+hot?.ready ? hot.ready(go) : go(hot?.data);
+}
+</script>
+</body>
+</html>
