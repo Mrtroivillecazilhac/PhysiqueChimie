@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les notions du BO, de la 2nde à la Terminale</title>
+<title>Notions du BO : avant et après mon chapitre</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
@@ -19,11 +19,12 @@ button,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-header{text-align:center;padding:34px 20px 20px;max-width:900px;margin:auto}
+header{text-align:center;padding:16px 20px 16px;max-width:900px;margin:auto}
 h1{font:700 clamp(2rem,4.6vw,3rem)/1.08 var(--disp);margin:0 0 10px;text-wrap:balance}
-header p{margin:0 auto;color:var(--dim);max-width:600px}
-.outils{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px 24px}
+header p{margin:0 auto;color:var(--dim);max-width:680px;text-wrap:balance}
+.outils{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px 16px}
 .outils button{min-height:44px;border:1.5px dashed rgba(242,237,225,.32);border-radius:99px;background:var(--board);padding:6px 17px;font-weight:600;font-size:.92rem;color:var(--dim);cursor:pointer}
+.outils button[data-vue]{border-radius:11px}
 .outils button:hover{border-color:var(--yellow);color:var(--chalk)}
 .outils button[aria-pressed=true]{background:var(--yellow);border:1.5px solid var(--yellow);color:var(--board)}
 .outils input{min-height:44px;width:min(270px,100%);border:1.5px solid rgba(242,237,225,.32);border-radius:99px;background:var(--board-2);padding:6px 18px}
@@ -33,9 +34,22 @@ header p{margin:0 auto;color:var(--dim);max-width:600px}
 </style>
 <header>
   <a class="retour" href="./">← Mes ressources prof</a>
-  <h1>Les notions du BO, de la 2nde à la Terminale</h1>
-  <p>Chaque partie du programme a sa petite animation. Les flèches relient une notion à ce qu'elle devient l'année suivante : clique sur une notion marquée d'un point pour suivre son fil.</p>
+  <h1>Avant et après mon chapitre</h1>
+  <p>Choisis un chapitre : à gauche ce que les élèves ont déjà vu, à droite ce que ça prépare.</p>
 </header>
+<div class="outils">
+  <button data-vue="chapitre" aria-pressed="true">Mon chapitre</button>
+  <button data-vue="carte" aria-pressed="false">Tout le programme</button>
+</div>
+<div id="focus">
+  <div class="choisir">
+    <div class="niveaux"><button data-niv="0">2nde</button><button data-niv="1">1ère</button><button data-niv="2">Terminale</button></div>
+    <div class="navc"><button id="prec" aria-label="Chapitre précédent">‹</button><select id="choix" aria-label="Chapitre"></select><button id="suiv" aria-label="Chapitre suivant">›</button></div>
+    <p>Clique sur une notion marquée d'un point pour suivre son fil.</p>
+  </div>
+  <div class="boite"><div id="cols"></div><svg class="fl" id="gBas" aria-hidden="true"></svg><svg class="fl haut" id="gHaut" aria-hidden="true"></svg></div>
+</div>
+<div id="grande" hidden>
 <div class="outils">
   <button data-f="" aria-pressed="true">Tout</button>
   <button data-f="P" aria-pressed="false">Physique</button>
@@ -46,6 +60,38 @@ header p{margin:0 auto;color:var(--dim);max-width:600px}
   <div id="bilan" aria-live="polite"></div>
 </div>
 <style>
+[hidden]{display:none!important}
+.choisir{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;padding:0 16px 18px}
+.choisir p{flex-basis:100%;margin:0;color:var(--dim);font-size:.92rem;text-align:center}
+.niveaux,.navc{display:flex;gap:8px;max-width:100%}
+.niveaux button,.navc button{min-height:44px;min-width:44px;border:1.5px solid rgba(242,237,225,.32);border-radius:11px;background:var(--board-2);font:700 1.1rem var(--disp);padding:4px 18px;cursor:pointer}
+.niveaux button[data-niv="0"]{--c:var(--yellow)}.niveaux button[data-niv="1"]{--c:var(--teal)}.niveaux button[data-niv="2"]{--c:var(--coral)}
+.niveaux button{border-color:var(--c);color:var(--c)}.niveaux button[aria-pressed=true]{background:var(--c);color:var(--board)}
+.navc button{font-size:1.6rem;line-height:1;padding:0 12px}.navc button:disabled{opacity:.3;cursor:default}
+.navc select{min-height:48px;width:min(480px,62vw);border:1.5px solid rgba(242,237,225,.32);border-radius:11px;background:var(--board-2);color:var(--chalk);font:700 1.15rem var(--disp);padding:4px 12px}
+.boite{position:relative;max-width:1480px;margin:auto;padding:0 20px}
+#cols{position:relative;display:grid;gap:0 62px;align-items:start}
+.boite svg.fl{left:20px}
+.col{display:grid;gap:14px;align-content:start}
+.nc{--c:#c3a6e0}
+.quand{margin:0;text-align:center;font:700 1.22rem/1.2 var(--disp);color:var(--c);border-bottom:3px solid var(--c);padding-bottom:6px}
+.moi .quand{background:var(--c);color:var(--board);border-radius:10px 10px 0 0;padding-top:6px}
+.fc{position:relative;z-index:2;background:var(--board-2);border:1.5px solid var(--line);border-radius:13px;overflow:clip}
+.moi .fc{border:2.5px solid var(--c);box-shadow:0 10px 34px rgba(0,0,0,.4)}
+.fc svg{display:block;width:100%;aspect-ratio:600/270;background:#d8e7ee}
+.fc h2{margin:0;display:block;width:auto;max-width:none;position:static;font-size:1.36rem;color:var(--c)}
+.fc .tx{padding:11px 14px 4px}.fc .ap{margin:5px 0 9px;color:var(--chalk);line-height:1.4}
+.ouvre{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px;font-size:.92rem}.ouvre a{color:var(--c);padding:5px 0}
+.fc ul{list-style:none;margin:0;padding:10px;display:grid;gap:6px}
+.va{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px 2px;cursor:pointer}
+.va b{display:block;font:700 1.08rem/1.22 var(--disp)}.va span{font-size:.84rem;font-weight:600;color:var(--c);text-decoration:underline;text-underline-offset:3px}
+.an{position:relative;z-index:2;background:var(--board);border:1.5px dashed var(--line);border-radius:13px;padding:11px 12px;display:flex;flex-wrap:wrap;gap:7px}
+.an b{flex-basis:100%;font:700 1.05rem var(--disp)}
+.an button{min-height:38px;text-align:left;border:1.5px solid var(--c);border-radius:10px;background:none;color:var(--chalk);font-size:.88rem;padding:5px 11px;cursor:pointer}.an button:hover{background:var(--board-2)}
+#cols.suit li:not(.fil){opacity:.35}
+#cols .vide{position:relative;z-index:2;background:var(--board)}
+.renv .av{border-style:solid;--s:var(--c)}
+@media(max-width:960px){#cols{grid-template-columns:minmax(0,1fr)!important;gap:26px;max-width:560px;margin:auto}.boite svg.fl{display:none}.col:not(.moi) .fc>svg{display:none}}
 #carte{overflow-x:auto;scroll-behavior:smooth;scroll-padding-inline:16px;padding-bottom:10px}
 #in{position:relative;width:max(100%,1080px);max-width:1400px;margin:auto;padding:0 20px}
 .trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
@@ -119,10 +165,11 @@ footer a{color:var(--yellow)}
   <svg class="fl" id="fBas" aria-hidden="true"></svg>
   <svg class="fl haut" id="fHaut" aria-hidden="true"></svg>
 </div></div>
-<footer>Notions reformulées en étiquettes courtes à partir des programmes officiels de <a href="https://education.gouv.fr/media/11237/download">2nde</a>, de <a href="https://www.snes.edu/IMG/pdf/physique_spe_annexe_1eg_bo.pdf">1ère</a> et de <a href="https://education.gouv.fr/media/11552/download">Terminale</a> (version de mai 2019). Les capacités exigibles ne sont pas détaillées ici. Les flèches, les animations et les phrases de résumé ne viennent pas du BO.</footer>
+</div>
+<footer>Notions reformulées en étiquettes courtes à partir des programmes officiels de <a href="https://education.gouv.fr/media/11237/download">2nde</a>, de <a href="https://www.snes.edu/IMG/pdf/physique_spe_annexe_1eg_bo.pdf">1ère</a> et de <a href="https://education.gouv.fr/media/11552/download">Terminale</a> (version de mai 2019). Les capacités exigibles ne sont pas détaillées ici. Les acquis du collège reprennent la rubrique « Notions abordées au collège » du BO ou, en 1ère, ses rappels du collège. Les flèches, l'ordre des chapitres, les animations et les phrases de résumé ne viennent pas du BO.</footer>
 <script>
 {
-const {SC, DECOR} = (() => {
+const {SC, SX, DECOR} = (() => {
 /* Petites animations : même paillasse que les chapitres du site. Scène de 600 × 270, t en secondes. */
 const K={ink:"#21343d",soft:"#54707d",wall:"#d8e7ee",wall2:"#c6dbe5",top:"#f6bd8b",front:"#e8985a",edge:"#cf7c3f",paper:"#fff7ec",line:"#6d92a4",glass:"rgba(255,255,255,.45)",or:"#ee8434",or2:"#f7b477",bl:"#4b91c3",bl2:"#a5cde6",red:"#d4492f",vert:"#3d8b6e",jaune:"#f2cf63",mauve:"#8a6bb8"};
 const f1=v=>(+v).toFixed(1),fr=(v,n=1)=>v.toFixed(n).replace(".",","),PI=Math.PI,sin=Math.sin,cos=Math.cos;
@@ -380,7 +427,29 @@ const SC=[[ /* ---------- MATIÈRE ---------- */
   return s+fiche(40,190,330,60,"|"+it("x")+" − "+it("x")+ind("ref")+`<tspan dy="-.19em">| / ${it("u")}(${it("x")}) = ${fr(z)}</tspan>`,29)+T(480,230,ok?"compatible":"à discuter",31,{c:ok?K.vert:K.red})} ]
 ]];
 const DECOR=R(0,0,600,270,0,K.wall)+R(0,175,600,95,0,K.wall2);
-return {SC, DECOR};
+/* Dessins propres à un chapitre, quand une partie du BO couvre plusieurs chapitres */
+const lent=(X,h)=>P(`M${X} ${130-h}V${130+h}`,0,K.bl,6)+P(`M${X-10} ${142-h}L${X} ${126-h}L${X+10} ${142-h}M${X-10} ${118+h}L${X} ${134+h}L${X+10} ${118+h}`,0,K.bl,6);
+const SX={
+s2:t=>{let s=tab(),b="";const k=(x,n,c)=>{let r="";for(let i=0;i<n;i++)r+=C(x-52+al(i,2)*104+3*sin(t*3+i),112+al(i,3)*96+3*cos(t*2+i),8,typeof c=="string"?c:c[i%2],K.ink,2);return r};s+=bech(110,220,130,150,.76,"rgba(165,205,230,.45)",k(110,18,K.bl))+bech(300,220,130,150,.76,"rgba(165,205,230,.45)",k(300,18,[K.bl,K.or]));
+ s+=bech(490,220,130,150,.4,"rgba(75,145,195,.55)")+R(425,100+3*sin(t*2),130,60,6,"rgba(242,207,99,.9)");return s+T(110,46,"corps pur",26)+T(300,30,"mélange",26)+T(300,56,"homogène",24)+T(490,30,"mélange",26)+T(490,56,"hétérogène",24)},
+s7:t=>{const p=es((cy(t,6)-.35)/.3);let s=C(180,130,108,"rgba(75,145,195,.2)")+noy(180,130,10,23);for(let i=0;i<10;i++){const a=i*2.4+t*.6,r=60+(i%3)*18;s+=C(180+r*cos(a),130+r*sin(a),7,K.jaune,K.ink,2.5)}s+=C(270+190*p,70-40*sin(p*PI),8,K.jaune,K.ink,2.5)+T(470,p>.9?46:-20,"e⁻",26);
+ return s+fiche(370,96,196,96,"",1)+T(424,132,"23",27)+T(424,172,"11",27)+T(488,162,p>.9?"Na⁺":"Na",52,{c:K.or})+T(468,232,p>.9?"ion : un électron perdu":"atome neutre",25)},
+s10:t=>{const T0=es(tri(t/3)),c=["#8a6bb8","#4b6fd3","#3aa0c9","#3d9a5e","#e8d24a","#ee8434","#d4402f"];let g=c.map((k,i)=>`<stop offset="${i/6}" stop-color="${k}"/>`).join(""),s=`<defs><linearGradient id="sp10">${g}</linearGradient></defs>`+R(40,40,520,62,6,"#10181c")+R(40,40,520,62,6,"url(#sp10)",`opacity="${(.35+.65*T0).toFixed(2)}"`)+R(40,40,520*(1-T0)*.55,62,6,"#10181c",'opacity=".85"')+R(40,150,520,62,6,"#10181c");
+ [[120,"#6d5bd0"],[196,"#3aa0c9"],[330,"#5dbb5a"],[404,"#e8d24a"],[500,"#d4402f"]].forEach(([x,k],i)=>s+=R(x,150,6,62,0,k,`opacity="${(.7+.3*sin(t*3+i)).toFixed(2)}"`));return s+T(300,30,"corps chaud : spectre continu",25)+T(300,142,"gaz excité : spectre de raies",25)+T(300,248,"λ (nm) →",25)},
+s11:t=>{const n=Math.floor(cy(t,6)*8);let s=tab();for(let i=0;i<6;i++)if(i<n){const x=62+(i%3)*78,y=184-Math.floor(i/3)*62;s+=R(x-34,y-24,68,56,7,K.or2,`stroke="${K.ink}" stroke-width="3"`);for(let j=0;j<6;j++)s+=C(x-18+(j%3)*18,y-6+Math.floor(j/3)*20,7,K.bl,K.ink,2)}
+ return s+T(140,60,"on compte par paquets",24)+fiche(310,60,270,62,"1 mol = 6,02×10²³",28,K.or)+T(445,176,it("n = N / N")+ind("A"),36)},
+s15:t=>{const d=112+40*es(tri(t/3)),f=62,q=1/(1/f-1/d),X=190,h=44,H=h*q/d;let s=L(10,130,590,130,K.soft,3)+lent(X,92)+L(X-d,130-h,X,130-h,K.jaune,5)+L(X,130-h,X+q,130+H,K.jaune,5)+L(X-d,130-h,X+q,130+H,K.jaune,5)+A(X-d,130,X-d,130-h,K.red,7)+A(X+q,130,X+q,130+H,K.vert,7)+C(X+f,130,5,K.ink)+T(X+f+4,118,"F′",25);
+ s+=C(505,130,62,K.paper,K.ink,5)+P("M452 98Q434 130 452 162",K.bl2,K.ink,4)+P("M560 104Q572 130 560 156",0,K.red,7);return s+T(190,258,"image renversée",26)+T(505,228,"œil réduit",26)},
+p1:t=>{const n=1+Math.floor(cy(t,6)*3),M=18;let s=tab()+R(70,176,180,46,10,K.paper,`stroke="${K.ink}" stroke-width="4"`)+R(110,186,100,28,5,K.ink)+T(160,209,fr(n*M,1)+" g",25,{c:K.or2,h:0})+R(60,166,200,10,4,K.metal||K.line);s+=bech(160,166,100,110,.22*n,K.bl2);
+ return s+fiche(330,34,240,60,it("m = n × M"),36,K.or)+T(450,138,it("n")+" = "+n+" mol",34)+T(450,180,"M(H₂O) = 18,0 g/mol",25)+T(450,214,it("C = n / V"),32)},
+p3:t=>{const p=cy(t,4),x=170+260*es((p-.15)/.6),d=p>.8;let s=C(130,120,58,K.soft,K.ink,4)+T(130,132,d?"Zn²⁺":"Zn",36,{c:"#fff",h:0})+C(470,120,d?58:48,d?"#c9743c":K.bl,K.ink,4)+T(470,132,d?"Cu":"Cu²⁺",36,{c:"#fff",h:0});if(p>.12&&p<.8)s+=C(x,86-40*sin((x-170)/260*PI),13,K.jaune,K.ink)+C(x+4,124-0*sin(x),13,K.jaune,K.ink);
+ return s+T(300,40,"2 e⁻",32,{c:K.or})+T(130,214,"réducteur : cède",25)+T(470,214,"oxydant : capte",25)+T(300,252,"Zn + Cu²⁺ → Zn²⁺ + Cu",29)},
+p7:t=>{const d=130+70*es(tri(t/3)),f=80,q=1/(1/f-1/d),X=250,h=42,H=h*q/d;let s=L(10,130,590,130,K.soft,3)+lent(X,92)+L(X-d,130-h,X,130-h,K.jaune,5)+L(X,130-h,X+q,130+H,K.jaune,5)+L(X-d,130-h,X+q,130+H,K.jaune,5)+A(X-d,130,X-d,130-h,K.red,7)+A(X+q,130,X+q,130+H,K.vert,7)+C(X+f,130,5,K.ink)+T(X+f,162,"F′",25)+T(X-d-22,120,"A",25)+T(X+q+24,120,"A′",25);
+ return s+R(330,8,262,56,8,K.paper)+T(461,46,"1/OA′ − 1/OA = 1/f′",27,{c:K.or})+T(300,258,"on calcule la position de l'image",26)},
+p8:t=>{const i=Math.floor(t/2)%3,l=["#ffffff","#ff3b30","#35c759"][i],n=["lumière blanche","lumière rouge","lumière verte"][i],o=i===2?"#1b1414":"#d4402f";let s=R(0,0,600,270,0,"#24384a")+P(`M96 78L250 40V230L96 118Z`,l,0,0,'opacity=".35"')+R(36,72,64,52,8,K.ink,`stroke="${K.line}" stroke-width="4"`)+C(100,98,16,l);
+ s+=C(300,150,62,o,"#0b1114",4)+P("M300 92q-26 -8 -40 6q26 14 40 0q14 14 40 0q-14 -14 -40 -6V74",i===2?"#35c759":i===1?"#1b1414":"#3d8b6e","#0b1114",3);if(i<2)s+=A(366,130,460,104,"#ff5a45",7);return s+P("M480 100Q515 66 550 100Q515 134 480 100Z","#fff",K.ink,4)+C(515,100,14,K.bl)+C(515,100,7,K.ink)+T(130,250,n,26,{c:"#fff"})+T(440,226,i===2?"elle paraît noire":"elle paraît rouge",27,{c:K.or2})}
+};
+return {SC, SX, DECOR};
 })();
 /* DONNÉES : une notion par ligne. « # P Titre » ouvre une sous-partie (P = physique, C = chimie, M = les deux).
    Une chaîne qui commence par « ! » affiche un simple message. */
@@ -758,7 +827,14 @@ Synthèse d'une espèce > Étapes d'un protocole
 Espèces moléculaires > Dissolution des solides
 Identification d'une espèce > Identification des groupes
 Mélanges homogènes > Miscibilité
-Modélisation microscopique d'un changement > Cohésion dans un solide`],
+Modélisation microscopique d'un changement > Cohésion dans un solide
+Cortège électronique > Schéma de Lewis
+Stabilité des gaz nobles > Lacune
+Stabilité des gaz nobles > Oxydo-réduction :
+Nombre d'entités > Volume molaire
+Stœchiométrie > Changement de réactif limitant
+Solution aqueuse > Extraction par
+Stœchiométrie > Évolution des quantités`],
 [0,1,2,`Loi de Beer-Lambert > Absorbance, loi
 Concentration en quantité > pH et concentration
 Oxydo-réduction : > Couple acide-base
@@ -774,7 +850,10 @@ Formules brutes > Formules topologiques
 Identification des groupes > Spectroscopies
 Rendement d'une synthèse > Optimisation du rendement
 Étapes d'un protocole > Synthèse en plusieurs
-Combustions et enjeux > Stockage et conversion`],
+Combustions et enjeux > Stockage et conversion
+Concentration en quantité > Titre massique
+Transformations totales > Réaction d'un acide ou d'une base
+Oxydo-réduction : > Électrolyseur`],
 [0,0,2,`Noyaux stables > Stabilité et instabilité
 Écriture symbolique d'une réaction nucléaire > Équation d'une réaction nucléaire
 Isotopes > Population de noyaux`],
@@ -806,14 +885,16 @@ Lentille mince > Relation de conjugaison
 Image réelle, grandissement > Image réelle, virtuelle
 Lumière blanche > Couleur blanche
 Modèle de l'œil > Vision des couleurs
-Spectres d'émission > Quantification`],
+Spectres d'émission > Quantification
+Dispersion > Couleur blanche`],
 [3,1,2,`Ondes mécaniques périodiques > Interférences de deux ondes, conditions
 Période, longueur > Diffraction
 Relation entre période > Effet Doppler
 Relation de conjugaison > Modèle optique
 Le photon, énergie > Le photon :
 Le photon, énergie > Effet photoélectrique
-Interaction lumière > Absorption et émission de photons`],
+Interaction lumière > Absorption et émission de photons
+Quantification > Absorption et émission de photons`],
 [3,0,2,`Échelle de niveau > Intensité sonore
 Loi des nœuds > Modèle du circuit RC
 Résistance, loi d'Ohm > Modèle du circuit RC
@@ -844,6 +925,55 @@ T.forEach(t => t.n = t.n.map(lire));
 const $ = s => document.querySelector(s), carte = $("#carte"), champ = $("#cherche");
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe");
 let ouvert = new Set(), filtre = "", q = "";
+/* TES CHAPITRES. [année, numéro, titre, dessin, phrase, notions "thème-partie:rangs", acquis du collège (rubrique du BO), chapitres de la même année à avoir vus]
+   dessin : "thème-partie" (celui de la carte) ou un nom de SX. */
+const CH0 = [
+[0,1,"La précision en physique-chimie","4-0","Une mesure varie : on l'écrit avec ses chiffres significatifs et son incertitude.","4-0",[],[]],
+[0,2,"Corps purs et mélanges","s2","On distingue corps pur et mélange, et on identifie les espèces.","0-0:0-4",["Espèces chimiques, corps purs, mélanges","Composition de l'air","Masse volumique"],[1]],
+[0,3,"Solutions aqueuses","0-0","On prépare une solution et on mesure sa concentration en g/L.","0-0:5-7",["Solubilité, miscibilité","Mélanges"],[1,2]],
+[0,4,"Description des mouvements","1-0","On décrit : référentiel, trajectoire, vecteur vitesse.","1-0",["Vitesse : direction, sens, valeur","Mouvements uniformes, rectilignes, circulaires","Relativité des mouvements"],[1]],
+[0,5,"Modéliser une action mécanique","1-1","Une action devient une force, donc un vecteur.","1-1",["Interactions et forces","Loi de gravitation (valeur de la force)","Force de pesanteur"],[4]],
+[0,6,"Principe d'inertie","1-2","Forces compensées : la vitesse ne change pas.","1-2",["Mouvement rectiligne et uniforme","Interactions et forces"],[4,5]],
+[0,7,"De l'atome à l'élément chimique","s7","On décrit le noyau, puis on passe de l'atome à l'ion.","0-1:0-5",["Molécules, atomes, ions","Constituants de l'atome et du noyau"],[]],
+[0,8,"Vers des entités plus stables","0-1","Les électrons expliquent les ions et les liaisons.","0-1:6-10",["Molécules, atomes, ions","Formules usuelles : O₂, H₂, N₂, H₂O, CO₂"],[7]],
+[0,9,"Émission et perception d'un son","3-0","Un son est une vibration qui se propage, avec une période.","3-0",["Vitesse de propagation du son","Fréquence","Sons audibles, infrasons, ultrasons"],[1]],
+[0,10,"Spectres d'émission","s10","La lumière d'un corps renseigne sur sa température et sa composition.","3-1:1-4",["Sources de lumière","Vitesse de la lumière"],[7]],
+[0,11,"La quantité de matière","s11","On compte les entités par paquets : la mole arrive.","0-1:11",["Molécules, atomes, ions"],[3,7,8]],
+[0,12,"La transformation chimique","0-3","On équilibre une équation et on repère le réactif limitant.","0-3",["Conservation de la masse, redistribution des atomes","Équation chimique","Réactions acide-base, acide sur un métal"],[8,11]],
+[0,13,"Transformation physique","0-2","Changer d'état demande ou libère de l'énergie.","0-2",["Changements d'état et température","Conservation de la masse, variation de volume"],[2]],
+[0,14,"Réfraction et réflexion de la lumière","3-1","La lumière change de direction en changeant de milieu.","3-1:0,5,6",["Propagation rectiligne","Modèle du rayon lumineux"],[10]],
+[0,15,"Lentilles minces convergentes","s15","On construit l'image d'un objet, comme dans l'œil.","3-1:7-9",["Modèle du rayon lumineux"],[14]],
+[0,16,"Transformation nucléaire","0-4","Le noyau aussi se transforme, avec une énergie énorme.","0-4",["Constituants du noyau"],[7,12,13]],
+[0,17,"Lois de l'électricité","3-2","On calcule un circuit et on lit un capteur.","3-2",["Circuits en série et en dérivation","Additivité des tensions et des intensités","Loi d'Ohm","Énergie et puissance électriques"],[1]],
+[1,1,"Composition d'un système chimique","p1","On passe aux moles : masse molaire, volume molaire, concentration.","0-0:0-3",[],[]],
+[1,2,"Spectrophotométrie UV-visible","0-0","L'absorbance donne une concentration, sans toucher à la solution.","0-0:4,5",[],[1]],
+[1,3,"Oxydo-réduction","p3","Un réducteur cède des électrons, un oxydant les capte.","0-1:0",[],[]],
+[1,4,"Tableau d'avancement","0-1","L'avancement x décrit la transformation, du début à la fin.","0-1:1-4",[],[1,3]],
+[1,5,"Titrages colorimétriques","0-2","On trouve une quantité inconnue grâce à l'équivalence.","0-2",[],[1,3,4]],
+[1,6,"Ondes mécaniques","3-0","L'onde se répète dans le temps et dans l'espace : v = λ / T.","3-0",[],[]],
+[1,7,"Lentilles minces convergentes","p7","On ne construit plus seulement l'image : on calcule sa position.","3-1:0,1",[],[]],
+[1,8,"Couleurs","p8","La couleur vue dépend de l'objet et de la lumière.","3-1:2-6",[],[2]],
+[1,9,"Structure et polarité","0-3","La forme et l'électronégativité expliquent la polarité.","0-3",[],[]],
+[1,10,"Cohésion de la matière","0-4","La polarité explique ce qui tient ensemble et ce qui se dissout.","0-4",[],[9]],
+[1,11,"Forces et champs","1-0","La force à distance s'explique par un champ.","1-0",[],[]],
+[1,12,"Fluide au repos","1-1","Un fluide appuie : la pression augmente avec la profondeur.","1-1",[],[]],
+[1,13,"Mouvements d'un système","1-2","On relie la variation de vitesse aux forces et à la masse.","1-2",[],[11]],
+[1,14,"Étude énergétique","2-1","Vitesse et hauteur s'échangent : l'énergie mécanique.","2-1",["Énergie cinétique","Énergie potentielle, liée à la position","Conversion d'une énergie en une autre"],[13]],
+[1,15,"Structure des entités organiques","0-5","On nomme les molécules organiques et on repère leur groupe.","0-5",[],[9]],
+[1,16,"Synthèse chimique","0-6","On suit un protocole et on calcule un rendement.","0-6",[],[4,10,15]],
+[1,17,"Combustion","0-7","L'énergie d'une combustion se calcule avec les liaisons.","0-7",[],[3,4,15]],
+[1,18,"Énergie des systèmes électriques","2-0","Un circuit transfère de l'énergie : puissance, effet Joule, rendement.","2-0",["Énergie, puissance et lien entre les deux","Sources, transferts et conversions d'énergie"],[]],
+[1,19,"Lumière : ondes et particules","3-2","La lumière est une onde et aussi des photons.","3-2",[],[6]],
+[1,0,"Mesure et incertitudes","4-0","On évalue une incertitude même avec une seule mesure.","4-0",[],[]]
+];
+/* même année en Terminale : partie du BO -> parties à avoir vues avant */
+const PRE2 = {"0-2":["0-0"],"0-4":["0-3"],"0-7":["0-0","0-6"],"0-8":["0-6"],"0-9":["0-3"],"1-1":["1-0"],"1-2":["1-1"],"2-1":["2-0"]};
+/* Flèches entre deux thèmes différents : [thème, année, début, thème, année, début] */
+const FX = [
+[0,0,"Masse et charge du proton",1,1,"Charge électrique"],[0,0,"Masse et charge du proton",2,1,"Porteurs de charge"],[0,0,"Cortège électronique",3,1,"Quantification"],
+[1,0,"Vecteur vitesse moyenne",2,1,"Énergie cinétique"],[1,0,"Poids",2,1,"Forces conservatives"],[1,0,"Caractéristiques d'une force",2,1,"Travail d'une force"],
+[0,1,"Volume molaire",2,2,"Équation d'état"],[1,1,"Masse volumique",2,2,"Équation d'état"],[2,1,"Travail d'une force",1,2,"Aspects énergétiques"],[0,1,"Énergie molaire",2,2,"Premier principe"],[2,1,"Effet Joule",2,2,"Premier principe"],[2,1,"Modèle d'une source",3,2,"Modèle du circuit RC"]
+];
 let toutesNotions = false, deplie = new Set(), fil = null;
 const garde = p => !filtre || p.g === "M" || p.g === filtre;
 /* parties visibles, avec leur rang d'origine (il donne l'animation et la phrase) */
@@ -879,7 +1009,8 @@ function dessine() {
           return `<li id="n${nid}" style="--i:${k}" class="${li ? "lien " : ""}${oui ? "oui" : ""}">${li ? `<button data-fil="${nid}">${x}</button>` : x}</li>`;
         }).join("");
         const rv = RENV.filter(a => partie(a[0]) === pid).map(a => { const [u, m, r] = a[1].split("-").map(Number); return garde(T[u].n[m][r]) ? `<button data-renvoi="${a[1]}" style="--s:var(${COUL[m]})">En ${NIV[m]} : ${T[u].n[m][r].t} (${T[u].ico}) ↗</button>` : ""; }).join("");
-        return `<div class="part" id="p${pid}"><button class="pt" data-part="${pid}"><svg viewBox="0 0 600 270" data-sc="${pid}" aria-hidden="true"></svg><span class="tx"><b>${p.t}${p.g === "M" ? "" : `<em class="${p.g}">${p.g === "P" ? "Physique" : "Chimie"}</em>`}</b><span class="ap">${APPORT[i][n][p.r]}</span><span class="nb"></span></span></button><ul>${lis}</ul>${rv ? `<div class="renv">${rv}</div>` : ""}</div>`;
+        const chs = Object.values(CHAP).filter(c => c.ids[0] && c.ids.some(x => partie(x) === pid)).map(c => `<button class="av" data-aller="${c.k}">${c.num ? "Ch. " + c.num + " : a" : "A"}vant et après</button>`).join("");
+        return `<div class="part" id="p${pid}"><button class="pt" data-part="${pid}"><svg viewBox="0 0 600 270" data-sc="${pid}" aria-hidden="true"></svg><span class="tx"><b>${p.t}${p.g === "M" ? "" : `<em class="${p.g}">${p.g === "P" ? "Physique" : "Chimie"}</em>`}</b><span class="ap">${APPORT[i][n][p.r]}</span><span class="nb"></span></span></button><ul>${lis}</ul><div class="renv">${chs}${rv}</div></div>`;
       }).join("");
       const s = n < 2 && parts(i, n + 1).length ? `<button class="suite" data-va="${i}-${n+1}" style="--s:var(${COUL[n+1]})">Et en ${NIV[n+1]} ? <span>→</span></button>` : "";
       return `<div class="case n${n}" id="c${id}"><button class="tete" data-id="${id}" aria-controls="z${id}"><b>${nom}</b><span>${L0.length} ${L0.length > 1 ? "parties" : "partie"} · ${total} notions</span><i></i></button><div class="pli" id="z${id}"><div><div class="corps">${corps}${s}</div></div></div></div>`;
@@ -887,7 +1018,7 @@ function dessine() {
   }).join("");
   carte.classList.toggle("q", actif);
   $("#bilan").textContent = !actif ? "" : compte.some(x => x) ? NIV.map((x, n) => `${x} : ${compte[n]}`).join("   ·   ") : "Aucune notion trouvée avec ce mot.";
-  vus.clear(); oeil.disconnect(); document.querySelectorAll("[data-sc]").forEach(x => oeil.observe(x));
+  veille();
   maj();
 }
 /* n'écrit que les classes : les animations ne repartent pas sur les cases déjà ouvertes */
@@ -909,17 +1040,21 @@ function maj() {
 }
 /* ---------- flèches : de notion à notion si les chapitres sont dépliés, sinon de chapitre à chapitre ---------- */
 function fleches() {
-  const base = $("#in").getBoundingClientRect(), bas = $("#fBas"), haut = $("#fHaut"), E = new Map();
+  if (vue !== "carte") return;
+  const bas = $("#fBas"), haut = $("#fHaut"), E = new Map();
   const bout = id => { const p = document.getElementById("p" + partie(id)); if (!p || !ouvert.has(niveau(id))) return null; return p.classList.contains("ouv") ? "n" + id : "p" + partie(id); };
   ARCS.forEach(([a, b]) => { const x = bout(a), y = bout(b); if (!x || !y) return; const k = x + ">" + y, vif = !!fil && fil.has(a) && fil.has(b), e = E.get(k); e ? e.vif = e.vif || vif : E.set(k, {x, y, vif, c: teinte(a), saut: b.split("-")[1] - a.split("-")[1] > 1}); });
-  const L0 = [...E.values()], pos = id => { const e = document.getElementById(id), r = e.getBoundingClientRect(); return {g: r.left - base.left, d: r.right - base.left, y: r.top - base.top + (id[0] === "p" ? e.querySelector("svg").getBoundingClientRect().height * .5 : r.height / 2)}; };
+  trace([...E.values()], $("#in"), bas, haut, !!fil);
+}
+function trace(L0, boite, bas, haut, suit) {
+  const base = boite.getBoundingClientRect(), pos = id => { const e = document.getElementById(id), r = e.getBoundingClientRect(), v = /^p|^fmoi/.test(id) && e.querySelector("svg"); const k = (e.closest(".fc,.part") || e).getBoundingClientRect(); return {g: k.left - base.left, d: k.right - base.left, y: r.top - base.top + (v ? v.getBoundingClientRect().height * .5 : r.height / 2)}; };
   const P0 = new Map(), pt = id => { if (!P0.has(id)) P0.set(id, pos(id)); return P0.get(id); };
   /* plusieurs flèches au même endroit : on les écarte, dans l'ordre de leur autre bout */
-  const range = (k, o, w) => { const g = {}; L0.forEach(e => (g[e[k]] ||= []).push(e)); Object.entries(g).forEach(([id, l]) => { l.sort((a, b) => pt(a[o]).y - pt(b[o]).y); const m = Math.min(id[0] === "p" ? 17 : 6, 100 / l.length); l.forEach((e, i) => e[w] = (i - (l.length - 1) / 2) * m); }); };
+  const range = (k, o, w) => { const g = {}; L0.forEach(e => (g[e[k]] ||= []).push(e)); Object.entries(g).forEach(([id, l]) => { l.sort((a, b) => pt(a[o]).y - pt(b[o]).y); const m = Math.min(/^p|^fmoi/.test(id) ? 17 : 6, 100 / l.length); l.forEach((e, i) => e[w] = (i - (l.length - 1) / 2) * m); }); };
   range("x", "y", "dx"); range("y", "x", "dy");
   let sb = "", sh = "";
   L0.forEach(e => {
-    const a = pt(e.x), b = pt(e.y), x1 = a.d + 2, y1 = a.y + e.dx, x2 = b.g - 4, y2 = b.y + e.dy, w = e.saut ? (x2 - x1) * .4 : Math.max(36, (x2 - x1) * .55), op = fil && !e.vif ? .1 : e.saut ? .75 : .9;
+    const a = pt(e.x), b = pt(e.y), x1 = a.d + 2, y1 = a.y + e.dx, x2 = b.g - 4, y2 = b.y + e.dy, w = e.saut ? (x2 - x1) * .4 : Math.max(36, (x2 - x1) * .55), op = suit && !e.vif ? .1 : e.saut ? .75 : .9;
     const s = `<g opacity="${op}"><path class="va" d="M${x1} ${y1}C${x1 + w} ${y1} ${x2 - w - 12} ${y2} ${x2 - 11} ${y2}" stroke="${e.c}" stroke-width="${e.vif ? 5 : 3}"/><circle cx="${x1}" cy="${y1}" r="4.5" fill="${e.c}"/><path class="pointe" style="fill:${e.c}" d="M${x2 + 2} ${y2}l-15 -7.5v15z"/></g>`;
     e.vif ? sh += s : sb += s;
   });
@@ -929,7 +1064,8 @@ function fleches() {
 /* ---------- animations : seules celles à l'écran sont redessinées, 25 images par seconde ---------- */
 const vus = new Set(), calme = matchMedia("(prefers-reduced-motion:reduce)");
 const oeil = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { vus.add(e.target); peint(e.target, performance.now()); } else vus.delete(e.target); }), {rootMargin: "80px"});
-function peint(s, now) { const [t, n, r] = s.dataset.sc.split("-").map(Number); s.innerHTML = DECOR + SC[t][n][r](calme.matches ? 2.4 : now / 1000 + 1.7 * r); }
+function peint(s, now) { const d = s.dataset.sc, [t, n, r] = d.split("-").map(Number); s.innerHTML = DECOR + (SX[d] || SC[t][n][r])(calme.matches ? 2.4 : now / 1000 + 1.7 * (r || 0)); }
+function veille() { vus.clear(); oeil.disconnect(); document.querySelectorAll((vue === "carte" ? "#grande" : "#focus") + " [data-sc]").forEach(x => oeil.observe(x)); }
 let der = 0;
 requestAnimationFrame(function boucle(now) { if (now - der > 39 && !calme.matches) { der = now; vus.forEach(s => peint(s, now)); } requestAnimationFrame(boucle); });
 
@@ -944,6 +1080,7 @@ function montre(el, centre) {
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button");
+  if (vue !== "carte") return;
   if (!b) { if (fil && !e.target.closest("input,a")) { fil = null; maj(); } return; }
   const d = b.dataset;
   if (d.id) { bascule([d.id]); if (ouvert.has(d.id)) montre($("#c" + CSS.escape(d.id))); }
@@ -955,6 +1092,7 @@ document.addEventListener("click", e => {
     maj();
   }
   else if (d.fil) { const s = suivre([d.fil]), meme = fil && fil.size === s.size && [...s].every(x => fil.has(x)); fil = meme ? null : s; if (fil) fil.forEach(x => { ouvert.add(niveau(x)); deplie.add(partie(x)); }); maj(); }
+  else if (d.aller || d.vue) return;
   else if (d.renvoi) { ouvert.add(niveau(d.renvoi)); deplie.add(partie(d.renvoi)); fil = new Set([d.renvoi]); maj(); setTimeout(() => montre(document.getElementById("p" + partie(d.renvoi)), true), 480); }
   else if (d.ligne) bascule(ligne(d.ligne));
   else if (b.id === "tout") bascule(toutes());
@@ -966,10 +1104,83 @@ const boutons = () => document.querySelectorAll("[data-f]").forEach(x => x.setAt
 champ.addEventListener("input", () => { const avant = q; q = champ.value; if (!q && avant) { ouvert = new Set(["1-0","1-1","1-2"]); deplie = new Set(); } dessine(); });
 const suitTaille = new ResizeObserver(() => fleches()); suitTaille.observe($("#in"));
 document.fonts?.ready.then(() => fleches());
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({o:[...ouvert], d:[...deplie], a:toutesNotions, f:filtre, q}));
-const go = d => { filtre = d?.f || ""; q = champ.value = d?.q || ""; ouvert = new Set(d?.o || ["1-0","1-1","1-2"]); deplie = new Set(d?.d || []); toutesNotions = !!d?.a; boutons(); dessine(); };
-hot?.ready ? hot.ready(go) : go(hot?.data);
+/* ================= VUE « MON CHAPITRE » : avant, maintenant, après ================= */
+const ARCF = ARCS.concat(RENV, FX.map(([t, n, x, u, m, y]) => [trouve(t, n, x), trouve(u, m, y)])).filter(a => a[0] && a[1]);
+const rangs = (s, max) => !s ? [...Array(max).keys()] : s.split(",").flatMap(x => { const [a, b] = x.split("-").map(Number); return b == null ? [a] : Array.from({length: b - a + 1}, (_, i) => a + i); });
+const CLE = ["2nde", "1ere", "terminale"], CHAP = {}, OU = {};
+CH0.forEach(([n, num, titre, d, ph, no, col, pre]) => { const [p, r] = no.split(":"), [t, k] = p.split("-").map(Number);
+  CHAP[CLE[n] + "-" + num] = {n, num, titre, d, ph, col, pre: pre.map(x => CLE[n] + "-" + x), ids: rangs(r, T[t].n[n][k].l.length).map(x => [t, n, k, x].join("-")), g: T[t].n[n][k].g, t}; });
+T.forEach((th, t) => th.n[2].forEach((p, r) => CHAP["terminale-" + t + "-" + r] = {n: 2, num: 0, titre: p.t, d: t + "-" + r, ph: APPORT[t][2][r], col: [], pre: (PRE2[t + "-" + r] || []).map(x => "terminale-" + x), ids: p.l.map((_, k) => [t, 2, r, k].join("-")), g: p.g, t}));
+Object.entries(CHAP).forEach(([k, c]) => { c.k = k; c.ids.forEach(x => OU[x] = k); });
+const nomCh = c => c.num ? "Ch. " + c.num : "", texteN = id => { const [t, n, r, k] = id.split("-").map(Number); return T[t].n[n][r].l[k]; };
+const chaine = (dep, i, j) => { const s = new Set(dep), p = [...dep]; while (p.length) { const x = p.pop(); ARCF.forEach(a => { if (a[i] === x && !s.has(a[j])) { s.add(a[j]); p.push(a[j]); } }); } dep.forEach(x => s.delete(x)); return s; };
+let moi = "2nde-8", vue = "chapitre", filF = null, arcsF = [];
+const F = $("#focus");
+function dessineF() {
+  const c = CHAP[moi], av = chaine(c.ids, 1, 0), ap = chaine(c.ids, 0, 1), vusF = new Set([...av, ...ap, ...c.ids]);
+  arcsF = ARCF.filter(a => vusF.has(a[0]) && vusF.has(a[1]));
+  const liees = new Set(arcsF.flat());
+  document.querySelectorAll("[data-niv]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.niv === c.n));
+  const freres = Object.values(CHAP).filter(x => x.n === c.n);
+  const opt = x => `<option value="${x.k}"${x.k === moi ? " selected" : ""}>${x.num ? x.num + ". " : ""}${x.titre}</option>`;
+  $("#choix").innerHTML = c.n < 2 ? freres.map(opt).join("") : T.map((t, i) => `<optgroup label="${t.nom}">${freres.filter(x => x.t === i).map(opt).join("")}</optgroup>`).join("");
+  const i = freres.indexOf(c); $("#prec").disabled = !i; $("#suiv").disabled = i === freres.length - 1; $("#prec").dataset.aller = freres[i - 1]?.k || ""; $("#suiv").dataset.aller = freres[i + 1]?.k || "";
+  const li = id => `<li id="f${id}" class="${liees.has(id) ? "lien" : ""}">${liees.has(id) ? `<button data-filf="${id}">${texteN(id)}</button>` : texteN(id)}</li>`;
+  const dessin = d => `<svg viewBox="0 0 600 270" data-sc="${d}" aria-hidden="true"></svg>`;
+  const ref = x => /^\d/.test(x.d) ? x.d.replace("-", "-" + x.n + "-") : x.d;
+  const col = n => {
+    if (n === c.n) {
+      const suite = freres.filter(x => x.pre.includes(moi)), an = (l, s) => l.length ? `<div class="an"><b>${s}</b>${l.map(x => `<button data-aller="${x.k}">${nomCh(x)} ${x.titre}</button>`).join("")}</div>` : "";
+      const p = c.n < 2 && c.num ? `<div class="ouvre"><a href="../chapitre${c.num}-${CLE[c.n]}.html" target="_blank" rel="noopener">Page du chapitre</a><a href="../slides/ch${c.num}-${CLE[c.n]}.html" target="_blank" rel="noopener">Slides</a></div>` : "";
+      return `<div class="col moi n${n}"><p class="quand">Maintenant · ${NIV[n]}</p><div class="fc" id="fmoi">${dessin(ref(c))}<div class="tx"><h2>${nomCh(c)}${c.num ? " · " : ""}${c.titre}</h2><p class="ap">${c.ph}</p>${p}</div><ul>${c.ids.map(li).join("")}</ul></div>${an(c.pre.map(x => CHAP[x]), "Déjà vu cette année")}${an(suite, "Servira plus tard cette année")}</div>`;
+    }
+    const S = n < c.n ? av : ap, G = new Map(); [...S].filter(x => +x.split("-")[1] === n).forEach(x => { const k = OU[x]; G.has(k) || G.set(k, []); G.get(k).push(x); });
+    const l = [...G].map(([k, ids]) => [CHAP[k], ids.sort((a, b) => CHAP[k].ids.indexOf(a) - CHAP[k].ids.indexOf(b))]);
+    /* même ordre que les notions du chapitre, pour croiser le moins de flèches possible */
+    const poids = ids => { const v = arcsF.flatMap(a => ids.includes(a[0]) && c.ids.includes(a[1]) ? [c.ids.indexOf(a[1])] : ids.includes(a[1]) && c.ids.includes(a[0]) ? [c.ids.indexOf(a[0])] : []); return v.length ? v.reduce((a, b) => a + b) / v.length : 99; };
+    l.sort((a, b) => poids(a[1]) - poids(b[1]));
+    return `<div class="col n${n}"><p class="quand">${n < c.n ? "Avant" : "Après"} · ${NIV[n]}</p>${l.map(([x, ids]) => `<div class="fc">${dessin(ref(x))}<button class="va" data-aller="${x.k}"><b>${nomCh(x)}${x.num ? " · " : ""}${x.titre}</b><span>Voir ce chapitre</span></button><ul>${ids.map(li).join("")}</ul></div>`).join("") || `<div class="vide">${n < c.n ? "Rien de directement relié en " : "Pas de suite directe en "}${NIV[n]}.</div>`}</div>`;
+  };
+  const college = c.n === 0 || c.col.length ? `<div class="col nc"><p class="quand">Avant · collège</p>${c.col.length ? `<div class="fc" id="fcol"><ul>${c.col.map(x => `<li>${x}</li>`).join("")}</ul></div>` : `<div class="vide">Le BO ne cite pas de notion du collège pour ce chapitre.</div>`}</div>` : "";
+  const ns = [0, 1, 2]; $("#cols").style.gridTemplateColumns = (college ? "minmax(0,.8fr) " : "") + ns.map(n => n === c.n ? "minmax(0,1.3fr)" : "minmax(0,1fr)").join(" ");
+  $("#cols").innerHTML = college + ns.map(col).join("");
+  filF = null; veille(); majF();
+}
+function majF() {
+  $("#cols").classList.toggle("suit", !!filF);
+  $("#cols").querySelectorAll("li").forEach(l => l.classList.toggle("fil", !!filF && filF.has(l.id.slice(1))));
+  flechesF();
+}
+function flechesF() {
+  if (vue !== "chapitre") return;
+  const L0 = arcsF.map(([a, b]) => ({x: "f" + a, y: "f" + b, c: teinte(a), vif: !!filF && filF.has(a) && filF.has(b), saut: b.split("-")[1] - a.split("-")[1] > 1}));
+  if (document.getElementById("fcol")) L0.push({x: "fcol", y: "fmoi", c: "#c3a6e0", vif: false, saut: CHAP[moi].n > 0});
+  trace(L0, $("#cols"), $("#gBas"), $("#gHaut"), !!filF);
+}
+const suitF = new ResizeObserver(() => flechesF()); suitF.observe($("#cols"));
+function aller(k) { if (!CHAP[k]) return; moi = k; vue = "chapitre"; memo(); montreVue(); }
+function memo() { try { localStorage.setItem("bo-chapitre", moi); } catch (e) {} const h = "#" + (vue === "carte" ? "carte" : moi); if (location.hash !== h) try { history.replaceState(null, "", h); } catch (e) {} }
+function montreVue() {
+  F.hidden = vue !== "chapitre"; $("#grande").hidden = vue !== "carte";
+  document.querySelectorAll("[data-vue]").forEach(b => b.setAttribute("aria-pressed", b.dataset.vue === vue));
+  vue === "carte" ? dessine() : dessineF();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) { if (filF && !e.target.closest("a,select")) { filF = null; majF(); } return; }
+  const d = b.dataset;
+  if (d.aller) { aller(d.aller); const h = $(".outils"); if (h.getBoundingClientRect().top < -150) h.scrollIntoView({behavior: calme.matches ? "auto" : "smooth"}); }
+  else if (d.niv) aller(Object.values(CHAP).find(x => x.n === +d.niv).k);
+  else if (d.vue) { vue = d.vue; memo(); montreVue(); }
+  else if (d.filf) { const s = new Set([d.filf, ...chaine([d.filf], 1, 0), ...chaine([d.filf], 0, 1)]), meme = filF && filF.size === s.size && [...s].every(x => filF.has(x)); filF = meme ? null : s; majF(); }
+});
+$("#choix").addEventListener("change", e => aller(e.target.value));
+const lireHash = () => { const h = location.hash.slice(1); if (h === "carte") { vue = "carte"; return true; } if (CHAP[h]) { moi = h; vue = "chapitre"; return true; } return false; };
+addEventListener("hashchange", () => lireHash() && montreVue());
+boutons();
+if (!lireHash()) { try { const m = localStorage.getItem("bo-chapitre"); if (CHAP[m]) moi = m; } catch (e) {} }
+ouvert = new Set(["1-0","1-1","1-2"]);
+montreVue();
+document.fonts?.ready.then(() => flechesF());
 }
 </script>
 </body>
