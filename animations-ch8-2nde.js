@@ -445,7 +445,7 @@ function initBondEnergy(cfg) {
       }
     }
     s += ch8sText(8, 128, "E = " + n + " × " + b.energy, CH8S.yellow, 10, "start", false, 600);
-    s += ch8sText(8, 142, "= " + (n * b.energy).toLocaleString("fr-FR") + " USI", CH8S.yellow, 12, "start", false, 700);
+    s += ch8sText(8, 142, "= " + (n * b.energy).toLocaleString("fr-FR") + " u.a.", CH8S.yellow, 12, "start", false, 700);
     [1000, 2000, 3000, 4000].forEach(function (E) {
       var y = base - hOf(E);
       s += '<line x1="' + (bx - 4) + '" y1="' + ch8sN(y) + '" x2="' + (bx + bw + 4) + '" y2="' + ch8sN(y) + '" stroke="' + CH8S.faint + '" stroke-width="0.7"/>';
@@ -460,7 +460,7 @@ function initBondEnergy(cfg) {
     }
     var tot = Math.round(Math.min(n, shown) * b.energy);
     s += ch8sText(bx + bw / 2, top - 4, tot.toLocaleString("fr-FR"), CH8S.yellow, 9, "middle", false, 700);
-    s += ch8sText(bx + bw / 2, 142, "USI", CH8S.dim, 8, "middle");
+    s += ch8sText(bx + bw / 2, 142, "u.a.", CH8S.dim, 8, "middle");
     svg.innerHTML = s;
   }
 
@@ -468,8 +468,8 @@ function initBondEnergy(cfg) {
     var n = getN(), b = BONDS[current], tot = n * b.energy;
     if (nOut) nOut.textContent = n;
     if (!readout) return;
-    readout.innerHTML = ch8sLine("Énergie de la liaison " + b.label + " : " + b.energy + " USI.")
-      + ch8sLine("Pour rompre " + n + " liaison" + (n > 1 ? "s" : "") + " : E = " + n + " × " + b.energy + " = " + ch8sStrong(tot.toLocaleString("fr-FR") + " USI") + ".")
+    readout.innerHTML = ch8sLine("Énergie de la liaison " + b.label + " : " + b.energy + " u.a.")
+      + ch8sLine("Pour rompre " + n + " liaison" + (n > 1 ? "s" : "") + " : E = " + n + " × " + b.energy + " = " + ch8sStrong(tot.toLocaleString("fr-FR") + " u.a."))
       + '<div style="margin-top:10px;">Plus l\'énergie de liaison est grande, plus la liaison est ' + ch8sStrong("stable", CH8S.teal) + ".</div>";
   }
 

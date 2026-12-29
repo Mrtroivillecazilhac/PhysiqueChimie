@@ -23,7 +23,7 @@
   .slides-link:hover, .slides-link:focus{ background:var(--teal); color:var(--board); }
 </style>
 <script src="animations-common.js"></script>
-<script src="animations-ch8-2nde.js?v=latex1"></script>
+<script src="animations-ch8-2nde.js?v=ua1"></script>
 <script src="modules-common.js"></script>
 <script>
 /* Aperçu uniquement : si l'URL porte un jeton (?…), recharge les fichiers voisins avec ce jeton.
@@ -308,15 +308,16 @@
     </div>
     
     <p class="course-text" style="color:var(--chalk-dim); font-style:italic;">
-      Exemple : une liaison double C=C (614 USI) a une énergie de liaison plus grande qu'une liaison simple C−C (348 USI) : elle est donc plus stable.<br>
-      Pour rompre toutes les liaisons de la molécule de méthane CH₄ (4 liaisons C−H, chacune 413 USI), il faut fournir E = 4 × 413 = 1652 USI.
+      Exemple : une liaison double C=C (614 u.a.) a une énergie de liaison plus grande qu'une liaison simple C−C (348 u.a.) : elle est donc plus stable.<br>
+      Pour rompre toutes les liaisons de la molécule de méthane CH₄ (4 liaisons C−H, chacune 413 u.a.), il faut fournir E = 4 × 413 = 1652 u.a.<br>
+      u.a. : unité arbitraire, elle sert seulement à comparer les liaisons entre elles.
     </p>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis un type de liaison et un nombre : observe l'énergie totale se calculer.</p>
     <div class="toggle-row">
-      <button class="toggle-btn" id="beCHCours">C−H (413 USI)</button>
-      <button class="toggle-btn" id="beCCCours">C−C (348 USI)</button>
-      <button class="toggle-btn" id="beCCdCours">C=C (614 USI)</button>
+      <button class="toggle-btn" id="beCHCours">C−H (413 u.a.)</button>
+      <button class="toggle-btn" id="beCCCours">C−C (348 u.a.)</button>
+      <button class="toggle-btn" id="beCCdCours">C=C (614 u.a.)</button>
     </div>
     <div class="anim-zone">
       <div class="anim-wrap wide">
@@ -477,9 +478,9 @@
     <h2>Calculateur d'énergie de liaison</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis un type de liaison et un nombre : observe l'énergie totale se calculer.</p>
     <div class="toggle-row">
-      <button class="toggle-btn" id="beCH">C−H (413 USI)</button>
-      <button class="toggle-btn" id="beCC">C−C (348 USI)</button>
-      <button class="toggle-btn" id="beCCd">C=C (614 USI)</button>
+      <button class="toggle-btn" id="beCH">C−H (413 u.a.)</button>
+      <button class="toggle-btn" id="beCC">C−C (348 u.a.)</button>
+      <button class="toggle-btn" id="beCCd">C=C (614 u.a.)</button>
     </div>
     <div class="anim-zone">
       <div class="anim-wrap wide">
@@ -618,9 +619,9 @@ initVraiFaux({
 
 initEstimation({
   containerId: "actBondEnergy", chapterId: "ch8-2nde", activityId: "est-bond-energy",
-  prompt: "Pour rompre toutes les liaisons de la molécule CH₄ (4 liaisons C−H, chacune 413 USI), quelle énergie totale (en USI) faut-il fournir ?",
-  answer: 1652, tolerance: 20, unit: "USI",
-  explanation: "E = 4 × 413 = 1652 USI."
+  prompt: "Pour rompre toutes les liaisons de la molécule CH₄ (4 liaisons C−H, chacune 413 u.a.), quelle énergie totale (en u.a.) faut-il fournir ?",
+  answer: 1652, tolerance: 20, unit: "u.a.",
+  explanation: "E = 4 × 413 = 1652 u.a."
 });
 
 /* ---------- Onglets + barre de progression ---------- */
