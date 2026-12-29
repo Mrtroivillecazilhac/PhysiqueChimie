@@ -42,6 +42,8 @@
 \newcommand{\formule}[1]{\begin{center}\tcbox[colback=orangeF,colframe=orange,boxrule=0.8pt,arc=3pt,
   left=12pt,right=12pt,top=3pt,bottom=3pt]{\large$\displaystyle #1$}\end{center}\vspace{-4pt}}
 
+% schéma produit par schemas_1ere.py (largeur, fichier)
+\newcommand{\schema}[2]{\par\nopagebreak\smallskip{\centering\includegraphics[width=#1\linewidth]{#2}\par}\smallskip}
 \begin{document}
 % ---------- En-tête ----------
 \noindent
@@ -75,7 +77,7 @@ Compter des atomes un par un serait absurde : une seule goutte d'eau contient d�
 Cette unité, c'est la \textbf{mole} : une mole contient toujours le même nombre d'entités, la \textbf{constante d'Avogadro} $N_\mathrm{A}$. Depuis 2019, elle est fixée à $N_\mathrm{A}=\num{6,02e23}~\si{mol^{-1}}$, que l'on compte des atomes, des molécules, des ions ou même des grains de sable.
 \formule{n=\frac{N}{N_\mathrm{A}}}
 \begin{retenir}
-1 mole $=\num{6,02e23}$ entités : toujours le même nombre, quelle que soit la nature de l'entité comptée.
+1 mole $=\num{6,02e23}$ entités : toujours le même nombre, quelle que soit la nature de l'entité comptée. C'est la constante d'Avogadro $N_\mathrm{A}$, fixée exactement depuis 2019.
 \end{retenir}
 \begin{attention}
 Ne pas confondre \textbf{quantité de matière} ($n$, en mol : un nombre d'entités) et \textbf{masse} ($m$, en g : combien ça pèse). La relation entre les deux arrive en partie d.
@@ -84,6 +86,7 @@ Ne pas confondre \textbf{quantité de matière} ($n$, en mol : un nombre d'entit
 Un échantillon contient $N=\num{1,2e24}$ molécules d'eau : $n=\dfrac{N}{N_\mathrm{A}}=\dfrac{\num{1,2e24}}{\num{6,02e23}}=\num{2,0}~\si{mol}$.
 \end{exemple}
 
+\schema{1}{ch1-pq}
 % ---------- b ----------
 \partie{b}{La masse molaire atomique}
 \begin{definition}
@@ -100,6 +103,7 @@ $M$ (g/mol) & 1,0 & 12,0 & 14,0 & 16,0 & 23,0 & 27,0 & 35,5\\ \bottomrule
 \end{tabular}
 \end{center}
 
+\schema{1}{ch1-at}
 % ---------- c ----------
 \partie{c}{La masse molaire moléculaire}
 \begin{definition}
@@ -110,6 +114,7 @@ $M(\ce{CO2})=M(\ce{C})+2\,M(\ce{O})=\num{12,0}+2\times\num{16,0}=\num{44,0}~\si{
 $M(\ce{CH4})=M(\ce{C})+4\,M(\ce{H})=\num{12,0}+4\times\num{1,0}=\num{16,0}~\si{g/mol}$
 \end{exemple}
 
+\schema{1}{ch1-mo}
 % ---------- d ----------
 \partie{d}{Relier masse et quantité de matière}
 La quantité de matière $n$ d'une espèce de masse $m$ et de masse molaire $M$ est donnée par :
@@ -118,7 +123,11 @@ C'est la relation la plus utilisée du chapitre : elle permet de passer d'une gr
 \begin{exemple}
 Quantité de matière dans $m=\num{8,8}~\si{g}$ de dioxyde de carbone : $n=\dfrac{m}{M}=\dfrac{\num{8,8}}{\num{44,0}}=\num{0,20}~\si{mol}$.
 \end{exemple}
+\begin{attention}
+Deux échantillons de même masse n'ont pas la même quantité de matière si leurs masses molaires diffèrent. \num{10}~g de dihydrogène, ce n'est pas \num{10}~g de plomb.
+\end{attention}
 
+\schema{1}{ch1-ba}
 % ---------- e ----------
 \partie{e}{La quantité de matière d'un gaz}
 \begin{definition}
@@ -132,6 +141,7 @@ Le volume molaire ne dépend pas de la nature du gaz : dans les mêmes condition
 Un ballon contient $V=\SI{12,0}{L}$ d'hélium à \SI{20}{\celsius} et \SI{1013}{hPa} : $n=\dfrac{V}{V_\mathrm{m}}=\dfrac{\num{12,0}}{\num{24,0}}=\num{0,500}~\si{mol}$.
 \end{exemple}
 
+\schema{1}{ch1-ga}
 % ---------- f ----------
 \partie{f}{La concentration en quantité de matière}
 \begin{definition}
@@ -142,6 +152,7 @@ La \textbf{concentration en quantité de matière} d'une espèce en solution, no
 On dissout $n=\num{0,050}~\si{mol}$ de sel dans de l'eau pour obtenir $V=\SI{0,250}{L}$ de solution : $C=\dfrac{\num{0,050}}{\num{0,250}}=\num{0,20}~\si{mol/L}$.
 \end{exemple}
 
+\schema{1}{ch1-co}
 % ---------- g ----------
 \partie{g}{La dilution}
 \begin{definition}
@@ -152,14 +163,14 @@ Au cours d'une dilution, la quantité de matière de soluté prélevée dans la 
 On définit le \textbf{facteur de dilution} $F$ :
 \formule{F=\frac{C_\mathrm{m}}{C_\mathrm{f}}=\frac{V_\mathrm{f}}{V_\mathrm{m}}\qquad(F>1)}
 \begin{attention}
-Diluer ne change pas la quantité de matière de soluté : seule sa \textbf{concentration} diminue, parce que le volume augmente.
+Diluer ne change pas la quantité de matière de soluté présente, seulement sa \textbf{concentration}, qui diminue parce que le volume, lui, augmente.
 \end{attention}
 \begin{exemple}
 Pour diluer 10 fois une solution et obtenir $V_\mathrm{f}=\SI{100,0}{mL}$ de solution fille, on prélève $V_\mathrm{m}=\dfrac{V_\mathrm{f}}{F}=\dfrac{\num{100,0}}{10}=\SI{10,0}{mL}$ de solution mère.
 \end{exemple}
 
+\schema{1}{ch1-di}
 % ---------- h ----------
-\newpage
 \partie{h}{Protocole expérimental de la dilution}
 \begin{methode}
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=0pt]
@@ -177,6 +188,7 @@ Pour diluer 10 fois une solution et obtenir $V_\mathrm{f}=\SI{100,0}{mL}$ de sol
 {\small\itshape\twemoji{1f440} Sans homogénéisation, la concentration n'est pas la même partout dans la fiole.}
 \end{enumerate}
 \end{methode}
+\schema{1}{ch1-pro}
 \partie{i}{Synthèse}
 \begin{essentiel}
 \renewcommand{\arraystretch}{1.9}

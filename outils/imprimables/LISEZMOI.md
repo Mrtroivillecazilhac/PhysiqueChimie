@@ -22,10 +22,13 @@ Les PDF du dossier `imprimables/` sont générés à partir du panneau « Cours 
 - `outils/fiches/serie-electricite-2nde/` : même principe pour la série du chapitre 17.
 
 
-## Schémas imprimés (2nde)
+## Schémas imprimés (2nde et 1ère spé)
 
 - `schemas.py` : version fixe des animations, une fonction `fig(chapitre, clé, ancre, svg)` par schéma. `dessin.py` : outils (flèches, vecteurs, béchers, texte avec indices).
-- `python3 schemas.py` réécrit dans les pages les blocs `<!--schema:clé-->…<!--/schema-->` (classe `print-only`, invisibles à l'écran). Ne pas modifier ces blocs à la main.
+- `schemas_1ere.py` : même chose pour la 1ère spé (réutilise les outils de `schemas.py`).
+- `python3 schemas.py` ou `python3 schemas_1ere.py` réécrit dans les pages les blocs `<!--schema:clé-->…<!--/schema-->` (classe `print-only`, invisibles à l'écran). Ne pas modifier ces blocs à la main.
 - Ordre : modifier `schemas.py` ou la page, lancer `schemas.py`, puis `build.sh`, puis copier les PDF dans `imprimables/`.
 - `data-print-width="0.6"` sur un svg impose sa largeur ; `data-print-page="1"` sur un `<h2>` commence une nouvelle page.
 - Les encadrés « Définition » et « À retenir » reprennent la formulation des slides : si l'un change, changer l'autre.
+- Ch. 1 de 1ère : le PDF vient de `chapitre1-1ere-manuel.tex`. Ses schémas (`ch1-*.pdf`, commande `\schema`) sont à exporter depuis `schemas_1ere.py` avant de compiler : `python3 export_ch1.py <dossier>`.
+- La classe `print-hide` retire un élément du PDF.

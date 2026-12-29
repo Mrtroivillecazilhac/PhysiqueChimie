@@ -26,6 +26,7 @@ def kept(t):
 def clean(panel):
     for c in panel.find_all(string=lambda x: isinstance(x, Comment)): c.extract()
     for s in panel.find_all(["script", "style", "button"]): s.decompose()
+    for el in panel.select(".print-hide"): el.decompose()
     for sel in WIDGETS:
         for el in panel.select(sel):
             if getattr(el, "decomposed", False) or el.attrs is None: continue
@@ -246,7 +247,7 @@ def block(node, base):
         r = re.sub(r"\\ (?=[=×+−<>≈(),~]|\\dfrac)|(?<=[=×+−<>≈(,])\\ ", "", r)
         if re.search(r"→|⇌|⟶|\(aq\)|\(s\)|\(g\)|\(l\)", node.get_text()) and "dfrac" not in r and "vec" not in r and "overrightarrow" not in r:
             r = r"\mathrm{" + r + "}"
-        r = r.replace(r"\text{ou}\dfrac", r"\text{ou}\ \dfrac").replace(r"(\text{\ ", r"\quad(\text{").replace(r"\ }\ \%)", r"\ }\%)")
+        r = r.replace(r"\text{ou}\dfrac", r"\text{ou}\ \dfrac").replace(r"(\text{\ souvent", r"\quad(\text{souvent").replace(r"(\text{\ ", r"(\text{").replace(r"\ })", r"})").replace(r"\ }\ \%)", r"\ }\%)")
         return f"\\formule{{{r}}}\n" + extra
     if "prep-steps" in c: return prep(node, base)
     if "doi" in c: return doi(node)

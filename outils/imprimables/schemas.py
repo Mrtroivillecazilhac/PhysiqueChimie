@@ -427,16 +427,27 @@ def fin_div(t,i):
     for m in re.compile(r'<div\b|</div>').finditer(t,i):
         p+=1 if m[0]!='</div>' else -1
         if p==0: return m.end()
-def pose_dans(k,racine):
-    f=f'{racine}/chapitre{k}-2nde.html'; s=open(f).read(); s=re.sub(r'\n?[ \t]*<!--schema:\w+-->.*?<!--/schema-->','',s,flags=re.S)
+VIDES={'br','img','input','hr','meta','link','path','line','rect','circle','ellipse','polygon','polyline','use','stop','image','source'}
+def fin_bloc(t,i):
+    """fin de l'enfant direct de <section> qui contient la position i"""
+    a=t.rfind('<section',0,i); a=t.index('>',a)+1; p=0
+    for m in re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][\w-]*)([^>]*?)(/?)>',re.S).finditer(t,a):
+        if not m[2] or m[4] or m[2].lower() in VIDES: continue
+        p+=-1 if m[1] else 1
+        if p==0 and m.end()>i: return m.end()
+def pose_dans(k,racine,F=F,niv='2nde'):
+    f=f'{racine}/chapitre{k}-{niv}.html'; s=open(f).read(); s=re.sub(r'\n?[ \t]*<!--schema:\w+-->.*?<!--/schema-->','',s,flags=re.S)
     a=s.index('id="panelCours"')
     for (kk,cle),(anc,svg) in F.items():
         if kk!=k: continue
         if anc[0]=='>':
-            i=s.find(anc[1:],a); assert i>0,(cle,anc); e=re.compile(r'</p>|</div>').search(s,i).end()
+            i=s.find(anc[1:],a); assert i>0,(k,cle,anc)
         else:
-            i=s.find(f'id="{anc}"',a); assert i>0,(cle,anc)
-            z=max(s.rfind('<div class="anim-zone"',0,i),s.rfind('<div class="ch16-stage"',0,i),s.rfind(f'<div',0,i) if anc=='paquetsCours' else -1); e=fin_div(s,z)
+            i=s.find(f'id="{anc}"',a); assert i>0,(k,cle,anc)
+        if anc[0]=='>' and niv=='2nde': e=re.compile(r'</p>|</div>').search(s,i).end()
+        elif niv=='2nde':
+            z=max(s.rfind('<div class="anim-zone"',0,i),s.rfind('<div class="ch16-stage"',0,i),s.rfind('<div',0,i) if anc=='paquetsCours' else -1); e=fin_div(s,z)
+        else: e=fin_bloc(s,i)
         s=s[:e]+f'\n    <!--schema:{cle}{k}--><div class="print-only">{svg}</div><!--/schema-->'+s[e:]
     open(f,'w').write(s)
 if __name__=='__main__':
