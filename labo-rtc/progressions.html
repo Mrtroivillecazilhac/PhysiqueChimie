@@ -57,11 +57,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-a
 .evs{display:flex;flex-direction:column;gap:3px;padding:4px 0}
 .cel .evs{padding:3px 0 5px}
 .ev{display:flex;gap:7px;align-items:baseline;border:1.5px solid var(--dim);border-radius:7px;padding:2px 7px;font-size:.83rem;line-height:1.3}
-.ev b{flex:none;font-weight:700}
+.ev b{flex:none;font-weight:700}.ev b:empty{display:none}
 .ev.prevu{border-style:dashed;border-color:rgba(242,237,225,.38)}
 .ev.eval,.ev.commune{background:var(--yellow);border-color:var(--yellow);color:var(--board)}
 .ev.eval.prevu,.ev.commune.prevu{background:rgba(232,196,104,.13);color:var(--yellow);border-color:var(--yellow)}
 .ev.commune{outline:2px solid var(--yellow);outline-offset:2px;margin:3px}
+.nul{color:var(--yellow);font-size:.78rem;padding:2px 0 4px}
 .trou{flex:1;display:grid;place-items:center;color:rgba(242,237,225,.4);font-size:.8rem}
 /* vue mois */
 .nav{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
@@ -126,7 +127,7 @@ dialog nav a:hover,dialog nav button:hover{border-color:var(--c)}
   <div id="z"></div>
 </main>
 <dialog id="d"></dialog>
-<script src="progressions.js?v=2"></script>
+<script src="progressions.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s), J=864e5;
@@ -143,6 +144,8 @@ const D0=t(ANNEE.debut), D1=t(ANNEE.fin);
 const V=VACANCES.map(([n,a,b])=>({n,a:t(a),b:t(b)}));
 const C=CHAP.map(([n,k,a,b,e,note],i)=>({i,n,k,a:t(a),b:t(b),e,note,m:TITRES[n][k][0],ti:TITRES[n][k][1]}));
 const E=EVEN.map(([n,ty,d,ti,e,o={}])=>({n,ty,d:t(d),ti,e,...o})).sort((x,y)=>x.d-y.d);
+const hrs=c=>{const T=[];for(let l=lun(c.a);l<=c.b;l+=7*J)(HEURES[c.n][iso(l)]||[]).forEach((h,i)=>T[i]=(T[i]||0)+h);
+  if(!T.length)return "";const a=Math.min(...T),b=Math.max(...T),f=x=>String(x).replace(".",",");return a==b?f(a)+" h":f(a)+" à "+f(b)+" h"};
 const enVac=l=>V.find(v=>l>=v.a&&l+4*J<=v.b);
 const sems=c=>{let k=0;for(let l=lun(c.a);l<=c.b;l+=7*J)if(!enVac(l))k++;return k};
 let mem={};try{mem=JSON.parse(localStorage.getItem("progressions")||"{}")}catch(e){}
@@ -165,8 +168,8 @@ function annee(){
     h+=`<div class="sem${ici?" ici":""}"><b>${jm(l,0)} au ${jm(l+4*J,0)}</b>${fe.map(f=>`<span class="fe">${jm(t(f[0]),0)}${f[3]?" et "+jm(f[3],0):""} : ${f[1]}${f[2]?" (à confirmer)":""}</span>`).join("")}</div>`;
     for(const [k] of L){
       const cs=C.filter(c=>c.n==k&&c.a<l+7*J&&c.b>=l).sort((a,b)=>a.a-b.a), ev=E.filter(e=>e.n==k&&e.d>=l&&e.d<l+7*J);
-      h+=`<div class="cel">`+cs.map(c=>{const d=c.a>=l,f=c.b<l+7*J,s=sems(c);return chH(c,(d?"d ":"")+(f?"f":""),d?`<b>${c.k}. ${esc(c.ti)}</b>${s} semaine${s>1?"s":""}${c.note?" · note":""}`.replace(/(<\/b>)(.*)/,"$1<small>$2</small>"):"")}).join("")
-        +(ev.length?`<div class="evs">${ev.map(e=>evH(e)).join("")}</div>`:"")+(!cs.length&&!ev.length&&l<AUJ?`<div class="trou">à compléter</div>`:"")+`</div>`;
+      h+=`<div class="cel">`+cs.map(c=>{const d=c.a>=l,f=c.b<l+7*J,s=sems(c);return chH(c,(d?"d ":"")+(f?"f":""),d?`<b>${c.k}. ${esc(c.ti)}</b>${s} semaine${s>1?"s":""}, ${hrs(c)}${c.note?" · note":""}`.replace(/(<\/b>)(.*)/,"$1<small>$2</small>"):"")}).join("")
+        +(ev.length?`<div class="evs">${ev.map(e=>evH(e)).join("")}</div>`:"")+((HEURES[k][iso(l)]||[1]).every(x=>!x)?`<small class="nul">pas de cours cette semaine</small>`:"")+(!cs.length&&!ev.length&&l<AUJ?`<div class="trou">à compléter</div>`:"")+`</div>`;
     }
   }
   $("#z").innerHTML=h+"</div>";
@@ -218,7 +221,7 @@ $("#z").onclick=e=>{
   const c=C[b.dataset.c], s=sems(c), d=$("#d"), ev=E.filter(x=>x.n==c.n&&x.d>=lun(c.a)&&x.d<=c.b);
   const page=c.n=="term"?"../terminale.html":`../chapitre${c.n=="4eme"&&c.k==3?2:c.k}-${c.n}.html`;
   d.className=c.m;
-  d.innerHTML=`<h2>${c.n=="term"&&c.k>2?"":"Chapitre "+c.k+". "}${esc(c.ti)}</h2><p>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"} du ${per(c.a,c.b)} · ${s} semaine${s>1?"s":""} de cours</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav><a href="${page}" target="_blank" rel="noopener">Page du chapitre</a>${c.n=="2nde"||c.n=="1ere"?`<a href="notions-bo.html#${c.n}-${c.k}" target="_blank" rel="noopener">Avant et après</a>`:""}<button autofocus>Fermer</button></nav>`;
+  d.innerHTML=`<h2>${c.n=="term"&&c.k>2?"":"Chapitre "+c.k+". "}${esc(c.ti)}</h2><p>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"} du ${per(c.a,c.b)} · ${s} semaine${s>1?"s":""}, ${hrs(c)} de cours par élève</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav><a href="${page}" target="_blank" rel="noopener">Page du chapitre</a>${c.n=="2nde"||c.n=="1ere"?`<a href="notions-bo.html#${c.n}-${c.k}" target="_blank" rel="noopener">Avant et après</a>`:""}<button autofocus>Fermer</button></nav>`;
   d.showModal(); d.onclick=x=>{if(x.target===d||x.target.closest("button"))d.close()};
 };
 tout();
