@@ -121,12 +121,12 @@ dialog nav a:hover,dialog nav button:hover{border-color:var(--c)}
   <button class="auj" id="auj">Cette semaine</button>
 </div>
 <main>
-  <div class="leg"><span class="P"><i></i>Physique</span><span class="C"><i></i>Chimie</span><span class="M"><i></i>Les deux</span><span style="--c:var(--chalk)"><i></i>Fait</span><span style="--c:var(--chalk)"><i class="pr"></i>Prévu</span></div>
+  <div class="leg"><span class="P"><i></i>Physique</span><span class="C"><i></i>Chimie</span><span class="M"><i></i>Les deux</span><span style="--c:var(--chalk)"><i></i>Fait ou en cours</span><span style="--c:var(--chalk)"><i class="pr"></i>Prévu</span></div>
   <section class="placer" id="placer"></section>
   <div id="z"></div>
 </main>
 <dialog id="d"></dialog>
-<script src="progressions.js?v=1"></script>
+<script src="progressions.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s), J=864e5;
@@ -216,9 +216,9 @@ $("#z").onclick=e=>{
   const m=e.target.closest("[data-m]"); if(m){mois=dec(mois,+m.dataset.m);calendrier();return}
   const b=e.target.closest("[data-c]"); if(!b)return;
   const c=C[b.dataset.c], s=sems(c), d=$("#d"), ev=E.filter(x=>x.n==c.n&&x.d>=lun(c.a)&&x.d<=c.b);
-  const page=c.n=="term"?"../terminale.html":`../chapitre${c.k}-${c.n}.html`;
+  const page=c.n=="term"?"../terminale.html":`../chapitre${c.n=="4eme"&&c.k==3?2:c.k}-${c.n}.html`;
   d.className=c.m;
-  d.innerHTML=`<h2>${c.n=="term"&&c.k==3?"":"Chapitre "+c.k+". "}${esc(c.ti)}</h2><p>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"} du ${per(c.a,c.b)} · ${s} semaine${s>1?"s":""} de cours</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav><a href="${page}" target="_blank" rel="noopener">Page du chapitre</a>${c.n=="2nde"||c.n=="1ere"?`<a href="notions-bo.html#${c.n}-${c.k}" target="_blank" rel="noopener">Avant et après</a>`:""}<button autofocus>Fermer</button></nav>`;
+  d.innerHTML=`<h2>${c.n=="term"&&c.k>2?"":"Chapitre "+c.k+". "}${esc(c.ti)}</h2><p>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"} du ${per(c.a,c.b)} · ${s} semaine${s>1?"s":""} de cours</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav><a href="${page}" target="_blank" rel="noopener">Page du chapitre</a>${c.n=="2nde"||c.n=="1ere"?`<a href="notions-bo.html#${c.n}-${c.k}" target="_blank" rel="noopener">Avant et après</a>`:""}<button autofocus>Fermer</button></nav>`;
   d.showModal(); d.onclick=x=>{if(x.target===d||x.target.closest("button"))d.close()};
 };
 tout();
