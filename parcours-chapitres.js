@@ -442,4 +442,6 @@ function initParcoursRepliable(el, cle, base = "") {
 
 document.querySelectorAll("[data-parcours]").forEach(el => { const k = el.dataset.parcours; if (!PARCOURS[k]) return; const h = document.querySelector(".page-head h1"); if (h) { const x = h.cloneNode(true); x.querySelector(".ch-num")?.remove(); PARCOURS[k].titre = x.textContent.trim(); } initParcoursRepliable(el, k); });
 window.PARCOURS_TOUT = PARCOURS;
+window.DESSIN_CHAPITRE = (d, t) => { const [a, b, c] = d.split("-").map(Number); return DECOR + (SX[d] || SC[a][b][c])(t); };
+window.LIEU_CHAPITRE = LIEU;
 })();

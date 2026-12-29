@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-a
 .leg span{display:inline-flex;align-items:center;gap:7px}
 .leg i{width:22px;height:14px;border-radius:4px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 30%,var(--board))}
 .leg i.pr{border-style:dashed;background:none}
-.placer{background:var(--board-2);border-radius:14px;padding:14px 18px;margin:0 0 20px}
+.placer{background:var(--board-2);border-radius:14px;padding:14px 18px;margin:28px 0 0}
 .placer h2{font:700 1.2rem var(--disp);color:var(--yellow);margin:0 0 8px}
 .placer dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:5px 16px}
 .placer dt{font-weight:600}.placer dd{margin:0;color:var(--dim)}
@@ -85,6 +85,41 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-a
 .jr.rep{background:repeating-linear-gradient(135deg,rgba(242,237,225,.07) 0 8px,transparent 8px 16px)}
 .jr em{display:block;font-style:normal;font-size:.78rem;color:var(--yellow);line-height:1.2}
 .jr.rep em{color:var(--dim)}
+/* frise */
+.fz{overflow-x:auto;padding:0 0 6px;scrollbar-color:var(--line) transparent}
+.fr{--u:max(33px,calc((min(100vw - 40px,1240px) - 96px)/var(--U)));position:relative;width:calc(96px + var(--u)*var(--U))}
+.fm{height:30px;position:relative;margin-left:96px}
+.fm span{position:absolute;left:calc(var(--u)*var(--x));font:700 1rem var(--disp);color:var(--yellow);white-space:nowrap}
+.fv{position:absolute;top:30px;bottom:0;left:calc(96px + var(--u)*var(--x));width:calc(var(--u)*var(--w));background:repeating-linear-gradient(135deg,rgba(242,237,225,.1) 0 5px,transparent 5px 10px);border-radius:6px;display:grid;place-items:center}
+.fj{position:absolute;top:24px;bottom:0;left:calc(96px + var(--u)*var(--x));width:3px;margin-left:-1.5px;border-radius:3px;background:var(--yellow);z-index:3;pointer-events:none}
+.li{position:relative;padding:8px 0 8px 96px;border-top:1px solid var(--line)}
+.ln{position:sticky;left:0;float:left;margin-left:-96px;width:96px;min-height:calc(64px + var(--k)*19px);z-index:4;background:var(--board);font:700 1.02rem/1.15 var(--disp);display:flex;flex-direction:column;padding-top:14px}
+.ln small{font:400 .75rem/1.2 'Space Grotesk',sans-serif;color:var(--dim);margin-top:3px}
+.ln:hover{color:var(--yellow)}
+.lt{position:relative;height:calc(66px + var(--k)*19px + 3px)}
+.tu{position:absolute;top:0;height:66px;left:calc(var(--u)*var(--x) + 1.5px);width:calc(var(--u)*var(--w) - 3px);border-radius:9px;overflow:hidden;border:2px solid var(--c);background:#d8e7ee;transition:transform .15s}
+.tu svg{position:absolute;inset:0;width:100%;height:100%}
+.tu span{position:absolute;left:0;bottom:0;max-width:100%;background:var(--c);color:#14231d;font-weight:700;font-size:.78rem;line-height:1.2;padding:2px 6px;border-radius:0 7px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tu.prevu{border-style:dashed}.tu.prevu svg{opacity:.42}.tu.prevu{background:#2a4138}
+.tu:hover{transform:translateY(-3px)}
+.tu[aria-pressed=true]{outline:3px solid var(--yellow);outline-offset:2px;z-index:2}.tu[aria-pressed=true] svg{opacity:1}.tu[aria-pressed=true]{background:#d8e7ee}
+.mk{letter-spacing:-.02em;position:absolute;left:calc(var(--u)*var(--x) + 2px);width:calc(var(--u) - 4px);top:calc(72px + var(--r)*19px);height:17px;border-radius:5px;font-size:.7rem;font-weight:600;line-height:15px;text-align:center;border:1px solid var(--dim);white-space:nowrap}
+.mk.prevu{border-style:dashed;color:var(--dim)}
+.mk.eval,.mk.commune{background:var(--yellow);border-color:var(--yellow);color:var(--board)}
+.mk.eval.prevu{background:none;color:var(--yellow)}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1.9fr) 46px minmax(0,1fr);align-items:center;margin-top:22px}
+.fi .fl{height:34px;width:100%;fill:none;stroke:var(--yellow);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.vo{display:block;width:100%;border:2px solid var(--c);border-radius:12px;overflow:hidden;background:var(--board-2);transition:transform .15s}
+button.vo:hover{transform:translateY(-3px)}
+.vo svg,.ce svg{display:block;width:100%;aspect-ratio:600/270;background:#d8e7ee}
+.vo span{display:block;padding:8px 12px 10px}.vo b{display:block;font:700 1.02rem/1.2 var(--disp)}.vo small,.ce small{color:var(--dim);font-size:.85rem}
+.vo.vide{border:2px dashed var(--line);color:var(--dim);padding:26px 14px;text-align:center}
+.ce{border:3px solid var(--yellow);border-radius:16px;overflow:hidden;background:var(--board-2);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.ce .tx{padding:12px 18px 16px}
+.ce h2{font:700 1.5rem/1.15 var(--disp);margin:0 0 3px}
+.ce p{margin:3px 0;color:var(--dim)}.ce p.note{color:var(--chalk);white-space:pre-line}
+.ce .evs{flex-direction:row;flex-wrap:wrap;gap:6px;padding:9px 0 0}
+.ce nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}.ce nav a{color:var(--teal);font-weight:600;padding:6px 0}
 dialog{color-scheme:dark;background:var(--board-2);color:var(--chalk);border:1.5px solid var(--c);border-radius:16px;padding:22px 24px;width:min(480px,calc(100% - 32px))}
 dialog::backdrop{background:rgba(8,14,11,.65)}
 dialog h2{font:700 1.45rem/1.2 var(--disp);margin:0 0 4px}
@@ -94,6 +129,7 @@ dialog nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 dialog nav a,dialog nav button{border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--chalk);text-decoration:none}
 dialog nav a:hover,dialog nav button:hover{border-color:var(--c)}
 @media screen and (max-width:820px){
+ .fr{--u:36px}.fi{grid-template-columns:1fr 1fr;gap:12px}.fi .fl{display:none}.fi .ce{grid-column:1/-1;grid-row:1}
  body{padding:0 12px 60px}
  .outils{position:static}.auj{margin-left:0}
  .seg{overflow-x:auto;max-width:100%}
@@ -107,7 +143,8 @@ dialog nav a:hover,dialog nav button:hover{border-color:var(--c)}
  @page{size:A4 landscape;margin:9mm}
  :root{--board:#fff;--board-2:#fff;--chalk:#111;--dim:#444;--line:#bbb;--yellow:#8a6400;--teal:#1f7a66;--coral:#b0452a}
  body{color-scheme:light;font-size:9.5px;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .outils,.placer,header a,.nav button{display:none!important}
+ .fr{--u:27px}.tu span{color:#fff}.tu.prevu{background:#fff}.tu.prevu svg{opacity:.6}
+ .fz .fj,.fi,.outils,.placer,header a,.nav button{display:none!important}
  .an .tete{position:static}.cel{min-height:24px}.ch{padding:2px 7px}.sem{padding:3px 0}
  .ev.eval,.ev.commune{color:#fff}.ev.eval.prevu,.ev.commune.prevu{color:#111}
  .cel,.sem,.vac,.sm{break-inside:avoid}.mois{break-after:avoid;padding-top:8px}.trou{color:#999}.an{font-size:9px}.an .tete{font-size:12px}.mois{font-size:13px}.ch b{font-size:10px}.ch small,.ev,.sem,.sem .fe{font-size:8.5px}
@@ -117,16 +154,17 @@ dialog nav a:hover,dialog nav button:hover{border-color:var(--c)}
 <body>
 <header><h1>Mes progressions</h1><p id="an"></p><a href="index.html">Mes ressources prof</a></header>
 <div class="outils">
-  <div class="seg" id="vue" role="group" aria-label="Vue"><button data-v="annee">Année</button><button data-v="mois">Mois</button></div>
+  <div class="seg" id="vue" role="group" aria-label="Vue"><button data-v="frise">Frise</button><button data-v="mois">Mois</button><button data-v="annee">Liste</button></div>
   <div class="seg" id="niv" role="group" aria-label="Classes"></div>
   <button class="auj" id="auj">Cette semaine</button>
 </div>
 <main>
-  <div class="leg"><span class="P"><i></i>Physique</span><span class="C"><i></i>Chimie</span><span class="M"><i></i>Les deux</span><span style="--c:var(--chalk)"><i></i>Fait ou en cours</span><span style="--c:var(--chalk)"><i class="pr"></i>Prévu</span></div>
-  <section class="placer" id="placer"></section>
+  <div class="leg"><span class="P"><i></i>Physique</span><span class="C"><i></i>Chimie</span><span class="M"><i></i>Les deux</span><span style="--c:var(--chalk)"><i></i>Fait ou en cours</span><span style="--c:var(--chalk)"><i class="pr"></i>Prévu</span><span><i style="border-color:transparent;background:repeating-linear-gradient(135deg,rgba(242,237,225,.22) 0 4px,transparent 4px 8px)"></i>Vacances</span><span id="leg-ec"><b>EC</b>Épreuve commune</span></div>
   <div id="z"></div>
+  <section class="placer" id="placer"></section>
 </main>
 <dialog id="d"></dialog>
+<script src="../parcours-chapitres.js?v=prog1"></script>
 <script src="progressions.js?v=4"></script>
 <script>
 {
@@ -148,9 +186,9 @@ const hrs=c=>{const T=[];for(let l=lun(c.a);l<=c.b;l+=7*J)(HEURES[c.n][iso(l)]||
   if(!T.length)return "";const a=Math.min(...T),b=Math.max(...T),f=x=>String(x).replace(".",",");return a==b?f(a)+" h":f(a)+" à "+f(b)+" h"};
 const enVac=l=>V.find(v=>l>=v.a&&l+4*J<=v.b);
 const sems=c=>{let k=0;for(let l=lun(c.a);l<=c.b;l+=7*J)if(!enVac(l))k++;return k};
-let mem={};try{mem=JSON.parse(localStorage.getItem("progressions")||"{}")}catch(e){}
+let mem={};try{mem=JSON.parse(localStorage.getItem("progressions-2")||"{}")}catch(e){}
 const tel=innerWidth<=820;
-let vue=mem.vue||"annee", niv=mem.niv||(tel?"2nde":"tous"), mois=null;
+let vue=mem.vue||"frise", niv=mem.niv||(tel?"2nde":"tous"), mois=null;
 if(tel&&niv=="tous")niv="2nde";
 const NV=()=>niv=="tous"?NIV:NIV.filter(x=>x[0]==niv);
 const evH=(e,court)=>`<div class="ev ${e.ty} ${e.e}"${e.note?` title="${esc(e.note)}"`:""}><b>${court&&niv=="tous"?NOM[e.n]+(TYPE[e.ty]?" · ":""):""}${TYPE[e.ty]}</b><span>${esc(e.ti)}${e.cl?" ("+esc(e.cl)+")":""}${!court&&!e.sem?", "+"dim. lun. mar. mer. jeu. ven. sam.".split(" ")[new Date(e.d).getUTCDay()]+" "+jm(e.d,0):""}</span></div>`;
@@ -176,6 +214,53 @@ function annee(){
 }
 /* semaine à montrer : celle d'aujourd'hui, ou la prochaine semaine de cours */
 const CIBLE=(()=>{let l=Math.max(lun(AUJ),lun(D0));while(enVac(l))l+=7*J;return Math.min(l,lun(D1))})();
+/* ---------- frise : toute l'année sur un écran, le chapitre choisi en dessous ---------- */
+const PROPRE={ia(t){const X=[90,250,410],N=[3,4,2];let s="",p=[];N.forEach((n,i)=>{for(let j=0;j<n;j++)p.push([X[i],135+(j-(n-1)/2)*56,i,j])});
+  for(const a of p)for(const b of p)if(b[2]==a[2]+1){const u=(t*.5+a[3]*.23+b[3]*.17+a[2]*.5)%1;s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#6d92a4" stroke-width="3" opacity=".6"/><circle cx="${a[0]+(b[0]-a[0])*u}" cy="${a[1]+(b[1]-a[1])*u}" r="5" fill="#ee8434"/>`}
+  for(const a of p)s+=`<circle cx="${a[0]}" cy="${a[1]}" r="21" fill="${["#4b91c3","#f2cf63","#3d8b6e"][a[2]]}" stroke="#21343d" stroke-width="4"/>`;
+  const k=Math.floor(t/1.6)%2;return s+`<rect x="462" y="${k?136:80}" width="122" height="52" rx="8" fill="#ee8434" opacity=".35"/><text x="523" y="117" font-size="32" font-weight="700" text-anchor="middle" fill="#21343d" font-family="LMRoman,serif">chat</text><text x="523" y="173" font-size="32" font-weight="700" text-anchor="middle" fill="#21343d" font-family="LMRoman,serif">chien</text>`},
+ vent(t){let s=`<rect y="215" width="600" height="55" fill="#3d8b6e"/><circle cx="520" cy="55" r="28" fill="#f2cf63" stroke="#21343d" stroke-width="3"/>`;
+  [[120,88,1],[255,112,.8]].forEach(([x,y,k],i)=>{s+=`<path d="M${x-5*k} 222L${x-3*k} ${y}h${6*k}L${x+5*k} 222z" fill="#fff7ec" stroke="#21343d" stroke-width="3"/>`;for(let j=0;j<3;j++)s+=`<path d="M0 0q${10*k} ${-34*k} 0 ${-74*k}q${-8*k} ${34*k} 0 ${74*k}z" transform="translate(${x} ${y}) rotate(${(t*70+j*120+i*40).toFixed(1)})" fill="#fff" stroke="#21343d" stroke-width="3"/>`;s+=`<circle cx="${x}" cy="${y}" r="${7*k}" fill="#21343d"/>`});
+  for(let j=0;j<2;j++)s+=`<path d="M${345+j*92} 222l22 -58h74l-22 58z" fill="#4b91c3" stroke="#21343d" stroke-width="4"/><path d="M${356+j*92} 193h74M${391+j*92} 164l-22 58" stroke="#a5cde6" stroke-width="3"/>`;
+  return s}};
+const DES={"4eme-1":"0-0-2","4eme-2":"s7","4eme-3":"0-0-3","4eme-4":"1-0-0","4eme-5":"1-0-1","4eme-6":"2-1-1","4eme-7":"3-0-2","4eme-8":"3-0-0","term-0":"0-2-6","term-1":"3-2-2","term-2A":"2-1-0","term-2B":"3-2-3","term-3":"ia","term-4":"vent"};
+const desc=c=>{const k=c.n+"-"+c.k;return DES[k]||LIEU_CHAPITRE[k][3]};
+const peint=(c,t)=>{const d=desc(c);return PROPRE[d]?`<rect width="600" height="270" fill="#d8e7ee"/>`+PROPRE[d](t):DESSIN_CHAPITRE(d,t)};
+const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const image=(c,m="")=>`<svg viewBox="0 0 600 270" ${m} aria-hidden="true">${peint(c,c.n=="term"&&c.k==1?4.6:2.6)}</svg>`;
+/* position en semaines ; des vacances de deux semaines n'occupent qu'une demi-semaine */
+const VX=.55, SEMS=[];let U=0;for(let l=lun(D0);l<=D1;l+=7*J){const v=enVac(l),p=SEMS.at(-1);if(v&&p&&p.v===v)continue;SEMS.push({l,v,x:U});U+=v?VX:1}
+const pos=l=>{let r=SEMS[0];for(const s of SEMS)if(s.l<=l)r=s;return r};
+const cours=n=>C.find(c=>c.n==n&&c.a<CIBLE+7*J&&c.b>=CIBLE)||C.filter(c=>c.n==n&&c.a<=CIBLE).at(-1)||C.find(c=>c.n==n);
+const suite=(c,k)=>{const l=C.filter(x=>x.n==c.n);return l[l.indexOf(c)+k]};
+const evDe=c=>E.filter(x=>x.n==c.n&&x.d>=lun(c.a)&&x.d<=c.b);
+let SEL=cours(NOM[mem.sn]?mem.sn:"2nde");
+const CT={tp:"TP",qcm:"QCM",eval:"Éval",commune:"EC",oral:"Oral"};
+function frise(){
+  let h=`<div class="fz"><div class="fr" style="--U:${U.toFixed(2)}"><div class="fm">`,m=-1;
+  for(const s of SEMS){const q=new Date(s.l+3*J).getUTCMonth();if(!s.v&&q!=m){m=q;if(s.x<U-1.5)h+=`<span style="--x:${s.x}">${maj(MOIS[m])}</span>`}}
+  h+=`</div>`+SEMS.filter(s=>s.v).map(s=>`<div class="fv" style="--x:${s.x};--w:${VX}" title="${s.v.n}"></div>`).join("");
+  const a=pos(AUJ);if(AUJ>=D0&&AUJ<=D1)h+=`<div class="fj" style="--x:${(a.x+(a.v?VX/2:Math.min(1,(AUJ-a.l)/(5*J)))).toFixed(2)}" title="Aujourd'hui"></div>`;
+  for(const [k,n] of NIV){
+    const R={};const mk=E.filter(e=>e.n==k&&CT[e.ty]).map(e=>{const l=lun(e.d);R[l]=(R[l]??-1)+1;return `<span class="mk ${e.ty} ${e.e}" style="--x:${pos(l).x};--r:${R[l]}" title="${TYPE[e.ty]} : ${esc(e.ti)}">${CT[e.ty]}</span>`}).join("");
+    const K=Math.max(-1,...Object.values(R))+1, c0=cours(k);
+    h+=`<div class="li" style="--k:${K}"><button class="ln" data-l="${k}">${n}<small>${c0.e=="prevu"?"à venir":"en cours"} : ch. ${c0.k}</small></button><div class="lt">`
+      +C.filter(c=>c.n==k).map(c=>{const x=pos(lun(c.a)).x,z=pos(lun(c.b)),w=z.x+1-x;return `<button class="tu ${c.m} ${c.e}" data-c="${c.i}" aria-pressed="${c===SEL}" style="--x:${x};--w:${w.toFixed(2)}" title="${c.k}. ${esc(c.ti)}" aria-label="${n}, chapitre ${c.k}, ${esc(c.ti)}">${image(c,'preserveAspectRatio="xMinYMid slice"')}<span>${c.k}${w>=2.9?". "+esc(c.ti):""}</span></button>`}).join("")+mk+`</div></div>`;
+  }
+  $("#z").innerHTML=h+`</div></div><div id="fi"></div>`; fiche();
+  const f=$(".fz"),t=$(`.tu[data-c="${SEL.i}"]`); if(f.scrollWidth>f.clientWidth)f.scrollLeft=t.offsetLeft-f.clientWidth/3;
+}
+function fiche(){
+  const c=SEL,p=suite(c,-1),q=suite(c,1),s=sems(c),ev=evDe(c);
+  const cote=(x,mot)=>x?`<button class="vo ${x.m}" data-c="${x.i}">${image(x)}<span><small>${mot} · ${per(x.a,x.b)}</small><b>${x.k}. ${esc(x.ti)}</b></span></button>`:`<div class="vo vide">${mot=="Avant"?"Début de l'année":"Fin de l'année"}</div>`;
+  const fl=`<svg class="fl" viewBox="0 0 46 34" aria-hidden="true"><path d="M6 17H38M29 7l10 10l-10 10"/></svg>`;
+  $("#fi").innerHTML=`<div class="fi">${cote(p,"Avant")}${fl}<div class="ce"><svg id="gd" viewBox="0 0 600 270" aria-hidden="true">${peint(c,2.6)}</svg><div class="tx"><small>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"}</small><h2>${c.k}. ${esc(c.ti)}</h2><p>${maj(per(c.a,c.b))} · ${s} semaine${s>1?"s":""} · ${hrs(c)} de cours par élève</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav>${liens(c)}</nav></div></div>${fl}${cote(q,"Ensuite")}</div>`;
+  document.querySelectorAll(".tu").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c.i));
+}
+function choisir(c){SEL=c;tout0();fiche();const f=$(".fz"),t=$(`.tu[data-c="${c.i}"]`);if(f.scrollWidth>f.clientWidth)f.scrollTo({left:t.offsetLeft-f.clientWidth/3,behavior:calme?"auto":"smooth"})}
+const liens=c=>`<a href="${c.n=="term"?"../terminale.html":`../chapitre${c.n=="4eme"&&c.k==3?2:c.k}-${c.n}.html`}" target="_blank" rel="noopener">Page du chapitre</a>${c.n=="2nde"||c.n=="1ere"?`<a href="notions-bo.html#${c.n}-${c.k}" target="_blank" rel="noopener">Notions avant et après</a>`:""}`;
+let der=0;if(!calme)requestAnimationFrame(function b(n){if(n-der>39){der=n;const g=$("#gd");if(g)g.innerHTML=peint(SEL,n/1000)}requestAnimationFrame(b)});
+document.addEventListener("keydown",e=>{if(vue!="frise"||!["ArrowLeft","ArrowRight"].includes(e.key)||e.metaKey||e.ctrlKey||e.altKey)return;const c=suite(SEL,e.key=="ArrowLeft"?-1:1);if(c){e.preventDefault();choisir(c)}});
 const M0=(()=>{const d=new Date(CIBLE);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)})();
 const dec=(m,k)=>{const d=new Date(m);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1)};
 function calendrier(){
@@ -198,30 +283,33 @@ function calendrier(){
   }
   $("#z").innerHTML=h+"</div>";
 }
-function placer(){
+function placer(){const niv=vue=="frise"?"tous":nivA();
   const G=[["tous","Toutes les classes"],...NIV].filter(([k])=>niv=="tous"||k=="tous"||k==niv).map(([k,n])=>[n,PLACER.filter(p=>p[0]==k)]).filter(g=>g[1].length);
   $("#placer").hidden=!G.length;
   $("#placer").innerHTML=`<h2>À placer dans le calendrier</h2><dl>${G.map(([n,l])=>`<dt>${n}</dt><dd>${l.map(p=>esc(p[1])).join("<br>")}</dd>`).join("")}</dl>`;
 }
+const nivA=()=>niv;
+function tout0(){try{localStorage.setItem("progressions-2",JSON.stringify({vue,niv,sn:SEL.n}))}catch(e){}}
 function tout(){
-  try{localStorage.setItem("progressions",JSON.stringify({vue,niv}))}catch(e){}
+  tout0(); $("#niv").hidden=vue=="frise"; $("#leg-ec").hidden=vue!="frise";
   document.querySelectorAll("#vue button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==vue));
   document.querySelectorAll("#niv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==niv));
-  placer(); vue=="annee"?annee():calendrier();
+  placer(); vue=="frise"?frise():vue=="annee"?annee():calendrier();
 }
-function aller(){ if(vue=="annee")$(".sem.ici")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); else{mois=M0;calendrier();$(".nav").scrollIntoView({block:"center"})} }
+function aller(){ if(vue=="frise")choisir(cours(SEL.n)); else if(vue=="annee")$(".sem.ici")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); else{mois=M0;calendrier();$(".nav").scrollIntoView({block:"center"})} }
 $("#an").textContent="Année "+ANNEE.nom;
 $("#niv").innerHTML=(tel?NIV:[["tous","Toutes"],...NIV]).map(([k,n])=>`<button data-n="${k}">${n}</button>`).join("");
-$("#vue").onclick=e=>{const b=e.target.closest("button");if(b){vue=b.dataset.v;tout()}};
+$("#vue").onclick=e=>{const b=e.target.closest("button");if(b){vue=b.dataset.v;tout();if(vue=="annee")aller()}};
 $("#niv").onclick=e=>{const b=e.target.closest("button");if(b){niv=b.dataset.n;tout()}};
 $("#auj").onclick=aller;
 $("#z").onclick=e=>{
   const m=e.target.closest("[data-m]"); if(m){mois=dec(mois,+m.dataset.m);calendrier();return}
+  const l=e.target.closest("[data-l]"); if(l){choisir(cours(l.dataset.l));return}
   const b=e.target.closest("[data-c]"); if(!b)return;
+  if(vue=="frise"){choisir(C[b.dataset.c]);return}
   const c=C[b.dataset.c], s=sems(c), d=$("#d"), ev=E.filter(x=>x.n==c.n&&x.d>=lun(c.a)&&x.d<=c.b);
-  const page=c.n=="term"?"../terminale.html":`../chapitre${c.n=="4eme"&&c.k==3?2:c.k}-${c.n}.html`;
   d.className=c.m;
-  d.innerHTML=`<h2>${c.n=="term"&&c.k>2?"":"Chapitre "+c.k+". "}${esc(c.ti)}</h2><p>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"} du ${per(c.a,c.b)} · ${s} semaine${s>1?"s":""}, ${hrs(c)} de cours par élève</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav><a href="${page}" target="_blank" rel="noopener">Page du chapitre</a>${c.n=="2nde"||c.n=="1ere"?`<a href="notions-bo.html#${c.n}-${c.k}" target="_blank" rel="noopener">Avant et après</a>`:""}<button autofocus>Fermer</button></nav>`;
+  d.innerHTML=`<h2>${c.n=="term"&&c.k>2?"":"Chapitre "+c.k+". "}${esc(c.ti)}</h2><p>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"} du ${per(c.a,c.b)} · ${s} semaine${s>1?"s":""}, ${hrs(c)} de cours par élève</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav>${liens(c)}<button autofocus>Fermer</button></nav>`;
   d.showModal(); d.onclick=x=>{if(x.target===d||x.target.closest("button"))d.close()};
 };
 tout();
