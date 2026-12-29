@@ -91,6 +91,8 @@ const CHAP = [
 
 const S = {sem:1};
 const EVEN = [
+  ["2nde","tp","2026-09-07","Incertitudes","fait",{sem:1,note:"semaine supposée (fin de chapitre)"}],
+  ["2nde","tp","2026-09-21","CCM","fait",{sem:1,note:"semaine supposée (fin de chapitre)"}],
   ["2nde","tp","2026-10-12","Sulfate de cuivre","fait",{sem:1,note:"semaine supposée (fin de chapitre)"}],
   ["2nde","eval","2026-11-02","Chapitres 1 à 3","fait",S],
   ["2nde","tp","2026-11-09","Pointage vidéo","fait",{sem:1,note:"semaine supposée (fin de chapitre)"}],
