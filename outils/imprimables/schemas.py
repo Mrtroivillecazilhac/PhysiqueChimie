@@ -27,7 +27,7 @@ def tab(x0,pts,t,st,st2):
     q=T(x0+130,14,t,14,b=1)+T(x0+130,31,st,12)+Ln(X(120.2),44,X(120.2),92,V,1.4,'4 3')+T(X(120.2)-6 if x0>300 else X(120.2)-24,52,'valeur vraie' ,11,'end',V)+a; c={}
     for v in pts: c[v]=c.get(v,0)+1; q+=C(X(v),86-(c[v]-1)*10,4.5,K)
     return q+T(x0+130,127,st2,12,i=1)
-fig(1,'et','etSvgCours',S(132,tab(40,[120.1,120.2,120.2,120.3,120.4],'Erreurs aléatoires','cinq élèves mesurent la même table','résultats dispersés, des deux côtés'),tab(390,[120.6,120.6,120.7,120.8],'Erreur systématique','mètre ruban dont le bout est usé','résultats décalés, toujours du même côté')))
+fig(1,'et','etSvgCours',S(132,tab(40,[120.1,120.2,120.2,120.3,120.4],'Erreurs aléatoires','cinq élèves mesurent la même table','résultats dispersés, des deux côtés'),tab(390,[120.5,120.6,120.6,120.7,120.8],'Erreur systématique','mètre ruban dont le bout est usé','résultats décalés, toujours du même côté')))
 def cs(x,ch,sig,lab):
     q='';
     for i,(c,g) in enumerate(zip(ch,sig)):
@@ -86,7 +86,7 @@ fig(2,'pm','pmSvgCours',S(150,cas(0,'Corps pur','eau',Be(18,44,60,80,.7,BF),semi
  cas(480,'Mélange hétérogène','eau et sable',Be(498,44,60,80,.7,BF),[vi(a,b) for a,b in [(608,62),(622,58),(636,60),(650,63),(612,74),(627,72),(642,74),(657,76),(603,84),(619,85),(634,86),(650,87)]]+[pl(a,b) for a,b in [(604,99),(613,99),(622,99),(631,99),(640,99),(649,99),(609,107),(618,107),(627,107),(636,107),(645,107),(654,106)]],Re(499,108,58,16,M,'none',0)+''.join(C(502+i*6,110+(i%3)*5,1.8,K,K,.3) for i in range(10))),
  T(350,147,'un seul type de rond : une seule espèce ; deux types : au moins deux espèces',12,i=1)))
 g=''.join(C(20+(i%20)*13,16+(i//20)*13,4.6,K if i<78 else W if i<99 else M,K,1) for i in range(100))
-fig(2,'pr','prSvgCours',S(92,g,T(146,88,'100 molécules d\'air',12,i=1),C(312,20,5,K),T(324,24,'diazote N_{2} : 78 sur 100, soit 78 %',13,'start'),C(312,42,5,W),T(324,46,'dioxygène O_{2} : 21 %',13,'start'),C(312,64,5,M),T(324,68,'autres gaz : 1 %',13,'start'),w=560))
+fig(2,'pr','prSvgCours',S(92,g,T(146,88,'100 entités de l\'air',12,i=1),C(312,20,5,K),T(324,24,'diazote N_{2} : 78 sur 100, soit 78 %',13,'start'),C(312,42,5,W),T(324,46,'dioxygène O_{2} : 21 %',13,'start'),C(312,64,5,M),T(324,68,'autres gaz : 1 %',13,'start'),w=560))
 def grT(x,t,pts,lab,extra=''):
     return A(x,128,x,14,K,1.4,7)+A(x,128,x+250,128,K,1.4,7)+T(x+4,12,'température θ (°C)',11.5,'start')+T(x+250,143,'temps',11.5,'end')+Po([(x+a,b) for a,b in pts],B,2.4)+T(x+140,30,t,13,b=1)+extra+lab
 fig(2,'sc','scSvgCours',S(150,grT(50,'Corps pur (eau)',[(6,46),(70,88),(165,88),(230,116)],T(100,58,'liquide',12,'start')+T(272,102,'solide',12,'start')+T(186,80,'palier : liquide + solide',12)+Ln(50,88,120,88,G,1,'3 3')+T(44,92,'0',12,'end')),
@@ -101,18 +101,18 @@ fig(2,'tc','>ravive une allumette',S(130,'<g transform="translate(0 12)">',tube(
  tube(440,'dioxygène O_{2}','l\'allumette se ravive',tb(440,W,60)+Ln(440,0,440,44,K,2.4)+fl(440,62)),
  tube(615,'dihydrogène H_{2}','détonation à la flamme',tb(615,W,60)+Ln(660,30,634,16,K,2.4)+fl(632,18,.8)+''.join(Ln(615+math.cos(a)*7,12+math.sin(a)*7,615+math.cos(a)*15,12+math.sin(a)*15,R,1.6) for a in (-2.8,-2.2,-1.5,-.9))),'</g>'))
 def ccm(x,h,t,app):
-    q=T(x+75,14,t,13,b=1)+Re(x,24,150,126,W,K,1.6)+Re(x+1,134,148,15,BF,'none',0)+Ln(x,134,x+150,134,K,1)+Re(x+22,32,106,112,'#f7f7f7',K,1.2)+Ln(x+22,122,x+128,122,G,1,'4 3')
-    for i,l in enumerate(('A','A + B','B')): q+=T(x+42+i*33,132,l,9.5)
+    q=T(x+75,14,t,13,b=1)+Re(x,24,150,126,W,K,1.6)+Re(x+1,134,148,15,BF,'none',0)+Ln(x,134,x+150,134,K,1)+Re(x+22,32,106,112,'#f7f7f7',K,1.2)+Ln(x+22,117,x+128,117,G,1,'4 3')
+    for i,l in enumerate(('A','A + B','B')): q+=T(x+42+i*33,131,l,9.5)
     e=lambda i,y,f:E(x+42+i*33,y,6,4,f,K,1.2)
     if app: q+=Ln(x+22,42,x+128,42,G,1,'4 3')+e(0,94,K)+e(1,94,K)+e(1,64,W)+e(2,64,W)+Ln(x+30,94,x+92,94,O,.9,'2 2')+Ln(x+62,64,x+116,64,O,.9,'2 2')
-    else: q+=e(0,122,K)+e(1,122,M)+e(2,122,W)
+    else: q+=e(0,117,K)+e(1,117,M)+e(2,117,W)
     return q
-fig(2,'ch','chSvgCours',S(156,ccm(110,0,'avant l\'élution',0),A(272,86,318,86),T(295,62,'l\'éluant',11)+T(295,76,'monte',11),ccm(330,0,'après l\'élution',1),T(100,126,'ligne de dépôt',12,'end'),T(100,146,'éluant',12,'end'),T(490,46,'front de l\'éluant',12,'start'),T(490,68,'même hauteur : espèce B',12,'start'),T(490,98,'même hauteur : espèce A',12,'start'),T(490,122,'A + B donne deux taches :',12,'start'),T(490,137,'c\'est un mélange',12,'start')))
+fig(2,'ch','chSvgCours',S(156,ccm(110,0,'avant l\'élution',0),A(272,86,318,86),T(295,62,'l\'éluant',11)+T(295,76,'monte',11),ccm(330,0,'après l\'élution',1),T(100,121,'ligne de dépôt',12,'end'),T(100,146,'éluant',12,'end'),T(490,46,'front de l\'éluant',12,'start'),T(490,68,'même hauteur : espèce B',12,'start'),T(490,98,'même hauteur : espèce A',12,'start'),T(490,122,'A + B donne deux taches :',12,'start'),T(490,137,'c\'est un mélange',12,'start')))
 
 # ---------------------------------------------------------------- 3. Solutions
 def ion(x,y,s): return C(x,y,9,RF if s=='+' else BF,K,1.2)+T(x,y+4.5,s,13,b=1)
 def glu(x,y): return Po([(x+9*math.cos(a*math.pi/3),y+9*math.sin(a*math.pi/3)) for a in range(7)],K,1.3,OF)
-P=[(24,60),(50,48),(78,62),(104,50),(36,84),(66,82),(96,84),(120,72)]
+P=[(24,64),(50,57),(78,65),(104,57),(38,89),(66,86),(96,89),(124,77)]
 def cuve(x,t,o,ex): return Be(x,34,144,70,.86,'#f1f6fb')+''.join(o(x+a,b,i) for i,(a,b) in enumerate(P))+T(x+72,14,t,13,b=1)+T(x+72,121,ex,12.5)
 fig(3,'st','stSvgCours',S(128,cuve(90,'Soluté ionique : des ions',lambda a,b,i:ion(a,b,'+−'[i%2]),'Na^{+}(aq) + Cl^{−}(aq)'),cuve(450,'Soluté moléculaire : des molécules',lambda a,b,i:glu(a,b),'C_{6}H_{12}O_{6}(aq), glucose')))
 def sat(x,t,N,dep,l1,l2):
@@ -179,8 +179,8 @@ def para(x): return Pa(f'M{x-44} 46 Q{x} -10 {x+44} 46 Q{x+30} 38 {x+15} 46 Q{x}
 fig(5,'pa','paraSvgCours',S(134,para(80),T(80,131,'situation réelle',12,i=1),A(150,70,205,70),T(178,60,'on modélise',11.5),C(260,68,4.5,K),T(248,72,'M',14,'end'),A(260,68,260,14,B,2.8,10),A(260,68,260,122,O,2.8,10),Ve(272,28,'F','air/parachutiste',B,15),Ve(272,112,'P','',O,15),T(400,58,'Le système est réduit au point M.',13,'start'),T(400,78,'Chaque action devient une flèche',13,'start'),T(400,98,'qui part de M.',13,'start')))
 def ar(x):
     return Ln(x,8,x,136,G,1,'5 4')+T(x+6,16,'droite d\'action',11.5,'start',G)+Re(x-34,52,68,20,OF,K,1.4)+T(x-40,66,'livre',12.5,'end')+Re(x-90,72,180,8,L,K,1.4)+Ln(x-80,80,x-80,132,K,2)+Ln(x+80,80,x+80,132,K,2)+T(x+96,80,'table',12.5,'start')+A(x,72,x,28,B,2.8,9)+A(x,72,x,116,O,2.8,9)+C(x,72,3,K)+Ve(x+10,42,'F','table/livre',B,14)+Ve(x+10,112,'F','livre/table',O,14)
-def aim(x,y,a,b): return Re(x,y,34,20,L,K,1.3)+Re(x+34,y,34,20,W,K,1.3)+T(x+17,y+15,a,13)+T(x+51,y+15,b,13)
-fig(5,'ra','raSvgCours',S(140,T(40,14,'contact',13,'start',b=1),ar(170),T(410,14,'à distance',13,'start',b=1),aim(440,58,'S','N'),aim(560,58,'N','S'),T(474,96,'aimant 1',12.5),T(594,96,'aimant 2',12.5),A(474,48,420,48,B,2.8,9),A(594,48,648,48,O,2.8,9),Ve(424,38,'F','2/1',B,14),Ve(614,38,'F','1/2',O,14),T(534,122,'même droite d\'action, même valeur, sens contraires',12,i=1)))
+def aim(x,y,a,b): return Re(x,y,34,26,L,K,1.3)+Re(x+34,y,34,26,W,K,1.3)+T(x+(8 if a=='S' else 26),y+10 if 0 else y+23,a,12)+T(x+(8+34 if b=='S' else 60),y+23,b,12)
+fig(5,'ra','raSvgCours',S(140,T(40,14,'contact',13,'start',b=1),ar(170),T(410,14,'à distance',13,'start',b=1),aim(440,58,'S','N'),aim(560,58,'N','S'),T(474,96,'aimant 1',12.5),T(594,96,'aimant 2',12.5),Ln(412,66,656,66,G,1,'5 4'),A(474,66,418,66,B,2.8,9),A(594,66,650,66,O,2.8,9),C(474,66,3,K),C(594,66,3,K),Ve(414,46,'F','2/1',B,14),Ve(632,46,'F','1/2',O,14),T(534,122,'même droite d\'action, même valeur, sens contraires',12,i=1)))
 fig(5,'gf','gfSvgCours',S(118,Ln(60,52,420,52,G,1,'5 4'),C(100,52,30,BF,K,1.5),C(380,52,16,OF,K,1.5),A(100,52,190,52,B,2.8,10),A(380,52,290,52,O,2.8,10),C(100,52,3.5,K),C(380,52,3.5,K),T(100,72,'A',14),T(382,84,'B',14),Ve(148,42,'F','B/A',B,15),Ve(300,42,'F','A/B',O,15),AA(100,98,380,98),Ln(100,86,100,103,G,1),Ln(380,88,380,103,G,1),T(240,113,'distance *d* entre les centres',12.5),T(450,46,'Masses différentes, mais',13,'start'),T(450,66,'forces de même valeur.',13,'start')))
 def astre(x,nm,g,P,l): return Pa(f'M{x-60} 62 Q{x} 40 {x+60} 62 L{x+60} 72 Q{x} 56 {x-60} 72 Z',K,1.3,L)+Re(x-12,28,24,24,OF,K,1.3)+A(x,40,x,40+l,O,2.8,9)+C(x,40,2.6,K)+T(x,14,nm,14,b=1)+T(x-66,40,f'*g* = {g}',12,'end') + Ve(x+10,40+l-2 if l>40 else 92,'P','',O,14)+T(x+30 if 1 else x,40+l-2 if l>40 else 92,f'= {P} N',13,'start')
 fig(5,'wc','wcSvgCours',S(150,astre(150,'Terre','9,8 N·kg^{−1}',784,98),astre(390,'Mars','3,7 N·kg^{−1}',296,37),astre(606,'Lune','1,6 N·kg^{−1}',128,16),T(470,128,'même masse *m* = 80 kg partout : seul le poids change',12.5,i=1)))
@@ -192,12 +192,12 @@ def incl(x):
 q1,P1,c1_,nn=incl(400); q2,P2,c2_,_=incl(606)
 fig(5,'cf','cfSvgCours',S(152,T(40,16,'fil',13,b=1),Ln(60,20,120,20,K,2),*[Ln(62+i*9,20,68+i*9,14,K,1) for i in range(6)],Ln(90,20,90,74,K,1.4),C(90,82,10,OF),A(90,82,90,36,B,2.8,9),A(90,82,90,128,O,2.8,9),Ve(100,48,'F','fil/système',B,14),Ve(100,122,'P','',O,14),
  T(235,12,'support horizontal',13,b=1),Re(180,94,110,8,L),Re(217,70,36,24,OF),A(235,82,235,36,B,2.8,9),A(235,82,235,128,O,2.8,9),Ve(245,48,'F','support',B,14),Ve(245,126,'P','',O,14),
- T(400,12,'incliné, sans frottement',13,b=1),q1,Po(P1+[P1[0]],K,1.3,OF),A(*c1_,c1_[0]+46*nn[0],c1_[1]+46*nn[1],B,2.8,9),Ve(400,40,'F','support',B,14),T(400,130,'perpendiculaire à la surface',12,i=1),
- T(610,12,'incliné, avec frottements',13,b=1),q2,Po(P2+[P2[0]],K,1.3,OF),A(*c2_,c2_[0],c2_[1]-46,B,2.8,9),Ve(622,40,'F','support',B,14),T(610,130,'le système reste immobile :',12,i=1),T(610,145,'force opposée au poids',12,i=1)))
+ T(400,12,'incliné, sans frottement',13,b=1),q1,Po(P1+[P1[0]],K,1.3,OF),A(*c1_,c1_[0]+46*nn[0],c1_[1]+46*nn[1],B,2.8,9),A(*c1_,c1_[0],c1_[1]+48,O,2.8,9),Ve(c1_[0]+8,c1_[1]+42,'P','',O,14),Ve(400,40,'F','support',B,14),T(400,130,'perpendiculaire à la surface',12,i=1),
+ T(610,12,'incliné, avec frottements',13,b=1),q2,Po(P2+[P2[0]],K,1.3,OF),A(*c2_,c2_[0],c2_[1]-46,B,2.8,9),A(*c2_,c2_[0],c2_[1]+46,O,2.8,9),Ve(c2_[0]+8,c2_[1]+42,'P','',O,14),Ve(622,40,'F','support',B,14),T(610,130,'le système reste immobile :',12,i=1),T(610,145,'force opposée au poids',12,i=1)))
 
 # ---------------------------------------------------------------- 6. Inertie
 def raq(x): return f'<g transform="rotate(14 {x} 60)">'+E(x,44,11,30,W,K,1.8)+''.join(Ln(x-9,30+i*9,x+9,30+i*9,G,.6) for i in range(4))+Ln(x,74,x-0,108,K,3.5)+'</g>'
-fig(6,'fe','feSvgCours',S(122,T(170,12,'avant la frappe',13,b=1),raq(40),*[C(100+i*42,64,5,OF) for i in range(6)],A(226,64,182,64,O,2.6,9),Ve(196,54,'v','avant',O,14),T(200,96,'positions régulières',12,i=1),A(330,60,372,60),T(530,12,'après la frappe',13,b=1),raq(400),*[C(440+i*46,62-i*10+i*i*.6,5,OF) for i in range(5)],A(486,52.6,556,38,O,2.6,9),Ve(500,34,'v','après',O,14),T(560,96,'la direction et la valeur ont changé',12,i=1)))
+fig(6,'fe','feSvgCours',S(122,T(170,12,'avant la frappe',13,b=1),raq(40),*[C(100+i*42,64,5,OF) for i in range(6)],A(226,64,182,64,O,2.6,9),Ve(196,54,'v','avant',O,14),T(200,96,'positions régulières',12,i=1),A(330,60,372,60),T(530,12,'après la frappe',13,b=1),raq(400),*[C(434+i*62,63-i*12+i*i*.8,5,OF) for i in range(5)],A(496,51.8,554,42.2,O,2.6,9),Ve(500,34,'v','après',O,14),T(560,96,'la direction et la valeur ont changé',12,i=1)))
 def fb(x,a1,l1,a2,l2,ok,l):
     return gt(0,14,fb_(x,a1,l1,a2,l2,ok,l))
 def fb_(x,a1,l1,a2,l2,ok,l):
@@ -286,7 +286,7 @@ for i in range(420):
     if random.random()<.12+.88*d**2: q+=C(x,random.uniform(20,82),1.7,K,K,.2)
 fig(9,'sp','spSvgCours',S(122,hp(40,50),q,Re(76,16,328,70,'none',G,1),T(58,96,'haut-parleur',11.5),A(180,8,300,8,O,1.8,8),T(310,12,'propagation',11.5,'start'),T(80+53*2*1,100,'air comprimé',11) if 0 else T(240,102,'zones où l\'air est tour à tour comprimé et dilaté',12),T(240,118,'chaque molécule vibre sur place, la vibration avance',12,i=1),hp(480,50),Re(516,16,150,70,W,G,1),T(591,46,'vide',14,b=1),T(591,64,'aucune molécule',12),T(591,102,'pas de milieu matériel : pas de son',12)))
 def sinu(x,y,w,a,N,f=lambda t:math.sin(t)): return Po([(x+i*w/240,y-a*f(i/240*N*2*math.pi)) for i in range(241)],B,2)
-fig(9,'ps','psSvgCours',S(158,A(60,140,60,10,K,1.3,7),A(60,76,420,76,K,1.3,7),T(68,14,'tension (mV)',12,'start'),T(420,93,'*t* (ms)',12),sinu(60,76,320,46,3.2),Ln(60,30,420,30,G,.8,'3 3'),AA(185,22,285,22,O,1.6),Ln(185,16,185,34,O,1),Ln(285,16,285,34,O,1),T(235,16,'*T*',15,c=O,b=1),AA(85,76,85,31,V,1.6),T(91,62,'*A*',15,'start',V,1),Ln(160,73,160,79),*[Ln(60+100*i,72,60+100*i,80)+T(60+100*i+4,94,str(5*i),11) for i in (1,2,3)],T(450,50,'période *T* = 5 ms',13.5,'start'),T(450,72,'fréquence *f* = 1/*T* = 200 Hz',13.5,'start'),T(450,94,'amplitude *A* : écart entre',13.5,'start'),T(450,111,'le maximum et la moyenne',13.5,'start'),T(240,154,'enregistrement d\'un signal sonore périodique',12,i=1)))
+fig(9,'ps','psSvgCours',S(158,A(60,140,60,10,K,1.3,7),A(60,76,420,76,K,1.3,7),T(68,14,'tension (mV)',12,'start'),T(420,93,'*t* (ms)',12),sinu(60,76,320,46,3.2),Ln(60,30,420,30,G,.8,'3 3'),AA(185,22,285,22,O,1.6),Ln(185,16,185,34,O,1),Ln(285,16,285,34,O,1),T(235,16,'*T*',15,c=O,b=1),AA(85,76,85,31,V,1.6),T(91,70,'*A*',14,'start',V,1),Ln(160,73,160,79),*[Ln(60+100*i,72,60+100*i,80)+T(60+100*i+4,94,str(5*i),11) for i in (1,2,3)],T(450,50,'période *T* = 5 ms',13.5,'start'),T(450,72,'fréquence *f* = 1/*T* = 200 Hz',13.5,'start'),T(450,94,'amplitude *A* : écart entre',13.5,'start'),T(450,111,'le maximum et la moyenne',13.5,'start'),T(240,154,'enregistrement d\'un signal sonore périodique',12,i=1)))
 f1=lambda t:math.sin(t); f2=lambda t:.62*math.sin(t)+.4*math.sin(2*t+.6)+.22*math.sin(4*t); f3=lambda t:.55*math.sin(t)+.35*math.sin(3*t)+.3*math.sin(5*t+.4)
 def osc(x,t,f): return A(x,92,x,16,K,1.1,6)+A(x,56,x+200,56,K,1.1,6)+sinu(x,56,186,28,3,f)+AA(x+62,98,x+124,98,O,1.3,5)+Ln(x+62,30,x+62,102,G,.7,'2 3')+Ln(x+124,30,x+124,102,G,.7,'2 3')+T(x+93,113,'*T*',13,c=O)+T(x+96,12,t,13,b=1)
 fig(9,'tb','tbSvgCours',S(134,osc(20,'diapason',f1),osc(255,'guitare',f2),osc(490,'trompette',f3),T(350,131,'même période *T*, donc même hauteur ; formes différentes, donc timbres différents',12.5,i=1)))
@@ -314,7 +314,7 @@ def corps(x,cs):
 q,X=corps(50,[(3773,O,'6 3'),(6273,B,'')])
 fig(10,'hb','hbSvgCours',S(142,q,T(X(820),46,'6 000 °C',12.5,'start',B,1),T(X(960),74,'3 500 °C (échelle agrandie)',12.5,'start',O,1),T(400,44,'Plus la surface est chaude, plus le',13,'start'),T(400,62,'maximum d\'intensité se décale vers le',13,'start'),T(400,80,'violet et plus le spectre est lumineux.',13,'start')))
 Xh=lambda l:60+(l-400)*1.6
-fig(10,'rs','rsSvgCours',S(134,A(60,108,60,10,K,1.3,7),A(60,108,420,108,K,1.3,7),T(68,14,'intensité lumineuse',12,'start'),T(424,124,'λ (nm)',12,'start'),*[Po([(Xh(l)-4,108),(Xh(l),108-h),(Xh(l)+4,108)],K,1.8)+T(Xh(l),102-h,str(l),12,b=1) for l,h in ((405,32),(436,46),(546,76),(579,40))],*[Ln(Xh(l),108,Xh(l),112)+T(Xh(l),124,str(l),11) for l in (400,500,600)],T(460,52,'Au spectrophotomètre, chaque raie',13,'start'),T(460,70,'devient un pic. Ces quatre pics',13,'start'),T(460,88,'permettent d\'identifier le mercure.',13,'start')))
+fig(10,'rs','rsSvgCours',S(134,A(60,108,60,10,K,1.3,7),A(60,108,420,108,K,1.3,7),T(68,14,'intensité lumineuse',12,'start'),T(424,124,'λ (nm)',12,'start'),*[Po([(Xh(l)-4,108),(Xh(l),108-h),(Xh(l)+4,108)],K,1.8)+T(Xh(l)+(6 if l==405 else 0),102-h,str(l),12,b=1) for l,h in ((405,32),(436,46),(546,76),(579,40))],*[Ln(Xh(l),108,Xh(l),112)+T(Xh(l),124,str(l),11) for l in (400,500,600)],T(460,52,'Au spectrophotomètre, chaque raie',13,'start'),T(460,70,'devient un pic. Ces quatre pics',13,'start'),T(460,88,'permettent d\'identifier le mercure.',13,'start')))
 
 # ---------------------------------------------------------------- 11. Mole
 def mol(x,y,k=1): return C(x-17*k,y+13*k,11*k,W,K,1.3)+C(x+17*k,y+13*k,11*k,W,K,1.3)+C(x,y,17*k,RF,K,1.3)+T(x,y+5*k,'O',14*k)+T(x-19*k,y+18*k,'H',11*k)+T(x+19*k,y+18*k,'H',11*k)
@@ -408,7 +408,7 @@ random.seed(8)
 fig(16,'de','>Il se désintègre en azote 14',S(100,noy(110,42,6,8,7),T(110,94,'carbone 14 : noyau père (instable)',12.5),A(166,42,240,42),noy(300,42,7,7,7,3),T(300,94,'azote 14 : noyau fils',12.5),T(362,48,'+',18),el(410,42),A(420,42,476,42,K,1.4,7),T(430,94,'électron émis',12.5),T(500,40,'un neutron du noyau',12.5,'start'),T(500,56,'devient un proton',12.5,'start')))
 fig(16,'fi','>noyau d\'hélium (fusion)',S(124,T(170,12,'fission (centrale nucléaire)',13,b=1),C(20,60,5,W),A(28,60,58,60,K,1.4,6),T(28,46,'neutron',11),gr(98,60,34,44),T(98,110,'uranium 235',12),A(140,60,184,60),gr(222,36,19,12),gr(222,82,22,17),*[C(262,60+d,5,W)+A(270,60+d,296,60+d*1.7,K,1.2,5) for d in (-16,0,16)],T(312,48,'3 neutrons',11,'middle') if 0 else T(256,121,'2 noyaux + 3 neutrons',12),Ln(388,16,388,116,M,1),T(545,12,'fusion (Soleil)',13,b=1),*[C(430+a,60+b,7,RF)+T(430+a,64+b,'+',11,b=1) for a,b in ((-16,-16),(16,-16),(-16,16),(16,16))],T(430,110,'4 hydrogène 1',12),A(466,60,520,60),noy(560,60,2,2,9),T(560,110,'hélium 4',12),T(596,65,'+',16),C(622,50,5,K),C(622,72,5,K),Ln(619,50,625,50,W,1.2),Ln(622,47,622,53,W,1.2),Ln(619,72,625,72,W,1.2),Ln(622,69,622,75,W,1.2),T(646,110,'2 positons',12)))
 def nat(x,t,a,b,l): return Re(x,4,222,92,W,G,1.1,6)+T(x+111,22,t,13,b=1)+a+A(x+92,50,x+130,50)+b+T(x+111,88,l,12)
-fig(16,'na','>éléments chimiques différents',S(100,nat(4,'physique',''.join(h2o(24+i*18,42+j*17,0) for i in range(3) for j in range(2)),h2o(150,36,.4)+h2o(186,46,2)+h2o(160,64,4),'mêmes espèces, état différent'),nat(239,'chimique',ch4(262,50)+o2(304,40)+o2(304,60),co2(400,40)+eaum(386,60)+eaum(420,60),'espèces différentes, mêmes éléments'),nat(474,'nucléaire',gr(524,50,20,14),gr(630,48,17,10)+noy(670,54,2,2,5.4),'éléments différents')))
+fig(16,'na','>éléments chimiques différents',S(100,nat(4,'physique',h2o(26,40,.3)+h2o(50,46,2.2)+h2o(30,63,4)+h2o(56,66,1),h2o(148,36,.4)+h2o(202,38,2)+h2o(158,64,4)+h2o(206,66,1),'mêmes espèces, état différent'),nat(239,'chimique',ch4(262,50)+o2(304,40)+o2(304,60),co2(400,40)+eaum(386,60)+eaum(420,60),'espèces différentes, mêmes éléments'),nat(474,'nucléaire',gr(524,50,20,14),gr(630,48,17,10)+noy(670,54,2,2,5.4),'éléments différents')))
 
 # ---------------------------------------------------------------- 17. Électricité
 def rnd(x,y,s,f=W): return C(x,y,13,f,K,1.6)+T(x,y+5,s,14,b=1)
