@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Relire « Ce chapitre dans ton parcours »</title>
+<link rel="stylesheet" href="../styles.css?v=latex4">
+<style>
+.r{max-width:1000px;margin:auto;padding:10px 20px 60px}
+.r h1{font-family:var(--font-display);font-size:2rem;margin:14px 0 4px}.r h2{font-family:var(--font-display);color:var(--yellow);font-size:1.3rem;margin:30px 0 8px}
+.r a{color:var(--teal)}
+.r ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:7px}
+.r li{border-left:4px solid var(--teal);background:var(--board-2);border-radius:4px 10px 10px 4px;padding:8px 13px;line-height:1.45}
+.r li.ap{border-color:var(--coral)}.r li i{font-style:normal;color:var(--yellow);font-weight:600}
+</style>
+</head>
+<body><div class="r">
+<p><a href="./">← Mes ressources prof</a></p>
+<h1>Relire « Ce chapitre dans ton parcours »</h1>
+<p>Tous les textes que les élèves voient dans le widget. Barre verte : à revoir avant. Barre rouge : ce que ça prépare.</p>
+<div id="l"></div></div>
+<script src="../parcours-chapitres.js?v=1"></script>
+<script>
+document.getElementById("l").innerHTML = Object.entries(PARCOURS_TOUT).map(([k, p]) => { const q = x => x.an + (x.ch ? " ch. " + x.ch : "") + " · " + x.t; return `<h2>${k.startsWith("2nde") ? "2nde" : "1ère"} · ${p.ici}, <a href="../chapitre${k.split("-")[1]}-${k.split("-")[0]}.html">${p.titre}</a></h2><ul>${p.avant.map(x => `<li><b>${q(x)}</b><br>${x.quoi}<br><i>${x.q}</i> ${x.r}</li>`).join("")}${p.apres.map(x => `<li class="ap"><b>${q(x)}</b><br>${x.sert}</li>`).join("")}</ul>`; }).join("");
+</script>
+</body></html>
