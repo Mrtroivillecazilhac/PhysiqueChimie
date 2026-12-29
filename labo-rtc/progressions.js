@@ -8,6 +8,9 @@
    PLACER : ce dont on ne connaît pas encore la date */
 const ANNEE = {nom:"2026-2027", debut:"2026-08-31", fin:"2027-06-04"};
 
+/* À changer à chaque mise à jour : efface chez Robin les changements qu'il a déjà transmis à Claude */
+const MAJ = "2026-12-29-b";
+
 const VACANCES = [
   ["Vacances d'automne","2026-10-18","2026-11-01"],
   ["Vacances de Noël","2026-12-20","2027-01-03"],
