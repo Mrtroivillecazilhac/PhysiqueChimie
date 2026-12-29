@@ -45,7 +45,8 @@ header p{margin:0 auto;color:var(--dim);max-width:680px;text-wrap:balance}
   <div class="choisir">
     <div class="niveaux"><button data-niv="0">2nde</button><button data-niv="1">1ère</button><button data-niv="2">Terminale</button></div>
     <div class="navc"><button id="prec" aria-label="Chapitre précédent">‹</button><select id="choix" aria-label="Chapitre"></select><button id="suiv" aria-label="Chapitre suivant">›</button></div>
-    <p>Clique sur une notion marquée d'un point pour suivre son fil.</p>
+    <div id="frise"></div>
+    <p>Clique sur une notion marquée d'un point pour suivre son fil. Les flèches ← et → du clavier changent de chapitre.</p>
   </div>
   <div class="boite"><div id="cols"></div><svg class="fl" id="gBas" aria-hidden="true"></svg><svg class="fl haut" id="gHaut" aria-hidden="true"></svg></div>
 </div>
@@ -89,6 +90,29 @@ header p{margin:0 auto;color:var(--dim);max-width:680px;text-wrap:balance}
 .an b{flex-basis:100%;font:700 1.05rem var(--disp)}
 .an button{min-height:38px;text-align:left;border:1.5px solid var(--c);border-radius:10px;background:none;color:var(--chalk);font-size:.88rem;padding:5px 11px;cursor:pointer}.an button:hover{background:var(--board-2)}
 #cols.suit li:not(.fil){opacity:.35}
+#frise{flex-basis:100%;display:grid;gap:8px;justify-items:center}
+#frise:empty{display:none}
+#frise b{font:700 1.1rem var(--disp)}
+#frise div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#frise button{position:relative;width:40px;height:40px;border-radius:50%;border:2px dashed rgba(242,237,225,.4);background:var(--board);color:var(--dim);font-weight:700;font-size:.95rem;padding:0;cursor:pointer}
+#frise .vu{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 34%,var(--board));color:var(--chalk)}
+#frise .ici{border:2px solid var(--c);background:var(--c);color:var(--board)}
+#frise .sel{outline:3px solid var(--chalk);outline-offset:2px}
+#frise .leg{gap:4px 18px;font-size:.88rem;color:var(--dim)}
+.leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;border:2px dashed rgba(242,237,225,.5)}
+.leg .v::before{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 34%,var(--board))}.leg .e::before{border:2px solid var(--c);background:var(--c)}
+.etat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 9px;font-size:.92rem;font-weight:600}
+.etat button{min-height:40px;border:0;border-radius:10px;background:var(--c);color:var(--board);font-weight:700;padding:5px 15px;cursor:pointer}
+.an button.pasvu{border-style:dashed;border-color:var(--coral)}
+.an em{font-style:normal;font-weight:700;color:var(--coral)}
+.rap{position:relative;z-index:2;background:#fff3d6;color:#21343d;border-radius:13px;padding:12px 14px}
+.rap h3{font:700 1.16rem/1.2 var(--disp);margin:0 0 3px;color:#21343d}
+.rap p{margin:0 0 8px;font-size:.88rem;color:#54707d}
+.rap details{border-top:1.5px solid rgba(33,52,61,.16)}
+.rap summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:.96rem;line-height:1.35}
+.rap summary::marker{color:#c4602a}
+.rap details p{color:#8f3f17;font-weight:700;font-size:.96rem;padding-left:16px}
+.rap button{min-height:40px;border:2px solid #21343d;border-radius:10px;background:none;color:#21343d;font-weight:700;font-size:.9rem;padding:4px 14px;cursor:pointer;margin-top:4px}
 #cols .vide{position:relative;z-index:2;background:var(--board)}
 .renv .av{border-style:solid;--s:var(--c)}
 @media(max-width:960px){#cols{grid-template-columns:minmax(0,1fr)!important;gap:26px;max-width:560px;margin:auto}.boite svg.fl{display:none}.col:not(.moi) .fc>svg{display:none}}
@@ -166,7 +190,7 @@ footer a{color:var(--yellow)}
   <svg class="fl haut" id="fHaut" aria-hidden="true"></svg>
 </div></div>
 </div>
-<footer>Notions reformulées en étiquettes courtes à partir des programmes officiels de <a href="https://education.gouv.fr/media/11237/download">2nde</a>, de <a href="https://www.snes.edu/IMG/pdf/physique_spe_annexe_1eg_bo.pdf">1ère</a> et de <a href="https://education.gouv.fr/media/11552/download">Terminale</a> (version de mai 2019). Les capacités exigibles ne sont pas détaillées ici. Les acquis du collège reprennent la rubrique « Notions abordées au collège » du BO ou, en 1ère, ses rappels du collège. Les flèches, l'ordre des chapitres, les animations et les phrases de résumé ne viennent pas du BO.</footer>
+<footer>Notions reformulées en étiquettes courtes à partir des programmes officiels de <a href="https://education.gouv.fr/media/11237/download">2nde</a>, de <a href="https://www.snes.edu/IMG/pdf/physique_spe_annexe_1eg_bo.pdf">1ère</a> et de <a href="https://education.gouv.fr/media/11552/download">Terminale</a> (version de mai 2019). Les capacités exigibles ne sont pas détaillées ici. Les acquis du collège reprennent la rubrique « Notions abordées au collège » du BO ou, en 1ère, ses rappels du collège. Les flèches, l'ordre des chapitres, les questions de rappel, les animations et les phrases de résumé ne viennent pas du BO.</footer>
 <script>
 {
 const {SC, SX, DECOR} = (() => {
@@ -1114,7 +1138,53 @@ T.forEach((th, t) => th.n[2].forEach((p, r) => CHAP["terminale-" + t + "-" + r] 
 Object.entries(CHAP).forEach(([k, c]) => { c.k = k; c.ids.forEach(x => OU[x] = k); });
 const nomCh = c => c.num ? "Ch. " + c.num : "", texteN = id => { const [t, n, r, k] = id.split("-").map(Number); return T[t].n[n][r].l[k]; };
 const chaine = (dep, i, j) => { const s = new Set(dep), p = [...dep]; while (p.length) { const x = p.pop(); ARCF.forEach(a => { if (a[i] === x && !s.has(a[j])) { s.add(a[j]); p.push(a[j]); } }); } dep.forEach(x => s.delete(x)); return s; };
-let moi = "2nde-8", vue = "chapitre", filF = null, arcsF = [];
+/* OÙ ON EN EST : chapitre en cours au départ. Ensuite, le bouton « On en est là » le change et le navigateur le retient. */
+const DEPART = {0: 8, 1: 9};
+/* RAPPEL EXPRESS : trois questions orales sur ce qui a été vu AVANT le chapitre. [question, réponse] */
+const RAPPEL = {
+"2nde-1":[["Quelle unité pour une masse ? pour un volume ?","Le gramme ou le kilogramme ; le litre ou le mètre cube."],["Combien de millilitres dans un litre ?","1 000 mL."],["Deux élèves mesurent la même longueur et trouvent 12,3 cm et 12,4 cm. Qui a tort ?","Personne forcément : une mesure n'est jamais parfaitement exacte."]],
+"2nde-2":[["L'air est-il un corps pur ou un mélange ?","Un mélange, surtout de diazote et de dioxygène."],["Comment calcule-t-on une masse volumique ?","ρ = m / V."],["L'eau et l'huile sont-elles miscibles ?","Non, on voit deux phases."]],
+"2nde-3":[["Mélange homogène ou hétérogène : l'eau salée ?","Homogène : on ne distingue pas ses constituants à l'œil nu."],["Que veut dire « le sel est soluble dans l'eau » ?","Il peut s'y dissoudre, jusqu'à une certaine limite."],["250 mL, c'est combien de litres ?","0,250 L."]],
+"2nde-4":[["Comment calcule-t-on une vitesse moyenne ?","v = d / Δt."],["Un passager assis dans un train bouge-t-il ?","Ça dépend : immobile par rapport au train, en mouvement par rapport au quai."],["Que veut dire « mouvement uniforme » ?","La valeur de la vitesse ne change pas."]],
+"2nde-5":[["Que faut-il pour définir un vecteur ?","Une direction, un sens et une valeur."],["Donne une action de contact et une action à distance.","Par exemple la main qui pousse une porte ; la Terre qui attire une pomme."],["Quelle est l'unité d'une force ?","Le newton (N)."]],
+"2nde-6":[["Quelles forces agissent sur un livre posé sur une table ?","Son poids et la réaction de la table."],["Mouvement rectiligne uniforme : que peut-on dire du vecteur vitesse ?","Il reste le même : même direction, même sens, même valeur."],["Comment calcule-t-on un poids ?","P = m × g."]],
+"2nde-7":[["De quoi est fait un atome ?","D'un noyau et d'électrons."],["Quelle est la charge d'un électron ?","Négative."],["Un atome est-il chargé ?","Non, il est électriquement neutre."]],
+"2nde-8":[["Que compte le numéro atomique Z ?","Les protons du noyau."],["Combien d'électrons dans un atome de carbone, Z = 6 ?","6, car l'atome est neutre."],["Un atome qui perd un électron devient quoi ?","Un cation, un ion positif."]],
+"2nde-9":[["Le son se propage-t-il dans le vide ?","Non, il lui faut un milieu matériel."],["Quelle est l'unité de la fréquence ?","Le hertz (Hz)."],["Quelles fréquences l'oreille humaine entend-elle ?","De 20 Hz à 20 kHz environ."]],
+"2nde-10":[["Quelle est la vitesse de la lumière dans le vide ?","Environ 3,00×10⁸ m/s."],["Cite une source de lumière et un objet qui diffuse la lumière.","Par exemple le Soleil ; la Lune."],["Qu'est-ce qui différencie deux éléments chimiques ?","Leur numéro atomique Z."]],
+"2nde-11":[["Quels atomes y a-t-il dans une molécule d'eau ?","Deux atomes d'hydrogène et un atome d'oxygène."],["Où se trouve presque toute la masse d'un atome ?","Dans son noyau."],["Que donne une concentration en masse ?","La masse de soluté par litre de solution."]],
+"2nde-12":[["Qu'est-ce qui se conserve dans une transformation chimique ?","La masse, les éléments et la charge électrique."],["Combien d'entités dans une mole ?","Environ 6,02×10²³."],["Quelle est la formule du dioxyde de carbone ?","CO₂."]],
+"2nde-13":[["Comment s'appelle le passage de liquide à gaz ?","La vaporisation."],["À quelle température la glace fond-elle, à la pression atmosphérique ?","0 °C."],["La masse change-t-elle quand un glaçon fond ?","Non, seul le volume change."]],
+"2nde-14":[["Comment la lumière se propage-t-elle dans l'air ?","En ligne droite."],["De quoi est faite la lumière blanche ?","De toutes les radiations colorées visibles."],["Quelle grandeur caractérise une radiation ?","Sa longueur d'onde."]],
+"2nde-15":[["Que fait un rayon qui passe de l'air au verre ?","Il change de direction, sauf s'il arrive selon la normale."],["Comment représente-t-on un rayon lumineux ?","Par une droite avec une flèche."],["Pourquoi voit-on un objet ?","Parce que de la lumière venant de l'objet entre dans l'œil."]],
+"2nde-16":[["Dans l'écriture d'un noyau, que sont A et Z ?","A : nombre de nucléons ; Z : nombre de protons."],["Combien de neutrons dans le carbone 14, Z = 6 ?","14 − 6 = 8."],["Les éléments changent-ils pendant une transformation chimique ?","Non, ils se conservent."]],
+"2nde-17":[["Dans un circuit en série, que peut-on dire de l'intensité ?","Elle est la même partout."],["Avec quels appareils mesure-t-on une intensité ? une tension ?","Un ampèremètre en série ; un voltmètre en dérivation."],["Que dit la loi d'Ohm ?","U = R × I."]],
+"1ere-1":[["Qu'est-ce qu'une mole ?","Un paquet d'environ 6,02×10²³ entités."],["Comment calcule-t-on une concentration en masse ?","m de soluté divisée par V de solution."],["Lors d'une dilution, qu'est-ce qui se conserve ?","La quantité de soluté prélevée."]],
+"1ere-2":[["À quoi sert une gamme d'étalonnage ?","À trouver une concentration inconnue par comparaison."],["Quelle relation lie n, C et V ?","C = n / V."],["Dans quel intervalle de longueurs d'onde l'œil voit-il ?","De 400 à 800 nm environ."]],
+"1ere-3":[["Comment se forme l'ion Cu²⁺ à partir de l'atome de cuivre ?","L'atome perd deux électrons."],["Que faut-il conserver quand on ajuste une équation ?","Les éléments et la charge électrique."],["Qu'est-ce qu'une espèce spectatrice ?","Une espèce présente qui ne réagit pas."]],
+"1ere-4":[["Qu'est-ce que le réactif limitant ?","Celui qui est entièrement consommé en premier."],["Comment passe-t-on d'une masse à une quantité de matière ?","n = m / M."],["Dans N₂ + 3 H₂ → 2 NH₃, combien de moles de H₂ pour 1 mole de N₂ ?","3 moles."]],
+"1ere-5":[["Comment reconnaît-on un mélange stœchiométrique ?","Tous les réactifs sont entièrement consommés."],["Quelle quantité de matière dans 10,0 mL à 0,10 mol/L ?","1,0×10⁻³ mol, soit 1,0 mmol."],["Dans un couple, que fait l'oxydant ?","Il capte des électrons."]],
+"1ere-6":[["Quelle relation entre période et fréquence ?","f = 1 / T."],["Quelle est la vitesse du son dans l'air ?","Environ 340 m/s."],["Pourquoi entend-on le tonnerre après avoir vu l'éclair ?","Le son est beaucoup plus lent que la lumière."]],
+"1ere-7":[["Que fait un rayon qui passe par le centre optique ?","Il n'est pas dévié."],["Que fait un rayon parallèle à l'axe optique ?","Il ressort en passant par le foyer image F′."],["Que veut dire un grandissement de valeur absolue 2 ?","L'image est deux fois plus grande que l'objet."]],
+"1ere-8":[["Que fait un prisme à la lumière blanche ?","Il la disperse en un spectre coloré."],["Une solution absorbe surtout dans le jaune. Quelle couleur voit-on ?","Le bleu, sa couleur complémentaire."],["Dans l'œil, quelle partie joue le rôle d'écran ?","La rétine."]],
+"1ere-9":[["Combien d'électrons de valence pour l'oxygène, 1s²2s²2p⁴ ?","6."],["Combien de doublets liants et non liants autour de l'oxygène dans l'eau ?","Deux liants et deux non liants."],["Pourquoi les atomes forment-ils des liaisons ?","Pour gagner en stabilité, avec la configuration d'un gaz noble."]],
+"1ere-10":[["La molécule d'eau est-elle polaire ?","Oui : liaisons polarisées et molécule coudée."],["De quoi est fait un solide ionique ?","De cations et d'anions, neutre au total."],["Que se passe-t-il pour les entités quand un solide fond ?","Elles restent proches mais se déplacent en désordre."]],
+"1ere-11":[["De quoi dépend la force de gravitation entre deux corps ?","De leurs masses et de la distance entre eux."],["Quelles charges portent le proton et l'électron ?","+e et −e, avec e = 1,60×10⁻¹⁹ C."],["Que devient la force de gravitation si la distance double ?","Elle est divisée par 4."]],
+"1ere-12":[["Que peut-on dire des entités dans un gaz ?","Elles sont éloignées et bougent sans cesse en désordre."],["Quelle est la masse volumique de l'eau ?","1 000 kg/m³, soit 1,0 g/mL."],["Comment calcule-t-on un poids ?","P = m × g."]],
+"1ere-13":[["Que dit le principe d'inertie ?","Si les forces se compensent, le système est immobile ou en mouvement rectiligne uniforme."],["Le vecteur vitesse change. Que peut-on en conclure ?","Les forces ne se compensent pas."],["En chute libre, quelle force agit ?","Le poids seulement."]],
+"1ere-14":[["Quelles sont les deux grandeurs qui font augmenter l'énergie cinétique ?","La masse et la vitesse."],["Quelle énergie possède un objet en hauteur ?","De l'énergie potentielle de pesanteur."],["Convertis 36 km/h en m/s.","10 m/s."]],
+"1ere-15":[["Combien de liaisons forme un atome de carbone ?","4."],["Et l'hydrogène ? l'oxygène ?","1 pour l'hydrogène, 2 pour l'oxygène."],["Quelle géométrie autour d'un carbone lié à 4 atomes ?","Tétraédrique."]],
+"1ere-16":[["À quoi sert un chauffage à reflux ?","À accélérer la réaction sans perdre de matière."],["À quoi sert une chromatographie sur couche mince ?","À séparer et identifier les espèces d'un mélange."],["Comment trouve-t-on l'avancement maximal ?","Avec le réactif limitant."]],
+"1ere-17":[["Une combustion est-elle exothermique ou endothermique ?","Exothermique : elle libère de l'énergie."],["Quels produits donne la combustion complète d'un alcane ?","Du dioxyde de carbone et de l'eau."],["Dans une combustion, quel réactif est l'oxydant ?","Le dioxygène."]],
+"1ere-18":[["Que disent la loi des nœuds et la loi d'Ohm ?","Les intensités entrantes et sortantes ont la même somme ; U = R × I."],["Quelle relation entre énergie et puissance ?","E = P × Δt."],["Quelle est l'unité de la puissance ?","Le watt (W)."]],
+"1ere-19":[["Quelle relation lie λ, v et T pour une onde ?","v = λ / T."],["Que montre le spectre d'émission d'un gaz excité ?","Des raies, propres à chaque élément."],["Quelle radiation a la plus grande longueur d'onde : la rouge ou la bleue ?","La rouge."]],
+"1ere-0":[["Comment calcule-t-on la moyenne d'une série de mesures ?","Somme des valeurs divisée par leur nombre."],["Que mesure l'écart-type ?","La dispersion des valeurs autour de la moyenne."],["Pourquoi limite-t-on les chiffres d'un résultat ?","Pour ne pas afficher une précision que la mesure n'a pas."]]
+};
+let moi = "2nde-8", vue = "chapitre", filF = null, arcsF = [], ou = {...DEPART};
+try { const m = JSON.parse(localStorage.getItem("bo-avancee") || "{}"); [0, 1].forEach(n => { if (m[n] >= 1 && m[n] <= 20) ou[n] = m[n]; }); } catch (e) {}
+const etat = c => c.n > 1 || !c.num ? "" : c.num < ou[c.n] ? "vu" : c.num === ou[c.n] ? "ici" : "avenir";
+/* chapitre en cours d'un niveau (la première partie en Terminale) */
+const enCours = n => CHAP[CLE[n] + "-" + ou[n]] || Object.values(CHAP).find(x => x.n === n);
 const F = $("#focus");
 function dessineF() {
   const c = CHAP[moi], av = chaine(c.ids, 1, 0), ap = chaine(c.ids, 0, 1), vusF = new Set([...av, ...ap, ...c.ids]);
@@ -1125,14 +1195,19 @@ function dessineF() {
   const opt = x => `<option value="${x.k}"${x.k === moi ? " selected" : ""}>${x.num ? x.num + ". " : ""}${x.titre}</option>`;
   $("#choix").innerHTML = c.n < 2 ? freres.map(opt).join("") : T.map((t, i) => `<optgroup label="${t.nom}">${freres.filter(x => x.t === i).map(opt).join("")}</optgroup>`).join("");
   const i = freres.indexOf(c); $("#prec").disabled = !i; $("#suiv").disabled = i === freres.length - 1; $("#prec").dataset.aller = freres[i - 1]?.k || ""; $("#suiv").dataset.aller = freres[i + 1]?.k || "";
+  const num = freres.filter(x => x.num), nv = num.filter(x => etat(x) === "vu").length;
+  $("#frise").className = "n" + c.n;
+  $("#frise").innerHTML = c.n > 1 ? "" : `<b>${nv} chapitre${nv > 1 ? "s" : ""} terminé${nv > 1 ? "s" : ""} sur ${num.length}</b><div>${num.map(x => `<button class="${etat(x)}${x.k === moi ? " sel" : ""}" data-aller="${x.k}" title="${x.titre}" aria-label="Chapitre ${x.num}, ${x.titre}, ${{vu: "terminé", ici: "en cours", avenir: "à venir"}[etat(x)]}"${x.k === moi ? ' aria-current="true"' : ""}>${x.num}</button>`).join("")}</div><div class="leg"><span class="v">terminé</span><span class="e">en cours</span><span>à venir</span></div>`;
   const li = id => `<li id="f${id}" class="${liees.has(id) ? "lien" : ""}">${liees.has(id) ? `<button data-filf="${id}">${texteN(id)}</button>` : texteN(id)}</li>`;
   const dessin = d => `<svg viewBox="0 0 600 270" data-sc="${d}" aria-hidden="true"></svg>`;
   const ref = x => /^\d/.test(x.d) ? x.d.replace("-", "-" + x.n + "-") : x.d;
   const col = n => {
     if (n === c.n) {
-      const suite = freres.filter(x => x.pre.includes(moi)), an = (l, s) => l.length ? `<div class="an"><b>${s}</b>${l.map(x => `<button data-aller="${x.k}">${nomCh(x)} ${x.titre}</button>`).join("")}</div>` : "";
+      const suite = freres.filter(x => x.pre.includes(moi)), an = (l, s) => l.length ? `<div class="an"><b>${s}</b>${l.map(x => { const no = etat(x) === "avenir" && x.num < c.num; return `<button class="${no ? "pasvu" : ""}" data-aller="${x.k}">${nomCh(x)} ${x.titre}${no ? " <em>pas encore vu</em>" : ""}</button>`; }).join("")}</div>` : "";
+      const e = etat(c), et = e ? `<div class="etat">${e === "ici" ? "C'est ton chapitre en cours." : (e === "vu" ? "Chapitre terminé." : "Chapitre à venir.") + ` <button data-ici="${c.num}">On en est là</button>`}</div>` : "";
+      const rq = RAPPEL[moi], rap = rq ? `<div class="rap"><h3>Rappel express</h3><p>Trois questions à poser avant de commencer. Clique pour voir la réponse.</p>${rq.map(([a, b]) => `<details><summary>${a}</summary><p>${b}</p></details>`).join("")}<button data-rep>Voir les réponses</button></div>` : "";
       const p = c.n < 2 && c.num ? `<div class="ouvre"><a href="../chapitre${c.num}-${CLE[c.n]}.html" target="_blank" rel="noopener">Page du chapitre</a><a href="../slides/ch${c.num}-${CLE[c.n]}.html" target="_blank" rel="noopener">Slides</a></div>` : "";
-      return `<div class="col moi n${n}"><p class="quand">Maintenant · ${NIV[n]}</p><div class="fc" id="fmoi">${dessin(ref(c))}<div class="tx"><h2>${nomCh(c)}${c.num ? " · " : ""}${c.titre}</h2><p class="ap">${c.ph}</p>${p}</div><ul>${c.ids.map(li).join("")}</ul></div>${an(c.pre.map(x => CHAP[x]), "Déjà vu cette année")}${an(suite, "Servira plus tard cette année")}</div>`;
+      return `<div class="col moi n${n}"><p class="quand">${e === "vu" ? "Terminé" : e === "avenir" ? "À venir" : e === "ici" ? "En cours" : "Ce chapitre"} · ${NIV[n]}</p><div class="fc" id="fmoi">${dessin(ref(c))}<div class="tx"><h2>${nomCh(c)}${c.num ? " · " : ""}${c.titre}</h2><p class="ap">${c.ph}</p>${et}${p}</div><ul>${c.ids.map(li).join("")}</ul></div>${rap}${an(c.pre.map(x => CHAP[x]), "S'appuie cette année sur")}${an(suite, "Servira plus tard cette année")}</div>`;
     }
     const S = n < c.n ? av : ap, G = new Map(); [...S].filter(x => +x.split("-")[1] === n).forEach(x => { const k = OU[x]; G.has(k) || G.set(k, []); G.get(k).push(x); });
     const l = [...G].map(([k, ids]) => [CHAP[k], ids.sort((a, b) => CHAP[k].ids.indexOf(a) - CHAP[k].ids.indexOf(b))]);
@@ -1169,15 +1244,19 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) { if (filF && !e.target.closest("a,select")) { filF = null; majF(); } return; }
   const d = b.dataset;
   if (d.aller) { aller(d.aller); const h = $(".outils"); if (h.getBoundingClientRect().top < -150) h.scrollIntoView({behavior: calme.matches ? "auto" : "smooth"}); }
-  else if (d.niv) aller(Object.values(CHAP).find(x => x.n === +d.niv).k);
+  else if (d.niv) aller(enCours(+d.niv).k);
+  else if (d.ici) { ou[CHAP[moi].n] = +d.ici; try { localStorage.setItem("bo-avancee", JSON.stringify(ou)); } catch (e) {} dessineF(); }
+  else if ("rep" in d) { const l = [...document.querySelectorAll(".rap details")], o = l.some(x => !x.open); l.forEach(x => x.open = o); }
   else if (d.vue) { vue = d.vue; memo(); montreVue(); }
   else if (d.filf) { const s = new Set([d.filf, ...chaine([d.filf], 1, 0), ...chaine([d.filf], 0, 1)]), meme = filF && filF.size === s.size && [...s].every(x => filF.has(x)); filF = meme ? null : s; majF(); }
 });
+document.addEventListener("toggle", e => { if (e.target.closest?.(".rap")) $("[data-rep]").textContent = [...document.querySelectorAll(".rap details")].every(x => x.open) ? "Cacher les réponses" : "Voir les réponses"; }, true);
+document.addEventListener("keydown", e => { if (vue !== "chapitre" || e.altKey || e.ctrlKey || e.metaKey || e.target.closest("select,input")) return; const b = e.key === "ArrowLeft" ? $("#prec") : e.key === "ArrowRight" ? $("#suiv") : null; if (b && !b.disabled) aller(b.dataset.aller); });
 $("#choix").addEventListener("change", e => aller(e.target.value));
 const lireHash = () => { const h = location.hash.slice(1); if (h === "carte") { vue = "carte"; return true; } if (CHAP[h]) { moi = h; vue = "chapitre"; return true; } return false; };
 addEventListener("hashchange", () => lireHash() && montreVue());
 boutons();
-if (!lireHash()) { try { const m = localStorage.getItem("bo-chapitre"); if (CHAP[m]) moi = m; } catch (e) {} }
+if (!lireHash()) { try { const m = localStorage.getItem("bo-chapitre"); if (CHAP[m]) moi = CHAP[m].n < 2 ? enCours(CHAP[m].n).k : m; } catch (e) {} }
 ouvert = new Set(["1-0","1-1","1-2"]);
 montreVue();
 document.fonts?.ready.then(() => flechesF());
