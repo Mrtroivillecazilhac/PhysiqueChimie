@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes progressions</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:LMRoman;font-weight:400;font-display:swap;src:url(../fonts/lmroman10-regular.woff2?v=2) format('woff2')}
+@font-face{font-family:LMRoman;font-weight:700;font-display:swap;src:url(../fonts/lmroman10-bold.woff2?v=2) format('woff2')}
+:root{--board:#16261f;--board-2:#1d3229;--chalk:#f2ede1;--dim:#c9c2b0;--yellow:#e8c468;--teal:#6bbfab;--coral:#e58a73;--line:rgba(242,237,225,.16);--disp:LMRoman,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--board);color:var(--chalk);font:15px/1.35 'Space Grotesk','Segoe UI',sans-serif;padding:0 20px 80px}
+header,main,.outils{max-width:1240px;margin:auto}
+header{padding:26px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+h1{font:700 clamp(1.9rem,4vw,2.6rem)/1.1 var(--disp);margin:0}
+header p{margin:0;color:var(--dim)}
+header a{color:var(--teal);margin-left:auto}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-align:inherit;padding:0}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.outils{position:sticky;top:0;z-index:5;background:var(--board);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{padding:8px 13px;min-height:40px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--chalk);color:var(--board);font-weight:600}
+.auj{margin-left:auto;border:1.5px solid var(--yellow);color:var(--yellow);border-radius:10px;padding:8px 13px;min-height:40px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:.88rem;margin:14px 0}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg i{width:22px;height:14px;border-radius:4px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 30%,var(--board))}
+.leg i.pr{border-style:dashed;background:none}
+.placer{background:var(--board-2);border-radius:14px;padding:14px 18px;margin:0 0 20px}
+.placer h2{font:700 1.2rem var(--disp);color:var(--yellow);margin:0 0 8px}
+.placer dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:5px 16px}
+.placer dt{font-weight:600}.placer dd{margin:0;color:var(--dim)}
+/* vue année */
+.an{display:grid;grid-template-columns:92px repeat(var(--n),1fr);column-gap:8px}
+.an .tete{position:sticky;top:61px;z-index:4;background:var(--board);padding:10px 4px 8px;font:700 1.15rem var(--disp);border-bottom:1px solid var(--line);box-shadow:8px 0 0 var(--board)}
+.an .tete small{display:block;font:400 .8rem 'Space Grotesk',sans-serif;color:var(--dim)}
+.mois{grid-column:1/-1;font:700 1.35rem var(--disp);color:var(--yellow);padding:20px 0 6px;scroll-margin-top:120px}
+.sem{padding:7px 0;color:var(--dim);font-size:.86rem;border-top:1px solid var(--line);scroll-margin-top:150px;font-variant-numeric:tabular-nums}
+.sem b{display:block;color:var(--chalk);font-weight:500}
+.sem .fe{display:block;color:var(--yellow);font-size:.78rem;line-height:1.25}
+.sem.ici b{color:var(--board);background:var(--yellow);border-radius:6px;padding:1px 6px;width:max-content;font-weight:600}
+.vac{grid-column:1/-1;margin:7px 0;padding:9px 14px;border-radius:10px;color:var(--dim);background:repeating-linear-gradient(135deg,rgba(242,237,225,.07) 0 8px,transparent 8px 16px);display:flex;flex-wrap:wrap;gap:0 14px}
+.vac b{color:var(--chalk);font-weight:500}
+.cel{display:flex;flex-direction:column;min-height:52px;border-top:1px solid var(--line)}
+.P{--c:var(--teal)}.C{--c:var(--coral)}.M{--c:var(--yellow)}
+.ch{--b:1.5px solid var(--c);flex:1;display:flex;flex-direction:column;justify-content:flex-start;width:100%;padding:6px 10px;border-left:var(--b);border-right:var(--b);background:color-mix(in srgb,var(--c) 26%,var(--board))}
+.ch.d{border-top:var(--b);border-radius:9px 9px 0 0;margin-top:3px}
+.ch.f{border-bottom:var(--b);border-radius:0 0 9px 9px;margin-bottom:3px}
+.ch.d.f{border-radius:9px}
+.ch.prevu{--b:1.5px dashed color-mix(in srgb,var(--c) 75%,var(--board));background:color-mix(in srgb,var(--c) 7%,var(--board))}
+.ch:hover{background:color-mix(in srgb,var(--c) 34%,var(--board))}
+.ch b{display:block;font:700 1rem/1.2 var(--disp)}
+.ch small{color:var(--dim);font-size:.8rem}
+.evs{display:flex;flex-direction:column;gap:3px;padding:4px 0}
+.cel .evs{padding:3px 0 5px}
+.ev{display:flex;gap:7px;align-items:baseline;border:1.5px solid var(--dim);border-radius:7px;padding:2px 7px;font-size:.83rem;line-height:1.3}
+.ev b{flex:none;font-weight:700}
+.ev.prevu{border-style:dashed;border-color:rgba(242,237,225,.38)}
+.ev.eval,.ev.commune{background:var(--yellow);border-color:var(--yellow);color:var(--board)}
+.ev.eval.prevu,.ev.commune.prevu{background:rgba(232,196,104,.13);color:var(--yellow);border-color:var(--yellow)}
+.ev.commune{outline:2px solid var(--yellow);outline-offset:2px;margin:3px}
+.trou{flex:1;display:grid;place-items:center;color:rgba(242,237,225,.4);font-size:.8rem}
+/* vue mois */
+.nav{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.nav h2{font:700 1.7rem var(--disp);margin:0;min-width:9.5em;text-align:center}
+.nav button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-size:1.2rem}
+.nav button:disabled{opacity:.3;cursor:default}
+.cal{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.jrs,.sm{display:grid;grid-template-columns:repeat(6,1fr)}
+.jrs span{padding:8px 10px;color:var(--dim);font-size:.85rem}
+.sm{border-top:1px solid var(--line);position:relative;grid-auto-rows:auto}
+.rub{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:3px 0;padding:0 0 5px}
+.rub .ch{display:block;border:var(--b);border-radius:7px;margin:0 4px;width:auto;padding:3px 9px;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rub .ch b{display:inline;font-size:.93rem}
+.rub .ev{margin:0 4px}
+.jr{padding:6px 8px 4px;min-height:34px;border-left:1px solid var(--line)}
+.jr:first-child{border-left:0}
+.jr>span{font-weight:500;font-variant-numeric:tabular-nums}
+.jr.hors>span{color:rgba(242,237,225,.35)}
+.jr.ici>span{background:var(--yellow);color:var(--board);border-radius:6px;padding:1px 7px;font-weight:700}
+.jr.rep{background:repeating-linear-gradient(135deg,rgba(242,237,225,.07) 0 8px,transparent 8px 16px)}
+.jr em{display:block;font-style:normal;font-size:.78rem;color:var(--yellow);line-height:1.2}
+.jr.rep em{color:var(--dim)}
+dialog{color-scheme:dark;background:var(--board-2);color:var(--chalk);border:1.5px solid var(--c);border-radius:16px;padding:22px 24px;width:min(480px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(8,14,11,.65)}
+dialog h2{font:700 1.45rem/1.2 var(--disp);margin:0 0 4px}
+dialog p{margin:6px 0;color:var(--dim)}
+dialog .note{color:var(--chalk);white-space:pre-line}
+dialog nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+dialog nav a,dialog nav button{border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--chalk);text-decoration:none}
+dialog nav a:hover,dialog nav button:hover{border-color:var(--c)}
+@media screen and (max-width:820px){
+ body{padding:0 12px 60px}
+ .outils{position:static}.auj{margin-left:0}
+ .seg{overflow-x:auto;max-width:100%}
+ .an{grid-template-columns:86px 1fr}.sem .fe{font-size:.7rem}.an .tete{position:static}
+ .jr{padding:5px 4px}.jr em{font-size:.66rem;hyphens:auto}
+ .rub .ch,.rub .ev{margin:0 2px;padding:2px 6px;font-size:.78rem}
+ .nav h2{min-width:0;flex:1;font-size:1.4rem}
+ .placer dl{grid-template-columns:1fr}.placer dd+dt{margin-top:6px}
+}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ :root{--board:#fff;--board-2:#fff;--chalk:#111;--dim:#444;--line:#bbb;--yellow:#8a6400;--teal:#1f7a66;--coral:#b0452a}
+ body{color-scheme:light;font-size:9.5px;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .outils,.placer,header a,.nav button{display:none!important}
+ .an .tete{position:static}.cel{min-height:24px}.ch{padding:2px 7px}.sem{padding:3px 0}
+ .ev.eval,.ev.commune{color:#fff}.ev.eval.prevu,.ev.commune.prevu{color:#111}
+ .cel,.sem,.vac,.sm{break-inside:avoid}.mois{break-after:avoid;padding-top:8px}.trou{color:#999}.an{font-size:9px}.an .tete{font-size:12px}.mois{font-size:13px}.ch b{font-size:10px}.ch small,.ev,.sem,.sem .fe{font-size:8.5px}
+}
+</style>
+</head>
+<body>
+<header><h1>Mes progressions</h1><p id="an"></p><a href="index.html">Mes ressources prof</a></header>
+<div class="outils">
+  <div class="seg" id="vue" role="group" aria-label="Vue"><button data-v="annee">Année</button><button data-v="mois">Mois</button></div>
+  <div class="seg" id="niv" role="group" aria-label="Classes"></div>
+  <button class="auj" id="auj">Cette semaine</button>
+</div>
+<main>
+  <div class="leg"><span class="P"><i></i>Physique</span><span class="C"><i></i>Chimie</span><span class="M"><i></i>Les deux</span><span style="--c:var(--chalk)"><i></i>Fait</span><span style="--c:var(--chalk)"><i class="pr"></i>Prévu</span></div>
+  <section class="placer" id="placer"></section>
+  <div id="z"></div>
+</main>
+<dialog id="d"></dialog>
+<script src="progressions.js?v=1"></script>
+<script>
+{
+const $=s=>document.querySelector(s), J=864e5;
+const NIV=[["4eme","4ème"],["2nde","2nde"],["1ere","1ère spé"],["term","Terminale ES"]], NOM=Object.fromEntries(NIV);
+const TYPE={tp:"TP",qcm:"QCM",eval:"Éval",commune:"Épreuve commune",oral:"Oral",autre:""};
+const MOIS="janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ");
+const t=s=>Date.parse(s+"T00:00Z"), iso=n=>new Date(n).toISOString().slice(0,10), lun=n=>n-((new Date(n).getUTCDay()+6)%7)*J;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const maj=s=>s[0].toUpperCase()+s.slice(1);
+const jm=(n,m=1)=>{const d=new Date(n);return (d.getUTCDate()==1?"1er":d.getUTCDate())+(m?" "+MOIS[d.getUTCMonth()]:"")};
+const per=(a,b)=>new Date(a).getUTCMonth()==new Date(b).getUTCMonth()?jm(a,0)+" au "+jm(b):jm(a)+" au "+jm(b);
+const now=new Date(), AUJ=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const D0=t(ANNEE.debut), D1=t(ANNEE.fin);
+const V=VACANCES.map(([n,a,b])=>({n,a:t(a),b:t(b)}));
+const C=CHAP.map(([n,k,a,b,e,note],i)=>({i,n,k,a:t(a),b:t(b),e,note,m:TITRES[n][k][0],ti:TITRES[n][k][1]}));
+const E=EVEN.map(([n,ty,d,ti,e,o={}])=>({n,ty,d:t(d),ti,e,...o})).sort((x,y)=>x.d-y.d);
+const enVac=l=>V.find(v=>l>=v.a&&l+4*J<=v.b);
+const sems=c=>{let k=0;for(let l=lun(c.a);l<=c.b;l+=7*J)if(!enVac(l))k++;return k};
+let mem={};try{mem=JSON.parse(localStorage.getItem("progressions")||"{}")}catch(e){}
+const tel=innerWidth<=820;
+let vue=mem.vue||"annee", niv=mem.niv||(tel?"2nde":"tous"), mois=null;
+if(tel&&niv=="tous")niv="2nde";
+const NV=()=>niv=="tous"?NIV:NIV.filter(x=>x[0]==niv);
+const evH=(e,court)=>`<div class="ev ${e.ty} ${e.e}"${e.note?` title="${esc(e.note)}"`:""}><b>${court&&niv=="tous"?NOM[e.n]+(TYPE[e.ty]?" · ":""):""}${TYPE[e.ty]}</b><span>${esc(e.ti)}${e.cl?" ("+esc(e.cl)+")":""}${!court&&!e.sem?", "+"dim. lun. mar. mer. jeu. ven. sam.".split(" ")[new Date(e.d).getUTCDay()]+" "+jm(e.d,0):""}</span></div>`;
+const chH=(c,cl,txt)=>`<button class="ch ${c.m} ${c.e} ${cl}" data-c="${c.i}" aria-label="Chapitre ${c.k}, ${esc(c.ti)}">${txt}</button>`;
+
+function annee(){
+  const L=NV(); let h=`<div class="an" style="--n:${L.length}"><div class="tete"></div>`+L.map(([k,n])=>{const f=C.filter(c=>c.n==k&&c.e=="fait").length,p=C.filter(c=>c.n==k&&c.e!="fait").length;return `<div class="tete">${n}<small>${f?f+" chapitre"+(f>1?"s":"")+" fait"+(f>1?"s":"")+", ":""}${p} à venir</small></div>`}).join("");
+  let m=-1, vu=null;
+  for(let l=lun(D0);l<=D1;l+=7*J){
+    const v=enVac(l), mm=new Date(l+3*J).getUTCMonth();
+    if(v){if(v!==vu){vu=v;h+=`<div class="vac"><b>${v.n}</b><span>reprise le lundi ${jm(v.b+J)}</span></div>`}continue}
+    if(mm!=m){m=mm;h+=`<div class="mois">${maj(MOIS[m])} ${new Date(l+3*J).getUTCFullYear()}</div>`}
+    const ici=l==CIBLE;
+    const fe=[];FERIES.filter(f=>t(f[0])>=l&&t(f[0])<l+7*J).forEach(f=>{const g=fe.find(x=>x[1]==f[1]);g?g[3]=t(f[0]):fe.push([...f])});
+    h+=`<div class="sem${ici?" ici":""}"><b>${jm(l,0)} au ${jm(l+4*J,0)}</b>${fe.map(f=>`<span class="fe">${jm(t(f[0]),0)}${f[3]?" et "+jm(f[3],0):""} : ${f[1]}${f[2]?" (à confirmer)":""}</span>`).join("")}</div>`;
+    for(const [k] of L){
+      const cs=C.filter(c=>c.n==k&&c.a<l+7*J&&c.b>=l).sort((a,b)=>a.a-b.a), ev=E.filter(e=>e.n==k&&e.d>=l&&e.d<l+7*J);
+      h+=`<div class="cel">`+cs.map(c=>{const d=c.a>=l,f=c.b<l+7*J,s=sems(c);return chH(c,(d?"d ":"")+(f?"f":""),d?`<b>${c.k}. ${esc(c.ti)}</b>${s} semaine${s>1?"s":""}${c.note?" · note":""}`.replace(/(<\/b>)(.*)/,"$1<small>$2</small>"):"")}).join("")
+        +(ev.length?`<div class="evs">${ev.map(e=>evH(e)).join("")}</div>`:"")+(!cs.length&&!ev.length&&l<AUJ?`<div class="trou">à compléter</div>`:"")+`</div>`;
+    }
+  }
+  $("#z").innerHTML=h+"</div>";
+}
+/* semaine à montrer : celle d'aujourd'hui, ou la prochaine semaine de cours */
+const CIBLE=(()=>{let l=Math.max(lun(AUJ),lun(D0));while(enVac(l))l+=7*J;return Math.min(l,lun(D1))})();
+const M0=(()=>{const d=new Date(CIBLE);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)})();
+const dec=(m,k)=>{const d=new Date(m);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1)};
+function calendrier(){
+  if(mois==null)mois=M0;
+  const L=NV().map(x=>x[0]), fin=dec(mois,1)-J, d=new Date(mois);
+  let h=`<div class="nav"><button data-m="-1" aria-label="Mois précédent"${mois<=dec(D0+J,0)?" disabled":""}>‹</button><h2>${maj(MOIS[d.getUTCMonth()])} ${d.getUTCFullYear()}</h2><button data-m="1" aria-label="Mois suivant"${mois>=dec(D1,0)?" disabled":""}>›</button></div><div class="cal"><div class="jrs">${(tel?"lun. mar. mer. jeu. ven. sam.":"lundi mardi mercredi jeudi vendredi samedi").split(" ").map(j=>`<span>${j}</span>`).join("")}</div>`;
+  for(let l=lun(mois);l<=fin;l+=7*J){
+    if(l+5*J<mois)continue;
+    h+=`<div class="sm">`;
+    for(let i=0;i<6;i++){const j=l+i*J,v=V.find(v=>j>=v.a&&j<=v.b),f=FERIES.find(f=>t(f[0])==j),hors=j<mois||j>fin;
+      h+=`<div class="jr${hors?" hors":""}${j==AUJ?" ici":""}${v||f||j<D0||j>D1?" rep":""}"><span>${jm(j,0)}</span>${f?`<em>${f[1]}${f[2]?" ?":""}</em>`:v&&(i==0||j==v.a)?`<em>${v.n}</em>`:""}</div>`}
+    let r="";
+    for(const k of L)for(const c of C.filter(c=>c.n==k&&c.a<l+6*J&&c.b>=l)){
+      if(enVac(l))continue;
+      const a=Math.max(0,(c.a-l)/J),b=Math.min(5,(c.b-l)/J);
+      r+=`<div style="grid-column:${a+1}/${b+2};display:grid">${chH(c,"",`${niv=="tous"?NOM[k]+" · ":""}<b>${c.k}. ${esc(c.ti)}</b>`)}</div>`}
+    for(const e of E.filter(e=>L.includes(e.n)&&e.d>=l&&e.d<l+6*J)){const i=(e.d-l)/J;
+      r+=`<div style="grid-column:${e.sem?"1/-1":(i+1)+"/span "+(tel?Math.min(3,6-i):Math.min(2,6-i))}">${evH(e,1)}</div>`}
+    h+=(r?`<div class="rub">${r}</div>`:"")+`</div>`;
+  }
+  $("#z").innerHTML=h+"</div>";
+}
+function placer(){
+  const G=[["tous","Toutes les classes"],...NIV].filter(([k])=>niv=="tous"||k=="tous"||k==niv).map(([k,n])=>[n,PLACER.filter(p=>p[0]==k)]).filter(g=>g[1].length);
+  $("#placer").hidden=!G.length;
+  $("#placer").innerHTML=`<h2>À placer dans le calendrier</h2><dl>${G.map(([n,l])=>`<dt>${n}</dt><dd>${l.map(p=>esc(p[1])).join("<br>")}</dd>`).join("")}</dl>`;
+}
+function tout(){
+  try{localStorage.setItem("progressions",JSON.stringify({vue,niv}))}catch(e){}
+  document.querySelectorAll("#vue button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==vue));
+  document.querySelectorAll("#niv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==niv));
+  placer(); vue=="annee"?annee():calendrier();
+}
+function aller(){ if(vue=="annee")$(".sem.ici")?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); else{mois=M0;calendrier();$(".nav").scrollIntoView({block:"center"})} }
+$("#an").textContent="Année "+ANNEE.nom;
+$("#niv").innerHTML=(tel?NIV:[["tous","Toutes"],...NIV]).map(([k,n])=>`<button data-n="${k}">${n}</button>`).join("");
+$("#vue").onclick=e=>{const b=e.target.closest("button");if(b){vue=b.dataset.v;tout()}};
+$("#niv").onclick=e=>{const b=e.target.closest("button");if(b){niv=b.dataset.n;tout()}};
+$("#auj").onclick=aller;
+$("#z").onclick=e=>{
+  const m=e.target.closest("[data-m]"); if(m){mois=dec(mois,+m.dataset.m);calendrier();return}
+  const b=e.target.closest("[data-c]"); if(!b)return;
+  const c=C[b.dataset.c], s=sems(c), d=$("#d"), ev=E.filter(x=>x.n==c.n&&x.d>=lun(c.a)&&x.d<=c.b);
+  const page=c.n=="term"?"../terminale.html":`../chapitre${c.k}-${c.n}.html`;
+  d.className=c.m;
+  d.innerHTML=`<h2>${c.n=="term"&&c.k==3?"":"Chapitre "+c.k+". "}${esc(c.ti)}</h2><p>${NOM[c.n]} · ${c.e=="fait"?"fait":c.e=="cours"?"en cours":"prévu"} du ${per(c.a,c.b)} · ${s} semaine${s>1?"s":""} de cours</p>${ev.length?`<div class="evs">${ev.map(x=>evH(x)).join("")}</div>`:""}${c.note?`<p class="note"><b>Pour l'an prochain</b>\n${esc(c.note)}</p>`:""}<nav><a href="${page}" target="_blank" rel="noopener">Page du chapitre</a>${c.n=="2nde"||c.n=="1ere"?`<a href="notions-bo.html#${c.n}-${c.k}" target="_blank" rel="noopener">Avant et après</a>`:""}<button autofocus>Fermer</button></nav>`;
+  d.showModal(); d.onclick=x=>{if(x.target===d||x.target.closest("button"))d.close()};
+};
+tout();
+if(vue=="annee")document.fonts.ready.then(()=>$(".sem.ici")?.scrollIntoView({block:"start"}));
+}
+</script>
+</body>
+</html>
