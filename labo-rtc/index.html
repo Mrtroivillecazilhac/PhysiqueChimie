@@ -87,7 +87,31 @@ const onglets = [
       ["✏️","P","Fiche à trous","PDF, 3 pages · à imprimer à 100 %","4eme/ch4-fiche-a-trous.pdf"],
       ["✅","P","Fiche complétée","PDF, 3 pages · corrigé","4eme/ch4-fiche-corrige.pdf"],
       ["📝","P","Série d'exercices","PDF, 2 pages · 6 exercices","4eme/ch4-serie.pdf"],
-      ["✅","P","Corrigé de la série","PDF, 3 pages","4eme/ch4-serie-corrige.pdf"]]]]]
+      ["✅","P","Corrigé de la série","PDF, 3 pages","4eme/ch4-serie-corrige.pdf"]]],
+    ["Chapitre 5 : Les interactions", [
+      ["🖥️","P","Diapos du cours","21 diapos · touche N : notes du prof","4eme/ch5-diapos.html"],
+      ["✏️","P","Fiche à trous","PDF, 3 pages · à imprimer à 100 %","4eme/ch5-fiche-a-trous.pdf"],
+      ["✅","P","Fiche complétée","PDF, 3 pages · corrigé","4eme/ch5-fiche-corrige.pdf"],
+      ["📝","P","Série d'exercices","PDF, 2 pages · 6 exercices","4eme/ch5-serie.pdf"],
+      ["✅","P","Corrigé de la série","PDF, 3 pages","4eme/ch5-serie-corrige.pdf"]]],
+    ["Chapitre 6 : L'énergie", [
+      ["🖥️","O","Diapos du cours","21 diapos · touche N : notes du prof","4eme/ch6-diapos.html"],
+      ["✏️","O","Fiche à trous","PDF, 3 pages · à imprimer à 100 %","4eme/ch6-fiche-a-trous.pdf"],
+      ["✅","O","Fiche complétée","PDF, 3 pages · corrigé","4eme/ch6-fiche-corrige.pdf"],
+      ["📝","O","Série d'exercices","PDF, 2 pages · 6 exercices","4eme/ch6-serie.pdf"],
+      ["✅","O","Corrigé de la série","PDF, 3 pages","4eme/ch6-serie-corrige.pdf"]]],
+    ["Chapitre 7 : Le circuit électrique", [
+      ["🖥️","C","Diapos du cours","24 diapos · touche N : notes du prof","4eme/ch7-diapos.html"],
+      ["✏️","C","Fiche à trous","PDF, 3 pages · à imprimer à 100 %","4eme/ch7-fiche-a-trous.pdf"],
+      ["✅","C","Fiche complétée","PDF, 3 pages · corrigé","4eme/ch7-fiche-corrige.pdf"],
+      ["📝","C","Série d'exercices","PDF, 2 pages · 7 exercices","4eme/ch7-serie.pdf"],
+      ["✅","C","Corrigé de la série","PDF, 3 pages","4eme/ch7-serie-corrige.pdf"]]],
+    ["Chapitre 8 : Lumière et son", [
+      ["🖥️","P","Diapos du cours","22 diapos · touche N : notes du prof","4eme/ch8-diapos.html"],
+      ["✏️","P","Fiche à trous","PDF, 3 pages · à imprimer à 100 %","4eme/ch8-fiche-a-trous.pdf"],
+      ["✅","P","Fiche complétée","PDF, 3 pages · corrigé","4eme/ch8-fiche-corrige.pdf"],
+      ["📝","P","Série d'exercices","PDF, 2 pages · 6 exercices","4eme/ch8-serie.pdf"],
+      ["✅","P","Corrigé de la série","PDF, 3 pages","4eme/ch8-serie-corrige.pdf"]]]]]
 ];
 let k = 0;
 const grille = l => `<div class="grille">${l.map(([p,c,t,d,u]) => `<a class="${c}" style="--i:${k++}" href="${u}" target="_blank" rel="noopener"><i aria-hidden="true">${p}</i><span><b>${t}</b><span>${d}</span></span></a>`).join("")}</div>`;
