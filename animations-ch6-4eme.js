@@ -1,223 +1,239 @@
 /* Animations du chapitre 6 — 4ème — "L'énergie"
-   Une scène par sous-partie (a à d). Outils communs : S4 (animations-common.js). */
+   Une scène par sous-partie (a à d). Outils communs : S4 (animations-scenes-4eme.js). */
 
 /* ---------- a. Les formes d'énergie ---------- */
 function initEnergyForms(cfg) {
-  const { C, T, mix, lisse, borne } = S4, $ = S4.$;
-  const jauge = (v, c) => S4.rect(488, 66, 26, 170, "rgba(255,255,255,0.04)", `rx="8" stroke="${C.gris}" stroke-width="1.5"`) + S4.rect(491, 233 - 164 * v, 20, 164 * v, c, 'rx="5"') + T(501, 260, "énergie", { s: 17 });
-  const voiture = (x, y, c, k) => S4.groupe(`translate(${x} ${y}) scale(${k})`,
-    S4.forme("M-34 -8V-20Q-33 -25 -24 -26L-14 -40H10L21 -26Q35 -24 35 -16V-8Z", c) + S4.forme("M-17 -27L-10 -36H-3V-27ZM1 -27V-36H8L14 -27Z", "#18261f") + [-20, 20].map(d => S4.rond(d, -8, 8, "#18261f", `stroke="${C.gris}" stroke-width="2.5"`)).join(""));
-  const noyau = Array.from({ length: 26 }, (_, i) => { const r = 5.2 * Math.sqrt(i + 0.5) * 1.55, a = i * 2.4; return [r * Math.cos(a), r * Math.sin(a), i % 5 < 2]; });
+  const { C, T, mix, lisse, borne, rect } = S4, $ = S4.$;
+  const noyau = Array.from({ length: 26 }, (_, k) => { const r = 5.2 * Math.sqrt(k + 0.5) * 1.55, a = k * 2.4; return [r * Math.cos(a), r * Math.sin(a), k % 5 < 2]; });
+  let jauge = 0, phase = 0;
+  const modulo = (a, b) => ((a % b) + b) % b;
   const FORMES = [
-    { nom: "Énergie cinétique", txt: "Un objet en mouvement possède de l'énergie cinétique. Elle augmente lorsque la <strong>masse</strong> ou la <strong>vitesse</strong> de l'objet augmente.",
+    { nom: "Énergie cinétique", decor: "route", sol: 214, t: "Un objet en mouvement possède de l'énergie cinétique", x: "Elle augmente lorsque la masse ou la vitesse de l'objet augmente.",
+      l: () => [{ p: "énergie de la voiture" }, { b: jauge, c: C.or }, { sep: 1 }, { p: "Elle dépend de" }, { l: "la masse" }, { l: "la vitesse" }],
       d(t) {
         // la voiture accélère puis freine ; la jauge suit v²
         const u = (t % 8) / 8, v = Math.sin(Math.PI * u), dist = 8 / Math.PI * (1 - Math.cos(Math.PI * u)) * 170 + Math.floor(t / 8) * 866;
-        let s = S4.rect(0, 206, 470, 40, "#24332c") + S4.ligne(0, 206, 470, 206, C.gris, 2);
-        for (let i = 0; i < 9; i++) { const x = ((i * 66 - dist) % 594 + 594) % 594 - 60; s += S4.ligne(Math.min(470, x), 226, Math.min(470, x + 30), 226, C.gris, 2.5, 'opacity="0.6"'); }
-        for (let i = 0; i < 3; i++) { const x = ((i * 210 - dist * 0.45) % 630 + 630) % 630 - 70; if (x < 445) s += S4.rect(x - 3, 168, 6, 38, "#745840") + S4.rond(x, 158, 21, "#4f6f5c"); }
-        for (let i = 0; i < 4; i++) s += S4.ligne(172 - 60 * v - i * 8, 130 + i * 18, 172 - i * 8, 130 + i * 18, C.craie, 2.5, `opacity="${v * 0.6}"`);
-        return s + voiture(240, 206, C.orange, 1.6) + jauge(v * v, C.jaune);
+        jauge = v * v;
+        let s = "";
+        for (let k = 0; k < 6; k++) s += S4.arbre(modulo(k * 170 - dist * 0.6, 1020) - 90, 192, 0.85 + (k % 3) * 0.15);
+        for (let k = 0; k < 14; k++) { const x = modulo(k * 70 - dist, 980) - 70; s += S4.ligne(x, 228, x + 32, 228, "#fff", 3.5); }
+        for (let k = 0; k < 4; k++) s += S4.ligne(150 - 80 * v - k * 8, 150 + k * 16, 170 - k * 8, 150 + k * 16, "#fff", 3.5, `opacity="${v * 0.9}"`);
+        return s + S4.voiture(270, 226, 1.9, dist * 0.07) + S4.fleche(270, 178, 270 + 20 + 110 * v, 178, C.rouge, 7) + T(270 + 34 + 110 * v, 170, "v", { i: 1, s: 28, c: C.rouge });
       } },
-    { nom: "Énergie potentielle de position", txt: "Un objet situé en hauteur possède de l'énergie potentielle de position. Elle <strong>diminue</strong> lorsque l'objet se rapproche du sol, et elle est plus grande si l'objet est plus lourd.",
+    { nom: "Énergie de position", decor: "ciel", t: "Un objet en hauteur possède de l'énergie potentielle de position", x: "Elle diminue lorsque l'objet se rapproche du sol, et elle est plus grande si l'objet est plus lourd.",
+      l: () => [{ p: "énergie de la caisse" }, { b: jauge, c: C.bleu }, { sep: 1 }, { p: "Elle dépend de" }, { l: "la hauteur" }, { l: "la masse" }],
       d(t) {
-        // une grue monte puis descend une charge
-        const h = 0.5 - 0.5 * Math.cos(t * 0.9), y = mix(214, 104, h);
-        let s = S4.ligne(20, 246, 470, 246, C.gris, 2) + S4.trait("M120 246V56H350M120 90L170 56M104 246H136", C.orange, 6) + S4.rect(92, 60, 28, 26, C.metal);
-        s += S4.ligne(300, 56, 300, y - 14, C.gris, 2) + S4.trait(`M272 ${y}L300 ${y - 14}L328 ${y}`, C.gris, 2) + S4.rect(268, y, 64, 32, "#a8664f", 'rx="3"') + S4.ligne(268, y + 16, 332, y + 16, "#18261f", 1.2) + S4.ligne(300, y, 300, y + 16, "#18261f", 1.2);
-        if (y < 196) s += S4.fleche(380, 144, 380, y + 34, C.gris, 2) + S4.fleche(380, y + 60, 380, 245, C.gris, 2) + T(392, (y + 32 + 246) / 2 + 6, "hauteur", { a: "start", s: 17 });
-        return s + jauge(0.04 + 0.92 * h, C.jaune);
-      } },
-    { nom: "Énergie chimique", txt: "Les aliments, le pétrole, le charbon et le gaz contiennent de l'énergie chimique.",
-      d(t) {
-        const o = i => 4 * Math.sin(t * 1.4 + i * 1.6), l = (x, s) => T(x, 248, s, { s: 19 });
-        let s = S4.ligne(30, 214, 530, 214, C.gris, 2);
-        s += S4.groupe(`translate(90 ${168 + o(0)})`, S4.forme("M0 -28Q-14 -40 -32 -30Q-46 -14 -34 16Q-20 42 0 32Q20 42 34 16Q46 -14 32 -30Q14 -40 0 -28Z", C.corail) + S4.trait("M0 -28Q0 -42 8 -48", "#8b6b4e", 4) + S4.forme("M6 -42Q18 -56 30 -48Q22 -36 6 -42Z", "#7dbb8e")) + l(90, "aliments");
-        s += S4.groupe(`translate(215 ${166 + o(1)})`, S4.rect(-28, -42, 56, 84, "#5d7f99", 'rx="6"') + S4.ligne(-28, -16, 28, -16, "#18261f", 3) + S4.ligne(-28, 14, 28, 14, "#18261f", 3) + S4.forme("M0 -13Q-9 0 0 6Q9 0 0 -13Z", "#18261f")) + l(215, "pétrole");
-        s += S4.groupe(`translate(345 ${182 + o(2)})`, S4.forme("M-46 26L-40 0L-22 -12L-14 -34L12 -36L26 -12L44 0L48 26Z", "#39423d", 'stroke="#8d9992" stroke-width="2"') + S4.trait("M-22 -12L4 -6L26 -12M4 -6L-2 26", "#8d9992", 1.6)) + l(345, "charbon");
-        return s + S4.groupe(`translate(470 ${172 + o(3)})`, S4.rect(-24, -28, 48, 66, C.vert, 'rx="14"') + S4.rect(-9, -40, 18, 13, C.metal, 'rx="3"') + S4.rect(-24, -4, 48, 18, "#18261f", 'opacity="0.35"')) + l(470, "gaz");
-      } },
-    { nom: "Énergie thermique", txt: "Le feu fournit de l'énergie <strong>thermique</strong> (de la chaleur) et de l'énergie <strong>lumineuse</strong>.",
-      d(t) {
-        let s = S4.ligne(100, 238, 460, 238, C.gris, 2) + S4.flamme(236, 226, 96, t) + S4.flamme(322, 226, 88, t + 3) + S4.flamme(280, 224, 152, t + 1.4);
-        s += S4.trait("M206 234L354 214", "#745840", 17) + S4.trait("M206 214L354 234", "#8b6b4e", 17);
-        for (const sg of [-1, 1]) for (let i = 0; i < 3; i++) { const u = (t * 0.45 + i / 3) % 1, x = 280 + sg * (88 + u * 90); s += S4.trait(`M${x} 190q${sg * 9} -14 0 -28t0 -28`, C.corail, 3.5, `opacity="${Math.sin(Math.PI * u).toFixed(2)}"`); }
+        // une grue monte puis descend une caisse
+        const h = 0.5 - 0.5 * Math.cos(t * 0.9), y = mix(206, 100, h), sol = 252;
+        jauge = 0.04 + 0.92 * h;
+        let s = rect(0, sol, 826, 60, "#e2c99b") + rect(0, sol, 826, 3, "#cbb07d");
+        s += rect(112, 46, 22, sol - 46, C.jaune); for (let k = 0; k < 7; k++) s += S4.ligne(114, 62 + k * 27, 132, 82 + k * 27, C.encre, 2.5);
+        s += rect(70, 40, 330, 13, C.jaune) + rect(74, 53, 34, 30, C.metal2) + rect(98, sol - 6, 50, 8, C.encre, 'rx="2"') + S4.ligne(310, 53, 310, y - 16, C.encre, 2) + S4.trait(`M278 ${y}L310 ${y - 16}L342 ${y}`, C.encre, 2);
+        s += rect(276, y, 68, 46, C.or2) + S4.trait(`M276 ${y}H344V${y + 46}H276ZM276 ${y}L344 ${y + 46}M344 ${y}L276 ${y + 46}`, C.bois, 3.5);
+        if (y < 190) s += S4.fleche(400, (y + 46 + sol) / 2, 400, y + 48, C.bleu, 3) + S4.fleche(400, (y + 46 + sol) / 2, 400, sol - 2, C.bleu, 3) + T(412, (y + 46 + sol) / 2 + 5, "hauteur", { a: "start", c: C.bleu });
         return s;
       } },
-    { nom: "Énergie lumineuse", txt: "L'énergie lumineuse provenant du Soleil nous éclaire et nous chauffe.",
+    { nom: "Énergie chimique", decor: "labo", sol: 244, t: "Les aliments et les combustibles contiennent de l'énergie chimique", x: "C'est le cas des aliments, du pétrole, du charbon et du gaz.",
+      l: () => [{ p: "On la libère" }, { l: "en mangeant" }, { l: "en brûlant un combustible" }],
       d(t) {
-        let s = S4.soleil(92, 112, 36, t) + S4.ligne(20, 246, 540, 246, C.gris, 2);
-        for (let i = 0; i < 5; i++) for (let k = 0; k < 3; k++) {
-          const u = ((t * 0.35 + k / 3 + i * 0.13) % 1), x1 = 150 + i * 6, y1 = 142 - i * 12, x2 = 372 + i * 26, y2 = 208 - i * 12;
-          s += S4.ligne(mix(x1, x2, u), mix(y1, y2, u), mix(x1, x2, Math.min(1, u + 0.08)), mix(y1, y2, Math.min(1, u + 0.08)), C.jaune, 3.5, `opacity="${Math.sin(Math.PI * u).toFixed(2)}"`);
-        }
-        s += S4.trait("M440 246V200", "#7dbb8e", 6);
-        const b = 3 * Math.sin(t * 1.2);
-        [[-1, 226, 30], [1, 214, 30]].forEach(([sg, y, l]) => { s += S4.forme(`M440 ${y}Q${440 + sg * l * 0.6} ${y - 28 + b} ${440 + sg * l * 1.6} ${y - 16 + b}Q${440 + sg * l} ${y + 6} 440 ${y}Z`, "#7dbb8e"); });
-        for (let i = 0; i < 9; i++) { const a = i * 0.698; s += `<ellipse cx="${440 + 21 * Math.cos(a)}" cy="${182 + 21 * Math.sin(a)}" rx="13" ry="7.5" transform="rotate(${i * 40} ${440 + 21 * Math.cos(a)} ${182 + 21 * Math.sin(a)})" fill="${C.jaune}"/>`; }
-        return s + S4.rond(440, 182, 14, "#8b6b4e");
+        const o = k => 4 * Math.abs(Math.sin(t * 1.2 + k * 0.8)), l = (x, s) => S4.ombre(x, 246, 46, "rgba(207,124,63,0.5)") + T(x, 284, s), Y = 246;
+        let s = l(80, "aliments") + l(212, "pétrole") + l(346, "charbon") + l(476, "gaz");
+        s += S4.groupe(`translate(80 ${Y - 38 - o(0)})`, S4.forme("M0 -26Q-14 -40 -34 -30Q-48 -14 -36 18Q-20 44 0 34Q20 44 36 18Q48 -14 34 -30Q14 -40 0 -26Z", C.rouge) + S4.forme("M20 -34Q34 -28 34 -10Q32 24 4 35Q22 42 36 18Q48 -14 34 -30Q28 -36 20 -34Z", "rgba(33,52,61,0.16)") + S4.oval(-20, -12, 6, 11, "#fff", 'opacity="0.5"') + S4.trait("M0 -26Q0 -42 8 -50", C.bois, 4.5) + S4.forme("M6 -44Q20 -58 32 -50Q22 -36 6 -44Z", C.feuille));
+        s += S4.groupe(`translate(212 ${Y - 46 - o(1)})`, rect(-34, -48, 68, 94, C.bleu, 'rx="7"') + rect(16, -48, 18, 94, "rgba(33,52,61,0.18)", 'rx="7"') + [-48, -18, 12, 40].map(y => rect(-37, y, 74, 6, "#25618f", 'rx="3"')).join("") + S4.forme("M0 -9Q-9 3 0 9Q9 3 0 -9Z", C.encre));
+        s += S4.groupe(`translate(346 ${Y - 28 - o(2)})`, S4.forme("M-54 28L-46 0L-26 -14L-14 -42L14 -44L30 -14L50 0L54 28Z", "#3d4b52") + S4.forme("M-46 0L-26 -14L-14 -42L4 -8Z", "#5a6a73") + S4.forme("M14 -44L30 -14L50 0L54 28H0L4 -8Z", "#2b373d"));
+        return s + S4.groupe(`translate(476 ${Y - 44 - o(3)})`, rect(-32, -36, 64, 80, C.or, 'rx="16"') + rect(14, -36, 18, 80, "rgba(33,52,61,0.14)", 'rx="12"') + rect(-12, -52, 24, 18, C.metal2, 'rx="4"') + rect(-22, -6, 40, 24, "#fff", 'rx="3"') + T(-2, 12, "gaz", { h: 1, s: 17 }));
       } },
-    { nom: "Énergie nucléaire", txt: "L'énergie nucléaire est contenue dans le noyau des atomes. Celle de l'<strong>uranium</strong> est utilisée dans les centrales nucléaires, où ses noyaux se cassent en deux.",
+    { nom: "Énergie thermique", decor: "herbe", sol: 236, t: "Le feu fournit de l'énergie thermique", x: "C'est la chaleur que l'on ressent. Le feu fournit aussi de l'énergie lumineuse.",
+      l: () => [{ p: "Le feu fournit" }, { l: "de la chaleur", c: C.rouge }, { l: "de la lumière", c: C.brun }],
       d(t) {
-        const u = t % 6, choc = 1.6, d = lisse((u - choc) / 1.4), op = Math.min(1, u / 0.3, (6 - u) / 0.4);
-        const f = borne((u - choc) / 0.12) * borne((choc + 0.9 - u) / 0.7);
-        let s = `<g opacity="${op}">`;
-        if (u < choc) s += S4.rond(mix(40, 244, u / choc), 146, 7.5, C.craie) + T(70, 118, "neutron", { s: 18 });
-        noyau.forEach(([x, y, p]) => { const sg = x + y * 0.3 > 0 ? 1 : -1, tr = u < choc ? 0.8 * Math.sin(t * 20 + x) : 0; s += S4.rond((280 + x + sg * d * 100 + tr).toFixed(1), (146 + y - sg * d * 14).toFixed(1), 8, p ? C.corail : "#93aec2", 'stroke="#101c16" stroke-width="1"'); });
-        if (d > 0) [[-0.2, -0.72], [0.15, 0.82], [1.15, -0.45]].forEach(([a, b]) => { s += S4.rond(280 + a * d * 150, 146 + b * d * 108, 7.5, C.craie); });
-        if (f > 0) for (let i = 0; i < 10; i++) { const a = i * 0.628; s += S4.ligne(280 + 52 * Math.cos(a), 146 + 52 * Math.sin(a), 280 + 84 * Math.cos(a), 146 + 84 * Math.sin(a), C.jaune, 4, `opacity="${f}"`); }
-        s += T(280, 262, u < choc ? "noyau d'uranium" : "le noyau se casse et libère de l'énergie", { s: 19, c: u < choc ? C.gris : C.jaune });
-        return s + "</g>";
+        let s = S4.arbre(40, 246, 1) + S4.arbre(526, 246, 1.15) + S4.oval(280, 258, 130, 13, "rgba(33,52,61,0.2)") + S4.flamme(232, 246, 100, t) + S4.flamme(328, 246, 92, t + 3) + S4.flamme(280, 244, 160, t + 1.4);
+        s += S4.ligne(202, 254, 356, 234, "#7d5228", 19) + S4.ligne(202, 234, 356, 254, C.bois, 19) + S4.rond(202, 234, 6, "#d9a766") + S4.rond(356, 234, 6, "#c08a4c");
+        for (const sg of [-1, 1]) for (let k = 0; k < 3; k++) { const u = (t * 0.45 + k / 3) % 1, x = 280 + sg * (96 + u * 90); s += S4.trait(`M${x} 204q${sg * 9} -14 0 -28t0 -28`, C.rouge, 4.5, `opacity="${Math.sin(Math.PI * u).toFixed(2)}"`); }
+        return s;
+      } },
+    { nom: "Énergie lumineuse", decor: "herbe", sol: 240, t: "La lumière du Soleil transporte de l'énergie", x: "L'énergie lumineuse provenant du Soleil nous éclaire et nous chauffe.",
+      l: () => [{ p: "source" }, { l: "le Soleil" }, { sep: 1 }, { p: "Elle nous" }, { l: "éclaire" }, { l: "chauffe" }],
+      d(t) {
+        let s = S4.soleil(84, 80, 38, t);
+        for (let k = 0; k < 5; k++) for (let q = 0; q < 3; q++) {
+          const u = (t * 0.35 + q / 3 + k * 0.13) % 1, x1 = 146 + k * 6, y1 = 116 - k * 13, x2 = 376 + k * 26, y2 = 204 - k * 14, v = Math.min(1, u + 0.08);
+          s += S4.ligne(mix(x1, x2, u), mix(y1, y2, u), mix(x1, x2, v), mix(y1, y2, v), C.jaune, 5, `opacity="${Math.sin(Math.PI * u).toFixed(2)}"`);
+        }
+        const b = 3 * Math.sin(t * 1.2);
+        s += S4.trait("M450 250V180", "#5d9450", 7);
+        [[-1, 232], [1, 218]].forEach(([g, y]) => { s += S4.forme(`M450 ${y}Q${450 + g * 20} ${y - 32 + b} ${450 + g * 54} ${y - 18 + b}Q${450 + g * 34} ${y + 8} 450 ${y}Z`, C.feuille); });
+        for (let k = 0; k < 11; k++) { const a = k * 0.5712; s += S4.oval(450 + 25 * Math.cos(a), 164 + 25 * Math.sin(a), 15, 7.5, C.jaune, `transform="rotate(${k * 32.73} ${450 + 25 * Math.cos(a)} ${164 + 25 * Math.sin(a)})" stroke="#d9a21c" stroke-width="1"`); }
+        return s + S4.rond(450, 164, 17, "#7d5228") + S4.rond(450, 164, 10, "#996536");
+      } },
+    { nom: "Énergie nucléaire", decor: "mur", t: "L'énergie nucléaire est contenue dans le noyau des atomes", x: "Dans les centrales nucléaires, des noyaux d'uranium se cassent en deux et libèrent de l'énergie.",
+      l: () => [{ p: "combustible" }, { l: "l'uranium" }, { sep: 1 }, { p: "Le noyau se casse et" }, phase ? { v: "libère de l'énergie" } : { l: "..." }],
+      d(t) {
+        const u = t % 6, choc = 1.6, d = lisse((u - choc) / 1.4), op = Math.min(1, u / 0.3, (6 - u) / 0.4), f = borne((u - choc) / 0.12) * borne((choc + 0.9 - u) / 0.7), cy = 140;
+        phase = u >= choc ? 1 : 0;
+        let s = S4.panneau(18, 16, 524, 262, "#fff") + `<g opacity="${op}">`;
+        if (f > 0) for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; s += S4.ligne(280 + 52 * Math.cos(a), cy + 52 * Math.sin(a), 280 + 88 * Math.cos(a), cy + 88 * Math.sin(a), C.jaune, 6, `opacity="${f}"`); }
+        if (u < choc) s += S4.boule(mix(50, 242, u / choc), cy, 8.5, C.metal) + T(84, cy - 22, "neutron");
+        noyau.forEach(([x, y, p]) => { const sg = x + y * 0.3 > 0 ? 1 : -1, tr = u < choc ? 0.8 * Math.sin(t * 20 + x) : 0; s += S4.boule(280 + x + sg * d * 104 + tr, cy + y - sg * d * 14, 8.8, p ? C.rouge : C.metal); });
+        if (d > 0) [[-0.2, -0.72], [0.15, 0.78], [1.2, -0.45]].forEach(([a, b]) => { s += S4.boule(280 + a * d * 150, cy + b * d * 108, 8.5, C.metal); });
+        return s + "</g>" + T(280, 262, u < choc ? "noyau d'uranium" : "deux noyaux plus petits et des neutrons");
       } }
   ];
   let n = 0;
   const sc = S4.scene(cfg.svgId, {
-    h: 290, pose: 3, titre: "Illustration animée de la forme d'énergie choisie",
-    dessin({ t }) { return FORMES[n].d(t) + T(24, 34, FORMES[n].nom, { a: "start", s: 24, c: C.jaune, g: 1 }); }
+    h: 300, sol: () => FORMES[n].sol, decor: () => FORMES[n].decor, pose: 3, titre: "Illustration animée de la forme d'énergie choisie",
+    dessin({ t }) { return FORMES[n].d(t); },
+    fiche() { return { titre: FORMES[n].nom, l: FORMES[n].l() }; }
   });
   const prec = $(cfg.prevBtnId), suiv = $(cfg.nextBtnId);
-  function rendu() {
-    $(cfg.explainId).innerHTML = FORMES[n].txt;
+  function maj() {
+    S4.texte($(cfg.explainId), FORMES[n].t, FORMES[n].x);
     $(cfg.stepId).textContent = `${n + 1} / 6`;
     prec.disabled = n === 0; suiv.disabled = n === 5;
-    prec.style.opacity = n === 0 ? 0.4 : 1; suiv.style.opacity = n === 5 ? 0.4 : 1;
     sc.relance();
   }
-  prec.addEventListener("click", () => { if (n > 0) { n--; rendu(); } });
-  suiv.addEventListener("click", () => { if (n < 5) { n++; rendu(); } });
-  rendu();
+  prec.addEventListener("click", () => { if (n > 0) { n--; maj(); } });
+  suiv.addEventListener("click", () => { if (n < 5) { n++; maj(); } });
+  maj();
 }
 
 /* ---------- b. Les sources d'énergie ---------- */
 function initEnergySources(cfg) {
-  const { C, T, mix, borne } = S4, readout = S4.$(cfg.readoutId);
-  let renouv = false;
-  const STOCKS = [["pétrole", "#5d7f99"], ["gaz", C.vert], ["charbon", "#6d7771"], ["uranium", C.jaune]];
+  const { C, T, borne, rect } = S4, readout = S4.$(cfg.readoutId);
+  let renouv = false, reste = 1;
+  const STOCKS = [["pétrole", "#3d4b52"], ["gaz", C.pale], ["charbon", "#6a777d"], ["uranium", "#9ec45f"]];
   const VIG = [
     ["éolien", (x, t) => {
-      let s = S4.forme(`M${x - 4} 218L${x - 2} 116H${x + 2}L${x + 4} 218Z`, C.craie);
-      for (let i = 0; i < 3; i++) s += S4.groupe(`translate(${x} 114) rotate(${t * 90 + i * 120})`, S4.forme("M-3 0Q-7 -22 0 -48Q6 -22 3 0Z", C.craie));
-      return s + S4.rond(x, 114, 5, C.orange);
+      let s = S4.forme(`M${x - 5} 232L${x - 2.5} 116H${x + 2.5}L${x + 5} 232Z`, "#fff", `stroke="${C.trait}" stroke-width="1.5"`);
+      for (let k = 0; k < 3; k++) s += S4.groupe(`translate(${x} 114) rotate(${t * 90 + k * 120})`, S4.forme("M-3 0Q-8 -24 0 -52Q7 -24 3 0Z", "#fff", `stroke="${C.trait}" stroke-width="1.5"`));
+      return s + S4.rond(x, 114, 6, C.or);
     }],
-    ["solaire", (x, t) => S4.soleil(x - 14, 104, 17, t) + S4.groupe(`translate(${x} 188)`, S4.forme("M-38 12L-22 -26H40L26 12Z", "#5d86b5", `stroke="${C.craie}" stroke-width="2"`) + S4.trait("M-30 -7H33M-1 -26L-8 12M20 -26L9 12", C.craie, 1.2) + S4.ligne(0, 12, 0, 30, C.gris, 4))],
+    ["solaire", (x, t) => S4.soleil(x - 14, 104, 18, t) + S4.groupe(`translate(${x} 200)`, S4.ligne(0, 8, 0, 32, C.metal2, 6) + S4.forme("M-42 12L-26 -30H44L30 12Z", C.bleu, 'stroke="#fff" stroke-width="3"') + S4.trait("M-34 -9H37M-3 -30L-10 12M20 -30L10 12", "#fff", 1.6))],
     ["hydraulique", (x, t) => {
-      let s = S4.rect(x - 42, 120, 34, 98, C.bleu, 'opacity="0.55"') + S4.forme(`M${x - 8} 112H${x + 4}L${x + 20} 218H${x - 8}Z`, C.metal) + S4.rect(x + 18, 204, 26, 14, C.bleu, 'opacity="0.55"');
-      for (let i = 0; i < 5; i++) { const u = (t * 0.7 + i / 5) % 1; s += S4.rond(x + 8 + 26 * u, 124 + 82 * u * u + 6 * u, 3.6, "#cfe6f5"); }
+      let s = rect(x - 48, 130, 40, 102, C.ciel) + S4.forme(`M${x - 8} 120H${x + 6}L${x + 24} 232H${x - 8}Z`, C.metal) + S4.forme(`M${x + 2} 120H${x + 6}L${x + 24} 232H${x + 14}Z`, C.metal2) + rect(x + 22, 216, 26, 16, C.ciel);
+      for (let k = 0; k < 6; k++) { const u = (t * 0.7 + k / 6) % 1; s += S4.rond(x + 10 + 27 * u, 130 + 82 * u * u + 6 * u, 4, "#fff", `stroke="${C.ciel}" stroke-width="1.5"`); }
       return s;
     }],
     ["biomasse", (x, t) => {
       const b = 2.5 * Math.sin(t * 1.3);
-      let s = S4.ligne(x, 218, x + b * 0.5, 130, "#7dbb8e", 5);
-      [[200, 1], [184, -1], [166, 1], [150, -1]].forEach(([y, g], i) => { const l = 32 - i * 4; s += S4.forme(`M${x} ${y}Q${x + g * l * 0.5} ${y - 24 + b} ${x + g * l} ${y - 14 + b}Q${x + g * l * 0.7} ${y + 5} ${x} ${y}Z`, "#7dbb8e"); });
-      return s + S4.forme(`M${x + b * 0.5} 134Q${x - 9} 118 ${x + b} 104Q${x + 11} 118 ${x + b * 0.5} 134Z`, "#7dbb8e");
+      let s = S4.ligne(x, 232, x + b * 0.5, 136, "#5d9450", 6);
+      [[212, 1], [194, -1], [174, 1], [156, -1]].forEach(([y, g], k) => { const l = 36 - k * 4; s += S4.forme(`M${x} ${y}Q${x + g * l * 0.5} ${y - 27 + b} ${x + g * l} ${y - 15 + b}Q${x + g * l * 0.7} ${y + 6} ${x} ${y}Z`, C.feuille); });
+      return s + S4.forme(`M${x + b * 0.5} 140Q${x - 10} 122 ${x + b} 106Q${x + 12} 122 ${x + b * 0.5} 140Z`, C.feuille);
     }],
-    ["géothermique", (x, t) => {
-      let s = S4.rect(x - 42, 200, 84, 18, "#745840") + S4.forme(`M${x - 42} 218Q${x} 206 ${x + 42} 218Z`, C.corail) + S4.rect(x - 7, 168, 14, 42, C.metal);
-      for (let i = 0; i < 4; i++) { const u = (t * 0.4 + i / 4) % 1; s += S4.rond(x + 8 * Math.sin(u * 7 + i), 164 - 70 * u, 6 + 11 * u, C.craie, `opacity="${(0.55 * (1 - u)).toFixed(2)}"`); }
-      return s;
+    ["géothermie", (x, t) => {
+      let s = "";
+      for (let k = 0; k < 4; k++) { const u = (t * 0.4 + k / 4) % 1; s += S4.rond(x + 8 * Math.sin(u * 7 + k), 168 - 70 * u, 7 + 12 * u, "#fff", `opacity="${(0.95 * (1 - u)).toFixed(2)}"`); }
+      return s + S4.forme(`M${x - 26} 232L${x - 15} 172H${x + 15}L${x + 26} 232Z`, C.papier) + S4.forme(`M${x + 4} 172H${x + 15}L${x + 26} 232H${x + 8}Z`, C.papier2) + rect(x - 18, 168, 36, 7, C.or, 'rx="2"') + S4.trait(`M${x - 8} 258q4 -6 0 -12M${x + 8} 258q4 -6 0 -12`, C.rouge, 3.5);
     }]
   ];
   const sc = S4.scene(cfg.svgId, {
-    h: 270, pose: 3.5, titre: "Stocks qui se vident, ou sources qui se renouvellent",
+    h: 296, sol: 232, decor: () => renouv ? "herbe" : "ciel", pose: 3.5, titre: "Stocks qui se vident, ou sources qui se renouvellent",
     dessin({ t }) {
-      if (renouv) return S4.ligne(16, 218, 544, 218, C.gris, 2) + VIG.map(([nom, f], i) => { const x = 62 + i * 109; return f(x, t) + T(x, 246, nom, { s: 17 }); }).join("");
-      // stocks limités : les réservoirs se vident puis la scène recommence
+      if (renouv) return VIG.map(([nom, f], k) => { const x = 60 + k * 110; return f(x, t) + T(x, 284, nom, { s: 15 }); }).join("");
+      // coupe du sous-sol : les gisements se vident, puis la scène recommence
       const u = t % 10, p = borne((u - 0.8) / 7), op = Math.min(1, u / 0.3, (10 - u) / 0.4);
-      let s = "";
-      STOCKS.forEach(([nom, c], i) => {
-        const x = 78 + i * 135, H = 120, h = Math.max(0, H * (0.94 - p * [1.06, 1, 0.8, 0.94][i]));
-        s += S4.rect(x - 42, 82, 84, H, "rgba(255,255,255,0.03)", `rx="10" stroke="${C.gris}" stroke-width="2.5"`);
-        s += `<g opacity="${op}">${S4.rect(x - 38, 82 + H - 4 - h * 0.95, 76, h * 0.95, c, 'rx="6"')}</g>`;
-        s += T(x, 232, nom, { s: 19 });
+      reste = 1 - p;
+      let s = rect(0, 110, 826, 200, "#b98d63") + rect(0, 110, 826, 12, C.herbe) + rect(0, 122, 826, 34, "#cda677") + S4.trait("M0 190Q200 176 420 194T826 186", "#a87d54", 3);
+      STOCKS.forEach(([nom, c], k) => {
+        const x = 76 + k * 136, h = Math.max(0, 74 * (1 - p * [1.05, 1, 0.82, 0.95][k])), id = `${cfg.svgId}-s${k}`;
+        // tour d'extraction et puits
+        const pompe = p > 0 && h > 1 ? Math.sin(t * 4 + k) * 5 : 0;
+        s += S4.trait(`M${x - 16} 112L${x} 62L${x + 16} 112M${x - 10} 94H${x + 10}M${x - 5} 78H${x + 5}`, C.encre, 3.5) + rect(x - 5, 54 + pompe, 10, 10, C.or) + S4.ligne(x, 64 + pompe, x, 176, C.metal, 4);
+        s += `<clipPath id="${id}"><rect x="${x - 54}" y="172" width="108" height="78" rx="30"/></clipPath>` + rect(x - 54, 172, 108, 78, "#8f6540", 'rx="30"') + `<g clip-path="url(#${id})" opacity="${op}">${rect(x - 54, 250 - h, 108, h, c)}</g>` + rect(x - 54, 172, 108, 78, "none", `rx="30" stroke="${C.encre}" stroke-width="2.5"`);
+        s += T(x, 278, nom, { s: 16.5 });
       });
-      return s + T(280, 44, p >= 1 ? "les stocks s'épuisent" : "stocks sur Terre", { s: 20, c: p >= 1 ? C.corail : C.craie, i: 1 });
+      return s;
+    },
+    fiche() {
+      return renouv
+        ? { titre: "Renouvelables", l: [{ p: "Elles se renouvellent en permanence." }, { sep: 1 }, { p: "à l'échelle humaine" }, { v: "utilisables sans limite de durée" }] }
+        : { titre: "Non renouvelables", l: [{ p: "stock restant" }, { b: reste, c: reste < 0.25 ? C.rouge : C.or }, { sep: 1 }, { p: "stocks limités, ou renouvelés trop lentement" }, { v: "disparaîtront un jour", non: 1 }] };
     }
   });
-  const texte = () => {
-    readout.innerHTML = renouv
-      ? `Une source ${S4.fort("renouvelable", C.vert)} est exploitable sans limite de durée à l'échelle humaine : le vent, le Soleil, l'eau en mouvement, les végétaux et la chaleur de la Terre.`
-      : `Une source ${S4.fort("non renouvelable", C.corail)} disparaîtra un jour à cause de l'exploitation humaine : ses stocks sont limités ou se renouvellent beaucoup trop lentement.`;
+  const maj = () => {
+    if (renouv) S4.texte(readout, "Les sources renouvelables ne s'épuisent pas à l'échelle humaine", "Le vent, le Soleil, l'eau en mouvement, les végétaux et la chaleur de la Terre.");
+    else S4.texte(readout, "Les stocks de ces sources sont limités", "Le pétrole, le gaz et le charbon sont des sources fossiles. Avec l'uranium, ces sources disparaîtront un jour à cause de l'exploitation humaine.");
     sc.relance();
   };
-  S4.choix([cfg.btnNonRenouvId, cfg.btnRenouvId], i => { renouv = i === 1; texte(); });
-  texte();
+  S4.choix([cfg.btnNonRenouvId, cfg.btnRenouvId], k => { renouv = k === 1; maj(); });
+  maj();
 }
 
 /* ---------- c. La chaîne énergétique : la largeur des flèches suit l'énergie ---------- */
 function initEnergyChain(cfg) {
   const { C, T, nb } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.eRangeId);
-  const EX = [
-    { conv: ["pile"], entree: "chimique", taux: 0.8 },
-    { conv: ["centrale", "nucléaire"], entree: "nucléaire", taux: 0.33 }
-  ];
+  const EX = [{ nom: "La pile", conv: ["pile"], entree: "chimique", taux: 0.8 }, { nom: "La centrale nucléaire", conv: ["centrale", "nucléaire"], entree: "nucléaire", taux: 0.33 }];
   let n = 0, E = Number(range.value), k = EX[0].taux;
+  const val = () => { const e = Number(range.value), u = Math.round(e * EX[n].taux); return [e, u, e - u]; };
   const sc = S4.scene(cfg.svgId, {
-    h: 300, pose: 1, titre: "Chaîne énergétique : énergie exploitée, énergie utile et énergie dissipée",
+    h: 296, decor: "mur", pose: 1, titre: "Chaîne énergétique : énergie exploitée, énergie utile et énergie dissipée",
     dessin({ t, e }) {
       E = e(E, Number(range.value), 8); k = e(k, EX[n].taux, 6);
-      const w = E * 0.09, wu = w * k, wd = w - wu, y = 140, x1 = 210, x2 = 330;
-      const yu = y - w / 2 + wu / 2, yd = y + w / 2 - wd / 2, YU = 82, YD = 218;
-      const ruban = (yA, yB, l, c) => S4.forme(`M${x2} ${yA - l / 2}C${x2 + 60} ${yA - l / 2} ${x2 + 50} ${yB - l / 2} 430 ${yB - l / 2}V${yB - l / 2 - 9}L${446 + l * 0.22} ${yB}L430 ${yB + l / 2 + 9}V${yB + l / 2}C${x2 + 50} ${yB + l / 2} ${x2 + 60} ${yA + l / 2} ${x2} ${yA + l / 2}Z`, c, 'opacity="0.8"');
-      let s = S4.rect(20, y - w / 2, x1 - 20, w, C.bleu, 'opacity="0.8"') + ruban(yu, YU, wu, C.vert) + ruban(yd, YD, wd, C.corail);
-      // grains d'énergie : 1 grain sur 3 (centrale) ou 4 grains sur 5 (pile) devient utile
+      const w = E * 0.09, wu = w * k, wd = w - wu, y = 146, x1 = 190, x2 = 320, yu = y - w / 2 + wu / 2, yd = y + w / 2 - wd / 2, YU = 88, YD = 214;
+      const ruban = (yA, yB, l, c) => S4.forme(`M${x2} ${yA - l / 2}C${x2 + 60} ${yA - l / 2} ${x2 + 50} ${yB - l / 2} 430 ${yB - l / 2}V${yB - l / 2 - 10}L${450 + l * 0.22} ${yB}L430 ${yB + l / 2 + 10}V${yB + l / 2}C${x2 + 50} ${yB + l / 2} ${x2 + 60} ${yA + l / 2} ${x2} ${yA + l / 2}Z`, c);
+      let s = S4.panneau(16, 14, 528, 268) + S4.rect(30, y - w / 2, x1 - 30, w, C.ciel) + ruban(yu, YU, wu, "#4fa57d") + ruban(yd, YD, wd, C.or);
+      // grains d'énergie : 1 sur 3 (centrale) ou 4 sur 5 (pile) devient utile
       const bez = (a, b, u) => { const v = 1 - u; return [v * v * v * x2 + 3 * v * v * u * (x2 + 55) + 3 * v * u * u * (x2 + 55) + u * u * u * 432, v * v * v * a + 3 * v * v * u * a + 3 * v * u * u * b + u * u * u * b]; };
-      const G = 15, util = i => Math.floor((i + 1) * EX[n].taux + 1e-9) > Math.floor(i * EX[n].taux + 1e-9);
-      for (let i = 0; i < G; i++) {
-        const u = (t * 0.16 + i / G) % 1, dec = ((i * 7) % 5 - 2) / 6;
+      const G = 15, util = q => Math.floor((q + 1) * EX[n].taux + 1e-9) > Math.floor(q * EX[n].taux + 1e-9);
+      for (let q = 0; q < G; q++) {
+        const u = (t * 0.16 + q / G) % 1, dec = ((q * 7) % 5 - 2) / 6;
         let p;
-        if (u < 0.42) p = [20 + (x1 - 20) * u / 0.42, y + dec * w];
+        if (u < 0.42) p = [30 + (x1 - 30) * u / 0.42, y + dec * w];
         else if (u < 0.58) continue;
-        else p = util(i) ? bez(yu + dec * wu, YU + dec * wu, (u - 0.58) / 0.42) : bez(yd + dec * wd, YD + dec * wd, (u - 0.58) / 0.42);
-        s += S4.rond(p[0].toFixed(1), p[1].toFixed(1), 3.2, "#18261f", 'opacity="0.75"');
+        else p = util(q) ? bez(yu + dec * wu, YU + dec * wu, (u - 0.58) / 0.42) : bez(yd + dec * wd, YD + dec * wd, (u - 0.58) / 0.42);
+        s += S4.rond(p[0].toFixed(1), p[1].toFixed(1), 3.6, "#fff");
       }
       // convertisseur
-      s += `<ellipse cx="270" cy="${y}" rx="72" ry="54" fill="#22362c" stroke="${C.craie}" stroke-width="2.5"/>`;
-      EX[n].conv.forEach((m, i, l) => { s += T(270, y + 7 + (i - (l.length - 1) / 2) * 22, m, { s: 21, c: C.craie, g: 1 }); });
-      s += T(110, 222, "énergie " + EX[n].entree, { s: 18, c: C.bleu }) + T(110, 246, nb(E) + " J", { s: 21, c: C.craie });
-      s += T(470, 34, "énergie électrique", { s: 18, c: C.vert, a: "end" }) + T(476 + 0, 90, nb(E * k) + " J", { s: 21, c: C.craie, a: "start" });
-      s += T(470, 290, "énergie dissipée", { s: 18, c: C.corail, a: "end" }) + T(476, 226, nb(E - E * k) + " J", { s: 21, c: C.craie, a: "start" });
-      return s;
+      s += S4.oval(258, y + 4, 80, 56, "rgba(33,52,61,0.16)") + S4.oval(255, y, 80, 56, C.papier2, `stroke="${C.encre}" stroke-width="3"`);
+      EX[n].conv.forEach((m, q, l) => { s += T(255, y + 8 + (q - (l.length - 1) / 2) * 24, m, { h: 1, s: 22 }); });
+      s += T(100, 212, "énergie", { c: C.bleu }) + T(100, 230, EX[n].entree, { c: C.bleu }) + T(400, 36, "énergie électrique", { c: C.vert }) + T(400, 274, "énergie dissipée", { c: C.brun });
+      return s + T(500, YU + 7, nb(E * k) + " J", { h: 1, s: 20 }) + T(500, YD + 7, nb(E - E * k) + " J", { h: 1, s: 20 });
+    },
+    fiche() {
+      const [e, u, d] = val(), W = 200;
+      return { titre: EX[n].nom, l: [{ kv: ["exploitée", nb(e) + " J", C.bleu] }, { kv: ["utile", nb(u) + " J", C.vert] }, { kv: ["dissipée", nb(d) + " J", C.brun] }, { sep: 1 }, { h: 46, g: (y, x) => S4.rect(x, y + 4, W, 14, C.ciel, 'rx="3"') + S4.rect(x, y + 22, W * u / e - 1, 14, "#4fa57d", 'rx="3"') + S4.rect(x + W * u / e + 1, y + 22, W * d / e - 1, 14, C.or, 'rx="3"') }, { f: `${nb(u)} + ${nb(d)} = ${nb(e)}` }, { v: "énergie conservée" }] };
     }
   });
-  const texte = () => {
-    const e0 = Number(range.value), eu = Math.round(e0 * EX[n].taux);
-    readout.innerHTML = `E<sub>exploitée</sub> = E<sub>utile</sub> + E<sub>dissipée</sub><br>${S4.fort(nb(e0) + " J", C.bleu)} = ${S4.fort(nb(eu) + " J", C.vert)} + ${S4.fort(nb(e0 - eu) + " J", C.corail)} : l'énergie est <strong>conservée</strong>, elle n'est ni créée ni détruite.`;
+  const maj = () => {
+    S4.texte(readout, "Énergie exploitée = énergie utile + énergie dissipée", `${EX[n].nom} convertit l'énergie ${EX[n].entree} en énergie électrique. L'énergie n'est ni créée ni détruite : on retrouve tout à la sortie.`);
     sc.maj();
   };
-  range.addEventListener("input", texte);
-  S4.choix([cfg.btnPileId, cfg.btnCentraleId], i => { n = i; texte(); });
-  texte();
+  range.addEventListener("input", maj);
+  S4.choix([cfg.btnPileId, cfg.btnCentraleId], q => { n = q; maj(); });
+  maj();
 }
 
 /* ---------- d. La puissance : deux pompes vident la même cave ---------- */
 function initPowerComparison(cfg) {
-  const { C, T, nb, borne } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.pRangeId);
+  const { C, T, nb, borne, rect } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.pRangeId);
   const TRAVAIL = 3000, REF = 250; // énergie à convertir (J) et puissance de la pompe témoin (W)
   function cave(x, P, t, c) {
-    const T0 = TRAVAIL / P, p = borne(t / T0), h = 96 * (1 - p), fini = p >= 1, tourne = fini ? 0 : t;
-    let s = S4.trait(`M${x} 106H${x + 24}V232H${x + 216}V106H${x + 240}`, C.gris, 3);
-    if (h > 0.5) s += S4.rect(x + 26, 230 - h, 188, h, C.bleu, 'opacity="0.42"') + S4.ligne(x + 26, 230 - h, x + 214, 230 - h, C.bleu, 2);
+    const T0 = TRAVAIL / P, p = borne(t / T0), h = 92 * (1 - p), fini = p >= 1;
+    let s = rect(x + 20, 104, 190, 128, "#e9d8bf") + rect(x + 20, 104, 190, 128, "none", `stroke="#8f6540" stroke-width="6"`) + rect(x + 26, 100, 178, 10, LAB.wall);
+    for (let k = 0; k < 4; k++) s += rect(x + 24 + k * 12, 206 - k * 24, 13, 24 + k * 24 - 1, "#c7ab84");
+    if (h > 0.5) s += rect(x + 23, 229 - h, 184, h, C.ciel, 'opacity="0.72"') + S4.ligne(x + 23, 229 - h, x + 207, 229 - h, C.bleu, 2.5);
     // pompe et tuyau
-    s += S4.trait(`M${x + 120} 206V82Q${x + 120} 70 ${x + 132} 70H${x + 222}Q${x + 232} 70 ${x + 232} 80V88`, C.metal, 9) + S4.rect(x + 94, 200, 52, 30, c, 'rx="7"');
-    const a = tourne * P / 90;
-    s += S4.rond(x + 120, 215, 10, "#18261f") + S4.ligne(x + 120 - 8 * Math.cos(a), 215 - 8 * Math.sin(a), x + 120 + 8 * Math.cos(a), 215 + 8 * Math.sin(a), C.craie, 2.5);
-    if (!fini) { const n = Math.round(2 + P / 160); for (let i = 0; i < n; i++) { const u = (t * 2.2 + i / n) % 1; s += S4.rond(x + 232 + (i % 3 - 1) * 3.5, 90 + 16 * u, 3, C.bleu); } }
-    s += T(x + 120, 36, nb(P) + " W", { s: 25, c, g: 1 });
-    return s + T(x + 120, 268, nb(Math.min(t, T0), 1) + " s", { s: 26, c: fini ? C.jaune : C.craie, g: fini });
+    s += S4.trait(`M${x + 135} 206V80Q${x + 135} 66 ${x + 149} 66H${x + 220}Q${x + 234} 66 ${x + 234} 80V86`, C.metal2, 11) + rect(x + 106, 196, 58, 33, c, `rx="7" stroke="${C.encre}" stroke-width="2"`);
+    const a = (fini ? T0 : t) * P / 90;
+    s += S4.rond(x + 135, 212, 10.5, "#fff", `stroke="${C.encre}" stroke-width="2"`) + S4.ligne(x + 135 - 7 * Math.cos(a), 212 - 7 * Math.sin(a), x + 135 + 7 * Math.cos(a), 212 + 7 * Math.sin(a), C.encre, 3);
+    if (!fini) { const n = Math.round(2 + P / 160); for (let k = 0; k < n; k++) { const u = (t * 2.2 + k / n) % 1; s += S4.rond(x + 234 + (k % 3 - 1) * 4, 90 + 14 * u, 3.5, C.bleu); } }
+    return s + T(x + 120, 48, nb(P) + " W", { h: 1, s: 26, c: c === C.or ? C.brun : C.encre }) + S4.panneau(x + 66, 246, 98, 38, fini ? "#cfe6d3" : C.papier) + T(x + 115, 273, nb(Math.min(t, T0), 1) + " s", { h: 1, s: 25, c: fini ? "#1d5c45" : C.encre });
   }
   const sc = S4.scene(cfg.svgId, {
-    h: 285, pose: 2, titre: "Deux pompes de puissances différentes vident la même cave",
+    h: 296, decor: "mur", pose: 2, titre: "Deux pompes de puissances différentes vident la même cave",
     dessin({ t }) {
       const P = Number(range.value), fin = TRAVAIL / Math.min(P, REF) + 2.5, u = t % fin;
-      return cave(20, REF, u, C.metal) + cave(288, P, u, C.orange);
+      return rect(0, 104, 826, 200, "#b98d63") + rect(0, 104, 826, 11, C.herbe) + cave(16, REF, u, C.metal) + cave(288, P, u, C.or);
+    },
+    fiche() {
+      const P = Number(range.value), r = P / REF;
+      return { titre: "Vider la cave", l: [{ p: "même énergie à convertir" }, { f: nb(TRAVAIL) + " J" }, { sep: 1 }, { kv: ["250 W", "12,0 s"] }, { kv: [nb(P) + " W", nb(TRAVAIL / P, 1) + " s", C.brun] }, { v: r === 1 ? "même durée" : r > 1 ? `${nb(r, r % 1 ? 1 : 0)} fois plus vite` : "plus lentement", non: r < 1 }] };
     }
   });
-  const texte = () => {
-    const P = Number(range.value), t = TRAVAIL / P, r = P / REF;
-    readout.innerHTML = `Les deux pompes doivent convertir la même énergie : ${nb(TRAVAIL)} J. Celle de ${S4.fort(nb(P) + " W", "var(--orange)")} met ${S4.fort(nb(t, 1) + " s")}, celle de 250 W met 12,0 s.<br>` +
-      (r === 1 ? "Même puissance, même durée. Change la puissance pour comparer." : `Plus la puissance est grande, plus la conversion est <strong>rapide</strong>.`);
+  const maj = () => {
+    const P = Number(range.value);
+    S4.texte(readout, P === REF ? "Même puissance, même durée" : "Plus la puissance est grande, plus la conversion est rapide", "Les deux pompes doivent convertir la même quantité d'énergie. Change la puissance de la pompe orange et compare les chronomètres.");
     sc.relance();
   };
-  range.addEventListener("input", texte);
-  texte();
+  range.addEventListener("input", maj);
+  maj();
 }

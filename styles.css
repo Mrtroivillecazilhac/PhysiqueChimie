@@ -573,23 +573,26 @@ section h2{ font-size:1.6rem; color:var(--orange); }
 }
 
 /* ============================================================
-   SCÈNES ANIMÉES DE 4ème (.scene4, voir S4 dans animations-common.js) :
-   grand dessin en haut, réglages et explication dessous.
+   SCÈNES ANIMÉES DE 4ème (.scene4, voir animations-scenes-4eme.js) :
+   mêmes cadre, boutons et texte que les animations de 1ère.
    ============================================================ */
-.anim-zone.scene4{ display:block; }
-.scene4 .anim-wrap{ position:relative; width:100%; max-width:760px; margin:0 auto; overflow:hidden;
-  background:#101c16; border:1px solid var(--line); border-radius:14px; }
-.scene4 .anim-wrap > svg{ display:block; width:100%; height:auto; }
-.scene4 .anim-wrap > svg text{ font-family:var(--font-display); user-select:none; }
-.scene4 .anim-controls{ max-width:760px; margin:14px auto 0; }
-.scene4 .anim-controls label{ font-size:0.95rem; color:var(--chalk); margin-top:8px; }
-.scene4 .anim-controls input[type=range]{ accent-color:var(--orange); cursor:pointer; }
-.scene4 .anim-readout{ font-size:1.02rem; line-height:1.6; color:var(--chalk); margin-top:10px; min-height:3.2em; }
-.scene4-pause{ position:absolute; top:8px; right:8px; width:36px; height:36px; padding:8px; border-radius:50%;
-  border:1px solid var(--line); background:rgba(24,38,31,0.85); color:var(--chalk-dim); cursor:pointer; }
-.scene4-pause svg{ display:block; width:100%; height:100%; }
-.scene4-pause:hover, .scene4-pause:focus-visible{ color:var(--chalk); border-color:var(--orange); outline:none; }
-.scene4-choix{ max-width:760px; margin-left:auto; margin-right:auto; }
-.scene4-choix .toggle-btn{ font-size:0.92rem; border-style:solid; padding:9px 16px; border-radius:999px; }
-.scene4-choix .toggle-btn.active-hist{ background:var(--orange); border-color:var(--orange); font-weight:600; }
-@media (max-width:600px){ .scene4 .anim-wrap{ width:calc(100% + 40px); margin-left:-20px; } }
+.anim-zone.scene4{ display:block; border:1px solid rgba(242,237,225,.14); background:rgba(0,0,0,.18); border-radius:14px; padding:18px 20px; margin:12px 0 8px; }
+.scene4 .anim-wrap{ width:100%; border-radius:10px; overflow:hidden; }
+.scene4 .anim-wrap > svg, .scene4-fiche{ display:block; width:100%; height:auto; }
+.scene4 svg text{ user-select:none; -webkit-user-select:none; }
+.scene4-fiche{ margin-top:12px; }
+.scene4 .anim-controls{ min-width:0 !important; margin-top:.9em; }
+.scene4 .anim-controls label{ font-size:.95rem; color:var(--chalk-dim); margin-top:6px; }
+.scene4 .anim-controls input[type=range]{ accent-color:#e8c468; cursor:pointer; }
+.scene4 .anim-readout{ font-size:.95rem; line-height:1.5; color:var(--chalk); margin-top:.8em; min-height:4.6em; }
+.scene4-t{ font-family:var(--font-display); font-size:1.3em; color:#e8c468; line-height:1.25; margin-bottom:.15em; }
+.scene4 .toggle-row, .scene4 .actions{ display:flex; flex-wrap:wrap; justify-content:flex-start !important; gap:.45em; align-items:center; margin:0 0 .5em !important; }
+.scene4 .anim-controls button{ font-family:var(--font-display) !important; font-size:.98rem !important; font-weight:400; background:transparent; color:var(--chalk) !important;
+  border:1.5px solid rgba(242,237,225,.35) !important; border-radius:.55em; padding:.25em .75em !important; min-height:0; cursor:pointer; }
+.scene4 .anim-controls button:hover:not(:disabled){ border-color:var(--chalk) !important; }
+.scene4 .anim-controls button:focus-visible{ outline:2px solid #e8c468; outline-offset:2px; }
+.scene4 .anim-controls button:disabled{ opacity:.35; cursor:default; }
+.scene4 .anim-controls button.active-hist{ background:#e8c468; border-color:#e8c468 !important; color:#16261f !important; }
+.scene4 .anim-controls button.scene4-go{ background:#ee8434; border-color:#ee8434 !important; color:#16261f !important; font-weight:700; }
+.scene4 .anim-controls button.scene4-pause{ margin-left:auto; color:var(--chalk-dim) !important; min-width:6.4em; }
+@media (max-width:640px){ .anim-zone.scene4{ padding:12px; margin-left:-12px; margin-right:-12px; } .scene4 .anim-controls button{ min-height:40px; } }

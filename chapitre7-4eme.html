@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 7. Circuit électrique (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=scenes1">
-<script src="animations-common.js?v=scenes1"></script>
-<script src="animations-ch7-4eme.js?v=scenes1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes2">
+<script src="animations-common.js"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-scenes-4eme.js?v=1"></script>
+<script src="animations-ch7-4eme.js?v=scenes2"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -79,19 +81,20 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Observe le circuit fermé, puis clique sur "Diode" pour basculer son sens de branchement.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="ecFermeCours">Boucle fermée</button>
-      <button class="toggle-btn" id="ecOuvertCours">Boucle ouverte</button>
-      <button class="toggle-btn" id="ecDiodeCours">Diode</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="ecSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ecFermeCours">Boucle fermée</button>
+          <button class="toggle-btn" id="ecOuvertCours">Boucle ouverte</button>
+          <button class="toggle-btn" id="ecDiodeCours">Diode</button>
+        </div>
         <div class="anim-readout" id="ecReadoutCours"></div>
       </div>
     </div>
+    <!--schema:ec7--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 148" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="80" y="13" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Boucle fermée</tspan></text><rect x="30" y="40" width="112" height="72" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="73" cy="40" r="2.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="99" cy="40" r="2.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><line x1="73" y1="40" x2="99" y2="40" stroke="#1e1e1e" stroke-width="2.6"/><rect x="25" y="72" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="17" y1="72" x2="43" y2="72" stroke="#1e1e1e" stroke-width="2"/><line x1="24" y1="80" x2="36" y2="80" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="11" y="73" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="11" y="89" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><line x1="155.9" y1="81.7" x2="160.5" y2="83.7" stroke="#b85c12" stroke-width="1.6"/><line x1="147.7" y1="89.9" x2="149.7" y2="94.5" stroke="#b85c12" stroke-width="1.6"/><line x1="136.3" y1="89.9" x2="134.3" y2="94.5" stroke="#b85c12" stroke-width="1.6"/><line x1="128.1" y1="81.7" x2="123.5" y2="83.7" stroke="#b85c12" stroke-width="1.6"/><line x1="128.1" y1="70.3" x2="123.5" y2="68.3" stroke="#b85c12" stroke-width="1.6"/><line x1="136.3" y1="62.1" x2="134.3" y2="57.5" stroke="#b85c12" stroke-width="1.6"/><line x1="147.7" y1="62.1" x2="149.7" y2="57.5" stroke="#b85c12" stroke-width="1.6"/><line x1="155.9" y1="70.3" x2="160.5" y2="68.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="142" cy="76" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="133.5" y1="67.5" x2="150.5" y2="84.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="133.5" y1="84.5" x2="150.5" y2="67.5" stroke="#1e1e1e" stroke-width="1.5"/><path d="M55 35 L65 40 L55 45 L55 35" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><path d="M93 107 L83 112 L93 117 L93 107" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="84" y="140" font-size="12.5" text-anchor="middle" fill="#2f7a5d" font-weight="bold"><tspan>la lampe brille</tspan></text><text xml:space="preserve" x="256" y="13" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Boucle ouverte</tspan></text><rect x="206" y="40" width="112" height="72" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><rect x="249" y="36" width="26" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><circle cx="249" cy="40" r="2.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="275" cy="40" r="2.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><line x1="249" y1="40" x2="272" y2="26" stroke="#1e1e1e" stroke-width="2"/><rect x="201" y="72" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="193" y1="72" x2="219" y2="72" stroke="#1e1e1e" stroke-width="2"/><line x1="200" y1="80" x2="212" y2="80" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="187" y="73" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="187" y="89" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><circle cx="318" cy="76" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><line x1="309.5" y1="67.5" x2="326.5" y2="84.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="309.5" y1="84.5" x2="326.5" y2="67.5" stroke="#1e1e1e" stroke-width="1.5"/><text xml:space="preserve" x="260" y="140" font-size="12.5" text-anchor="middle" fill="#b8412c" font-weight="bold"><tspan>la lampe est éteinte</tspan></text><text xml:space="preserve" x="432" y="13" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Diode, sens passant</tspan></text><rect x="382" y="40" width="112" height="72" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><rect x="429" y="33" width="18" height="14" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="429" y1="40" x2="447" y2="40" stroke="#1e1e1e" stroke-width="1.6"/><path d="M429 31 L447 40 L429 49 L429 31" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.5" stroke-linejoin="round"/><line x1="447" y1="31" x2="447" y2="49" stroke="#1e1e1e" stroke-width="2.4"/><rect x="377" y="72" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="369" y1="72" x2="395" y2="72" stroke="#1e1e1e" stroke-width="2"/><line x1="376" y1="80" x2="388" y2="80" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="363" y="73" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="363" y="89" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><line x1="507.9" y1="81.7" x2="512.5" y2="83.7" stroke="#b85c12" stroke-width="1.6"/><line x1="499.7" y1="89.9" x2="501.7" y2="94.5" stroke="#b85c12" stroke-width="1.6"/><line x1="488.3" y1="89.9" x2="486.3" y2="94.5" stroke="#b85c12" stroke-width="1.6"/><line x1="480.1" y1="81.7" x2="475.5" y2="83.7" stroke="#b85c12" stroke-width="1.6"/><line x1="480.1" y1="70.3" x2="475.5" y2="68.3" stroke="#b85c12" stroke-width="1.6"/><line x1="488.3" y1="62.1" x2="486.3" y2="57.5" stroke="#b85c12" stroke-width="1.6"/><line x1="499.7" y1="62.1" x2="501.7" y2="57.5" stroke="#b85c12" stroke-width="1.6"/><line x1="507.9" y1="70.3" x2="512.5" y2="68.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="494" cy="76" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="485.5" y1="67.5" x2="502.5" y2="84.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="485.5" y1="84.5" x2="502.5" y2="67.5" stroke="#1e1e1e" stroke-width="1.5"/><path d="M407 35 L417 40 L407 45 L407 35" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><path d="M445 107 L435 112 L445 117 L445 107" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="436" y="140" font-size="12.5" text-anchor="middle" fill="#2f7a5d" font-weight="bold"><tspan>la lampe brille</tspan></text><text xml:space="preserve" x="608" y="13" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Diode, autre sens</tspan></text><rect x="558" y="40" width="112" height="72" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><rect x="605" y="33" width="18" height="14" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="605" y1="40" x2="623" y2="40" stroke="#1e1e1e" stroke-width="1.6"/><path d="M623 31 L605 40 L623 49 L623 31" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.5" stroke-linejoin="round"/><line x1="605" y1="31" x2="605" y2="49" stroke="#1e1e1e" stroke-width="2.4"/><rect x="553" y="72" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="545" y1="72" x2="571" y2="72" stroke="#1e1e1e" stroke-width="2"/><line x1="552" y1="80" x2="564" y2="80" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="539" y="73" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="539" y="89" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><circle cx="670" cy="76" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><line x1="661.5" y1="67.5" x2="678.5" y2="84.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="661.5" y1="84.5" x2="678.5" y2="67.5" stroke="#1e1e1e" stroke-width="1.5"/><text xml:space="preserve" x="612" y="140" font-size="12.5" text-anchor="middle" fill="#b8412c" font-weight="bold"><tspan>la lampe est éteinte</tspan></text></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -102,21 +105,22 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre série et dérivation, puis clique sur "Griller une lampe".</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="ctSerieCours">Série</button>
-      <button class="toggle-btn" id="ctDerivationCours">Dérivation</button>
-    </div>
-    <div class="actions" style="justify-content:flex-start; margin:10px 0;">
-      <button id="ctCasserCours">💡 Griller une lampe</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="ctSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ctSerieCours">Série</button>
+          <button class="toggle-btn" id="ctDerivationCours">Dérivation</button>
+        </div>
+        <div class="actions" style="justify-content:flex-start; margin:10px 0;">
+          <button id="ctCasserCours">💡 Griller une lampe</button>
+        </div>
         <div class="anim-readout" id="ctReadoutCours"></div>
       </div>
     </div>
+    <!--schema:ct7--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 146" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="26" y="36" width="122" height="74" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><rect x="21" y="70" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="13" y1="70" x2="39" y2="70" stroke="#1e1e1e" stroke-width="2"/><line x1="20" y1="78" x2="32" y2="78" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="7" y="71" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="7" y="87" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><line x1="83.9" y1="41.7" x2="88.5" y2="43.7" stroke="#b85c12" stroke-width="1.6"/><line x1="75.7" y1="49.9" x2="77.7" y2="54.5" stroke="#b85c12" stroke-width="1.6"/><line x1="64.3" y1="49.9" x2="62.3" y2="54.5" stroke="#b85c12" stroke-width="1.6"/><line x1="56.1" y1="41.7" x2="51.5" y2="43.7" stroke="#b85c12" stroke-width="1.6"/><line x1="56.1" y1="30.3" x2="51.5" y2="28.3" stroke="#b85c12" stroke-width="1.6"/><line x1="64.3" y1="22.1" x2="62.3" y2="17.5" stroke="#b85c12" stroke-width="1.6"/><line x1="75.7" y1="22.1" x2="77.7" y2="17.5" stroke="#b85c12" stroke-width="1.6"/><line x1="83.9" y1="30.3" x2="88.5" y2="28.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="70" cy="36" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="61.5" y1="27.5" x2="78.5" y2="44.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="61.5" y1="44.5" x2="78.5" y2="27.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="129.9" y1="41.7" x2="134.5" y2="43.7" stroke="#b85c12" stroke-width="1.6"/><line x1="121.7" y1="49.9" x2="123.7" y2="54.5" stroke="#b85c12" stroke-width="1.6"/><line x1="110.3" y1="49.9" x2="108.3" y2="54.5" stroke="#b85c12" stroke-width="1.6"/><line x1="102.1" y1="41.7" x2="97.5" y2="43.7" stroke="#b85c12" stroke-width="1.6"/><line x1="102.1" y1="30.3" x2="97.5" y2="28.3" stroke="#b85c12" stroke-width="1.6"/><line x1="110.3" y1="22.1" x2="108.3" y2="17.5" stroke="#b85c12" stroke-width="1.6"/><line x1="121.7" y1="22.1" x2="123.7" y2="17.5" stroke="#b85c12" stroke-width="1.6"/><line x1="129.9" y1="30.3" x2="134.5" y2="28.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="116" cy="36" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="107.5" y1="27.5" x2="124.5" y2="44.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="107.5" y1="44.5" x2="124.5" y2="27.5" stroke="#1e1e1e" stroke-width="1.5"/><text xml:space="preserve" x="70" y="67" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">1</tspan></text><text xml:space="preserve" x="116" y="67" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">2</tspan></text><path d="M93 105 L83 110 L93 115 L93 105" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="87" y="140" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>une seule boucle</tspan></text><rect x="200" y="36" width="122" height="74" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><rect x="195" y="70" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="187" y1="70" x2="213" y2="70" stroke="#1e1e1e" stroke-width="2"/><line x1="194" y1="78" x2="206" y2="78" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="181" y="71" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="181" y="87" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><circle cx="244" cy="36" r="12" fill="#ffffff" stroke="#b8412c" stroke-width="1.7"/><line x1="235.5" y1="27.5" x2="241" y2="33" stroke="#b8412c" stroke-width="1.7"/><line x1="235.5" y1="44.5" x2="241" y2="39" stroke="#b8412c" stroke-width="1.7"/><line x1="252.5" y1="27.5" x2="247" y2="33" stroke="#b8412c" stroke-width="1.7"/><line x1="252.5" y1="44.5" x2="247" y2="39" stroke="#b8412c" stroke-width="1.7"/><circle cx="290" cy="36" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><line x1="281.5" y1="27.5" x2="298.5" y2="44.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="281.5" y1="44.5" x2="298.5" y2="27.5" stroke="#1e1e1e" stroke-width="1.5"/><text xml:space="preserve" x="244" y="67" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">1</tspan></text><text xml:space="preserve" x="290" y="67" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">2</tspan></text><text xml:space="preserve" x="261" y="140" font-size="12.5" text-anchor="middle" fill="#b8412c" font-weight="bold"><tspan>L</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> grillée : L</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> s'éteint</tspan></text><text xml:space="preserve" x="174" y="13" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>En série</tspan></text><line x1="348" y1="6" x2="348" y2="136" stroke="#bdbdbd" stroke-width="1"/><rect x="378" y="36" width="122" height="74" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><line x1="440" y1="36" x2="440" y2="110" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="440" cy="36" r="2.8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="440" cy="110" r="2.8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><rect x="373" y="70" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="365" y1="70" x2="391" y2="70" stroke="#1e1e1e" stroke-width="2"/><line x1="372" y1="78" x2="384" y2="78" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="359" y="71" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="359" y="87" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><line x1="453.9" y1="79.7" x2="458.5" y2="81.7" stroke="#b85c12" stroke-width="1.6"/><line x1="445.7" y1="87.9" x2="447.7" y2="92.5" stroke="#b85c12" stroke-width="1.6"/><line x1="434.3" y1="87.9" x2="432.3" y2="92.5" stroke="#b85c12" stroke-width="1.6"/><line x1="426.1" y1="79.7" x2="421.5" y2="81.7" stroke="#b85c12" stroke-width="1.6"/><line x1="426.1" y1="68.3" x2="421.5" y2="66.3" stroke="#b85c12" stroke-width="1.6"/><line x1="434.3" y1="60.1" x2="432.3" y2="55.5" stroke="#b85c12" stroke-width="1.6"/><line x1="445.7" y1="60.1" x2="447.7" y2="55.5" stroke="#b85c12" stroke-width="1.6"/><line x1="453.9" y1="68.3" x2="458.5" y2="66.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="440" cy="74" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="431.5" y1="65.5" x2="448.5" y2="82.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="431.5" y1="82.5" x2="448.5" y2="65.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="513.9" y1="79.7" x2="518.5" y2="81.7" stroke="#b85c12" stroke-width="1.6"/><line x1="505.7" y1="87.9" x2="507.7" y2="92.5" stroke="#b85c12" stroke-width="1.6"/><line x1="494.3" y1="87.9" x2="492.3" y2="92.5" stroke="#b85c12" stroke-width="1.6"/><line x1="486.1" y1="79.7" x2="481.5" y2="81.7" stroke="#b85c12" stroke-width="1.6"/><line x1="486.1" y1="68.3" x2="481.5" y2="66.3" stroke="#b85c12" stroke-width="1.6"/><line x1="494.3" y1="60.1" x2="492.3" y2="55.5" stroke="#b85c12" stroke-width="1.6"/><line x1="505.7" y1="60.1" x2="507.7" y2="55.5" stroke="#b85c12" stroke-width="1.6"/><line x1="513.9" y1="68.3" x2="518.5" y2="66.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="500" cy="74" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="491.5" y1="65.5" x2="508.5" y2="82.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="491.5" y1="82.5" x2="508.5" y2="65.5" stroke="#1e1e1e" stroke-width="1.5"/><text xml:space="preserve" x="414" y="79" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">1</tspan></text><text xml:space="preserve" x="474" y="79" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">2</tspan></text><path d="M405 31 L415 36 L405 41 L405 31" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><path d="M465 31 L475 36 L465 41 L465 31" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="439" y="140" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>deux boucles</tspan></text><rect x="552" y="36" width="122" height="74" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><line x1="614" y1="36" x2="614" y2="110" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="614" cy="36" r="2.8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="614" cy="110" r="2.8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><rect x="547" y="70" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="539" y1="70" x2="565" y2="70" stroke="#1e1e1e" stroke-width="2"/><line x1="546" y1="78" x2="558" y2="78" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="533" y="71" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="533" y="87" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><circle cx="614" cy="74" r="12" fill="#ffffff" stroke="#b8412c" stroke-width="1.7"/><line x1="605.5" y1="65.5" x2="611" y2="71" stroke="#b8412c" stroke-width="1.7"/><line x1="605.5" y1="82.5" x2="611" y2="77" stroke="#b8412c" stroke-width="1.7"/><line x1="622.5" y1="65.5" x2="617" y2="71" stroke="#b8412c" stroke-width="1.7"/><line x1="622.5" y1="82.5" x2="617" y2="77" stroke="#b8412c" stroke-width="1.7"/><line x1="687.9" y1="79.7" x2="692.5" y2="81.7" stroke="#b85c12" stroke-width="1.6"/><line x1="679.7" y1="87.9" x2="681.7" y2="92.5" stroke="#b85c12" stroke-width="1.6"/><line x1="668.3" y1="87.9" x2="666.3" y2="92.5" stroke="#b85c12" stroke-width="1.6"/><line x1="660.1" y1="79.7" x2="655.5" y2="81.7" stroke="#b85c12" stroke-width="1.6"/><line x1="660.1" y1="68.3" x2="655.5" y2="66.3" stroke="#b85c12" stroke-width="1.6"/><line x1="668.3" y1="60.1" x2="666.3" y2="55.5" stroke="#b85c12" stroke-width="1.6"/><line x1="679.7" y1="60.1" x2="681.7" y2="55.5" stroke="#b85c12" stroke-width="1.6"/><line x1="687.9" y1="68.3" x2="692.5" y2="66.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="674" cy="74" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="665.5" y1="65.5" x2="682.5" y2="82.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="665.5" y1="82.5" x2="682.5" y2="65.5" stroke="#1e1e1e" stroke-width="1.5"/><text xml:space="preserve" x="588" y="79" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">1</tspan></text><text xml:space="preserve" x="648" y="79" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>L</tspan><tspan dy="3.1" font-size="9.4">2</tspan></text><path d="M579 31 L589 36 L579 41 L579 31" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><path d="M639 31 L649 36 L639 41 L639 31" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="613" y="140" font-size="12.5" text-anchor="middle" fill="#2f7a5d" font-weight="bold"><tspan>L</tspan><tspan dy="3" font-size="9">1</tspan><tspan dy="-3"> grillée : L</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3"> brille</tspan></text><text xml:space="preserve" x="526" y="13" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>En dérivation</tspan></text></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -127,16 +131,16 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 risques électriques.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="esCourtCircuitCours">Court-circuit</button>
-      <button class="toggle-btn" id="esElectrocutionCours">Électrocution</button>
-      <button class="toggle-btn" id="esSurintensiteCours">Surintensité</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="esSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="esCourtCircuitCours">Court-circuit</button>
+          <button class="toggle-btn" id="esElectrocutionCours">Électrocution</button>
+          <button class="toggle-btn" id="esSurintensiteCours">Surintensité</button>
+        </div>
         <div id="esIRowCours">
           <label>Intensité I (A)</label>
           <input type="range" id="esICours" min="0" max="35" value="10" step="1">
@@ -144,6 +148,7 @@
         <div class="anim-readout" id="esReadoutCours"></div>
       </div>
     </div>
+    <!--schema:es7--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 176" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="110" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Court-circuit</tspan></text><rect x="40" y="42" width="140" height="78" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><rect x="35" y="77" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="27" y1="77" x2="53" y2="77" stroke="#1e1e1e" stroke-width="2"/><line x1="34" y1="85" x2="46" y2="85" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="21" y="78" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="21" y="94" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><circle cx="180" cy="81" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><line x1="171.5" y1="72.5" x2="188.5" y2="89.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="171.5" y1="89.5" x2="188.5" y2="72.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="108" y1="42" x2="108" y2="120" stroke="#b8412c" stroke-width="4.5"/><path d="M108 92 C92.7 92 97.8 75 108 58 C118.2 75 123.3 92 108 92 Z" fill="#fbe3cd" stroke="#b85c12" stroke-width="1.4" stroke-linejoin="round"/><text xml:space="preserve" x="110" y="146" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>bornes reliées par un</tspan></text><text xml:space="preserve" x="110" y="161" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>très bon conducteur : incendie</tspan></text><text xml:space="preserve" x="350" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Électrocution</tspan></text><path d="M250 44 L306 44 L318 58" fill="none" stroke="#1e1e1e" stroke-width="4" stroke-linejoin="round"/><circle cx="352" cy="47" r="10.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><line x1="352" y1="57.2" x2="352" y2="91.2" stroke="#1e1e1e" stroke-width="2"/><line x1="352" y1="91.2" x2="341" y2="128" stroke="#1e1e1e" stroke-width="2"/><line x1="352" y1="91.2" x2="363" y2="128" stroke="#1e1e1e" stroke-width="2"/><line x1="352" y1="65.4" x2="337.3" y2="89.4" stroke="#1e1e1e" stroke-width="2"/><line x1="352" y1="65.4" x2="318" y2="60" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="130" x2="440" y2="130" stroke="#1e1e1e" stroke-width="1.6"/><path d="M322 62 L350 66 L350 92 L343 124" fill="none" stroke="#b85c12" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/><path d="M410 44 L436 88 L384 88 L410 44" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M412 54 L402 73 L410 73 L406 84 L418 67 L410 67 Z" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.8" stroke-linejoin="round"/><text xml:space="preserve" x="350" y="146" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>le courant traverserait</tspan></text><text xml:space="preserve" x="350" y="161" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>le corps : danger de mort</tspan></text><text xml:space="preserve" x="590" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Surintensité</tspan></text><rect x="520" y="40" width="46" height="58" rx="4" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><rect x="534" y="48" width="18" height="36" rx="2" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><rect x="536" y="50" width="14" height="14" rx="2" fill="#fbe3cd" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="543" y="113" font-size="12.5" text-anchor="middle" fill="#2f7a5d" font-weight="bold"><tspan>fermé</tspan></text><rect x="614" y="40" width="46" height="58" rx="4" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><rect x="628" y="48" width="18" height="36" rx="2" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><rect x="630" y="68" width="14" height="14" rx="2" fill="#f6d5cd" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="637" y="113" font-size="12.5" text-anchor="middle" fill="#b8412c" font-weight="bold"><tspan>ouvert</tspan></text><text xml:space="preserve" x="543" y="33" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan font-style="italic">I</tspan><tspan> ≤ 20 A</tspan></text><text xml:space="preserve" x="637" y="33" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan font-style="italic">I</tspan><tspan> &gt; 20 A</tspan></text><text xml:space="preserve" x="590" y="146" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>le disjoncteur ouvre le circuit</tspan></text><text xml:space="preserve" x="590" y="161" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>si </tspan><tspan font-style="italic">I</tspan><tspan> dépasse le seuil</tspan></text></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -158,15 +163,15 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle les intensités et bascule entre série et dérivation.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="ciSerieCours">Série</button>
-      <button class="toggle-btn" id="ciDerivationCours">Dérivation</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="ciSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ciSerieCours">Série</button>
+          <button class="toggle-btn" id="ciDerivationCours">Dérivation</button>
+        </div>
         <label>I₁ (A)</label>
         <input type="range" id="ciI1Cours" min="0" max="10" value="3" step="1">
         <label>I₂ (A) : utilisé seulement en dérivation</label>
@@ -174,6 +179,7 @@
         <div class="anim-readout" id="ciReadoutCours"></div>
       </div>
     </div>
+    <!--schema:ci7--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 160" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="160" y="14" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>En série</tspan></text><rect x="52" y="42" width="216" height="84" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><rect x="47" y="80" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="39" y1="80" x2="65" y2="80" stroke="#1e1e1e" stroke-width="2"/><line x1="46" y1="88" x2="58" y2="88" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="33" y="81" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="33" y="97" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><circle cx="110" cy="42" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><text xml:space="preserve" x="110" y="47" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><line x1="193.9" y1="47.7" x2="198.5" y2="49.7" stroke="#b85c12" stroke-width="1.6"/><line x1="185.7" y1="55.9" x2="187.7" y2="60.5" stroke="#b85c12" stroke-width="1.6"/><line x1="174.3" y1="55.9" x2="172.3" y2="60.5" stroke="#b85c12" stroke-width="1.6"/><line x1="166.1" y1="47.7" x2="161.5" y2="49.7" stroke="#b85c12" stroke-width="1.6"/><line x1="166.1" y1="36.3" x2="161.5" y2="34.3" stroke="#b85c12" stroke-width="1.6"/><line x1="174.3" y1="28.1" x2="172.3" y2="23.5" stroke="#b85c12" stroke-width="1.6"/><line x1="185.7" y1="28.1" x2="187.7" y2="23.5" stroke="#b85c12" stroke-width="1.6"/><line x1="193.9" y1="36.3" x2="198.5" y2="34.3" stroke="#b85c12" stroke-width="1.6"/><circle cx="180" cy="42" r="12" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="171.5" y1="33.5" x2="188.5" y2="50.5" stroke="#1e1e1e" stroke-width="1.5"/><line x1="171.5" y1="50.5" x2="188.5" y2="33.5" stroke="#1e1e1e" stroke-width="1.5"/><circle cx="268" cy="84" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><text xml:space="preserve" x="268" y="89" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><text xml:space="preserve" x="110" y="72" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan font-style="italic">I</tspan><tspan dy="3.1" font-size="9.4">1</tspan><tspan dy="-3.1"> = 3 A</tspan></text><text xml:space="preserve" x="248" y="89" font-size="13" text-anchor="end" fill="#1e1e1e"><tspan font-style="italic">I</tspan><tspan dy="3.1" font-size="9.4">2</tspan><tspan dy="-3.1"> = 3 A</tspan></text><path d="M141 37 L151 42 L141 47 L141 37" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><path d="M165 121 L155 126 L165 131 L165 121" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="160" y="152" font-size="13.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>loi d'unicité : </tspan><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.7">1</tspan><tspan dy="-3.2"> = </tspan><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.7">2</tspan></text><text xml:space="preserve" x="530" y="14" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>En dérivation</tspan></text><rect x="392" y="42" width="250" height="84" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.6"/><line x1="530" y1="42" x2="530" y2="126" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="530" cy="42" r="3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="530" cy="126" r="3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><rect x="387" y="80" width="10" height="8" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/><line x1="379" y1="80" x2="405" y2="80" stroke="#1e1e1e" stroke-width="2"/><line x1="386" y1="88" x2="398" y2="88" stroke="#1e1e1e" stroke-width="4.5"/><text xml:space="preserve" x="373" y="81" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="373" y="97" font-size="14" text-anchor="middle" fill="#1e1e1e"><tspan>−</tspan></text><circle cx="452" cy="42" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><text xml:space="preserve" x="452" y="47" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><circle cx="530" cy="68" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><text xml:space="preserve" x="530" y="73" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><line x1="541.1" y1="106.6" x2="545.7" y2="108.5" stroke="#b85c12" stroke-width="1.6"/><line x1="534.6" y1="113.1" x2="536.5" y2="117.7" stroke="#b85c12" stroke-width="1.6"/><line x1="525.4" y1="113.1" x2="523.5" y2="117.7" stroke="#b85c12" stroke-width="1.6"/><line x1="518.9" y1="106.6" x2="514.3" y2="108.5" stroke="#b85c12" stroke-width="1.6"/><line x1="518.9" y1="97.4" x2="514.3" y2="95.5" stroke="#b85c12" stroke-width="1.6"/><line x1="525.4" y1="90.9" x2="523.5" y2="86.3" stroke="#b85c12" stroke-width="1.6"/><line x1="534.6" y1="90.9" x2="536.5" y2="86.3" stroke="#b85c12" stroke-width="1.6"/><line x1="541.1" y1="97.4" x2="545.7" y2="95.5" stroke="#b85c12" stroke-width="1.6"/><circle cx="530" cy="102" r="9" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="523.6" y1="95.6" x2="536.4" y2="108.4" stroke="#1e1e1e" stroke-width="1.5"/><line x1="523.6" y1="108.4" x2="536.4" y2="95.6" stroke="#1e1e1e" stroke-width="1.5"/><circle cx="642" cy="68" r="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.7"/><text xml:space="preserve" x="642" y="73" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><line x1="653.1" y1="106.6" x2="657.7" y2="108.5" stroke="#b85c12" stroke-width="1.6"/><line x1="646.6" y1="113.1" x2="648.5" y2="117.7" stroke="#b85c12" stroke-width="1.6"/><line x1="637.4" y1="113.1" x2="635.5" y2="117.7" stroke="#b85c12" stroke-width="1.6"/><line x1="630.9" y1="106.6" x2="626.3" y2="108.5" stroke="#b85c12" stroke-width="1.6"/><line x1="630.9" y1="97.4" x2="626.3" y2="95.5" stroke="#b85c12" stroke-width="1.6"/><line x1="637.4" y1="90.9" x2="635.5" y2="86.3" stroke="#b85c12" stroke-width="1.6"/><line x1="646.6" y1="90.9" x2="648.5" y2="86.3" stroke="#b85c12" stroke-width="1.6"/><line x1="653.1" y1="97.4" x2="657.7" y2="95.5" stroke="#b85c12" stroke-width="1.6"/><circle cx="642" cy="102" r="9" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.7"/><line x1="635.6" y1="95.6" x2="648.4" y2="108.4" stroke="#1e1e1e" stroke-width="1.5"/><line x1="635.6" y1="108.4" x2="648.4" y2="95.6" stroke="#1e1e1e" stroke-width="1.5"/><text xml:space="preserve" x="452" y="72" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan font-style="italic">I</tspan><tspan> = 5 A</tspan></text><text xml:space="preserve" x="550" y="73" font-size="13" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">I</tspan><tspan dy="3.1" font-size="9.4">1</tspan><tspan dy="-3.1"> = 3 A</tspan></text><text xml:space="preserve" x="660" y="73" font-size="13" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">I</tspan><tspan dy="3.1" font-size="9.4">2</tspan></text><text xml:space="preserve" x="660" y="90" font-size="13" text-anchor="start" fill="#1e1e1e"><tspan>= 2 A</tspan></text><path d="M487 37 L497 42 L487 47 L487 37" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><path d="M583 37 L593 42 L583 47 L583 37" fill="#b85c12" stroke="#b85c12" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="530" y="152" font-size="13.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>loi d'additivité : </tspan><tspan font-style="italic">I</tspan><tspan> = </tspan><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.7">1</tspan><tspan dy="-3.2"> + </tspan><tspan font-style="italic">I</tspan><tspan dy="3.2" font-size="9.7">2</tspan><tspan dy="-3.2">, soit 5 = 3 + 2</tspan></text></svg></div><!--/schema-->
   </section>
 
 </div>
@@ -219,16 +225,16 @@
   <section>
     <h2>Le circuit électrique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Observe le circuit fermé, puis clique sur "Diode" pour basculer son sens de branchement.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="ecFerme">Boucle fermée</button>
-      <button class="toggle-btn" id="ecOuvert">Boucle ouverte</button>
-      <button class="toggle-btn" id="ecDiode">Diode</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="ecSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ecFerme">Boucle fermée</button>
+          <button class="toggle-btn" id="ecOuvert">Boucle ouverte</button>
+          <button class="toggle-btn" id="ecDiode">Diode</button>
+        </div>
         <div class="anim-readout" id="ecReadout"></div>
       </div>
     </div>
@@ -238,18 +244,18 @@
   <section>
     <h2>Les différents types de circuit</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre série et dérivation, puis clique sur "Griller une lampe".</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="ctSerie">Série</button>
-      <button class="toggle-btn" id="ctDerivation">Dérivation</button>
-    </div>
-    <div class="actions" style="justify-content:flex-start; margin:10px 0;">
-      <button id="ctCasser">💡 Griller une lampe</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="ctSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ctSerie">Série</button>
+          <button class="toggle-btn" id="ctDerivation">Dérivation</button>
+        </div>
+        <div class="actions" style="justify-content:flex-start; margin:10px 0;">
+          <button id="ctCasser">💡 Griller une lampe</button>
+        </div>
         <div class="anim-readout" id="ctReadout"></div>
       </div>
     </div>
@@ -259,16 +265,16 @@
   <section>
     <h2>La sécurité électrique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 risques électriques.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="esCourtCircuit">Court-circuit</button>
-      <button class="toggle-btn" id="esElectrocution">Électrocution</button>
-      <button class="toggle-btn" id="esSurintensite">Surintensité</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="esSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="esCourtCircuit">Court-circuit</button>
+          <button class="toggle-btn" id="esElectrocution">Électrocution</button>
+          <button class="toggle-btn" id="esSurintensite">Surintensité</button>
+        </div>
         <div id="esIRow">
           <label>Intensité I (A)</label>
           <input type="range" id="esI" min="0" max="35" value="10" step="1">
@@ -282,15 +288,15 @@
   <section>
     <h2>L'intensité du courant électrique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle les intensités et bascule entre série et dérivation.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="ciSerie">Série</button>
-      <button class="toggle-btn" id="ciDerivation">Dérivation</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="ciSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ciSerie">Série</button>
+          <button class="toggle-btn" id="ciDerivation">Dérivation</button>
+        </div>
         <label>I₁ (A)</label>
         <input type="range" id="ciI1" min="0" max="10" value="3" step="1">
         <label>I₂ (A) : utilisé seulement en dérivation</label>

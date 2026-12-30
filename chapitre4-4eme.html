@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 4. Les mouvements (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=scenes1">
-<script src="animations-common.js?v=scenes1"></script>
-<script src="animations-ch4-4eme.js?v=scenes1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes2">
+<script src="animations-common.js"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-scenes-4eme.js?v=1"></script>
+<script src="animations-ch4-4eme.js?v=scenes2"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -75,18 +77,19 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux référentiels : observe si le parachutiste A est en mouvement ou immobile.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="rmSolCours">Référentiel sol</button>
-      <button class="toggle-btn" id="rmParachutisteCours">Référentiel parachutiste B</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="rmSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="rmSolCours">Référentiel sol</button>
+          <button class="toggle-btn" id="rmParachutisteCours">Référentiel parachutiste B</button>
+        </div>
         <div class="anim-readout" id="rmReadoutCours"></div>
       </div>
     </div>
+    <!--schema:rm4--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 214" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="1" y="1" width="340" height="210" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="171" y="18" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Référentiel : sol</tspan></text><path d="M73 50 Q74 32 90 32 Q106 32 107 50 Q98 45 90 50 Q82 45 73 50 Z" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.3" stroke-linejoin="round"/><line x1="73" y1="50" x2="90" y2="65" stroke="#bdbdbd" stroke-width="0.9"/><line x1="90" y1="50" x2="90" y2="65" stroke="#bdbdbd" stroke-width="0.9"/><line x1="107" y1="50" x2="90" y2="65" stroke="#bdbdbd" stroke-width="0.9"/><circle cx="90" cy="67" r="2.5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.2"/><line x1="90" y1="70" x2="90" y2="82" stroke="#bdbdbd" stroke-width="1.6"/><path d="M73 86 Q74 68 90 68 Q106 68 107 86 Q98 81 90 86 Q82 81 73 86 Z" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.3" stroke-linejoin="round"/><line x1="73" y1="86" x2="90" y2="101" stroke="#bdbdbd" stroke-width="0.9"/><line x1="90" y1="86" x2="90" y2="101" stroke="#bdbdbd" stroke-width="0.9"/><line x1="107" y1="86" x2="90" y2="101" stroke="#bdbdbd" stroke-width="0.9"/><circle cx="90" cy="103" r="2.5" fill="#ffffff" stroke="#bdbdbd" stroke-width="1.2"/><line x1="90" y1="106" x2="90" y2="118" stroke="#bdbdbd" stroke-width="1.6"/><path d="M73 130 Q74 112 90 112 Q106 112 107 130 Q98 125 90 130 Q82 125 73 130 Z" fill="#fbe3cd" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><line x1="73" y1="130" x2="90" y2="145" stroke="#1e1e1e" stroke-width="0.9"/><line x1="90" y1="130" x2="90" y2="145" stroke="#1e1e1e" stroke-width="0.9"/><line x1="107" y1="130" x2="90" y2="145" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="90" cy="145.4" r="2.2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><line x1="90" y1="147.6" x2="90" y2="155" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="155" x2="87.6" y2="163" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="155" x2="92.4" y2="163" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="149.4" x2="86.8" y2="154.6" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="149.4" x2="93.2" y2="154.6" stroke="#1e1e1e" stroke-width="2"/><text xml:space="preserve" x="90" y="124" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><circle cx="122" cy="70" r="3.5" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="122" cy="106" r="3.5" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="122" cy="150" r="3.5" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="132" y="74" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">t</tspan><tspan dy="2.9" font-size="8.6">1</tspan></text><text xml:space="preserve" x="132" y="110" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">t</tspan><tspan dy="2.9" font-size="8.6">2</tspan></text><text xml:space="preserve" x="132" y="154" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">t</tspan><tspan dy="2.9" font-size="8.6">3</tspan></text><path d="M245 114 Q246 96 262 96 Q278 96 279 114 Q270 109 262 114 Q254 109 245 114 Z" fill="#d6e4f4" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><line x1="245" y1="114" x2="262" y2="129" stroke="#1e1e1e" stroke-width="0.9"/><line x1="262" y1="114" x2="262" y2="129" stroke="#1e1e1e" stroke-width="0.9"/><line x1="279" y1="114" x2="262" y2="129" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="262" cy="129.4" r="2.2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><line x1="262" y1="131.6" x2="262" y2="139" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="139" x2="259.6" y2="147" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="139" x2="264.4" y2="147" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="133.4" x2="258.8" y2="138.6" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="133.4" x2="265.2" y2="138.6" stroke="#1e1e1e" stroke-width="2"/><text xml:space="preserve" x="262" y="108" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>B</tspan></text><line x1="262" y1="152" x2="262" y2="163.1" stroke="#2f5f99" stroke-width="1.8"/><polygon points="262,168 264.9,161.6 259.1,161.6" fill="#2f5f99"/><line x1="90" y1="168" x2="90" y2="173.1" stroke="#b85c12" stroke-width="1.8"/><polygon points="90,178 92.9,171.6 87.1,171.6" fill="#b85c12"/><line x1="11" y1="184" x2="331" y2="184" stroke="#1e1e1e" stroke-width="1.8"/><line x1="19" y1="184" x2="11" y2="192" stroke="#777777" stroke-width="1"/><line x1="39" y1="184" x2="31" y2="192" stroke="#777777" stroke-width="1"/><line x1="59" y1="184" x2="51" y2="192" stroke="#777777" stroke-width="1"/><line x1="79" y1="184" x2="71" y2="192" stroke="#777777" stroke-width="1"/><line x1="99" y1="184" x2="91" y2="192" stroke="#777777" stroke-width="1"/><line x1="119" y1="184" x2="111" y2="192" stroke="#777777" stroke-width="1"/><line x1="139" y1="184" x2="131" y2="192" stroke="#777777" stroke-width="1"/><line x1="159" y1="184" x2="151" y2="192" stroke="#777777" stroke-width="1"/><line x1="179" y1="184" x2="171" y2="192" stroke="#777777" stroke-width="1"/><line x1="199" y1="184" x2="191" y2="192" stroke="#777777" stroke-width="1"/><line x1="219" y1="184" x2="211" y2="192" stroke="#777777" stroke-width="1"/><line x1="239" y1="184" x2="231" y2="192" stroke="#777777" stroke-width="1"/><line x1="259" y1="184" x2="251" y2="192" stroke="#777777" stroke-width="1"/><line x1="279" y1="184" x2="271" y2="192" stroke="#777777" stroke-width="1"/><line x1="299" y1="184" x2="291" y2="192" stroke="#777777" stroke-width="1"/><line x1="319" y1="184" x2="311" y2="192" stroke="#777777" stroke-width="1"/><text xml:space="preserve" x="200" y="60" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>A occupe des positions</tspan></text><text xml:space="preserve" x="200" y="76" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>de plus en plus basses :</tspan></text><text xml:space="preserve" x="200" y="92" font-size="13" text-anchor="start" fill="#b85c12" font-weight="bold"><tspan>en mouvement</tspan></text><g transform="translate(358 0)"><rect x="1" y="1" width="340" height="210" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="171" y="18" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Référentiel : parachutiste B</tspan></text><path d="M73 80 Q74 62 90 62 Q106 62 107 80 Q98 75 90 80 Q82 75 73 80 Z" fill="#fbe3cd" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><line x1="73" y1="80" x2="90" y2="95" stroke="#1e1e1e" stroke-width="0.9"/><line x1="90" y1="80" x2="90" y2="95" stroke="#1e1e1e" stroke-width="0.9"/><line x1="107" y1="80" x2="90" y2="95" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="90" cy="95.4" r="2.2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><line x1="90" y1="97.6" x2="90" y2="105" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="105" x2="87.6" y2="113" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="105" x2="92.4" y2="113" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="99.4" x2="86.8" y2="104.6" stroke="#1e1e1e" stroke-width="2"/><line x1="90" y1="99.4" x2="93.2" y2="104.6" stroke="#1e1e1e" stroke-width="2"/><text xml:space="preserve" x="90" y="74" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><circle cx="122" cy="100" r="3.5" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="132" y="104" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">t</tspan><tspan dy="2.9" font-size="8.6">1</tspan><tspan dy="-2.9">, </tspan><tspan font-style="italic">t</tspan><tspan dy="2.9" font-size="8.6">2</tspan><tspan dy="-2.9">, </tspan><tspan font-style="italic">t</tspan><tspan dy="2.9" font-size="8.6">3</tspan></text><path d="M245 64 Q246 46 262 46 Q278 46 279 64 Q270 59 262 64 Q254 59 245 64 Z" fill="#d6e4f4" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><line x1="245" y1="64" x2="262" y2="79" stroke="#1e1e1e" stroke-width="0.9"/><line x1="262" y1="64" x2="262" y2="79" stroke="#1e1e1e" stroke-width="0.9"/><line x1="279" y1="64" x2="262" y2="79" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="262" cy="79.4" r="2.2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><line x1="262" y1="81.6" x2="262" y2="89" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="89" x2="259.6" y2="97" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="89" x2="264.4" y2="97" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="83.4" x2="258.8" y2="88.6" stroke="#1e1e1e" stroke-width="2"/><line x1="262" y1="83.4" x2="265.2" y2="88.6" stroke="#1e1e1e" stroke-width="2"/><text xml:space="preserve" x="262" y="58" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>B</tspan></text><line x1="11" y1="184" x2="331" y2="184" stroke="#1e1e1e" stroke-width="1.8"/><line x1="19" y1="184" x2="11" y2="192" stroke="#777777" stroke-width="1"/><line x1="39" y1="184" x2="31" y2="192" stroke="#777777" stroke-width="1"/><line x1="59" y1="184" x2="51" y2="192" stroke="#777777" stroke-width="1"/><line x1="79" y1="184" x2="71" y2="192" stroke="#777777" stroke-width="1"/><line x1="99" y1="184" x2="91" y2="192" stroke="#777777" stroke-width="1"/><line x1="119" y1="184" x2="111" y2="192" stroke="#777777" stroke-width="1"/><line x1="139" y1="184" x2="131" y2="192" stroke="#777777" stroke-width="1"/><line x1="159" y1="184" x2="151" y2="192" stroke="#777777" stroke-width="1"/><line x1="179" y1="184" x2="171" y2="192" stroke="#777777" stroke-width="1"/><line x1="199" y1="184" x2="191" y2="192" stroke="#777777" stroke-width="1"/><line x1="219" y1="184" x2="211" y2="192" stroke="#777777" stroke-width="1"/><line x1="239" y1="184" x2="231" y2="192" stroke="#777777" stroke-width="1"/><line x1="259" y1="184" x2="251" y2="192" stroke="#777777" stroke-width="1"/><line x1="279" y1="184" x2="271" y2="192" stroke="#777777" stroke-width="1"/><line x1="299" y1="184" x2="291" y2="192" stroke="#777777" stroke-width="1"/><line x1="319" y1="184" x2="311" y2="192" stroke="#777777" stroke-width="1"/><line x1="176" y1="178" x2="176" y2="153.6" stroke="#2f7a5d" stroke-width="2"/><polygon points="176,148 172.7,155.3 179.3,155.3" fill="#2f7a5d"/><text xml:space="preserve" x="186" y="168" font-size="12.5" text-anchor="start" fill="#2f7a5d"><tspan>le sol monte</tspan></text><text xml:space="preserve" x="171" y="40" font-size="12" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A reste à la même place par rapport à B : immobile</tspan></text></g></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -101,19 +104,20 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 types de trajectoire.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="trRectiligneCours">Rectiligne</button>
-      <button class="toggle-btn" id="trCirculaireCours">Circulaire</button>
-      <button class="toggle-btn" id="trCurviligneCours">Curviligne</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="trSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="trRectiligneCours">Rectiligne</button>
+          <button class="toggle-btn" id="trCirculaireCours">Circulaire</button>
+          <button class="toggle-btn" id="trCurviligneCours">Curviligne</button>
+        </div>
         <div class="anim-readout" id="trReadoutCours"></div>
       </div>
     </div>
+    <!--schema:tr4--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 136" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="110" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>rectiligne</tspan></text><line x1="20" y1="76" x2="200" y2="76" stroke="#b85c12" stroke-width="2"/><circle cx="20" cy="76" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="56" cy="76" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="92" cy="76" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="128" cy="76" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="164" cy="76" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="200" cy="76" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="110" y="130" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>une portion de droite</tspan></text><text xml:space="preserve" x="340" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>circulaire</tspan></text><circle cx="340" cy="68" r="40" fill="none" stroke="#b85c12" stroke-width="2"/><circle cx="380" cy="68" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="374.6" cy="88" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="360" cy="102.6" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="340" cy="108" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="320" cy="102.6" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="305.4" cy="88" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="300" cy="68" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="305.4" cy="48" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="320" cy="33.4" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="340" cy="28" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="360" cy="33.4" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="374.6" cy="48" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="340" cy="68" r="2.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="340" y="130" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>un cercle, ou une portion de cercle</tspan></text><text xml:space="preserve" x="580" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>curviligne</tspan></text><path d="M480 45.3 L482 43.9 L484 42.7 L486 41.7 L488 40.7 L490 39.9 L492 39.2 L494 38.6 L496 38.2 L498 37.9 L500 37.8 L502 37.8 L504 37.9 L506 38.2 L508 38.6 L510 39.2 L512 39.9 L514 40.7 L516 41.6 L518 42.7 L520 43.8 L522 45.1 L524 46.5 L526 47.9 L528 49.5 L530 51.1 L532 52.8 L534 54.5 L536 56.3 L538 58.1 L540 59.9 L542 61.7 L544 63.6 L546 65.4 L548 67.2 L550 69 L552 70.8 L554 72.5 L556 74.2 L558 75.8 L560 77.3 L562 78.8 L564 80.1 L566 81.4 L568 82.6 L570 83.7 L572 84.6 L574 85.5 L576 86.2 L578 86.8 L580 87.3 L582 87.7 L584 88 L586 88.1 L588 88.1 L590 88 L592 87.7 L594 87.4 L596 86.9 L598 86.3 L600 85.6 L602 84.8 L604 84 L606 83 L608 81.9 L610 80.8 L612 79.6 L614 78.4 L616 77.1 L618 75.7 L620 74.3 L622 72.9 L624 71.5 L626 70 L628 68.6 L630 67.2 L632 65.7 L634 64.3 L636 63 L638 61.7 L640 60.4 L642 59.2 L644 58 L646 57 L648 55.9 L650 55 L652 54.2 L654 53.4 L656 52.8 L658 52.2 L660 51.7 L662 51.4 L664 51.1 L666 51 L668 51 L670 51 L672 51.2 L674 51.5 L676 51.8 L678 52.3 L680 52.9" fill="none" stroke="#b85c12" stroke-width="2" stroke-linejoin="round"/><circle cx="480" cy="45.3" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="500" cy="37.8" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="520" cy="43.8" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="540" cy="59.9" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="560" cy="77.3" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="580" cy="87.3" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="600" cy="85.6" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="620" cy="74.3" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="640" cy="60.4" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="660" cy="51.7" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="680" cy="52.9" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="580" y="130" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>une portion de courbe</tspan></text></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -122,22 +126,22 @@
       <span class="box-label">📘 Définition</span>
       Un objet qui parcourt la distance d pendant la durée t possède, sur l'ensemble du parcours, une vitesse v.
     </div>
-    <div class="formula">v = <span class="frac"><span class="num">d</span><span class="den">t</span></span> (m/s, avec d en m et t en s)</div>
+    <div class="formula">v = <span class="frac"><span class="num">d</span><span class="den">t</span></span><div style="font-size:0.72em; color:var(--chalk-dim); margin-top:6px;">avec d en m, t en s et v en m/s</div></div>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
       La direction et le sens sont des propriétés de la vitesse. Pour une trajectoire rectiligne, la direction est fixe. Pour une trajectoire non rectiligne, la direction change au cours du temps.
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle d et t, et bascule entre les deux types de trajectoire.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="svRectiligneCours">Trajectoire rectiligne</button>
-      <button class="toggle-btn" id="svNonRectiligneCours">Trajectoire non rectiligne</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="svSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="svRectiligneCours">Trajectoire rectiligne</button>
+          <button class="toggle-btn" id="svNonRectiligneCours">Trajectoire non rectiligne</button>
+        </div>
         <label>Distance d (m)</label>
         <input type="range" id="svDCours" min="10" max="200" value="50" step="5">
         <label>Durée t (s)</label>
@@ -145,6 +149,7 @@
         <div class="anim-readout" id="svReadoutCours"></div>
       </div>
     </div>
+    <!--schema:sv4--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 164" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="170" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Trajectoire rectiligne</tspan></text><line x1="20" y1="86" x2="320" y2="86" stroke="#1e1e1e" stroke-width="1.6"/><path d="M96 81 v-8 q1 -4 7 -5 l7 -9 h16 l8 9 q9 1 10 6 v7 Z" fill="#d6e4f4" stroke="#1e1e1e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="108" cy="81" r="5.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="133" cy="81" r="5.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><line x1="112" y1="48" x2="175" y2="48" stroke="#b85c12" stroke-width="2.8"/><polygon points="182,48 172.9,43.9 172.9,52.1" fill="#b85c12"/><text xml:space="preserve" x="192" y="53" font-size="17" text-anchor="start" fill="#b85c12"><tspan font-style="italic">v</tspan></text><line x1="50" y1="80" x2="50" y2="96" stroke="#1e1e1e" stroke-width="1.3"/><line x1="290" y1="80" x2="290" y2="96" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="50" y="112" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>A</tspan></text><text xml:space="preserve" x="290" y="112" font-size="14" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>B</tspan></text><line x1="170" y1="107" x2="275.8" y2="107" stroke="#1e1e1e" stroke-width="1.2"/><polygon points="280,107 274.5,104.6 274.5,109.4" fill="#1e1e1e"/><line x1="170" y1="107" x2="64.2" y2="107" stroke="#1e1e1e" stroke-width="1.2"/><polygon points="60,107 65.5,109.4 65.5,104.6" fill="#1e1e1e"/><text xml:space="preserve" x="170" y="126" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>distance </tspan><tspan font-style="italic">d</tspan><tspan> parcourue pendant la durée </tspan><tspan font-style="italic">t</tspan></text><text xml:space="preserve" x="170" y="152" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>direction : la droite (AB) ; sens : de A vers B</tspan></text><text xml:space="preserve" x="560" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Trajectoire non rectiligne</tspan></text><circle cx="560" cy="76" r="48" fill="none" stroke="#1e1e1e" stroke-width="1.4"/><circle cx="602.1" cy="53" r="4.5" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="602.1" y1="53" x2="615.4" y2="77.3" stroke="#b85c12" stroke-width="2.4"/><polygon points="618.4,82.8 617.7,73.9 611.3,77.4" fill="#b85c12"/><circle cx="601" cy="101" r="4.5" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="601" y1="101" x2="586.6" y2="124.6" stroke="#b85c12" stroke-width="2.4"/><polygon points="583.3,130 590.7,124.9 584.4,121.1" fill="#b85c12"/><circle cx="558.9" cy="124" r="4.5" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="558.9" y1="124" x2="531.2" y2="123.3" stroke="#b85c12" stroke-width="2.4"/><polygon points="524.9,123.2 533,127 533.2,119.7" fill="#b85c12"/><circle cx="517.9" cy="99" r="4.5" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="517.9" y1="99" x2="504.6" y2="74.7" stroke="#b85c12" stroke-width="2.4"/><polygon points="501.6,69.2 502.3,78.1 508.7,74.6" fill="#b85c12"/><circle cx="519" cy="51" r="4.5" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="519" y1="51" x2="533.4" y2="27.4" stroke="#b85c12" stroke-width="2.4"/><polygon points="536.7,22 529.3,27.1 535.6,30.9" fill="#b85c12"/><circle cx="561.1" cy="28" r="4.5" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="561.1" y1="28" x2="588.8" y2="28.7" stroke="#b85c12" stroke-width="2.4"/><polygon points="595.1,28.8 587,25 586.8,32.3" fill="#b85c12"/><circle cx="560" cy="76" r="2.5" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="538" y="152" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>la direction de la vitesse change à chaque instant</tspan></text></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -155,19 +160,20 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 types de mouvement : observe l'espacement des positions (même durée entre deux points).</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="mtAccelCours">Accéléré</button>
-      <button class="toggle-btn" id="mtDecelCours">Décéléré</button>
-      <button class="toggle-btn" id="mtUniformCours">Uniforme</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="mtSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="mtAccelCours">Accéléré</button>
+          <button class="toggle-btn" id="mtDecelCours">Décéléré</button>
+          <button class="toggle-btn" id="mtUniformCours">Uniforme</button>
+        </div>
         <div class="anim-readout" id="mtReadoutCours"></div>
       </div>
     </div>
+    <!--schema:mt4--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 146" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="300" y="12" font-size="12" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>même durée entre deux positions successives, déplacement vers la droite →</tspan></text><text xml:space="preserve" x="10" y="44" font-size="13.5" text-anchor="start" fill="#1e1e1e" font-weight="bold"><tspan>accéléré</tspan></text><line x1="140" y1="40" x2="462" y2="40" stroke="#777777" stroke-width="1"/><circle cx="150" cy="40" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="163.3" cy="40" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="191.3" cy="40" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="234" cy="40" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="291.3" cy="40" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="363.3" cy="40" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="450" cy="40" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><path d="M151 47 Q156.7 55 162.3 47" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M164.3 47 Q177.3 55 190.3 47" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M192.3 47 Q212.7 55 233 47" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M235 47 Q262.7 55 290.3 47" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M292.3 47 Q327.3 55 362.3 47" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M364.3 47 Q406.7 55 449 47" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><text xml:space="preserve" x="480" y="37" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>la distance augmente :</tspan></text><text xml:space="preserve" x="480" y="53" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>la vitesse augmente</tspan></text><text xml:space="preserve" x="10" y="88" font-size="13.5" text-anchor="start" fill="#1e1e1e" font-weight="bold"><tspan>décéléré (ralenti)</tspan></text><line x1="140" y1="84" x2="462" y2="84" stroke="#777777" stroke-width="1"/><circle cx="150" cy="84" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="236.7" cy="84" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="308.7" cy="84" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="366" cy="84" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="408.7" cy="84" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="436.7" cy="84" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="450" cy="84" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><path d="M151 91 Q193.3 99 235.7 91" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M237.7 91 Q272.7 99 307.7 91" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M309.7 91 Q337.3 99 365 91" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M367 91 Q387.3 99 407.7 91" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M409.7 91 Q422.7 99 435.7 91" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M437.7 91 Q443.3 99 449 91" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><text xml:space="preserve" x="480" y="81" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>la distance diminue :</tspan></text><text xml:space="preserve" x="480" y="97" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>la vitesse diminue</tspan></text><text xml:space="preserve" x="10" y="130" font-size="13.5" text-anchor="start" fill="#1e1e1e" font-weight="bold"><tspan>uniforme</tspan></text><line x1="140" y1="126" x2="462" y2="126" stroke="#777777" stroke-width="1"/><circle cx="150" cy="126" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="200" cy="126" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="250" cy="126" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="300" cy="126" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="350" cy="126" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="400" cy="126" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="450" cy="126" r="4.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><path d="M151 133 Q175 141 199 133" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M201 133 Q225 141 249 133" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M251 133 Q275 141 299 133" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M301 133 Q325 141 349 133" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M351 133 Q375 141 399 133" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><path d="M401 133 Q425 141 449 133" fill="none" stroke="#2f5f99" stroke-width="1.2" stroke-linejoin="round"/><text xml:space="preserve" x="480" y="123" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>la distance reste la même :</tspan></text><text xml:space="preserve" x="480" y="139" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>la vitesse reste constante</tspan></text></svg></div><!--/schema-->
   </section>
 
 </div>
@@ -211,15 +217,15 @@
   <section>
     <h2>La relativité du mouvement</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux référentiels : observe si le parachutiste A est en mouvement ou immobile.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="rmSol">Référentiel sol</button>
-      <button class="toggle-btn" id="rmParachutiste">Référentiel parachutiste B</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="rmSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="rmSol">Référentiel sol</button>
+          <button class="toggle-btn" id="rmParachutiste">Référentiel parachutiste B</button>
+        </div>
         <div class="anim-readout" id="rmReadout"></div>
       </div>
     </div>
@@ -229,16 +235,16 @@
   <section>
     <h2>Les trajectoires</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 types de trajectoire.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="trRectiligne">Rectiligne</button>
-      <button class="toggle-btn" id="trCirculaire">Circulaire</button>
-      <button class="toggle-btn" id="trCurviligne">Curviligne</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="trSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="trRectiligne">Rectiligne</button>
+          <button class="toggle-btn" id="trCirculaire">Circulaire</button>
+          <button class="toggle-btn" id="trCurviligne">Curviligne</button>
+        </div>
         <div class="anim-readout" id="trReadout"></div>
       </div>
     </div>
@@ -248,15 +254,15 @@
   <section>
     <h2>La vitesse : valeur, direction et sens</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle d et t, et bascule entre les deux types de trajectoire.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="svRectiligne">Trajectoire rectiligne</button>
-      <button class="toggle-btn" id="svNonRectiligne">Trajectoire non rectiligne</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="svSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="svRectiligne">Trajectoire rectiligne</button>
+          <button class="toggle-btn" id="svNonRectiligne">Trajectoire non rectiligne</button>
+        </div>
         <label>Distance d (m)</label>
         <input type="range" id="svD" min="10" max="200" value="50" step="5">
         <label>Durée t (s)</label>
@@ -270,16 +276,16 @@
   <section>
     <h2>Les mouvements : accéléré, décéléré, uniforme</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 types de mouvement : observe l'espacement des positions.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="mtAccel">Accéléré</button>
-      <button class="toggle-btn" id="mtDecel">Décéléré</button>
-      <button class="toggle-btn" id="mtUniform">Uniforme</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="mtSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="mtAccel">Accéléré</button>
+          <button class="toggle-btn" id="mtDecel">Décéléré</button>
+          <button class="toggle-btn" id="mtUniform">Uniforme</button>
+        </div>
         <div class="anim-readout" id="mtReadout"></div>
       </div>
     </div>

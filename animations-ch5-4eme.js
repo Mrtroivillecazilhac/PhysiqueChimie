@@ -1,54 +1,51 @@
 /* Animations du chapitre 5 — 4ème — "Les interactions"
-   Une scène par sous-partie (a à d). Outils communs : S4 (animations-common.js). */
+   Une scène par sous-partie (a à d). Outils communs : S4 (animations-scenes-4eme.js). */
 
-function ch5Ballon(x, y, r, rot = 0, c = S4.C.craie) {
-  return S4.groupe(`translate(${x} ${y}) rotate(${rot}) scale(${r / 20})`,
-    S4.rond(0, 0, 20, c) + S4.forme("M0 -7L6.7 -2.2L4.1 5.7H-4.1L-6.7 -2.2Z", "#33413a") +
-    [0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a})" d="M0 -7V-13M-5 -19L0 -13L5 -19" fill="none" stroke="#33413a" stroke-width="1.8"/>`).join(""));
-}
+/* ligne de fiche : petite flèche de couleur, puis deux lignes de texte */
+const ch5Legende = (c, a, b) => ({ h: 46, g: (y, x) => S4.fleche(x, y + 20, x + 34, y + 20, c, 5) + S4.T(x + 44, y + 16, a, { a: "start", s: 15 }) + S4.T(x + 44, y + 34, b, { a: "start", s: 15 }) });
 
 /* ---------- a. Actions et interactions ---------- */
 function initActionsAndInteractions(cfg) {
   const { C, T, mix, lisse, borne } = S4, readout = S4.$(cfg.readoutId);
   let distance = false;
   const sc = S4.scene(cfg.svgId, {
-    h: 300, pose: 2.6, titre: "Le pied et le ballon, ou la Terre et le ballon, agissent l'un sur l'autre",
+    h: 306, sol: 254, decor: () => distance ? "nuit" : "herbe", pose: 2.6, titre: "Le pied et le ballon, ou la Terre et le ballon, agissent l'un sur l'autre",
     dessin({ t }) {
       const u = t % 7.5;
       let s = "";
       if (!distance) {
         // élan (0 à 1 s), contact montré au ralenti (1 à 5 s), envol
-        const sol = 262, contact = borne((u - 1) / 0.2) * borne((5 - u) / 0.2);
-        const jambe = u < 1 ? mix(48, 0, lisse(u)) : u < 5 ? 0 : mix(0, -20, lisse((u - 5) / 0.5));
-        const w = Math.max(0, u - 5), bx = 318 + w * 260, by = sol - 34 - (w > 0 ? 150 * w - 95 * w * w : 0), ecr = 1 - 0.1 * contact;
-        s += S4.ligne(20, sol, 540, sol, C.gris, 2);
-        // jambe qui pivote autour de la hanche
-        s += S4.groupe(`rotate(${jambe} 232 60)`, S4.trait("M232 60L236 150L240 232", C.bleu, 26) + S4.forme("M224 222H254Q270 226 283 236Q287 248 276 250H226Q220 250 220 240Z", C.orange));
-        s += S4.groupe(`translate(${bx + (contact ? -3 : 0)} ${by}) scale(${ecr} ${1 + 0.05 * contact})`, ch5Ballon(0, 0, 34, w * 300));
-        if (contact > 0) {
-          s += `<g opacity="${contact}">` + S4.fleche(284, 228, 424, 228, C.jaune, 6) + S4.fleche(284, 228, 144, 228, C.vert, 6) + S4.rond(284, 228, 5, C.craie);
-          s += T(438, 184, "action du pied", { s: 19, c: C.jaune }) + T(438, 206, "sur le ballon", { s: 19, c: C.jaune }) + T(112, 184, "action du ballon", { s: 19, c: C.vert }) + T(112, 206, "sur le pied", { s: 19, c: C.vert }) + "</g>";
-        }
+        const sol = 264, contact = borne((u - 1) / 0.2) * borne((5 - u) / 0.2), jambe = u < 1 ? mix(48, 0, lisse(u)) : u < 5 ? 0 : mix(0, -20, lisse((u - 5) / 0.5));
+        const w = Math.max(0, u - 5), bx = 318 + w * 260, by = sol - 34 - (w > 0 ? 150 * w - 95 * w * w : 0);
+        // but
+        s += S4.rect(424, 150, 112, 106, "rgba(255,255,255,0.35)") + [444, 464, 484, 504, 524].map(x => S4.ligne(x, 152, x, 254, "#fff", 1.2)).join("") + [170, 190, 210, 230].map(y => S4.ligne(424, y, 534, y, "#fff", 1.2)).join("") + S4.trait("M422 256V150H536V256", "#fff", 6);
+        s += S4.ombre(Math.min(700, bx), sol + 2, Math.max(8, 32 - (sol - 34 - by) * 0.15), "rgba(33,52,61,0.22)");
+        // short, jambe, chaussette, chaussure
+        s += S4.groupe(`rotate(${jambe} 232 40)`, S4.trait("M232 60L235 150L239 232", C.peau, 25) + S4.trait("M236.5 176L239 230", "#fff", 27) + S4.ligne(224.5, 182, 249, 181, C.rouge, 5) + S4.trait("M232 30L234 92", C.bleu, 40) +
+          S4.forme("M223 222H255Q270 226 284 236Q288 250 276 252H226Q219 252 219 242Z", C.or, `stroke="${C.encre}" stroke-width="2"`) + S4.ligne(224, 252, 278, 252, C.encre, 4));
+        s += S4.groupe(`translate(${bx - (contact ? 3 : 0)} ${by}) scale(${1 - 0.1 * contact} ${1 + 0.05 * contact})`, S4.ballon(0, 0, 34, w * 300));
+        if (contact > 0) s += `<g opacity="${contact}">` + S4.fleche(284, 230, 424, 230, C.rouge, 7) + S4.fleche(284, 230, 144, 230, C.bleu, 7) + S4.rond(284, 230, 5.5, "#fff", `stroke="${C.encre}" stroke-width="2"`) + "</g>";
       } else {
         // le ballon tombe vers la Terre
-        const cx = 280, cy = 420, R = 215, chute = borne(u / 5.5), y = 62 + 112 * chute * chute, op = Math.min(1, u / 0.4, (7.5 - u) / 0.4);
-        s += S4.rond(cx, cy, R, "#5f9bd1") + S4.forme("M150 250Q190 224 240 232Q262 246 236 266Q210 300 160 300Z", "#7dbb8e") + S4.forme("M318 246Q360 238 390 258Q420 280 404 300H330Q300 270 318 246Z", "#7dbb8e") + T(cx - 34, 292, "Terre", { s: 20, c: "#18261f", g: 1 });
-        s += `<g opacity="${op}">` + ch5Ballon(cx, y, 21, 0);
-        s += S4.fleche(cx, y, cx, y + 74, C.jaune, 6) + S4.fleche(cx, 300, cx, 226, C.vert, 6) + "</g>";
-        s += T(cx - 30, 100, "action de la Terre", { s: 19, c: C.jaune, a: "end" }) + T(cx - 30, 122, "sur le ballon", { s: 19, c: C.jaune, a: "end" });
-        s += T(cx + 58, 170, "action du ballon", { s: 19, c: C.vert, a: "start" }) + T(cx + 58, 192, "sur la Terre", { s: 19, c: C.vert, a: "start" });
+        const cx = 280, chute = borne(u / 5.5), y = 48 + 118 * chute * chute, op = Math.min(1, u / 0.4, (7.5 - u) / 0.4);
+        s += S4.rond(cx, 426, 222, "#5fa3d0", 'opacity="0.35"') + S4.rond(cx, 426, 215, C.ciel) + S4.forme("M150 256Q190 230 240 238Q262 252 236 272Q210 306 160 306Z", "#8fc07e") + S4.forme("M318 252Q360 244 390 264Q420 286 404 306H330Q300 276 318 252Z", "#8fc07e") + T(cx - 40, 294, "Terre", { h: 1, s: 21, c: "#fff" });
+        s += `<g opacity="${op}">` + S4.ligne(cx, y, cx, 306, "rgba(255,255,255,0.35)", 1.3, 'stroke-dasharray="4 5"') + S4.ballon(cx, y, 22) + S4.fleche(cx, y, cx, y + 76, "#ff8a6b", 7) + S4.fleche(cx, 306, cx, 230, "#8fd0ff", 7) + "</g>";
       }
       return s;
+    },
+    fiche() {
+      return distance
+        ? { titre: "Action à distance", l: [ch5Legende(C.rouge, "action de la Terre", "sur le ballon"), ch5Legende(C.bleu, "action du ballon", "sur la Terre"), { sep: 1 }, { p: "sans se toucher" }, { p: "même valeur, sens opposés" }, { v: "en interaction" }] }
+        : { titre: "Action de contact", l: [ch5Legende(C.rouge, "action du pied", "sur le ballon"), ch5Legende(C.bleu, "action du ballon", "sur le pied"), { sep: 1 }, { p: "en se touchant" }, { p: "sens opposés" }, { v: "en interaction" }] };
     }
   });
-  const texte = () => {
-    readout.innerHTML = distance
-      ? `Action ${S4.fort("à distance")} : la Terre attire le ballon sans le toucher, et le ballon attire la Terre. Les deux actions sont <strong>opposées</strong> et de même valeur, mais la Terre est si massive que son mouvement ne change pas de façon visible.`
-      : `Action ${S4.fort("de contact")} : le pied agit sur le ballon, et le ballon agit sur le pied. Les deux actions sont <strong>opposées</strong> : le pied et le ballon sont <strong>en interaction</strong>.`;
+  const maj = () => {
+    if (distance) S4.texte(readout, "La Terre attire le ballon, et le ballon attire la Terre", "Les deux actions ont la même valeur. Mais la Terre est si massive que son mouvement ne change pas de façon visible.");
+    else S4.texte(readout, "Le pied agit sur le ballon, et le ballon agit sur le pied", "Quand un objet agit sur un autre, l'autre agit aussi sur lui, en sens opposé. Le contact est montré au ralenti.");
     sc.relance();
   };
-  S4.choix([cfg.btnContactId, cfg.btnDistanceId], i => { distance = i === 1; texte(); });
-  texte();
+  S4.choix([cfg.btnContactId, cfg.btnDistanceId], k => { distance = k === 1; maj(); });
+  maj();
 }
 
 /* ---------- b. Modéliser une force : action localisée ou répartie ---------- */
@@ -56,130 +53,129 @@ function initForceModelling(cfg) {
   const { C, T, mix, lisse, borne } = S4, readout = S4.$(cfg.readoutId);
   let repartie = false;
   const sc = S4.scene(cfg.svgId, {
-    h: 300, pose: 3, titre: "Une main frappe un ballon, ou une table soutient un livre",
+    h: 306, sol: 266, decor: () => repartie ? "labo" : "ciel", pose: 3, titre: "Une main frappe un ballon, ou une table soutient un livre",
     dessin({ t }) {
       let s = "";
       if (!repartie) {
-        const u = t % 7, dx = 0.8, dy = -0.6;           // direction de la force
-        const app = lisse(u / 0.9), rec = lisse((u - 4.6) / 0.6), vol = Math.max(0, u - 4.5);
-        const on = borne((u - 0.9) / 0.3) * borne((4.5 - u) / 0.25);
-        const px = 270, py = 178, d = mix(120, 0, app) + 30 * rec;   // point de contact, recul de la main
-        const bx = px + 46 * dx + vol * 330, by = py + 46 * dy - vol * 250 + 150 * vol * vol;
-        const mx = px - d * dx, my = py - d * dy;
-        // main et avant-bras
-        s += S4.trait(`M${mx - 150 * dx} ${my - 150 * dy}L${mx - 44 * dx} ${my - 44 * dy}`, "#c99572", 30) + S4.trait(`M${mx - 190 * dx} ${my - 190 * dy}L${mx - 110 * dx} ${my - 110 * dy}`, C.bleu, 36);
-        s += S4.groupe(`translate(${mx} ${my}) rotate(-36.9)`, S4.forme("M0 -8Q-2 -22 -14 -24Q-44 -24 -52 -12V12Q-40 20 -22 20Q-4 18 -2 8Z", "#c99572") + S4.trait("M-28 22Q-14 30 -10 40", "#c99572", 11));
-        s += S4.groupe(`translate(${bx} ${by}) rotate(${vol * 140})`, S4.rond(0, 0, 46, "#e9d9a8") + S4.trait("M-46 0Q0 -20 46 0M-20 -41Q8 0 -20 41M22 -40Q0 0 24 39", "#b59f63", 2.5));
-        if (on > 0) s += `<g opacity="${on}">` + S4.fleche(px, py, px + 150 * dx, py + 150 * dy, C.corail, 7) + S4.rond(px, py, 7, C.jaune, 'stroke="#18261f" stroke-width="2"') +
-          T(370, 66, "force de la main sur le ballon", { s: 19, c: C.corail }) +
-          S4.ligne(px + 8, py + 6, 356, 232, C.jaune, 1.5) + T(362, 240, "point d'application", { a: "start", s: 19, c: C.jaune }) + "</g>";
+        const u = t % 7, dx = 0.8, dy = -0.6, app = lisse(u / 0.9), rec = lisse((u - 4.6) / 0.6), vol = Math.max(0, u - 4.5), on = borne((u - 0.9) / 0.3) * borne((4.5 - u) / 0.25);
+        const px = 262, py = 188, d = mix(120, 0, app) + 30 * rec, bx = px + 48 * dx + vol * 330, by = py + 48 * dy - vol * 250 + 150 * vol * vol, mx = px - d * dx, my = py - d * dy;
+        // sable, filet
+        s += S4.rect(0, 262, 826, 50, "#f1dcae") + S4.rect(0, 262, 826, 3, "#dcc48c");
+        // avant-bras, main ouverte
+        s += S4.trait(`M${mx - 210 * dx} ${my - 210 * dy}L${mx - 44 * dx} ${my - 44 * dy}`, C.peau, 30) + S4.trait(`M${mx - 230 * dx} ${my - 230 * dy}L${mx - 130 * dx} ${my - 130 * dy}`, C.bleu, 42);
+        s += S4.groupe(`translate(${mx} ${my}) rotate(-36.9)`, S4.trait("M-26 16Q-12 30 -4 40", C.peau, 12) + S4.forme("M-2 -22Q2 -26 2 -16V18Q0 24 -6 22L-50 16V-16L-10 -24Z", C.peau) + S4.trait("M-20 -10H-4M-20 0H-4M-20 10H-4", "#cf9668", 1.8));
+        s += S4.groupe(`translate(${bx} ${by}) rotate(${vol * 140})`, S4.rond(0, 0, 48, "#fff3cf", `stroke="${C.encre}" stroke-width="2.2"`) + S4.forme("M-48 0A48 48 0 0 1 -21 -43Q8 0 -21 43A48 48 0 0 1 -48 0Z", C.jaune, 'opacity="0.75"') + S4.trait("M-48 0Q0 -20 48 0M-21 -43Q8 0 -21 43M23 -42Q0 0 25 41", C.encre, 1.8));
+        if (on > 0) s += `<g opacity="${on}">` + S4.fleche(px, py, px + 156 * dx, py + 156 * dy, C.rouge, 8) + S4.rond(px, py, 7, C.or, `stroke="${C.encre}" stroke-width="2"`) + T(330, 60, "force de la main sur le ballon", { c: C.rouge }) + S4.ligne(px + 7, py + 7, 346, 236, C.encre, 1.5) + T(352, 242, "point d'application", { a: "start" }) + "</g>";
       } else {
         const u = t % 8, f = lisse((u - 2.6) / 1.6) * borne((8 - u) / 0.4), p = Math.min(1, u / 0.6);
-        s += S4.rect(110, 206, 340, 16, "#8b6b4e", 'rx="4"') + S4.rect(140, 222, 16, 78, "#745840") + S4.rect(404, 222, 16, 78, "#745840");
-        s += S4.rect(180, 160, 200, 46, "#6d8fb8", 'rx="4"') + S4.rect(188, 168, 192, 30, C.craie) + S4.ligne(190, 176, 378, 176, "#c9c2b0", 1.5) + S4.ligne(190, 183, 378, 183, "#c9c2b0", 1.5) + S4.ligne(190, 190, 378, 190, "#c9c2b0", 1.5);
-        s += S4.rect(180, 203, 200, 6, C.jaune, 'rx="3"');
+        s += S4.ombre(280, 270, 200, "rgba(207,124,63,0.5)") + S4.rect(132, 214, 18, 56, "#8a5a30") + S4.rect(410, 214, 18, 56, "#8a5a30") + S4.rect(100, 200, 360, 17, C.bois, 'rx="4"') + S4.rect(100, 211, 360, 6, "rgba(33,52,61,0.15)", 'rx="3"');
+        s += S4.rect(180, 152, 200, 48, C.bleu, 'rx="5"') + S4.rect(188, 160, 192, 32, "#fff") + [168, 176, 184].map(y => S4.ligne(192, y, 378, y, C.papier2, 2)).join("") + S4.rect(180, 152, 14, 48, "rgba(33,52,61,0.18)", 'rx="5"') + S4.rect(180, 197, 200, 6, C.or, 'rx="3"');
         // les petites flèches réparties se rassemblent en une seule
-        for (let i = 0; i < 9; i++) {
-          const x = mix(196 + i * 21, 280, f), h = 46;
-          s += `<g opacity="${p * (1 - f)}">${S4.fleche(x, 206, x, 206 - h, C.corail, 3)}</g>`;
-        }
-        s += `<g opacity="${f}">${S4.fleche(280, 206, 280, 74, C.corail, 7)}${S4.rond(280, 206, 7, C.jaune, 'stroke="#18261f" stroke-width="2"')}</g>`;
-        s += T(280, 52, "force de la table sur le livre", { s: 19, c: C.corail }) + T(468, 199, "surface", { s: 18, c: C.jaune, a: "start" }) + T(468, 219, "de contact", { s: 18, c: C.jaune, a: "start" }) + S4.ligne(386, 205, 460, 200, C.jaune, 1.5);
+        for (let k = 0; k < 9; k++) { const x = mix(196 + k * 21, 280, f); s += `<g opacity="${p * (1 - f)}">${S4.fleche(x, 200, x, 152, C.rouge, 3.5)}</g>`; }
+        s += `<g opacity="${f}">${S4.fleche(280, 200, 280, 68, C.rouge, 8)}${S4.rond(280, 200, 7, C.or, `stroke="${C.encre}" stroke-width="2"`)}</g>`;
+        s += T(280, 52, "force de la table sur le livre", { c: C.rouge }) + T(404, 168, "surface de contact", { a: "start" }) + S4.ligne(386, 197, 410, 176, C.encre, 1.5);
       }
       return s;
+    },
+    fiche() {
+      return repartie
+        ? { titre: "Action répartie", l: [{ kv: ["acteur", "la table"] }, { kv: ["receveur", "le livre"] }, { sep: 1 }, { p: "Elle s'exerce sur toute une surface." }, { p: "On la modélise par" }, { v: "une seule flèche" }] }
+        : { titre: "Action localisée", l: [{ kv: ["acteur", "la main"] }, { kv: ["receveur", "le ballon"] }, { sep: 1 }, { p: "Elle s'exerce sur une petite zone. La flèche donne" }, { l: "la direction, le sens et le point d'application" }] };
     }
   });
-  const texte = () => {
-    readout.innerHTML = repartie
-      ? `Action ${S4.fort("répartie")} : la table agit sur toute la surface de contact avec le livre. On peut la modéliser par <strong>une seule flèche</strong>.`
-      : `Action ${S4.fort("localisée")} : la main agit sur une petite zone du ballon. On la modélise par une force, représentée par une flèche qui a une <strong>direction</strong>, un <strong>sens</strong> et un <strong>point d'application</strong>.`;
+  const maj = () => {
+    if (repartie) S4.texte(readout, "La table agit sur toute la surface de contact", "C'est une action répartie. On peut quand même la représenter par une seule flèche, qui part de la surface de contact.");
+    else S4.texte(readout, "La main agit sur une petite zone du ballon", "C'est une action localisée. On la modélise par une force, représentée par une flèche qui part du point d'application.");
     sc.relance();
   };
-  S4.choix([cfg.btnLocaliseeId, cfg.btnRepartieId], i => { repartie = i === 1; texte(); });
-  texte();
+  S4.choix([cfg.btnLocaliseeId, cfg.btnRepartieId], k => { repartie = k === 1; maj(); });
+  maj();
 }
 
 /* ---------- c. L'interaction gravitationnelle ---------- */
 function initGravitationalInteraction(cfg) {
-  const { C, T, borne } = S4, readout = S4.$(cfg.readoutId);
-  const ETOILES = Array.from({ length: 50 }, (_, i) => [(i * 197.3) % 560, (i * 113.7 + (i % 7) * 31) % 330]);
+  const { C, T, borne } = S4, readout = S4.$(cfg.readoutId), R1 = "#ff8a6b", B1 = "#8fd0ff";
   let terre = false;
   const sc = S4.scene(cfg.svgId, {
-    h: 330, pose: 1.2, titre: "Forces de gravitation entre le Soleil et la Terre, ou entre la Terre et des objets",
+    h: 330, decor: "nuit", pose: 1.2, titre: "Forces de gravitation entre le Soleil et la Terre, ou entre la Terre et des objets",
     dessin({ t }) {
-      const cx = 280, cy = 166, L = 62;
+      const cx = 280, cy = 165, L = 66;
       let s = "";
       if (!terre) {
-        const a = 0.35 + t * 0.35, r = 122, ux = Math.cos(a), uy = -Math.sin(a), x = cx + r * ux, y = cy + r * uy;
-        s += S4.rond(cx, cy, r, "none", `stroke="${C.gris}" stroke-width="1.5" stroke-dasharray="3 7"`);
-        s += S4.rond(cx, cy, 32, C.jaune) + S4.terre(x, y, 17, t * 60);
-        s += S4.fleche(x, y, x - L * ux, y - L * uy, C.corail, 5) + S4.fleche(cx, cy, cx + L * ux, cy + L * uy, C.vert, 5);
-        s += T(20, 158, "force du Soleil", { a: "start", s: 18, c: C.corail }) + T(20, 180, "sur la Terre", { a: "start", s: 18, c: C.corail });
-        s += T(540, 158, "force de la Terre", { a: "end", s: 18, c: C.vert }) + T(540, 180, "sur le Soleil", { a: "end", s: 18, c: C.vert });
+        const a = 0.35 + t * 0.35, r = 130, ux = Math.cos(a), uy = -Math.sin(a), x = cx + r * ux, y = cy + r * uy;
+        s += S4.rond(cx, cy, r, "none", 'stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-dasharray="4 6"') + S4.rond(cx, cy, 36, C.jaune) + S4.rond(cx, cy, 27, "#f8d56a") + S4.terre(x, y, 19, t * 60);
+        s += S4.fleche(x, y, x - L * ux, y - L * uy, R1, 6) + S4.fleche(cx, cy, cx + L * ux, cy + L * uy, "#2f7fbd", 6) + T(cx, cy + 62, "Soleil", { c: C.jaune });
       } else {
         // des objets lâchés tout autour de la Terre tombent vers son centre
-        const R = 78, u = t % 4.5, k = borne(u / 3.6), h = 66 * (1 - k * k), op = Math.min(1, u / 0.3, (4.5 - u) / 0.3);
-        s += S4.terre(cx, cy, R, 0) + S4.rond(cx, cy, 4, "#18261f");
-        s += `<g opacity="${op}">`;
-        [90, 210, 330].forEach((g, i) => {
-          const a = g * Math.PI / 180, ux = Math.cos(a), uy = -Math.sin(a), d = R + 9 + h, x = cx + d * ux, y = cy + d * uy;
-          s += S4.ligne(cx + (R + 80) * ux, cy + (R + 80) * uy, cx, cy, C.gris, 1.2, 'stroke-dasharray="2 6" opacity="0.6"');
-          s += S4.rond(x, y, 9, [C.orange, "#c79bd2", C.jaune][i]) + S4.fleche(x, y, x - 50 * ux, y - 50 * uy, C.corail, 4.5);
+        const R = 80, u = t % 4.5, k = borne(u / 3.6), h = 60 * (1 - k * k), op = Math.min(1, u / 0.3, (4.5 - u) / 0.3);
+        s += S4.terre(cx, cy, R, 0) + S4.rond(cx, cy, 5, C.encre, 'stroke="#fff" stroke-width="1.5"') + `<g opacity="${op}">`;
+        [90, 210, 330].forEach(g => {
+          const a = g * Math.PI / 180, ux = Math.cos(a), uy = -Math.sin(a), d = R + 11 + h, x = cx + d * ux, y = cy + d * uy;
+          s += S4.ligne(cx + (R + 76) * ux, cy + (R + 76) * uy, cx, cy, "#fff", 1.2, 'stroke-dasharray="4 5" opacity="0.5"');
+          s += S4.groupe(`translate(${x} ${y}) rotate(${90 - g})`, S4.forme("M0 -8Q-5 -12 -10 -8Q-14 -2 -10 6Q-6 12 0 9Q6 12 10 6Q14 -2 10 -8Q5 -12 0 -8Z", C.rouge) + S4.ligne(0, -8, 2, -14, C.bois, 2.5)) + S4.fleche(x, y, x - 50 * ux, y - 50 * uy, "#ffd2c2", 5);
         });
-        s += "</g>" + T(130, 70, "La Terre attire", { s: 18, c: C.corail }) + T(130, 92, "chaque objet", { s: 18, c: C.corail }) + T(130, 114, "vers son centre", { s: 18, c: C.corail });
+        s += "</g>" + T(20, 40, "La même pomme, lâchée", { a: "start" }) + T(20, 60, "à trois endroits", { a: "start" });
       }
-      return [S4.points(ETOILES, 1.6, C.craie, 0.3), s];
+      return s;
+    },
+    fiche() {
+      return terre
+        ? { titre: "Terre et objets", l: [ch5Legende(C.rouge, "force de la Terre", "sur l'objet"), { sep: 1 }, { p: "direction" }, { l: "la verticale du lieu" }, { p: "sens" }, { v: "vers le centre de la Terre" }] }
+        : { titre: "Soleil et Terre", l: [ch5Legende(C.rouge, "force du Soleil", "sur la Terre"), ch5Legende(C.bleu, "force de la Terre", "sur le Soleil"), { sep: 1 }, { p: "même direction" }, { p: "sens contraires" }, { v: "attraction mutuelle" }] };
     }
   });
-  const texte = () => {
-    readout.innerHTML = terre
-      ? `Tout objet à proximité de la Terre est en ${S4.fort("interaction gravitationnelle")} avec elle : la Terre attire l'objet et l'objet attire la Terre. Où que l'on soit, « vers le bas » veut dire <strong>vers le centre de la Terre</strong>.`
-      : `Le Soleil et la Terre s'attirent mutuellement : c'est l'${S4.fort("interaction gravitationnelle")}. Les deux forces ont la même direction et des <strong>sens contraires</strong>, à chaque instant.`;
+  const maj = () => {
+    if (terre) S4.texte(readout, "Où que l'on soit, les objets tombent vers le centre de la Terre", "Tout objet à proximité de la Terre est en interaction gravitationnelle avec elle : la Terre attire l'objet, et l'objet attire la Terre.");
+    else S4.texte(readout, "Le Soleil et la Terre s'attirent mutuellement", "C'est l'interaction gravitationnelle. Pendant toute la révolution, les deux forces gardent des sens contraires.");
     sc.relance();
   };
-  S4.choix([cfg.btnSystemeId, cfg.btnTerreId], i => { terre = i === 1; texte(); });
-  texte();
+  S4.choix([cfg.btnSystemeId, cfg.btnTerreId], k => { terre = k === 1; maj(); });
+  maj();
 }
 
 /* ---------- d. Le poids ---------- */
 function initWeightForce(cfg) {
-  const { C, T, nb } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.mRangeId);
+  const { C, T, nb, i, rect } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.mRangeId);
   const ASTRES = [
-    { nom: "la Terre", g: 9.8, sol: "#4f6f5c", rel: "M0 300Q140 284 280 292T560 286V340H0Z" },
-    { nom: "la Lune", g: 1.6, sol: "#8c8e8c", rel: "M0 296Q60 284 110 294Q150 306 200 292Q300 282 380 294Q430 304 480 290L560 292V340H0Z" },
-    { nom: "Mars", g: 3.7, sol: "#a75f42", rel: "M0 298L70 270L120 292Q250 284 400 292L460 264L510 288L560 282V340H0Z" }
+    { nom: "Terre", sur: "Sur la Terre", centre: "la Terre", g: 9.8, ciel: LAB.wall, sol: C.herbe, rel: "M0 290Q200 276 420 284T826 278V350H0Z" },
+    { nom: "Lune", sur: "Sur la Lune", centre: "la Lune", g: 1.6, ciel: C.nuit, sol: "#b9bdbd", rel: "M0 288Q60 276 110 286Q150 298 200 284Q300 274 380 286Q430 296 480 282Q650 276 826 288V350H0Z" },
+    { nom: "Mars", sur: "Sur Mars", centre: "Mars", g: 3.7, ciel: "#f4d9c2", sol: "#c7714c", rel: "M0 290L70 262L120 284Q250 276 400 284L460 256L510 280L826 274V350H0Z" }
   ];
   let n = 0, x = 20, v = 0; // x : allongement du ressort (en pixels), qui oscille puis se stabilise
   const sc = S4.scene(cfg.svgId, {
-    h: 330, pause: false, titre: "Objet suspendu à un dynamomètre, avec la flèche du poids",
+    h: 330, decor: "mur", pause: false, titre: "Objet suspendu à un dynamomètre, avec la flèche du poids",
     dessin({ dt }) {
-      const a = ASTRES[n], m = Number(range.value), P = m * a.g, but = 4 + P / 980 * 56;
-      if (dt === 0) { x = but; v = 0; }
-      for (let i = 0; i < 4 && dt > 0; i++) { const h = dt / 4; v += (170 * (but - x) - 7 * v) * h; x += v * h; }
-      const cote = 20 + 7.2 * Math.cbrt(m), yR = 62, y0 = yR + 34 + x, cy = y0 + 14 + cote / 2;
-      let s = S4.forme(a.rel, a.sol);
-      if (n === 1) s += S4.points([[90, 306], [420, 312], [250, 316]], 14, "#6f716f");
+      const a = ASTRES[n], m = Number(range.value), P = m * a.g, but = 4 + P / 980 * 50, clair = n === 1 ? "#f4efe2" : C.encre;
+      if (dt === 0 && v === 0) x = but;
+      for (let k = 0; k < 4 && dt > 0; k++) { const h = dt / 4; v += (170 * (but - x) - 7 * v) * h; x += v * h; }
+      const cote = 20 + 7.2 * Math.cbrt(m), y0 = 100 + x, cy = y0 + 12 + cote / 2;
+      let s = rect(0, 0, 826, 330, a.ciel);
+      if (n === 0) s += S4.nuage(90, 60, 1) + S4.nuage(470, 44, 0.9);
+      if (n === 1) s += S4.points([[40, 40], [120, 90], [210, 30], [420, 70], [500, 160], [540, 40], [90, 190], [380, 200]], 2.4, "#fff", 0.7) + S4.terre(480, 80, 24);
+      if (n === 2) s += S4.rond(480, 66, 13, "#fff6de");
+      s += S4.forme(a.rel, a.sol);
+      if (n === 1) for (const [p, q, r] of [[70, 308, 22], [330, 312, 28], [500, 306, 16]]) s += S4.oval(p, q, r, r * 0.28, "#9da3a4");
+      if (n === 0) s += S4.arbre(60, 292, 0.8);
       // potence et dynamomètre à ressort
-      s += S4.trait("M170 296V30H290", C.gris, 5) + S4.ligne(280, 30, 280, 44, C.gris, 2);
-      s += S4.rect(264, 44, 32, 66, C.sombre, `rx="6" stroke="${C.gris}" stroke-width="1.5"`);
-      let d = "M280 48"; for (let i = 0; i <= 12; i++) d += `L${280 + (i % 2 ? 8 : -8)} ${52 + i * (yR + 22 + x * 0.5 - 52) / 12}`;
-      s += `<clipPath id="${cfg.svgId}-d"><rect x="264" y="44" width="32" height="66"/></clipPath>` + S4.trait(d, C.orange, 2, `clip-path="url(#${cfg.svgId}-d)"`);
-      s += S4.ligne(280, 110, 280, y0 + 14, C.gris, 2);
-      s += S4.rect(280 - cote / 2, y0 + 14, cote, cote, "#7d95ad", 'rx="5"') + T(280 - cote / 2 - 8, cy + 6, m + " kg", { a: "end", s: 19, c: C.craie });
-      const L = Math.max(7, P / 980 * 104);
-      s += S4.fleche(280, cy, 280, cy + L, C.corail, 6) + S4.rond(280, cy, 5.5, C.jaune);
-      s += T(302, 84, nb(P) + " N", { a: "start", s: 27, c: C.jaune, g: 1 });
-      s += T(280 + cote / 2 + 10, cy + 8, "P", { a: "start", s: 25, c: C.corail, i: 1 });
-      s += T(470, 220, "g = " + nb(a.g, 1) + " N/kg", { s: 19 });
+      s += S4.trait("M170 288V26H286", C.metal2, 9) + rect(136, 284, 70, 8, C.metal2, 'rx="3"') + S4.ligne(280, 26, 280, 40, C.encre, 2.5);
+      let d = "M280 42"; for (let k = 0; k <= 12; k++) d += `L${280 + (k % 2 ? 9 : -9)} ${46 + k * (52 + x * 0.55) / 12 * 0.62}`;
+      s += rect(262, 38, 36, 66, "#fff", `rx="6" stroke="${C.encre}" stroke-width="2.5"`) + S4.trait(d, C.or, 2.5) + S4.ligne(280, 104, 280, y0 + 12, clair, 2.5);
+      s += rect(280 - cote / 2, y0 + 12, cote, cote, C.ciel, 'rx="5"') + rect(280 + cote * 0.24, y0 + 12, cote * 0.26, cote, "rgba(33,52,61,0.18)", 'rx="5"') + rect(280 - cote / 2, y0 + 12, cote, cote, "none", `rx="5" stroke="${C.encre}" stroke-width="2"`);
+      s += T(280 - cote / 2 - 9, cy + 7, m + " kg", { h: 1, a: "end", s: 21, c: clair });
+      s += S4.fleche(280, cy, 280, cy + Math.max(8, P / 980 * 104), C.rouge, 7) + S4.rond(280, cy, 5.5, "#fff", `stroke="${C.encre}" stroke-width="2"`);
+      s += S4.panneau(312, 48, 96, 42) + T(360, 77, nb(P) + " N", { h: 1, s: 23, c: C.brun }) + T(280 + cote / 2 + 12, cy + 10, "P", { i: 1, a: "start", s: 27, c: n === 1 ? "#ff8a6b" : C.rouge });
       return s;
+    },
+    fiche() {
+      const a = ASTRES[n], m = Number(range.value);
+      return { titre: a.sur, l: [{ f: `${i("P")} = ${i("m")} × ${i("g")}`, }, { f: `= ${m} × ${nb(a.g, 1)}` }, { r: `${i("P")} = ${nb(m * a.g)} N` }, { sep: 1 }, { kv: [i("g"), nb(a.g, 1) + " N/kg"] }, { p: "direction : la verticale" }, { p: "sens : vers le centre de " + a.centre }, { p: "point d'application : le centre de l'objet" }] };
     }
   });
-  const texte = () => {
-    const a = ASTRES[n], m = Number(range.value);
-    readout.innerHTML = `Sur ${a.nom} : P = m × g = ${m} × ${nb(a.g, 1)} = ${S4.fort(nb(m * a.g) + " N")}. La masse ne dépend pas du lieu, le poids si.<br>Direction : la verticale. Sens : vers le centre de ${n === 0 ? "la Terre" : "l'astre"}. Point d'application : le centre de l'objet.`;
+  const maj = () => {
+    S4.texte(readout, n === 0 ? "Le poids est la force que la Terre exerce sur l'objet" : `${ASTRES[n].sur}, le poids est plus petit que sur la Terre`, n === 0 ? "Plus la masse est grande, plus le ressort s'allonge. Change d'astre : la masse reste la même, le poids change." : "La masse de l'objet n'a pas changé, mais l'intensité de la pesanteur g est plus faible.");
     sc.maj();
   };
-  range.addEventListener("input", texte);
-  S4.choix(cfg.buttonIds, i => { n = i; texte(); });
-  texte();
+  range.addEventListener("input", maj);
+  S4.choix(cfg.buttonIds, k => { n = k; maj(); });
+  maj();
 }

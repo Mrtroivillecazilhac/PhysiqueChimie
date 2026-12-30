@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 5. Les interactions (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=scenes1">
-<script src="animations-common.js?v=scenes1"></script>
-<script src="animations-ch5-4eme.js?v=scenes1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes2">
+<script src="animations-common.js"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-scenes-4eme.js?v=1"></script>
+<script src="animations-ch5-4eme.js?v=scenes2"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -79,18 +81,19 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux types d'action mécanique.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="aiContactCours">Action de contact</button>
-      <button class="toggle-btn" id="aiDistanceCours">Action à distance</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="aiSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="aiContactCours">Action de contact</button>
+          <button class="toggle-btn" id="aiDistanceCours">Action à distance</button>
+        </div>
         <div class="anim-readout" id="aiReadoutCours"></div>
       </div>
     </div>
+    <!--schema:ai5--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 196" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="1" y="1" width="340" height="192" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="171" y="18" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Action de contact</tspan></text><line x1="20" y1="150" x2="322" y2="150" stroke="#1e1e1e" stroke-width="1.6"/><path d="M128 34 L136 112" fill="none" stroke="#1e1e1e" stroke-width="15" stroke-linejoin="round"/><path d="M128 34 L136 112" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round"/><path d="M127 110 L148 110 Q160 116 166 123 Q170 132 160 133 L128 133 Z" fill="#fbe3cd" stroke="#1e1e1e" stroke-width="1.4" stroke-linejoin="round"/><circle cx="188" cy="126" r="23" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><path d="M188 117.7 L195.9 123.4 L192.9 132.7 L183.1 132.7 L180.1 123.4 L188 117.7" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/><line x1="188" y1="117.7" x2="188" y2="104.8" stroke="#1e1e1e" stroke-width="1.1"/><line x1="195.9" y1="123.4" x2="208.1" y2="119.5" stroke="#1e1e1e" stroke-width="1.1"/><line x1="192.9" y1="132.7" x2="200.4" y2="143.1" stroke="#1e1e1e" stroke-width="1.1"/><line x1="183.1" y1="132.7" x2="175.6" y2="143.1" stroke="#1e1e1e" stroke-width="1.1"/><line x1="180.1" y1="123.4" x2="167.9" y2="119.5" stroke="#1e1e1e" stroke-width="1.1"/><line x1="166" y1="126" x2="254.3" y2="126" stroke="#b8412c" stroke-width="3"/><polygon points="262,126 252,121.5 252,130.5" fill="#b8412c"/><line x1="166" y1="126" x2="77.7" y2="126" stroke="#2f5f99" stroke-width="3"/><polygon points="70,126 80,130.5 80,121.5" fill="#2f5f99"/><circle cx="166" cy="126" r="3.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="262" y="96" font-size="12.5" text-anchor="middle" fill="#b8412c"><tspan>action du pied</tspan></text><text xml:space="preserve" x="262" y="112" font-size="12.5" text-anchor="middle" fill="#b8412c"><tspan>sur le ballon</tspan></text><text xml:space="preserve" x="66" y="96" font-size="12.5" text-anchor="middle" fill="#2f5f99"><tspan>action du ballon</tspan></text><text xml:space="preserve" x="66" y="112" font-size="12.5" text-anchor="middle" fill="#2f5f99"><tspan>sur le pied</tspan></text><text xml:space="preserve" x="171" y="176" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Le pied et le ballon sont en interaction.</tspan></text><g transform="translate(358 0)"><rect x="1" y="1" width="340" height="192" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="171" y="18" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Action à distance</tspan></text><clipPath id="ai5"><rect x="2" y="26" width="338" height="132"/></clipPath><g clip-path="url(#ai5)"><circle cx="171" cy="250" r="140" fill="#d6e4f4" stroke="#2f5f99" stroke-width="1.6"/></g><line x1="171" y1="64" x2="171" y2="158" stroke="#777777" stroke-width="1" stroke-dasharray="3 3"/><circle cx="171" cy="46" r="15" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><path d="M171 40.6 L176.1 44.3 L174.2 50.4 L167.8 50.4 L165.9 44.3 L171 40.6" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/><line x1="171" y1="40.6" x2="171" y2="32.2" stroke="#1e1e1e" stroke-width="1.1"/><line x1="176.1" y1="44.3" x2="184.1" y2="41.7" stroke="#1e1e1e" stroke-width="1.1"/><line x1="174.2" y1="50.4" x2="179.1" y2="57.2" stroke="#1e1e1e" stroke-width="1.1"/><line x1="167.8" y1="50.4" x2="162.9" y2="57.2" stroke="#1e1e1e" stroke-width="1.1"/><line x1="165.9" y1="44.3" x2="157.9" y2="41.7" stroke="#1e1e1e" stroke-width="1.1"/><line x1="171" y1="46" x2="171" y2="85" stroke="#b8412c" stroke-width="3"/><polygon points="171,92 175.1,82.9 166.9,82.9" fill="#b8412c"/><line x1="171" y1="158" x2="171" y2="120" stroke="#2f5f99" stroke-width="3"/><polygon points="171,113 166.9,122.1 175.1,122.1" fill="#2f5f99"/><text xml:space="preserve" x="148" y="40" font-size="12.5" text-anchor="end" fill="#b8412c"><tspan>action de la Terre</tspan></text><text xml:space="preserve" x="148" y="56" font-size="12.5" text-anchor="end" fill="#b8412c"><tspan>sur le ballon</tspan></text><text xml:space="preserve" x="238" y="100" font-size="12.5" text-anchor="start" fill="#2f5f99"><tspan>action du ballon</tspan></text><text xml:space="preserve" x="238" y="115" font-size="12.5" text-anchor="start" fill="#2f5f99"><tspan>sur la Terre</tspan></text><text xml:space="preserve" x="110" y="150" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Terre</tspan></text><text xml:space="preserve" x="171" y="178" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Mêmes valeurs, sens opposés.</tspan></text></g></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -101,18 +104,19 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre une action localisée et une action répartie.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="fmLocaliseeCours">Action localisée</button>
-      <button class="toggle-btn" id="fmRepartieCours">Action répartie</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="fmSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="fmLocaliseeCours">Action localisée</button>
+          <button class="toggle-btn" id="fmRepartieCours">Action répartie</button>
+        </div>
         <div class="anim-readout" id="fmReadoutCours"></div>
       </div>
     </div>
+    <!--schema:fm5--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 150" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="100" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Action localisée</tspan></text><path d="M8 132 L62 92" fill="none" stroke="#1e1e1e" stroke-width="13" stroke-linejoin="round"/><path d="M8 132 L62 92" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/><ellipse cx="66" cy="88" rx="12" ry="9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.4"/><circle cx="104" cy="62" r="28" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><path d="M76 62 Q104 48 132 62 M92 37 Q108 62 92 87" fill="none" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/><line x1="80" y1="79" x2="153.7" y2="26.5" stroke="#b8412c" stroke-width="3"/><polygon points="160,22 149.2,24.2 154.4,31.5" fill="#b8412c"/><circle cx="80" cy="79" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><line x1="83" y1="83" x2="118" y2="112" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="122" y="118" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>point d'application</tspan></text><text xml:space="preserve" x="168" y="34" font-size="12.5" text-anchor="start" fill="#b8412c"><tspan>force de la main</tspan></text><text xml:space="preserve" x="168" y="50" font-size="12.5" text-anchor="start" fill="#b8412c"><tspan>sur le ballon</tspan></text><text xml:space="preserve" x="110" y="144" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>petite zone de contact</tspan></text><text xml:space="preserve" x="510" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Action répartie</tspan></text><rect x="330" y="56" width="120" height="26" rx="2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><line x1="336" y1="64" x2="448" y2="64" stroke="#bdbdbd" stroke-width="1"/><line x1="336" y1="70" x2="448" y2="70" stroke="#bdbdbd" stroke-width="1"/><line x1="336" y1="76" x2="448" y2="76" stroke="#bdbdbd" stroke-width="1"/><rect x="310" y="83" width="160" height="8" rx="0" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.4"/><line x1="324" y1="91" x2="324" y2="118" stroke="#1e1e1e" stroke-width="3"/><line x1="456" y1="91" x2="456" y2="118" stroke="#1e1e1e" stroke-width="3"/><line x1="336" y1="82" x2="336" y2="54.2" stroke="#b8412c" stroke-width="1.6"/><polygon points="336,50 333.6,55.5 338.4,55.5" fill="#b8412c"/><line x1="354" y1="82" x2="354" y2="54.2" stroke="#b8412c" stroke-width="1.6"/><polygon points="354,50 351.6,55.5 356.4,55.5" fill="#b8412c"/><line x1="372" y1="82" x2="372" y2="54.2" stroke="#b8412c" stroke-width="1.6"/><polygon points="372,50 369.6,55.5 374.4,55.5" fill="#b8412c"/><line x1="390" y1="82" x2="390" y2="54.2" stroke="#b8412c" stroke-width="1.6"/><polygon points="390,50 387.6,55.5 392.4,55.5" fill="#b8412c"/><line x1="408" y1="82" x2="408" y2="54.2" stroke="#b8412c" stroke-width="1.6"/><polygon points="408,50 405.6,55.5 410.4,55.5" fill="#b8412c"/><line x1="426" y1="82" x2="426" y2="54.2" stroke="#b8412c" stroke-width="1.6"/><polygon points="426,50 423.6,55.5 428.4,55.5" fill="#b8412c"/><line x1="444" y1="82" x2="444" y2="54.2" stroke="#b8412c" stroke-width="1.6"/><polygon points="444,50 441.6,55.5 446.4,55.5" fill="#b8412c"/><line x1="482" y1="72" x2="522.4" y2="72" stroke="#1e1e1e" stroke-width="1.6"/><polygon points="528,72 520.7,68.7 520.7,75.3" fill="#1e1e1e"/><text xml:space="preserve" x="505" y="60" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>modélisée par</tspan></text><rect x="552" y="56" width="120" height="26" rx="2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.5"/><line x1="558" y1="64" x2="670" y2="64" stroke="#bdbdbd" stroke-width="1"/><line x1="558" y1="70" x2="670" y2="70" stroke="#bdbdbd" stroke-width="1"/><line x1="558" y1="76" x2="670" y2="76" stroke="#bdbdbd" stroke-width="1"/><rect x="532" y="83" width="160" height="8" rx="0" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.4"/><line x1="546" y1="91" x2="546" y2="118" stroke="#1e1e1e" stroke-width="3"/><line x1="678" y1="91" x2="678" y2="118" stroke="#1e1e1e" stroke-width="3"/><line x1="612" y1="82" x2="612" y2="31.7" stroke="#b8412c" stroke-width="3"/><polygon points="612,24 607.5,34 616.5,34" fill="#b8412c"/><circle cx="612" cy="82" r="4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="640" y="36" font-size="12.5" text-anchor="start" fill="#b8412c"><tspan>une seule</tspan></text><text xml:space="preserve" x="640" y="51" font-size="12.5" text-anchor="start" fill="#b8412c"><tspan>flèche</tspan></text><text xml:space="preserve" x="510" y="144" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>toute la surface de contact</tspan></text></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -123,18 +127,19 @@
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux échelles.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="giSystemeCours">Soleil ↔ Terre</button>
-      <button class="toggle-btn" id="giTerreCours">Terre ↔ objet</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="giSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="giSystemeCours">Soleil ↔ Terre</button>
+          <button class="toggle-btn" id="giTerreCours">Terre ↔ objet</button>
+        </div>
         <div class="anim-readout" id="giReadoutCours"></div>
       </div>
     </div>
+    <!--schema:gi5--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 176" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="150" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Le Soleil et la Terre</tspan></text><line x1="88" y1="86" x2="94" y2="86" stroke="#1e1e1e" stroke-width="1.3"/><line x1="84.2" y1="100" x2="89.4" y2="103" stroke="#1e1e1e" stroke-width="1.3"/><line x1="74" y1="110.2" x2="77" y2="115.4" stroke="#1e1e1e" stroke-width="1.3"/><line x1="60" y1="114" x2="60" y2="120" stroke="#1e1e1e" stroke-width="1.3"/><line x1="46" y1="110.2" x2="43" y2="115.4" stroke="#1e1e1e" stroke-width="1.3"/><line x1="35.8" y1="100" x2="30.6" y2="103" stroke="#1e1e1e" stroke-width="1.3"/><line x1="32" y1="86" x2="26" y2="86" stroke="#1e1e1e" stroke-width="1.3"/><line x1="35.8" y1="72" x2="30.6" y2="69" stroke="#1e1e1e" stroke-width="1.3"/><line x1="46" y1="61.8" x2="43" y2="56.6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="60" y1="58" x2="60" y2="52" stroke="#1e1e1e" stroke-width="1.3"/><line x1="74" y1="61.8" x2="77" y2="56.6" stroke="#1e1e1e" stroke-width="1.3"/><line x1="84.2" y1="72" x2="89.4" y2="69" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="60" cy="86" r="24" fill="#f6e3a1" stroke="#1e1e1e" stroke-width="1.3"/><circle cx="244" cy="86" r="12" fill="#d6e4f4" stroke="#2f5f99" stroke-width="1.6"/><path d="M238 81.8 q4.8 -4.2 8.4 -1.2 q1.2 4.8 -4.2 4.8 Z M241.6 89 q5.4 -1.2 4.8 3 q-2.4 4.2 -4.8 1.2 Z" fill="#cfe3d6" stroke="#2f7a5d" stroke-width="1" stroke-linejoin="round"/><line x1="244" y1="86" x2="193.7" y2="86" stroke="#b8412c" stroke-width="3"/><polygon points="186,86 196,90.5 196,81.5" fill="#b8412c"/><line x1="60" y1="86" x2="110.3" y2="86" stroke="#2f5f99" stroke-width="3"/><polygon points="118,86 108,81.5 108,90.5" fill="#2f5f99"/><text xml:space="preserve" x="60" y="138" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>Soleil</tspan></text><text xml:space="preserve" x="244" y="118" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>Terre</tspan></text><text xml:space="preserve" x="220" y="58" font-size="12.5" text-anchor="middle" fill="#b8412c"><tspan>force du Soleil</tspan></text><text xml:space="preserve" x="220" y="72" font-size="12.5" text-anchor="middle" fill="#b8412c"><tspan>sur la Terre</tspan></text><text xml:space="preserve" x="140" y="120" font-size="12.5" text-anchor="middle" fill="#2f5f99"><tspan>force de la Terre</tspan></text><text xml:space="preserve" x="140" y="135" font-size="12.5" text-anchor="middle" fill="#2f5f99"><tspan>sur le Soleil</tspan></text><text xml:space="preserve" x="150" y="166" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>même direction, sens contraires</tspan></text><g transform="translate(-20 -4)"><text xml:space="preserve" x="540" y="172" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>chaque objet est attiré vers le centre de la Terre</tspan></text><line x1="540" y1="96" x2="540" y2="8" stroke="#777777" stroke-width="1" stroke-dasharray="3 3"/><line x1="540" y1="96" x2="455.1" y2="140" stroke="#777777" stroke-width="1" stroke-dasharray="3 3"/><line x1="540" y1="96" x2="624.9" y2="140" stroke="#777777" stroke-width="1" stroke-dasharray="3 3"/><circle cx="540" cy="18" r="6" fill="#f6d5cd" stroke="#1e1e1e" stroke-width="1.3"/><line x1="540" y1="18" x2="540" y2="45.7" stroke="#b8412c" stroke-width="2.6"/><polygon points="540,52 543.7,43.8 536.3,43.8" fill="#b8412c"/><circle cx="472.5" cy="135" r="6" fill="#f6d5cd" stroke="#1e1e1e" stroke-width="1.3"/><line x1="472.5" y1="135" x2="496.4" y2="121.2" stroke="#b8412c" stroke-width="2.6"/><polygon points="501.9,118 492.9,118.9 496.6,125.3" fill="#b8412c"/><circle cx="607.5" cy="135" r="6" fill="#f6d5cd" stroke="#1e1e1e" stroke-width="1.3"/><line x1="607.5" y1="135" x2="583.6" y2="121.1" stroke="#b8412c" stroke-width="2.6"/><polygon points="578.1,118 583.4,125.3 587.1,118.9" fill="#b8412c"/><circle cx="540" cy="96" r="42" fill="#d6e4f4" stroke="#2f5f99" stroke-width="1.6"/><path d="M519 81.3 q16.8 -14.7 29.4 -4.2 q4.2 16.8 -14.7 16.8 Z M531.6 106.5 q18.9 -4.2 16.8 10.5 q-8.4 14.7 -16.8 4.2 Z" fill="#cfe3d6" stroke="#2f7a5d" stroke-width="1" stroke-linejoin="round"/><circle cx="540" cy="96" r="3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.3"/></g><text xml:space="preserve" x="400" y="30" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>La Terre et un objet</tspan></text></svg></div><!--/schema-->
   </section>
 
   <section>
@@ -143,28 +148,29 @@
       <span class="box-label">📘 Définition</span>
       La <strong>force de pesanteur</strong> (ou poids) est la force d'attraction que la Terre exerce sur tout objet à son voisinage. Direction : la verticale du lieu. Sens : vers le centre de la Terre. Point d'application : le centre de l'objet.
     </div>
-    <div class="formula">P = m × g (N, avec m en kg et g en N/kg)</div>
+    <div class="formula">P = m × g<div style="font-size:0.72em; color:var(--chalk-dim); margin-top:6px;">avec m en kg, g en N/kg et P en N</div></div>
     <div class="warning-box">
       <span class="box-label">⚠️ Attention</span>
       L'intensité de la pesanteur g dépend du lieu (astre).
     </div>
 
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle la masse et choisis l'astre : observe le poids se calculer.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="wfTerreCours">Terre</button>
-      <button class="toggle-btn" id="wfLuneCours">Lune</button>
-      <button class="toggle-btn" id="wfMarsCours">Mars</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="wfSvgCours"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="wfTerreCours">Terre</button>
+          <button class="toggle-btn" id="wfLuneCours">Lune</button>
+          <button class="toggle-btn" id="wfMarsCours">Mars</button>
+        </div>
         <label>Masse m (kg)</label>
         <input type="range" id="wfMCours" min="1" max="100" value="70" step="1">
         <div class="anim-readout" id="wfReadoutCours"></div>
       </div>
     </div>
+    <!--schema:wf5--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 172" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="110" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Terre : </tspan><tspan font-style="italic">g</tspan><tspan> = 9,8 N/kg</tspan></text><line x1="40" y1="146" x2="180" y2="146" stroke="#1e1e1e" stroke-width="1.6"/><rect x="94" y="40" width="32" height="32" rx="3" fill="#d6e4f4" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="86" y="60" font-size="12.5" text-anchor="end" fill="#1e1e1e"><tspan>70 kg</tspan></text><line x1="110" y1="56" x2="110" y2="129" stroke="#b8412c" stroke-width="3"/><polygon points="110,136 114.1,126.9 105.9,126.9" fill="#b8412c"/><circle cx="110" cy="56" r="3.2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="134" y="62" font-size="15" text-anchor="start" fill="#b8412c"><tspan font-style="italic">P</tspan></text><text xml:space="preserve" x="110" y="164" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">P</tspan><tspan> = 70 × 9,8 = 686 N</tspan></text><text xml:space="preserve" x="350" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Mars : </tspan><tspan font-style="italic">g</tspan><tspan> = 3,7 N/kg</tspan></text><line x1="280" y1="146" x2="420" y2="146" stroke="#1e1e1e" stroke-width="1.6"/><rect x="334" y="40" width="32" height="32" rx="3" fill="#d6e4f4" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="326" y="60" font-size="12.5" text-anchor="end" fill="#1e1e1e"><tspan>70 kg</tspan></text><line x1="350" y1="56" x2="350" y2="79" stroke="#b8412c" stroke-width="3"/><polygon points="350,86 354.1,76.9 345.9,76.9" fill="#b8412c"/><circle cx="350" cy="56" r="3.2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="374" y="62" font-size="15" text-anchor="start" fill="#b8412c"><tspan font-style="italic">P</tspan></text><text xml:space="preserve" x="350" y="164" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">P</tspan><tspan> = 70 × 3,7 = 259 N</tspan></text><text xml:space="preserve" x="590" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Lune : </tspan><tspan font-style="italic">g</tspan><tspan> = 1,6 N/kg</tspan></text><line x1="520" y1="146" x2="660" y2="146" stroke="#1e1e1e" stroke-width="1.6"/><rect x="574" y="40" width="32" height="32" rx="3" fill="#d6e4f4" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="566" y="60" font-size="12.5" text-anchor="end" fill="#1e1e1e"><tspan>70 kg</tspan></text><line x1="590" y1="56" x2="590" y2="62.6" stroke="#b8412c" stroke-width="3"/><polygon points="590,69 593.7,60.7 586.3,60.7" fill="#b8412c"/><circle cx="590" cy="56" r="3.2" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="614" y="62" font-size="15" text-anchor="start" fill="#b8412c"><tspan font-style="italic">P</tspan></text><text xml:space="preserve" x="590" y="164" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">P</tspan><tspan> = 70 × 1,6 = 112 N</tspan></text></svg></div><!--/schema-->
   </section>
 
 </div>
@@ -211,15 +217,15 @@
   <section>
     <h2>Actions et interactions</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux types d'action mécanique.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="aiContact">Action de contact</button>
-      <button class="toggle-btn" id="aiDistance">Action à distance</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="aiSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="aiContact">Action de contact</button>
+          <button class="toggle-btn" id="aiDistance">Action à distance</button>
+        </div>
         <div class="anim-readout" id="aiReadout"></div>
       </div>
     </div>
@@ -229,15 +235,15 @@
   <section>
     <h2>Modéliser une force</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre une action localisée et une action répartie.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="fmLocalisee">Action localisée</button>
-      <button class="toggle-btn" id="fmRepartie">Action répartie</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="fmSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="fmLocalisee">Action localisée</button>
+          <button class="toggle-btn" id="fmRepartie">Action répartie</button>
+        </div>
         <div class="anim-readout" id="fmReadout"></div>
       </div>
     </div>
@@ -247,15 +253,15 @@
   <section>
     <h2>L'interaction gravitationnelle</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux échelles.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="giSysteme">Soleil ↔ Terre</button>
-      <button class="toggle-btn" id="giTerre">Terre ↔ objet</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="giSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="giSysteme">Soleil ↔ Terre</button>
+          <button class="toggle-btn" id="giTerre">Terre ↔ objet</button>
+        </div>
         <div class="anim-readout" id="giReadout"></div>
       </div>
     </div>
@@ -265,16 +271,16 @@
   <section>
     <h2>Le poids (force de pesanteur)</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle la masse et choisis l'astre : observe le poids se calculer.</p>
-    <div class="toggle-row scene4-choix">
-      <button class="toggle-btn" id="wfTerre">Terre</button>
-      <button class="toggle-btn" id="wfLune">Lune</button>
-      <button class="toggle-btn" id="wfMars">Mars</button>
-    </div>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
         <svg id="wfSvg"></svg>
       </div>
       <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="wfTerre">Terre</button>
+          <button class="toggle-btn" id="wfLune">Lune</button>
+          <button class="toggle-btn" id="wfMars">Mars</button>
+        </div>
         <label>Masse m (kg)</label>
         <input type="range" id="wfM" min="1" max="100" value="70" step="1">
         <div class="anim-readout" id="wfReadout"></div>
