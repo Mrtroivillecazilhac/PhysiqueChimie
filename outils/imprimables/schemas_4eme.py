@@ -291,6 +291,27 @@ fig(8,'sf','sfSvgCours',S(158,*[Re(x,22,200,60,W,G,1,5)+Ln(x+8,52,x+192,52,M,1)+
 def chn(y,a,b_,c,l,f): return T(10,y+5,l,13.5,'start',b=1)+''.join(Re(x,y-17,w,34,g_,K,1.4,17)+T(x+w/2,y+5,t,13) for x,w,t,g_ in ((130,120,a,BF),(300,150,b_,W),(500,120,c,OF)))+A(252,y,298,y)+A(452,y,498,y)+T(410,y+32,f,12.5)
 fig(8,'it','itSvgCours',S(138,T(190,14,'émetteur',13,i=1),T(375,14,'milieu de transmission',13,i=1),T(560,14,'récepteur',13,i=1),chn(42,'voix','air','oreille','Signal sonore','courtes distances : le son s\'affaiblit en s\'éloignant'),chn(102,'phare','air','bateau','Signal lumineux','longues distances, et bien plus rapide que le son')))
 
+# ================================================================ Compléments (animations-complements-4eme.js)
+_e=.58; _x=lambda m: 60+m*2.6
+fig(4,'vy','vySvgCours',S(128,Ln(40,64,660,64,K,1.8),voiture(110,64),A(136,46,186,46,O,2.8,10),T(196,51,'10 m/s',13,'start'),Re(346,14,14,28,D,K,1.2,4),C(353,21,4.5,R),C(353,35,4.5,W),Ln(353,42,353,64,K,2),voiture(560,64),A(586,46,636,46,O,2.8,10),*[Ln(x,70,x,80)+T(x,96,t,13) for x,t in ((60,'0 m'),(353,'200 m'),(646,'400 m'))],
+ T(206,82,'20 s',13,c=O,b=1),T(353,113,'arrêt : 10 s',13,c=R,b=1),T(500,82,'20 s',13,c=O,b=1),T(530,122,'*v* = 400 / (20 + 10 + 20) = 8 m/s',13.5,b=1),T(150,122,'au compteur : 10 m/s, puis 0, puis 10 m/s',12.5)))
+_da=lambda y,k,r,f: T(70,y+15,f'{k} km/h',13.5,'end',b=1)+Re(84,y,r*9,20,J,K,1.2)+Re(84+r*9,y,f*9,20,RF,K,1.2)+T(84+r*4.5,y+15,f'{r} m',12.5)+T(84+r*9+f*4.5,y+15,f'{f} m',12.5)+T(94+(r+f)*9,y+15,f'{r+f} m',13.5,'start',b=1)
+fig(4,'da','daSvgCours',S(118,Re(84,4,14,14,J,K,1.1),T(104,16,'distance de réaction (1 s)',12.5,'start'),Re(290,4,14,14,RF,K,1.1),T(310,16,'distance de freinage (route sèche)',12.5,'start'),_da(30,30,8,5),_da(60,50,14,14),_da(90,80,22,35)))
+def _bu(x,y,t,f): return E(x,y,44,18,f,K,1.4)+T(x,y+4.5,t,13,b=1)
+def _li(x1,y1,x2,y2,d):
+    l=math.hypot(x2-x1,y2-y1); a=l and 36/l; ux,uy=(x2-x1)/l,(y2-y1)/l; c,da=(R,'5 4') if d else (B,'')
+    k=lambda: 1/math.sqrt((ux/46)**2+(uy/20)**2); q=k(); p=(x1+ux*q,y1+uy*q,x2-ux*q,y2-uy*q); mx,my=(p[0]+p[2])/2,(p[1]+p[3])/2
+    return A(mx,my,p[2],p[3],c,1.8,8,da)+A(mx,my,p[0],p[1],c,1.8,8,da)
+def _doi(x,t,n_,L_): return Re(x,2,220,186,W,G,1.1,7)+T(x+110,180,t,12.5,i=1)+''.join(_li(x+110,86,x+a,b,d) for _,a,b,d in L_)+_bu(x+110,86,n_,J)+''.join(_bu(x+a,b,o,RF if d else BF) for o,a,b,d in L_)
+fig(5,'di','diSvgCours',S(216,_doi(4,'livre posé sur une table','livre',[('table',52,24,0),('Terre',168,24,1)]),_doi(240,'ballon en l\'air (sans l\'air)','ballon',[('Terre',168,24,1)]),_doi(476,'cerf-volant dans le vent','cerf-volant',[('air',52,24,0),('fil',52,146,0),('Terre',168,24,1)]),
+ AA(150,205,196,205,B,1.8,8),T(204,210,'action de contact',12.5,'start'),A(405,205,428,205,R,1.8,8,'5 4')+A(405,205,382,205,R,1.8,8,'5 4'),T(436,210,'action à distance',12.5,'start')))
+vol=lambda x,y,r=12: C(x,y,r,BF,B,1.7)+T(x,y+5,'V',14,c=B,b=1)
+mot=lambda x,y,r=12: C(x,y,r,W,K,1.7)+T(x,y+5,'M',13.5,b=1)
+fig(7,'tn','tnSvgCours',S(196,T(170,14,'En série',14,b=1),cir(66,66,226,84),pile(66,108),Po([(66,88),(24,88),(24,130),(66,130)],B,1.3),vol(24,109),Po([(100,66),(100,34),(160,34),(160,66)],B,1.3),vol(130,34),lampe(130,66,1),Po([(206,66),(206,34),(266,34),(266,66)],B,1.3),vol(236,34),mot(236,66),T(24,146,'9 V',13,b=1),T(130,100,'3,5 V',13,b=1),T(236,100,'5,5 V',13,b=1),fc(184,66),fc(170,150,-1),T(170,184,'loi d\'additivité : 9 = 3,5 + 5,5',13.5,c=O,b=1),
+ T(530,14,'En dérivation',14,b=1),cir(400,40,250,110),Ln(520,40,520,150,K,1.6),C(520,40,3,K),C(520,150,3,K),pile(400,95),Po([(400,75),(358,75),(358,117),(400,117)],B,1.3),vol(358,96),Po([(520,66),(476,66),(476,124),(520,124)],B,1.3),vol(476,95),lampe(520,95,1),Po([(650,66),(606,66),(606,124),(650,124)],B,1.3),vol(606,95),mot(650,95),T(358,133,'9 V',13,b=1),T(476,140,'9 V',13,b=1),T(606,140,'9 V',13,b=1),fc(460,40),fc(588,40),T(530,184,'loi d\'unicité : 9 V aux bornes de chaque branche',13.5,c=O,b=1)))
+_on=lambda x,y,c,s: ''.join(Pa(f'M{x+s*i*9} {y-15+i*2} Q{x+s*(i*9+8)} {y} {x+s*i*9} {y+15-i*2}',c,2) for i in range(3))
+fig(8,'eo','eoSvgCours',S(132,bonhomme(70,104,84),Pa('M600 104 L594 40 L612 18 L690 8 L690 104 Z',K,1.5,L),Ln(20,104,690,104,K,1.6),_on(150,42,O,1),A(186,42,570,42,O,2.2,9),T(370,34,'aller : 510 m en 1,5 s',13,c=O,b=1),_on(560,76,B,-1),A(530,76,110,76,B,2.2,9),T(330,95,'retour : 510 m en 1,5 s',13,c=B,b=1),T(70,122,'cri',12.5),T(645,122,'falaise',12.5),T(350,126,'340 × 3 = 1 020 m parcourus en 3 s, donc la falaise est à 1 020 / 2 = 510 m',13,b=1)))
+
 if __name__=='__main__':
     r=os.environ.get('REPO',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
     for k in range(1,9): pose_dans(k,r,F,'4eme')
