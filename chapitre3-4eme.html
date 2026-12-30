@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 3. Organisation de la matière dans l'Univers (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch3-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch3-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -74,14 +74,14 @@
       La Terre tourne <strong>sur elle-même</strong> (rotation, en 24 h) et tourne <strong>autour du Soleil</strong> (révolution, en 1 an), sur une orbite quasi circulaire, à environ 150 000 000 km du Soleil.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre rotation et révolution, et fais avancer le temps.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre rotation et révolution, et fais avancer le temps.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="emRotationCours">Rotation (jour)</button>
       <button class="toggle-btn" id="emRevolutionCours">Révolution (année)</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="emSvgCours" viewBox="0 0 220 165"></svg>
+        <svg id="emSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Temps écoulé</label>
@@ -102,10 +102,10 @@
       Les phases de la Lune s'expliquent par les positions relatives de la Lune, de la Terre et du Soleil — pas par une ombre de la Terre !
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais tourner la Lune sur son orbite : observe la phase vue depuis la Terre.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="mpSvgCours" viewBox="0 0 220 100"></svg>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Fais tourner la Lune sur son orbite : observe la phase vue depuis la Terre.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mpSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Position sur l'orbite (°)</label>
@@ -122,10 +122,10 @@
       Le Système solaire est composé d'une étoile, le <strong>Soleil</strong>, et de tous les objets célestes qui gravitent autour de lui : les planètes, les comètes, les astéroïdes. Les planètes tournent sur elles-mêmes ainsi qu'autour du Soleil ; elles ne sont jamais toutes alignées.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Parcours les 8 planètes, dans l'ordre depuis le Soleil.</p>
-    <div class="anim-zone">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Parcours les 8 planètes, dans l'ordre depuis le Soleil.</p>
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="ssSvgCours" viewBox="0 0 220 110"></svg>
+        <svg id="ssSvgCours"></svg>
       </div>
       <div class="anim-controls" style="min-width:260px;">
         <div class="anim-readout" id="ssExplainCours" style="min-height:4em;"></div>
@@ -145,15 +145,15 @@
       L'Univers est constitué d'un très grand nombre de <strong>galaxies</strong>. Une galaxie est le regroupement d'un très grand nombre d'étoiles, de gaz et de poussières. Le Soleil est une étoile de notre galaxie, la <strong>Voie lactée</strong>.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 3 échelles, du Système solaire à l'Univers.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 échelles, du Système solaire à l'Univers.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="usSystemeCours">Système solaire</button>
       <button class="toggle-btn" id="usGalaxieCours">Notre galaxie</button>
       <button class="toggle-btn" id="usUniversCours">L'Univers</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="usSvgCours" viewBox="0 0 220 110"></svg>
+        <svg id="usSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="usReadoutCours"></div>
@@ -168,15 +168,15 @@
       Le kilomètre n'étant pas adapté aux mesures de distances en astronomie, on utilise l'<strong>unité astronomique (ua)</strong> (distance Terre-Soleil) et l'<strong>année-lumière (al)</strong> (distance parcourue par la lumière en un an).
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 3 exemples : quelle unité est la plus adaptée ?</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 exemples : quelle unité est la plus adaptée ?</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="auLuneCours">Terre ↔ Lune</button>
       <button class="toggle-btn" id="auSoleilCours">Terre ↔ Soleil</button>
       <button class="toggle-btn" id="auEtoileCours">Étoile lointaine</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="auSvgCours" viewBox="0 0 220 100"></svg>
+        <svg id="auSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="auReadoutCours"></div>
@@ -232,13 +232,13 @@
   <section>
     <h2>La Terre : rotation et révolution</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre rotation et révolution, et fais avancer le temps.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="emRotation">Rotation (jour)</button>
       <button class="toggle-btn" id="emRevolution">Révolution (année)</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="emSvg" viewBox="0 0 220 165"></svg>
+        <svg id="emSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Temps écoulé</label>
@@ -252,9 +252,9 @@
   <section>
     <h2>La Lune : révolution, rotation et phases</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais tourner la Lune sur son orbite : observe la phase vue depuis la Terre.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="mpSvg" viewBox="0 0 220 100"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mpSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Position sur l'orbite (°)</label>
@@ -268,9 +268,9 @@
   <section>
     <h2>Le Système solaire</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Parcours les 8 planètes, dans l'ordre depuis le Soleil.</p>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="ssSvg" viewBox="0 0 220 110"></svg>
+        <svg id="ssSvg"></svg>
       </div>
       <div class="anim-controls" style="min-width:260px;">
         <div class="anim-readout" id="ssExplain" style="min-height:4em;"></div>
@@ -287,14 +287,14 @@
   <section>
     <h2>L'Univers</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 échelles, du Système solaire à l'Univers.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="usSysteme">Système solaire</button>
       <button class="toggle-btn" id="usGalaxie">Notre galaxie</button>
       <button class="toggle-btn" id="usUnivers">L'Univers</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="usSvg" viewBox="0 0 220 110"></svg>
+        <svg id="usSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="usReadout"></div>
@@ -306,14 +306,14 @@
   <section>
     <h2>Les unités de distance en astronomie</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 exemples : quelle unité est la plus adaptée ?</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="auLune">Terre ↔ Lune</button>
       <button class="toggle-btn" id="auSoleil">Terre ↔ Soleil</button>
       <button class="toggle-btn" id="auEtoile">Étoile lointaine</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="auSvg" viewBox="0 0 220 100"></svg>
+        <svg id="auSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="auReadout"></div>

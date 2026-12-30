@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 7. Circuit électrique (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch7-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch7-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -78,14 +78,15 @@
       Certains dipôles (diode, DEL) ont un sens de branchement : ils ne laissent passer le courant que dans un sens.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Observe le circuit fermé, puis clique sur "Diode" pour basculer son sens de branchement.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Observe le circuit fermé, puis clique sur "Diode" pour basculer son sens de branchement.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ecFermeCours">Boucle fermée</button>
-      <button class="toggle-btn" id="ecDiodeCours">Diode (cliquer pour basculer)</button>
+      <button class="toggle-btn" id="ecOuvertCours">Boucle ouverte</button>
+      <button class="toggle-btn" id="ecDiodeCours">Diode</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="ecSvgCours" viewBox="0 0 220 115"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ecSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="ecReadoutCours"></div>
@@ -100,17 +101,17 @@
       Dipôles en <strong>série</strong> : sur une seule boucle. Si un dipôle ne fonctionne plus, il ouvre la boucle : le courant ne circule plus. Dipôles en <strong>dérivation</strong> : sur plusieurs boucles, qui fonctionnent indépendamment.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre série et dérivation, puis clique sur "Griller une lampe".</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre série et dérivation, puis clique sur "Griller une lampe".</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ctSerieCours">Série</button>
       <button class="toggle-btn" id="ctDerivationCours">Dérivation</button>
     </div>
     <div class="actions" style="justify-content:flex-start; margin:10px 0;">
       <button id="ctCasserCours">💡 Griller une lampe</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="ctSvgCours" viewBox="0 0 220 130"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ctSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="ctReadoutCours"></div>
@@ -125,15 +126,15 @@
       Un générateur est en <strong>court-circuit</strong> lorsqu'on relie ses bornes par un très bon conducteur. Le corps humain, conducteur, présente un risque d'<strong>électrocution</strong>. Les <strong>disjoncteurs</strong> protègent contre les surintensités.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 3 risques électriques.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 risques électriques.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="esCourtCircuitCours">Court-circuit</button>
       <button class="toggle-btn" id="esElectrocutionCours">Électrocution</button>
       <button class="toggle-btn" id="esSurintensiteCours">Surintensité</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="esSvgCours" viewBox="0 0 220 115"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="esSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div id="esIRowCours">
@@ -156,14 +157,14 @@
       En série : <strong>loi d'unicité</strong>, I₁ = I₂. En dérivation : <strong>loi d'additivité</strong>, I = I₁ + I₂.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle les intensités et bascule entre série et dérivation.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle les intensités et bascule entre série et dérivation.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ciSerieCours">Série</button>
       <button class="toggle-btn" id="ciDerivationCours">Dérivation</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="ciSvgCours" viewBox="0 0 220 125"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ciSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>I₁ (A)</label>
@@ -218,13 +219,14 @@
   <section>
     <h2>Le circuit électrique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Observe le circuit fermé, puis clique sur "Diode" pour basculer son sens de branchement.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ecFerme">Boucle fermée</button>
-      <button class="toggle-btn" id="ecDiode">Diode (cliquer pour basculer)</button>
+      <button class="toggle-btn" id="ecOuvert">Boucle ouverte</button>
+      <button class="toggle-btn" id="ecDiode">Diode</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="ecSvg" viewBox="0 0 220 115"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ecSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="ecReadout"></div>
@@ -236,16 +238,16 @@
   <section>
     <h2>Les différents types de circuit</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre série et dérivation, puis clique sur "Griller une lampe".</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ctSerie">Série</button>
       <button class="toggle-btn" id="ctDerivation">Dérivation</button>
     </div>
     <div class="actions" style="justify-content:flex-start; margin:10px 0;">
       <button id="ctCasser">💡 Griller une lampe</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="ctSvg" viewBox="0 0 220 130"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ctSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="ctReadout"></div>
@@ -257,14 +259,14 @@
   <section>
     <h2>La sécurité électrique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 risques électriques.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="esCourtCircuit">Court-circuit</button>
       <button class="toggle-btn" id="esElectrocution">Électrocution</button>
       <button class="toggle-btn" id="esSurintensite">Surintensité</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="esSvg" viewBox="0 0 220 115"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="esSvg"></svg>
       </div>
       <div class="anim-controls">
         <div id="esIRow">
@@ -280,13 +282,13 @@
   <section>
     <h2>L'intensité du courant électrique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle les intensités et bascule entre série et dérivation.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ciSerie">Série</button>
       <button class="toggle-btn" id="ciDerivation">Dérivation</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="ciSvg" viewBox="0 0 220 125"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ciSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>I₁ (A)</label>
@@ -360,13 +362,13 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 });
 
 /* ---------- Animations — instance "Cours" (exploration libre) ---------- */
-initElectricCircuit({ svgId: "ecSvgCours", readoutId: "ecReadoutCours", btnFermeId: "ecFermeCours", btnDiodeId: "ecDiodeCours" });
+initElectricCircuit({ svgId: "ecSvgCours", readoutId: "ecReadoutCours", btnFermeId: "ecFermeCours", btnOuvertId: "ecOuvertCours", btnDiodeId: "ecDiodeCours" });
 initCircuitTypes({ svgId: "ctSvgCours", readoutId: "ctReadoutCours", btnSerieId: "ctSerieCours", btnDerivationId: "ctDerivationCours", btnCasserId: "ctCasserCours" });
 initElectricalSafety({ svgId: "esSvgCours", readoutId: "esReadoutCours", buttonIds: ["esCourtCircuitCours", "esElectrocutionCours", "esSurintensiteCours"], iRangeId: "esICours", iRowId: "esIRowCours" });
 initCurrentIntensity({ svgId: "ciSvgCours", i1RangeId: "ciI1Cours", i2RangeId: "ciI2Cours", readoutId: "ciReadoutCours", btnSerieId: "ciSerieCours", btnDerivationId: "ciDerivationCours" });
 
 /* ---------- Animations — instance "Entraînement" (avec activité) ---------- */
-initElectricCircuit({ svgId: "ecSvg", readoutId: "ecReadout", btnFermeId: "ecFerme", btnDiodeId: "ecDiode" });
+initElectricCircuit({ svgId: "ecSvg", readoutId: "ecReadout", btnFermeId: "ecFerme", btnOuvertId: "ecOuvert", btnDiodeId: "ecDiode" });
 initCircuitTypes({ svgId: "ctSvg", readoutId: "ctReadout", btnSerieId: "ctSerie", btnDerivationId: "ctDerivation", btnCasserId: "ctCasser" });
 initElectricalSafety({ svgId: "esSvg", readoutId: "esReadout", buttonIds: ["esCourtCircuit", "esElectrocution", "esSurintensite"], iRangeId: "esI", iRowId: "esIRow" });
 initCurrentIntensity({ svgId: "ciSvg", i1RangeId: "ciI1", i2RangeId: "ciI2", readoutId: "ciReadout", btnSerieId: "ciSerie", btnDerivationId: "ciDerivation" });

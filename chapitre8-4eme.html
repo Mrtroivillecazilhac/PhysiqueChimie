@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 8. Les signaux lumineux et les signaux sonores (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch8-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch8-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -75,14 +75,14 @@
       Voir un objet, c'est recevoir dans les yeux de la lumière provenant de cet objet. Les <strong>sources primaires</strong> émettent leur propre lumière. Les <strong>objets diffusants</strong> renvoient dans toutes les directions une partie de la lumière qu'ils reçoivent.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre source primaire et objet diffusant.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre source primaire et objet diffusant.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="lsPrimaireCours">Source primaire</button>
       <button class="toggle-btn" id="lsDiffusantCours">Objet diffusant</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="lsSvgCours" viewBox="0 0 220 100"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="lsSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="lsReadoutCours"></div>
@@ -97,10 +97,10 @@
       La lumière se propage en <strong>ligne droite</strong> dans un milieu transparent (propagation rectiligne). L'<strong>année-lumière (al)</strong> est la distance parcourue par la lumière en un an.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle la distance de l'étoile (en années-lumière).</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="lpSvgCours" viewBox="0 0 220 95"></svg>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle la distance de l'étoile (en années-lumière).</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="lpSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Distance (années-lumière)</label>
@@ -117,15 +117,15 @@
       Certains rayonnements lumineux ne sont pas visibles par l'œil humain (infrarouges, ultraviolets). Une exposition prolongée à certains de ces rayonnements est dangereuse.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 3 types de rayonnement.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 types de rayonnement.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="rtVisibleCours">Visible</button>
       <button class="toggle-btn" id="rtIrCours">Infrarouge (IR)</button>
       <button class="toggle-btn" id="rtUvCours">Ultraviolet (UV)</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="rtSvgCours" viewBox="0 0 220 80"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="rtSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="rtReadoutCours"></div>
@@ -141,14 +141,14 @@
     </div>
     <div class="formula">v = <span class="frac"><span class="num">d</span><span class="den">t</span></span> (m/s, avec d en m et t en s)</div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre milieu matériel et vide ; règle d et t.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre milieu matériel et vide ; règle d et t.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="spMilieuCours">Milieu matériel</button>
       <button class="toggle-btn" id="spVideCours">Le vide</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="spSvgCours" viewBox="0 0 220 100"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="spSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Distance d (m)</label>
@@ -171,10 +171,10 @@
       La fréquence des sons graves est plus faible que celle des sons aigus.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle la fréquence : observe si le son est plutôt grave ou aigu.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="sfSvgCours" viewBox="0 0 220 90"></svg>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle la fréquence : observe si le son est plutôt grave ou aigu.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="sfSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Fréquence (Hz)</label>
@@ -191,14 +191,14 @@
       L'information est toujours transmise depuis un <strong>émetteur</strong> vers un <strong>récepteur</strong> par l'intermédiaire d'un <strong>milieu de transmission</strong>. L'ensemble constitue une chaîne de transmission.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre transmission par le son et par la lumière.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre transmission par le son et par la lumière.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="itSonCours">Signal sonore</button>
       <button class="toggle-btn" id="itLumiereCours">Signal lumineux</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="itSvgCours" viewBox="0 0 220 80"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="itSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="itReadoutCours"></div>
@@ -256,13 +256,13 @@
   <section>
     <h2>Sources de lumière et vision des objets</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre source primaire et objet diffusant.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="lsPrimaire">Source primaire</button>
       <button class="toggle-btn" id="lsDiffusant">Objet diffusant</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="lsSvg" viewBox="0 0 220 100"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="lsSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="lsReadout"></div>
@@ -274,9 +274,9 @@
   <section>
     <h2>Propagation de la lumière et année-lumière</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle la distance de l'étoile.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="lpSvg" viewBox="0 0 220 95"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="lpSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Distance (années-lumière)</label>
@@ -290,14 +290,14 @@
   <section>
     <h2>Rayonnements visibles et invisibles</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 types de rayonnement.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="rtVisible">Visible</button>
       <button class="toggle-btn" id="rtIr">Infrarouge (IR)</button>
       <button class="toggle-btn" id="rtUv">Ultraviolet (UV)</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="rtSvg" viewBox="0 0 220 80"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="rtSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="rtReadout"></div>
@@ -309,13 +309,13 @@
   <section>
     <h2>Signaux sonores : propagation et vitesse</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre milieu matériel et vide ; règle d et t.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="spMilieu">Milieu matériel</button>
       <button class="toggle-btn" id="spVide">Le vide</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="spSvg" viewBox="0 0 220 100"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="spSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Distance d (m)</label>
@@ -331,9 +331,9 @@
   <section>
     <h2>La fréquence et les sons audibles</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle la fréquence : observe si le son est plutôt grave ou aigu.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="sfSvg" viewBox="0 0 220 90"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="sfSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Fréquence (Hz)</label>
@@ -347,13 +347,13 @@
   <section>
     <h2>La transmission d'informations</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre transmission par le son et par la lumière.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="itSon">Signal sonore</button>
       <button class="toggle-btn" id="itLumiere">Signal lumineux</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="itSvg" viewBox="0 0 220 80"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="itSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="itReadout"></div>

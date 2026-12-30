@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 4. Les mouvements (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch4-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch4-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -74,14 +74,14 @@
       Le mouvement d'un objet se décrit toujours par rapport à un autre objet de référence, appelé <strong>référentiel</strong>. Le mouvement est <strong>relatif</strong> : sa description dépend du référentiel choisi.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les deux référentiels : observe si le parachutiste A est en mouvement ou immobile.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux référentiels : observe si le parachutiste A est en mouvement ou immobile.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="rmSolCours">Référentiel sol</button>
       <button class="toggle-btn" id="rmParachutisteCours">Référentiel parachutiste B</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="rmSvgCours" viewBox="0 0 220 165"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="rmSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="rmReadoutCours"></div>
@@ -100,15 +100,15 @@
       Droite → mouvement <strong>rectiligne</strong>. Cercle (ou portion) → mouvement <strong>circulaire</strong>. Portion de courbe → mouvement <strong>curviligne</strong>.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 3 types de trajectoire.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 types de trajectoire.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="trRectiligneCours">Rectiligne</button>
       <button class="toggle-btn" id="trCirculaireCours">Circulaire</button>
       <button class="toggle-btn" id="trCurviligneCours">Curviligne</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="trSvgCours" viewBox="0 0 220 155"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="trSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="trReadoutCours"></div>
@@ -128,14 +128,14 @@
       La direction et le sens sont des propriétés de la vitesse. Pour une trajectoire rectiligne, la direction est fixe. Pour une trajectoire non rectiligne, la direction change au cours du temps.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle d et t, et bascule entre les deux types de trajectoire.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle d et t, et bascule entre les deux types de trajectoire.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="svRectiligneCours">Trajectoire rectiligne</button>
       <button class="toggle-btn" id="svNonRectiligneCours">Trajectoire non rectiligne</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="svSvgCours" viewBox="0 0 220 130"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="svSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Distance d (m)</label>
@@ -154,15 +154,15 @@
       Le mouvement d'un objet est <strong style="color:var(--coral)">accéléré</strong> si la valeur de sa vitesse augmente, <strong>décéléré (ou ralenti)</strong> si elle diminue, et <strong>uniforme</strong> si elle est constante.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 3 types de mouvement : observe l'espacement des positions (même durée entre deux points).</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 3 types de mouvement : observe l'espacement des positions (même durée entre deux points).</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="mtAccelCours">Accéléré</button>
       <button class="toggle-btn" id="mtDecelCours">Décéléré</button>
       <button class="toggle-btn" id="mtUniformCours">Uniforme</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="mtSvgCours" viewBox="0 0 215 100"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mtSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="mtReadoutCours"></div>
@@ -211,13 +211,13 @@
   <section>
     <h2>La relativité du mouvement</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux référentiels : observe si le parachutiste A est en mouvement ou immobile.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="rmSol">Référentiel sol</button>
       <button class="toggle-btn" id="rmParachutiste">Référentiel parachutiste B</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="rmSvg" viewBox="0 0 220 165"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="rmSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="rmReadout"></div>
@@ -229,14 +229,14 @@
   <section>
     <h2>Les trajectoires</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 types de trajectoire.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="trRectiligne">Rectiligne</button>
       <button class="toggle-btn" id="trCirculaire">Circulaire</button>
       <button class="toggle-btn" id="trCurviligne">Curviligne</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="trSvg" viewBox="0 0 220 155"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="trSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="trReadout"></div>
@@ -248,13 +248,13 @@
   <section>
     <h2>La vitesse : valeur, direction et sens</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle d et t, et bascule entre les deux types de trajectoire.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="svRectiligne">Trajectoire rectiligne</button>
       <button class="toggle-btn" id="svNonRectiligne">Trajectoire non rectiligne</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="svSvg" viewBox="0 0 220 130"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="svSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Distance d (m)</label>
@@ -270,14 +270,14 @@
   <section>
     <h2>Les mouvements : accéléré, décéléré, uniforme</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 3 types de mouvement : observe l'espacement des positions.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="mtAccel">Accéléré</button>
       <button class="toggle-btn" id="mtDecel">Décéléré</button>
       <button class="toggle-btn" id="mtUniform">Uniforme</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="mtSvg" viewBox="0 0 215 100"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mtSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="mtReadout"></div>

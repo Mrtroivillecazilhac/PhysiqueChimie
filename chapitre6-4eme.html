@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 6. L'énergie (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch6-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch6-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -69,7 +69,7 @@
 
   <section>
     <h2>a. Les formes d'énergie</h2>
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Parcours les 6 formes d'énergie.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Parcours les 6 formes d'énergie.</p>
     <div class="print-only">
       <ul style="margin:4px 0 8px; padding-left:20px; line-height:1.7;">
         <li>Un objet en mouvement possède de l'énergie <strong>cinétique</strong>. Elle augmente lorsque la masse ou la vitesse de l'objet augmente.</li>
@@ -80,9 +80,9 @@
         <li>L'énergie <strong>nucléaire</strong> de l'uranium est utilisée dans les centrales nucléaires.</li>
       </ul>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="efSvgCours" viewBox="0 0 220 105"></svg>
+        <svg id="efSvgCours"></svg>
       </div>
       <div class="anim-controls" style="min-width:260px;">
         <div class="anim-readout" id="efExplainCours" style="min-height:4em;"></div>
@@ -102,14 +102,14 @@
       Une source <strong>non renouvelable</strong> disparaîtra un jour à cause de l'exploitation humaine (stocks limités ou renouvellement trop lent). Une source <strong>renouvelable</strong> est exploitable sans limite de durée à l'échelle humaine.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les deux catégories de sources.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux catégories de sources.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="esNonRenouvCours">Non renouvelable</button>
       <button class="toggle-btn" id="esRenouvCours">Renouvelable</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="esSvgCours" viewBox="0 0 220 90"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="esSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="esReadoutCours"></div>
@@ -129,14 +129,14 @@
       L'énergie ne peut être ni créée, ni détruite : c'est le principe de conservation de l'énergie.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle l'énergie exploitée et bascule entre les deux exemples.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle l'énergie exploitée et bascule entre les deux exemples.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ecPileCours">Pile</button>
       <button class="toggle-btn" id="ecCentraleCours">Centrale nucléaire</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="ecSvgCours" viewBox="0 0 220 105"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ecSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Énergie exploitée (J)</label>
@@ -153,14 +153,14 @@
       La <strong>puissance</strong> d'un convertisseur caractérise son aptitude à convertir l'énergie rapidement. Elle s'exprime en <strong>watt (W)</strong>.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle la puissance de la pompe : observe le temps nécessaire pour vider la cave.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="pcSvgCours" viewBox="0 0 220 150"></svg>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle la puissance de la pompe : observe le temps nécessaire pour vider la cave.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="pcSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Puissance P (W)</label>
-        <input type="range" id="pcPCours" min="100" max="1500" value="250" step="50">
+        <input type="range" id="pcPCours" min="100" max="1500" value="1000" step="50">
         <div class="anim-readout" id="pcReadoutCours"></div>
       </div>
     </div>
@@ -207,9 +207,9 @@
   <section>
     <h2>Les formes d'énergie</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Parcours les 6 formes d'énergie.</p>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="efSvg" viewBox="0 0 220 105"></svg>
+        <svg id="efSvg"></svg>
       </div>
       <div class="anim-controls" style="min-width:260px;">
         <div class="anim-readout" id="efExplain" style="min-height:4em;"></div>
@@ -226,13 +226,13 @@
   <section>
     <h2>Les sources d'énergie</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux catégories de sources.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="esNonRenouv">Non renouvelable</button>
       <button class="toggle-btn" id="esRenouv">Renouvelable</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="esSvg" viewBox="0 0 220 90"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="esSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="esReadout"></div>
@@ -244,13 +244,13 @@
   <section>
     <h2>Transferts et conversions d'énergie</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle l'énergie exploitée et bascule entre les deux exemples.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ecPile">Pile</button>
       <button class="toggle-btn" id="ecCentrale">Centrale nucléaire</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="ecSvg" viewBox="0 0 220 105"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ecSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Énergie exploitée (J)</label>
@@ -264,13 +264,13 @@
   <section>
     <h2>La puissance</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle la puissance de la pompe : observe le temps nécessaire pour vider la cave.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="pcSvg" viewBox="0 0 220 150"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="pcSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Puissance P (W)</label>
-        <input type="range" id="pcP" min="100" max="1500" value="250" step="50">
+        <input type="range" id="pcP" min="100" max="1500" value="1000" step="50">
         <div class="anim-readout" id="pcReadout"></div>
       </div>
     </div>

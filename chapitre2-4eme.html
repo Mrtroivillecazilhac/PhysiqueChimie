@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 2. Transformations chimiques (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch2-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch2-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -74,14 +74,14 @@
       Une <strong>espèce chimique</strong> est constituée de particules identiques. Au cours d'une <strong>transformation chimique</strong>, des espèces chimiques disparaissent et de nouvelles apparaissent. Au cours d'une <strong>transformation physique</strong>, les espèces chimiques restent les mêmes.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les deux types de transformation.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux types de transformation.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="cpPhysiqueCours">Transformation physique</button>
       <button class="toggle-btn" id="cpChimiqueCours">Transformation chimique</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="cpSvgCours" viewBox="0 0 200 155"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="cpSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="cpReadoutCours"></div>
@@ -96,14 +96,14 @@
       Certains indices signalent une transformation chimique : formation d'un gaz, changement de couleur, variation de température ou de pH. Lors d'une transformation chimique, il y a <strong>conservation de la masse</strong> : la masse des produits formés est égale à la masse des réactifs consommés.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre avant et pendant la réaction : observe la masse.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre avant et pendant la réaction : observe la masse.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="mcBeforeCours">Avant</button>
       <button class="toggle-btn" id="mcAfterCours">Pendant la réaction</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="mcSvgCours" viewBox="0 0 220 160"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mcSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="mcReadoutCours"></div>
@@ -118,17 +118,17 @@
       Une espèce chimique peut être constituée d'<strong>atomes</strong> ou de <strong>molécules</strong>. Les molécules sont elles-mêmes constituées d'atomes. La <strong>formule chimique</strong> indique la nature et le nombre des atomes de la molécule.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les 5 espèces chimiques courantes.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 5 espèces chimiques courantes.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="csO2Cours">Dioxygène</button>
       <button class="toggle-btn" id="csH2Cours">Dihydrogène</button>
       <button class="toggle-btn" id="csN2Cours">Diazote</button>
       <button class="toggle-btn" id="csH2OCours">Eau</button>
       <button class="toggle-btn" id="csCO2Cours">Dioxyde de carbone</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="csSvgCours" viewBox="0 0 220 100"></svg>
+        <svg id="csSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="csReadoutCours"></div>
@@ -143,14 +143,14 @@
       Une transformation chimique s'interprète, au niveau microscopique, comme une <strong>redistribution des atomes</strong>. L'équation d'une réaction chimique traduit la conservation et la redistribution des atomes : on doit avoir le <strong>même nombre d'atomes</strong> de chaque sorte du côté des réactifs et du côté des produits.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre l'exemple simple et l'exemple du méthane.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre l'exemple simple et l'exemple du méthane.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="reSimpleCours">C + O₂ → CO₂</button>
       <button class="toggle-btn" id="reMethaneCours">Combustion du méthane</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="reSvgCours" viewBox="0 0 230 140"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="reSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="reReadoutCours"></div>
@@ -169,10 +169,10 @@
       À 25 °C : pH &lt; 7 → solution acide. pH = 7 → solution neutre. pH &gt; 7 → solution basique.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle le pH : observe la couleur et la nature de la solution changer.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="phSvgCours" viewBox="0 0 220 140"></svg>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle le pH : observe la couleur et la nature de la solution changer.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="phSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>pH</label>
@@ -233,13 +233,13 @@
   <section>
     <h2>Transformation chimique ou physique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux types de transformation.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="cpPhysique">Transformation physique</button>
       <button class="toggle-btn" id="cpChimique">Transformation chimique</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="cpSvg" viewBox="0 0 200 155"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="cpSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="cpReadout"></div>
@@ -251,13 +251,13 @@
   <section>
     <h2>Signes et conservation de la masse</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre avant et pendant la réaction : observe la masse.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="mcBefore">Avant</button>
       <button class="toggle-btn" id="mcAfter">Pendant la réaction</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="mcSvg" viewBox="0 0 220 160"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mcSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="mcReadout"></div>
@@ -269,16 +269,16 @@
   <section>
     <h2>Les espèces chimiques</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 5 espèces chimiques courantes.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="csO2">Dioxygène</button>
       <button class="toggle-btn" id="csH2">Dihydrogène</button>
       <button class="toggle-btn" id="csN2">Diazote</button>
       <button class="toggle-btn" id="csH2O">Eau</button>
       <button class="toggle-btn" id="csCO2">Dioxyde de carbone</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="csSvg" viewBox="0 0 220 100"></svg>
+        <svg id="csSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="csReadout"></div>
@@ -290,13 +290,13 @@
   <section>
     <h2>Les équations de réaction</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre l'exemple simple et l'exemple du méthane.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="reSimple">C + O₂ → CO₂</button>
       <button class="toggle-btn" id="reMethane">Combustion du méthane</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="reSvg" viewBox="0 0 230 140"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="reSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="reReadout"></div>
@@ -308,9 +308,9 @@
   <section>
     <h2>Les propriétés acidobasiques</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle le pH : observe la couleur et la nature de la solution changer.</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="phSvg" viewBox="0 0 220 140"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="phSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>pH</label>

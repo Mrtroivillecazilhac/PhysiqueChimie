@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 1. Constitution de la matière (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch1-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch1-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -73,15 +73,15 @@
       La matière existe sous trois états : <strong>solide</strong>, <strong>liquide</strong> et <strong>gaz</strong>. Ils se distinguent par la disposition et le mouvement de leurs particules.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Choisis un état, puis pousse le piston de la seringue : observe si tu peux comprimer la matière !</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Choisis un état, puis pousse le piston de la seringue : observe si tu peux comprimer la matière !</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="smSolideCours">Solide</button>
       <button class="toggle-btn" id="smLiquideCours">Liquide</button>
       <button class="toggle-btn" id="smGazCours">Gaz</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="smSvgCours" viewBox="0 0 235 105"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="smSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Pousse le piston</label>
@@ -102,14 +102,14 @@
       À l'échelle microscopique, les particules d'un corps pur sont toutes identiques ; celles d'un mélange sont différentes. On ne distingue plus les constituants d'un mélange à l'œil nu, mais on peut les identifier par des tests caractéristiques.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Glisse chaque forme dans le bon récipient pour séparer le mélange en deux corps purs.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Glisse chaque forme dans le bon récipient pour séparer le mélange en deux corps purs.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="pmPureCours">🔀 Nouveau mélange</button>
       <button class="toggle-btn" id="pmMixCours">↺ Réinitialiser</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="pmSvgCours" viewBox="0 0 220 150"></svg>
+        <svg id="pmSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="pmReadoutCours"></div>
@@ -124,10 +124,10 @@
       Lors d'un changement d'état, la <strong>masse est conservée</strong> (le nombre de particules ne change pas), mais le <strong>volume peut varier</strong> (la distance entre les particules peut changer).
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Fais avancer la fusion : observe la masse (fixe) et le volume (qui change).</p>
-    <div class="anim-zone">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Fais avancer la fusion : observe la masse (fixe) et le volume (qui change).</p>
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="cvSvgCours" viewBox="0 0 220 170"></svg>
+        <svg id="cvSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Avancement de la fusion</label>
@@ -144,18 +144,14 @@
       Lors du changement d'état d'un <strong>corps pur</strong>, la température reste <strong>constante</strong> (palier). Ce n'est pas le cas lors du changement d'état d'un <strong>mélange</strong>.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Maintiens le bouton 🔥 appuyé pour chauffer : observe le thermomètre et la courbe se tracer en temps réel.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Maintiens le bouton 🔥 appuyé pour chauffer : observe le thermomètre et la courbe se tracer en temps réel.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ctPureCours">Corps pur</button>
       <button class="toggle-btn" id="ctMixCours">Mélange</button>
     </div>
-    <div class="anim-zone" style="flex-wrap:wrap; gap:14px;">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="ctSvgCours" viewBox="0 0 235 150"></svg>
-      </div>
-      <div class="anim-wrap" style="width:100%; max-width:140px;">
-        <svg id="ctMeltSvgCours" viewBox="0 0 220 170"></svg>
-        <div style="text-align:center; font-size:0.75rem; color:var(--chalk-dim); margin-top:4px;">👀 Dans le bécher</div>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ctSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
@@ -174,15 +170,15 @@
       L'air est un <strong>mélange</strong> : environ 78 % de diazote, 21 % de dioxygène, et 1 % d'autres gaz. Seul le dioxygène est indispensable à la respiration.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Clique sur chaque gaz pour afficher sa proportion.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Clique sur chaque gaz pour afficher sa proportion.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="acN2Cours">Diazote</button>
       <button class="toggle-btn" id="acO2Cours">Dioxygène</button>
       <button class="toggle-btn" id="acAutresCours">Autres gaz</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="acSvgCours" viewBox="0 0 160 150"></svg>
+        <svg id="acSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="acReadoutCours"></div>
@@ -202,25 +198,25 @@
       Un corps de masse volumique inférieure à celle de l'eau (1,00 kg/L) flotte sur l'eau. Un corps de masse volumique supérieure coule dans l'eau.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Mode libre : choisis une matière et règle la masse. Mode défi : calcule ρ = m/V d'un objet mystère, compare-le à 1,00 kg/L, puis prédis s'il flotte ou coule.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Mode libre : choisis une matière et règle la masse. Mode défi : calcule ρ = m/V d'un objet mystère, compare-le à 1,00 kg/L, puis prédis s'il flotte ou coule.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="vmModeLibreCours">🔓 Mode libre</button>
       <button class="toggle-btn" id="vmModeDefiCours">🎯 Mode défi</button>
     </div>
-    <div class="toggle-row" id="vmMaterialButtonsWrapCours">
+    <div class="toggle-row scene4-choix" id="vmMaterialButtonsWrapCours">
       <button class="toggle-btn" id="vmBoisCours">Bois</button>
       <button class="toggle-btn" id="vmHuileCours">Huile</button>
       <button class="toggle-btn" id="vmAluCours">Aluminium</button>
       <button class="toggle-btn" id="vmFerCours">Fer</button>
     </div>
-    <div class="toggle-row" id="vmDefiControlsWrapCours" style="display:none;">
+    <div class="toggle-row scene4-choix" id="vmDefiControlsWrapCours" style="display:none;">
       <button class="toggle-btn" id="vmPredictFloatCours">🔼 Ça flotte</button>
       <button class="toggle-btn" id="vmPredictSinkCours">🔽 Ça coule</button>
       <button class="toggle-btn" id="vmNewChallengeCours">🎲 Nouveau défi</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="vmSvgCours" viewBox="0 0 200 170"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="vmSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div id="vmSliderWrapCours">
@@ -244,10 +240,10 @@
       La solubilité dépend de la température.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Défi : dose précisément avec la cuillère pour atteindre exactement 360 g/L, sans dépasser !</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="slSvgCours" viewBox="0 0 220 165"></svg>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Défi : dose précisément avec la cuillère pour atteindre exactement 360 g/L, sans dépasser !</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="slSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
@@ -320,14 +316,14 @@
   <section>
     <h2>Les états de la matière</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis un état, puis pousse le piston de la seringue : observe si tu peux comprimer la matière !</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="smSolide">Solide</button>
       <button class="toggle-btn" id="smLiquide">Liquide</button>
       <button class="toggle-btn" id="smGaz">Gaz</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="smSvg" viewBox="0 0 235 105"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="smSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Pousse le piston</label>
@@ -341,13 +337,13 @@
   <section>
     <h2>Corps purs et mélanges</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Glisse chaque forme dans le bon récipient pour séparer le mélange en deux corps purs.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="pmPure">🔀 Nouveau mélange</button>
       <button class="toggle-btn" id="pmMix">↺ Réinitialiser</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="pmSvg" viewBox="0 0 220 150"></svg>
+        <svg id="pmSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="pmReadout"></div>
@@ -359,9 +355,9 @@
   <section>
     <h2>Changements d'état : masse et volume</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais avancer la fusion : observe la masse (fixe) et le volume (qui change).</p>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="cvSvg" viewBox="0 0 220 170"></svg>
+        <svg id="cvSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Avancement de la fusion</label>
@@ -375,17 +371,13 @@
   <section>
     <h2>Changements d'état et température</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Maintiens le bouton 🔥 appuyé pour chauffer : observe le thermomètre et la courbe se tracer en temps réel.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="ctPure">Corps pur</button>
       <button class="toggle-btn" id="ctMix">Mélange</button>
     </div>
-    <div class="anim-zone" style="flex-wrap:wrap; gap:14px;">
-      <div class="anim-wrap" style="width:100%; max-width:260px;">
-        <svg id="ctSvg" viewBox="0 0 235 150"></svg>
-      </div>
-      <div class="anim-wrap" style="width:100%; max-width:140px;">
-        <svg id="ctMeltSvg" viewBox="0 0 220 170"></svg>
-        <div style="text-align:center; font-size:0.75rem; color:var(--chalk-dim); margin-top:4px;">👀 Dans le bécher</div>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="ctSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
@@ -401,14 +393,14 @@
   <section>
     <h2>La composition de l'air</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Clique sur chaque gaz pour afficher sa proportion.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="acN2">Diazote</button>
       <button class="toggle-btn" id="acO2">Dioxygène</button>
       <button class="toggle-btn" id="acAutres">Autres gaz</button>
     </div>
-    <div class="anim-zone">
+    <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="acSvg" viewBox="0 0 160 150"></svg>
+        <svg id="acSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="acReadout"></div>
@@ -420,24 +412,24 @@
   <section>
     <h2>La masse volumique</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Mode libre : choisis une matière et règle la masse. Mode défi : calcule ρ = m/V d'un objet mystère, compare-le à 1,00 kg/L, puis prédis s'il flotte ou coule.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="vmModeLibre">🔓 Mode libre</button>
       <button class="toggle-btn" id="vmModeDefi">🎯 Mode défi</button>
     </div>
-    <div class="toggle-row" id="vmMaterialButtonsWrap">
+    <div class="toggle-row scene4-choix" id="vmMaterialButtonsWrap">
       <button class="toggle-btn" id="vmBois">Bois</button>
       <button class="toggle-btn" id="vmHuile">Huile</button>
       <button class="toggle-btn" id="vmAlu">Aluminium</button>
       <button class="toggle-btn" id="vmFer">Fer</button>
     </div>
-    <div class="toggle-row" id="vmDefiControlsWrap" style="display:none;">
+    <div class="toggle-row scene4-choix" id="vmDefiControlsWrap" style="display:none;">
       <button class="toggle-btn" id="vmPredictFloat">🔼 Ça flotte</button>
       <button class="toggle-btn" id="vmPredictSink">🔽 Ça coule</button>
       <button class="toggle-btn" id="vmNewChallenge">🎲 Nouveau défi</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="vmSvg" viewBox="0 0 200 170"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="vmSvg"></svg>
       </div>
       <div class="anim-controls">
         <div id="vmSliderWrap">
@@ -453,9 +445,9 @@
   <section>
     <h2>La solubilité</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Défi : dose précisément avec la cuillère pour atteindre exactement 360 g/L, sans dépasser !</p>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="slSvg" viewBox="0 0 220 165"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="slSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
@@ -535,7 +527,7 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
 initSyringeCompressibility({ svgId: "smSvgCours", readoutId: "smReadoutCours", buttonIds: ["smSolideCours", "smLiquideCours", "smGazCours"], rangeId: "smPistonCours" });
 initSortingGame({ svgId: "pmSvgCours", readoutId: "pmReadoutCours", shuffleBtnId: "pmPureCours", resetBtnId: "pmMixCours" });
 initStateChangeMassVolume({ svgId: "cvSvgCours", progressRangeId: "cvProgressCours", readoutId: "cvReadoutCours" });
-initHeatingCurve({ svgId: "ctSvgCours", readoutId: "ctReadoutCours", btnPureId: "ctPureCours", btnMixId: "ctMixCours", heatBtnId: "ctHeatBtnCours", resetBtnId: "ctResetBtnCours", meltSvgId: "ctMeltSvgCours" });
+initHeatingCurve({ svgId: "ctSvgCours", readoutId: "ctReadoutCours", btnPureId: "ctPureCours", btnMixId: "ctMixCours", heatBtnId: "ctHeatBtnCours", resetBtnId: "ctResetBtnCours" });
 initAirComposition({ svgId: "acSvgCours", readoutId: "acReadoutCours", buttonIds: ["acN2Cours", "acO2Cours", "acAutresCours"] });
 initVolumicMass({ svgId: "vmSvgCours", mRangeId: "vmMCours", readoutId: "vmReadoutCours", buttonIds: ["vmBoisCours", "vmHuileCours", "vmAluCours", "vmFerCours"], modeLibreBtnId: "vmModeLibreCours", modeDefiBtnId: "vmModeDefiCours", sliderWrapId: "vmSliderWrapCours", materialButtonsWrapId: "vmMaterialButtonsWrapCours", defiControlsWrapId: "vmDefiControlsWrapCours", predictFloatBtnId: "vmPredictFloatCours", predictSinkBtnId: "vmPredictSinkCours", newChallengeBtnId: "vmNewChallengeCours" });
 initSolubility({ svgId: "slSvgCours", readoutId: "slReadoutCours", addSmallBtnId: "slAddSmallCours", addBigBtnId: "slAddBigCours", resetBtnId: "slResetCours" });
@@ -544,7 +536,7 @@ initSolubility({ svgId: "slSvgCours", readoutId: "slReadoutCours", addSmallBtnId
 initSyringeCompressibility({ svgId: "smSvg", readoutId: "smReadout", buttonIds: ["smSolide", "smLiquide", "smGaz"], rangeId: "smPiston" });
 initSortingGame({ svgId: "pmSvg", readoutId: "pmReadout", shuffleBtnId: "pmPure", resetBtnId: "pmMix" });
 initStateChangeMassVolume({ svgId: "cvSvg", progressRangeId: "cvProgress", readoutId: "cvReadout" });
-initHeatingCurve({ svgId: "ctSvg", readoutId: "ctReadout", btnPureId: "ctPure", btnMixId: "ctMix", heatBtnId: "ctHeatBtn", resetBtnId: "ctResetBtn", meltSvgId: "ctMeltSvg" });
+initHeatingCurve({ svgId: "ctSvg", readoutId: "ctReadout", btnPureId: "ctPure", btnMixId: "ctMix", heatBtnId: "ctHeatBtn", resetBtnId: "ctResetBtn" });
 initAirComposition({ svgId: "acSvg", readoutId: "acReadout", buttonIds: ["acN2", "acO2", "acAutres"] });
 initVolumicMass({ svgId: "vmSvg", mRangeId: "vmM", readoutId: "vmReadout", buttonIds: ["vmBois", "vmHuile", "vmAlu", "vmFer"], modeLibreBtnId: "vmModeLibre", modeDefiBtnId: "vmModeDefi", sliderWrapId: "vmSliderWrap", materialButtonsWrapId: "vmMaterialButtonsWrap", defiControlsWrapId: "vmDefiControlsWrap", predictFloatBtnId: "vmPredictFloat", predictSinkBtnId: "vmPredictSink", newChallengeBtnId: "vmNewChallenge" });
 initSolubility({ svgId: "slSvg", readoutId: "slReadout", addSmallBtnId: "slAddSmall", addBigBtnId: "slAddBig", resetBtnId: "slReset" });

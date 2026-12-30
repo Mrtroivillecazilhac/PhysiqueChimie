@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapitre 5. Les interactions (4ème)</title>
-<link rel="stylesheet" href="styles.css?v=latex4">
-<script src="animations-common.js"></script>
-<script src="animations-ch5-4eme.js?v=latex1"></script>
+<link rel="stylesheet" href="styles.css?v=scenes1">
+<script src="animations-common.js?v=scenes1"></script>
+<script src="animations-ch5-4eme.js?v=scenes1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -78,14 +78,14 @@
       Lorsqu'un objet A exerce une action mécanique sur un objet B, alors B exerce une action opposée (réciproque) sur A : on dit que A et B sont <strong>en interaction</strong>.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les deux types d'action mécanique.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux types d'action mécanique.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="aiContactCours">Action de contact</button>
       <button class="toggle-btn" id="aiDistanceCours">Action à distance</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="aiSvgCours" viewBox="0 0 220 145"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="aiSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="aiReadoutCours"></div>
@@ -100,14 +100,14 @@
       Une <strong>force</strong> modélise l'action d'un objet (acteur) sur un autre objet (receveur). Elle est représentée par une flèche avec une <strong>direction</strong> et un <strong>point d'application</strong>.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre une action localisée et une action répartie.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre une action localisée et une action répartie.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="fmLocaliseeCours">Action localisée</button>
       <button class="toggle-btn" id="fmRepartieCours">Action répartie</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="fmSvgCours" viewBox="0 0 220 145"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="fmSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="fmReadoutCours"></div>
@@ -122,14 +122,14 @@
       Dans le Système solaire, les planètes et le Soleil s'attirent mutuellement : c'est l'<strong>interaction gravitationnelle</strong>. Tout objet à proximité de la Terre est en interaction gravitationnelle avec elle.
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Bascule entre les deux échelles.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux échelles.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="giSystemeCours">Soleil ↔ Terre</button>
       <button class="toggle-btn" id="giTerreCours">Terre ↔ objet</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="giSvgCours" viewBox="0 0 220 160"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="giSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="giReadoutCours"></div>
@@ -149,15 +149,15 @@
       L'intensité de la pesanteur g dépend du lieu (astre).
     </div>
 
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.9rem;">👉 Règle la masse et choisis l'astre : observe le poids se calculer.</p>
-    <div class="toggle-row">
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle la masse et choisis l'astre : observe le poids se calculer.</p>
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="wfTerreCours">Terre</button>
       <button class="toggle-btn" id="wfLuneCours">Lune</button>
       <button class="toggle-btn" id="wfMarsCours">Mars</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="wfSvgCours" viewBox="0 0 220 140"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="wfSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <label>Masse m (kg)</label>
@@ -211,13 +211,13 @@
   <section>
     <h2>Actions et interactions</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux types d'action mécanique.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="aiContact">Action de contact</button>
       <button class="toggle-btn" id="aiDistance">Action à distance</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="aiSvg" viewBox="0 0 220 145"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="aiSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="aiReadout"></div>
@@ -229,13 +229,13 @@
   <section>
     <h2>Modéliser une force</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre une action localisée et une action répartie.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="fmLocalisee">Action localisée</button>
       <button class="toggle-btn" id="fmRepartie">Action répartie</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="fmSvg" viewBox="0 0 220 145"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="fmSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="fmReadout"></div>
@@ -247,13 +247,13 @@
   <section>
     <h2>L'interaction gravitationnelle</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux échelles.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="giSysteme">Soleil ↔ Terre</button>
       <button class="toggle-btn" id="giTerre">Terre ↔ objet</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:230px;">
-        <svg id="giSvg" viewBox="0 0 220 160"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="giSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="anim-readout" id="giReadout"></div>
@@ -265,14 +265,14 @@
   <section>
     <h2>Le poids (force de pesanteur)</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle la masse et choisis l'astre : observe le poids se calculer.</p>
-    <div class="toggle-row">
+    <div class="toggle-row scene4-choix">
       <button class="toggle-btn" id="wfTerre">Terre</button>
       <button class="toggle-btn" id="wfLune">Lune</button>
       <button class="toggle-btn" id="wfMars">Mars</button>
     </div>
-    <div class="anim-zone">
-      <div class="anim-wrap" style="width:100%; max-width:200px;">
-        <svg id="wfSvg" viewBox="0 0 220 140"></svg>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="wfSvg"></svg>
       </div>
       <div class="anim-controls">
         <label>Masse m (kg)</label>
@@ -382,7 +382,7 @@ initVraiFaux({
   containerId: "actGravitationalInteraction", chapterId: "ch5-4eme", activityId: "vf-gravitational-interaction",
   prompt: "Seule la Terre attire les objets ; les objets n'attirent pas la Terre.",
   correct: false,
-  explanation: "Faux : l'interaction gravitationnelle est réciproque. La Terre attire un objet, et l'objet attire aussi (très faiblement) la Terre."
+  explanation: "Faux : l'interaction gravitationnelle est réciproque. La Terre attire un objet, et l'objet attire aussi la Terre, avec une force de même valeur."
 });
 
 initEstimation({
