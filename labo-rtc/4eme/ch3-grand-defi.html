@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Grand Défi de la Matière</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: jeu de classe, énergique mais lisible au fond de la salle.
+   IDEA: le tableau noir de la classe transformé en plateau de jeu télé.
+   PICTURE: modèles moléculaires, flammes et tubes à essai dessinés.
+   COLOUR and TYPE: ardoise verte, craie, jaune/turquoise/corail ; Kalam + Space Grotesk, comme les diapos du cours.
+   LAYOUT: scène 16:9 mise à l'échelle, tableau des scores toujours en bas. */
+html,body{margin:0;height:100%;background:#0d1512;overflow:hidden;color:#f2ede1;font-family:'Space Grotesk',sans-serif;}
+*{box-sizing:border-box;}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center;background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.07) 1px,transparent 1px);background-size:96px 96px;overflow:hidden;}
+#screen{position:absolute;left:0;top:0;right:0;height:900px;padding:56px 90px 20px;display:flex;flex-direction:column;}
+#board{position:absolute;left:0;right:0;bottom:0;height:180px;background:rgba(0,0,0,0.38);border-top:2px solid rgba(242,237,225,0.14);display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 300px;gap:0;}
+.team{display:flex;align-items:center;gap:18px;padding:16px 22px;border-right:1px solid rgba(242,237,225,0.1);}
+.team .dot{width:58px;height:58px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:Kalam,cursive;font-size:30px;font-weight:700;}
+.team .nm{font-family:Kalam,cursive;font-size:30px;line-height:1.05;}
+.team .sc{font-family:Kalam,cursive;font-size:64px;color:#e8c468;margin-left:auto;min-width:80px;text-align:right;transition:transform .2s;}
+.team .sc.bump{transform:scale(1.35);}
+.team .btns{display:grid;grid-template-columns:repeat(2,52px);gap:6px;}
+.sb{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;height:48px;border-radius:10px;border:2px solid rgba(242,237,225,0.22);background:rgba(0,0,0,0.25);color:#f2ede1;cursor:pointer;}
+.sb:hover{border-color:#e8c468;}
+#nav{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 20px;}
+#nav .row{display:flex;gap:10px;}
+.nb{flex:1;font-family:'Space Grotesk',sans-serif;font-size:24px;height:56px;border-radius:12px;border:2px solid rgba(242,237,225,0.22);background:transparent;color:#f2ede1;cursor:pointer;}
+.nb:hover{border-color:#6bbfab;}
+#pos{font-size:22px;color:#c9c2b0;text-align:center;}
+button:focus-visible{outline:3px solid #6bbfab;outline-offset:2px;}
+.kick{font-family:Kalam,cursive;font-size:32px;color:#6bbfab;}
+h1,h2{font-family:Kalam,cursive;font-weight:700;margin:0;line-height:1.08;}
+.btn{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;padding:16px 30px;border-radius:14px;border:none;background:#e8c468;color:#16261f;cursor:pointer;}
+.btn.g{background:transparent;border:2px solid rgba(242,237,225,0.3);color:#f2ede1;font-weight:500;}
+.panel{border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:18px;padding:26px 32px;}
+.ans{border:2px solid rgba(107,191,171,0.7);background:#1d3a32;box-shadow:0 10px 40px rgba(0,0,0,.45);border-radius:18px;padding:24px 32px;font-size:38px;line-height:1.35;animation:pop .35s ease;}
+.ans .big{font-family:Kalam,cursive;font-size:60px;color:#e8c468;}
+.ans .ex{display:block;font-size:30px;color:#c9c2b0;margin-top:8px;}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:none;}}
+@keyframes cbFlicker{from{transform:scale(1,1);}to{transform:scale(0.96,1.05);}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.molpop{animation:pop .5s ease;}
+#dice{position:absolute;right:90px;top:50px;display:flex;align-items:center;gap:16px;}
+#dieface{width:104px;height:104px;border-radius:22px;background:#f2ede1;color:#16261f;font-family:Kalam,cursive;font-size:70px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+#dielbl{font-size:24px;color:#c9c2b0;max-width:230px;line-height:1.25;}
+.timer{position:relative;width:150px;height:150px;flex:none;}
+.timer svg{width:150px;height:150px;transform:rotate(-90deg);}
+.timer .tv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Kalam,cursive;font-size:56px;}
+.inp{font-family:Kalam,cursive;font-size:34px;background:rgba(0,0,0,0.3);border:2px solid rgba(242,237,225,0.25);border-radius:12px;color:#f2ede1;padding:8px 16px;width:100%;}
+.bet{display:flex;align-items:center;gap:14px;}
+.bet .v{font-family:Kalam,cursive;font-size:56px;color:#e8c468;min-width:60px;text-align:center;}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <div id="screen"></div>
+  <div id="board"></div>
+</div></div>
+
+<script>
+{
+/* ================= Modèles moléculaires (code CPK, comme le chapitre 2) ================= */
+const CPK = {
+  H:{hi:"#ffffff",base:"#ecebe6",lo:"#a9a8a2",stroke:"#8a8c8f",r:0.32},
+  C:{hi:"#7a828a",base:"#3b4046",lo:"#15181b",stroke:"#a3aab1",r:0.46},
+  O:{hi:"#f59a90",base:"#d8453b",lo:"#86201a",stroke:"#f2a99f",r:0.44},
+  N:{hi:"#9dbcf5",base:"#3d6fd1",lo:"#1b3a80",stroke:"#b3c9f4",r:0.45},
+  Cl:{hi:"#95dc9d",base:"#3fa34d",lo:"#1c5a25",stroke:"#a8e0ae",r:0.56}
+};
+const MOLS = {
+  H2O:{atoms:[["O",0,0],["H",-1.11,0.85],["H",1.11,0.85]],bonds:[[0,1,1],[0,2,1]]},
+  O2:{atoms:[["O",-0.78,0],["O",0.78,0]],bonds:[[0,1,2]]},
+  N2:{atoms:[["N",-0.78,0],["N",0.78,0]],bonds:[[0,1,3]]},
+  CO2:{atoms:[["O",-1.55,0],["C",0,0],["O",1.55,0]],bonds:[[0,1,2],[1,2,2]]},
+  CO:{atoms:[["C",-0.8,0],["O",0.8,0]],bonds:[[0,1,3]]},
+  CH4:{atoms:[["C",0,0],["H",0,-1.4],["H",-1.28,0.55],["H",1.28,0.55],["H",0.35,1.15,1]],bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+  NH3:{atoms:[["N",0,-0.2],["H",-1.25,0.45],["H",1.25,0.45],["H",0,1.1,1]],bonds:[[0,1,1],[0,2,1],[0,3,1]]},
+  HCl:{atoms:[["H",-0.85,0],["Cl",0.85,0]],bonds:[[0,1,1]]},
+  H2O2:{atoms:[["H",-1.3,-1.25],["O",-0.7,0],["O",0.7,0],["H",1.3,1.25]],bonds:[[0,1,1],[1,2,1],[2,3,1]]},
+  C2H6:{atoms:[["C",-0.75,0],["C",0.75,0],["H",-1.35,-1.2],["H",-2.05,0.35],["H",-0.95,1.35],["H",1.35,1.2],["H",2.05,-0.35],["H",0.95,-1.35]],bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]},
+  ETHANOL:{atoms:[["C",-1.4,0.3],["C",0,-0.3],["O",1.35,0.35],["H",2.3,-0.4],["H",-2.7,-0.2],["H",-1.6,1.65],["H",-1.9,-0.95],["H",-0.45,-1.6],["H",0.55,-1.55]],bonds:[[0,1,1],[1,2,1],[2,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1]]},
+  C3H8:{atoms:[["C",-1.4,0.4],["C",0,-0.4],["C",1.4,0.4],["H",-2.7,-0.1],["H",-1.6,1.75],["H",-1.9,-0.85],["H",-0.5,-1.65],["H",0.5,-1.65],["H",2.7,-0.1],["H",1.6,1.75],["H",1.9,-0.85]],bonds:[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1],[2,9,1],[2,10,1]]}
+};
+let uidN = 0;
+function grad(u,e){const c=CPK[e];return `<radialGradient id="${u}${e}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${c.hi}"/><stop offset="0.45" stop-color="${c.base}"/><stop offset="1" stop-color="${c.lo}"/></radialGradient>`;}
+function bond(x1,y1,x2,y2,o){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+  const offs=o===3?[-0.15,0,0.15]:o===2?[-0.11,0.11]:[0];const w=o===1?0.17:o===2?0.12:0.09;
+  return offs.map(k=>`<line x1="${x1+nx*k}" y1="${y1+ny*k}" x2="${x2+nx*k}" y2="${y2+ny*k}" stroke="#7f858b" stroke-width="${w}" stroke-linecap="round"/><line x1="${x1+nx*k}" y1="${y1+ny*k-w*0.18}" x2="${x2+nx*k}" y2="${y2+ny*k-w*0.18}" stroke="#c4c9ce" stroke-width="${w*0.32}" stroke-linecap="round"/>`).join("");
+}
+function molSVG(key){
+  const m=typeof key==="string"?MOLS[key]:key;const u="m"+(++uidN);
+  let a=1e9,b=1e9,c=-1e9,d=-1e9;const used={};
+  m.atoms.forEach(t=>{const r=CPK[t[0]].r;used[t[0]]=1;a=Math.min(a,t[1]-r);c=Math.max(c,t[1]+r);b=Math.min(b,t[2]-r);d=Math.max(d,t[2]+r);});
+  const p=0.2;let s=`<svg viewBox="${a-p} ${b-p} ${c-a+2*p} ${d-b+2*p}" style="width:100%;height:100%;display:block;overflow:visible" aria-hidden="true"><defs>${Object.keys(used).map(e=>grad(u,e)).join("")}</defs>`;
+  m.bonds.forEach(t=>{const P=m.atoms[t[0]],Q=m.atoms[t[1]];s+=bond(P[1],P[2],Q[1],Q[2],t[2]);});
+  m.atoms.map((t,i)=>[t,i]).sort((x,y)=>(x[0][3]||0)-(y[0][3]||0)||x[1]-y[1]).forEach(([t])=>{const C=CPK[t[0]];s+=`<circle cx="${t[1]}" cy="${t[2]}" r="${C.r}" fill="url(#${u}${t[0]})" stroke="${C.stroke}" stroke-width="0.035"/>`;});
+  return s+"</svg>";
+}
+const ballSVG=e=>molSVG({atoms:[[e,0,0]],bonds:[]});
+
+/* ================= Petits dessins (flammes, tubes, triangle) ================= */
+function mix(c1,c2,t){const A=c1.match(/\w\w/g).map(h=>parseInt(h,16)),B=c2.match(/\w\w/g).map(h=>parseInt(h,16));return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")})`;}
+function flame(cx,base,h,w,air){
+  const o=mix("f2a33a","4f86e8",air),n=mix("ffe680","a9d4ff",air),tip=base-h,ih=h*(air>0.5?0.45:0.6),iw=w*0.5;
+  return `<g style="transform-box:fill-box;transform-origin:50% 100%;animation:cbFlicker .16s ease-in-out infinite alternate"><path d="M${cx} ${tip} C ${cx+w*.55} ${base-h*.55}, ${cx+w*.6} ${base-h*.08}, ${cx} ${base} C ${cx-w*.6} ${base-h*.08}, ${cx-w*.55} ${base-h*.55}, ${cx} ${tip} Z" fill="${o}" opacity=".9"/><path d="M${cx} ${base-ih} C ${cx+iw*.55} ${base-ih*.5}, ${cx+iw*.6} ${base-ih*.05}, ${cx} ${base} C ${cx-iw*.6} ${base-ih*.05}, ${cx-iw*.55} ${base-ih*.5}, ${cx} ${base-ih} Z" fill="${n}"/></g>`;
+}
+const DRAW = {
+  tubeTrouble:()=>`<svg viewBox="0 0 300 420" style="height:100%" aria-hidden="true"><path d="M110 30 L110 340 Q110 390 150 390 Q190 390 190 340 L190 30" fill="none" stroke="rgba(190,225,245,.85)" stroke-width="7"/><path d="M114 200 L186 200 L186 340 Q186 386 150 386 Q114 386 114 340 Z" fill="#efeee8" opacity=".85"/><g fill="#fff" opacity=".6"><circle cx="135" cy="260" r="6"/><circle cx="160" cy="300" r="5"/><circle cx="145" cy="340" r="7"/></g></svg>`,
+  coupelleBleue:()=>`<svg viewBox="0 0 400 260" style="height:100%" aria-hidden="true"><path d="M60 120 Q200 250 340 120 Z" fill="#d9d6cc"/><ellipse cx="200" cy="120" rx="140" ry="26" fill="#2f7fd6"/><g fill="#9ec9f5"><circle cx="160" cy="114" r="7"/><circle cx="230" cy="124" r="6"/><circle cx="200" cy="110" r="5"/></g></svg>`,
+  flammeJaune:()=>`<svg viewBox="0 0 400 460" style="height:100%" aria-hidden="true"><rect x="172" y="300" width="56" height="150" rx="6" fill="#9aa3a8"/>${flame(200,300,250,110,0)}<path d="M90 50 Q200 110 310 50 Z" fill="#e9e6de"/><ellipse cx="200" cy="62" rx="70" ry="14" fill="#111" opacity=".85"/></svg>`,
+  flammeBleue:()=>`<svg viewBox="0 0 400 460" style="height:100%" aria-hidden="true"><rect x="172" y="300" width="56" height="150" rx="6" fill="#9aa3a8"/>${flame(200,300,150,66,1)}</svg>`,
+  triangleTrou:()=>`<svg viewBox="0 0 800 640" style="height:100%" aria-hidden="true"><line x1="400" y1="50" x2="70" y2="580" stroke="#e8c468" stroke-width="20" stroke-linecap="round"/><line x1="70" y1="580" x2="730" y2="580" stroke="#e8c468" stroke-width="20" stroke-linecap="round"/><line x1="400" y1="50" x2="730" y2="580" stroke="rgba(242,237,225,.3)" stroke-width="20" stroke-linecap="round" stroke-dasharray="4 36"/><text x="150" y="300" font-family="Kalam" font-size="44" fill="#f2ede1" text-anchor="middle" transform="rotate(-58 150 300)">Combustible</text><text x="400" y="632" font-family="Kalam" font-size="44" fill="#f2ede1" text-anchor="middle">Chaleur</text><text x="650" y="300" font-family="Kalam" font-size="72" fill="#d97a63" text-anchor="middle">?</text>${flame(400,500,250,150,0)}</svg>`,
+  fusain:()=>`<svg viewBox="0 0 400 460" style="height:100%" aria-hidden="true"><path d="M140 110 L140 80 L260 80 L260 110 Q330 125 330 180 L330 420 Q330 445 305 445 L95 445 Q70 445 70 420 L70 180 Q70 125 140 110 Z" fill="rgba(170,215,240,.08)" stroke="rgba(190,225,245,.75)" stroke-width="5"/><line x1="200" y1="0" x2="200" y2="200" stroke="#9aa3a8" stroke-width="8"/><rect x="186" y="180" width="28" height="140" rx="8" fill="#1b1d1f"/><circle cx="200" cy="315" r="55" fill="#fff3c2" opacity=".3"/><circle cx="200" cy="315" r="24" fill="#fff8dc"/><text x="200" y="420" font-family="Kalam" font-size="34" fill="rgba(190,225,245,.85)" text-anchor="middle">dioxygène</text></svg>`,
+  buche:()=>`<svg viewBox="0 0 400 400" style="height:100%" aria-hidden="true"><rect x="70" y="300" width="260" height="56" rx="28" fill="#6d5440" transform="rotate(-10 200 328)"/><rect x="70" y="300" width="260" height="56" rx="28" fill="#5b4632" transform="rotate(10 200 328)"/>${flame(200,310,240,150,0)}</svg>`
+};
+
+/* ================= Données du jeu ================= */
+const MANCHES = [
+  {n:1,part:1,mode:"turn",title:"Qui suis-je ?",sub:"Les atomes",dur:"5 min",rules:["Chaque question est pour UNE équipe : l'élève désigné répond à voix haute, après 20 secondes de concertation à voix basse.","Bonne réponse : 1 point. Mauvaise réponse : l'équipe suivante peut voler la question (1 point)."]},
+  {n:2,part:1,mode:"turn",title:"Formule express",sub:"Des modèles aux formules",dur:"8 min",rules:["Un modèle moléculaire s'affiche : l'élève désigné donne la formule en comptant les boules à voix haute.","1 point la formule, +1 point bonus le nom. Vol possible pour l'équipe suivante (1 point)."]},
+  {n:3,part:1,mode:"picto",title:"Pictionary moléculaire",sub:"Construis-moi une molécule",dur:"12 min",rules:["Un constructeur par équipe pioche une carte secrète et construit le modèle avec la boîte de modèles moléculaires.","Interdit de parler, de mimer ou d'écrire : seul le modèle parle !","Son équipe doit trouver le nom ET la formule avant la fin du chrono : 2 points (1 point si un seul des deux)."]},
+  {n:4,part:2,mode:"all",title:"Vrai ou faux ?",sub:"Spécial combustions",dur:"6 min",rules:["Toutes les équipes jouent en même temps. Concertation à voix basse, puis au signal « 3, 2, 1 » : pouce levé = VRAI, pouce baissé = FAUX.","1 point par équipe juste. +1 point si l'élève tiré au sort corrige à l'oral une affirmation fausse."]},
+  {n:5,part:2,mode:"turn",title:"Le labo des combustions",sub:"Observer, identifier, expliquer",dur:"8 min",rules:["Une expérience s'affiche, la question est pour UNE équipe : l'élève désigné répond à voix haute.","1 point par bonne réponse, 2 points pour les questions ★. Vol possible (1 point)."]},
+  {n:6,part:2,mode:"turn",title:"Ajuste !",sub:"L'équation au tableau",dur:"10 min",rules:["L'élève désigné vient au tableau ajuster l'équation. Son équipe peut l'aider à voix basse depuis sa place.","Juste : 3 points. Faux : l'équipe suivante envoie son élève désigné au tableau pour voler (1 point)."]},
+  {n:7,part:2,mode:"final",title:"Finale : quitte ou double",sub:"Misez vos points",dur:"5 min",rules:["Chaque équipe mise de 0 à 5 points AVANT de voir la question.","Chaque équipe écrit sa réponse sur un bout de papier plié et me l'apporte. On révèle tout en même temps.","Bonne réponse : on gagne la mise. Mauvaise réponse : on la perd."]}
+];
+// Questions : m = numéro de manche ; v = visuel ; a = réponse ; x = explication ; t = chrono (s)
+const QS = [
+  {m:1,q:"Quel est cet atome ?",v:{ball:"C"},a:"Carbone : C",x:"Boule noire dans les modèles.",t:20},
+  {m:1,q:"Quel est cet atome ?",v:{ball:"O"},a:"Oxygène : O",x:"Boule rouge.",t:20},
+  {m:1,q:"Quel est cet atome ?",v:{ball:"H"},a:"Hydrogène : H",x:"La plus petite boule, blanche.",t:20},
+  {m:1,q:"Quel est cet atome ?",v:{ball:"N"},a:"Azote : N",x:"Boule bleue. Piège : son symbole n'est pas « A » !",t:20},
+  {m:1,q:"Mon symbole s'écrit avec deux lettres et je suis vert dans les modèles. Qui suis-je ?",v:{ball:"Cl"},hideV:true,a:"Chlore : Cl",x:"Une majuscule puis une minuscule : Cl, jamais CL.",t:25},
+  {m:1,q:"« CO » et « Co » : lequel est un atome ? Lequel est une molécule ?",a:"Co est un atome (le cobalt). CO est une molécule (le monoxyde de carbone).",x:"Chaque majuscule annonce un nouvel atome : CO = 1 C + 1 O.",t:30},
+
+  {m:2,q:"Quelle est la formule de cette molécule ?",v:{mol:"H2O"},a:"H₂O : l'eau",x:"2 atomes d'hydrogène, 1 atome d'oxygène.",t:25},
+  {m:2,q:"Quelle est la formule de cette molécule ?",v:{mol:"CO2"},a:"CO₂ : le dioxyde de carbone",x:"1 carbone, 2 oxygènes.",t:25},
+  {m:2,q:"Quelle est la formule de cette molécule ?",v:{mol:"CH4"},a:"CH₄ : le méthane",x:"1 carbone, 4 hydrogènes.",t:25},
+  {m:2,q:"Quelle est la formule de cette molécule ?",v:{mol:"NH3"},a:"NH₃ : l'ammoniac",x:"1 azote (bleu), 3 hydrogènes.",t:25},
+  {m:2,q:"Quelle est la formule de cette molécule ?",v:{mol:"H2O2"},a:"H₂O₂ : l'eau oxygénée",x:"Ce n'est pas H₂O : il y a 2 atomes d'oxygène !",t:30},
+  {m:2,q:"Quelle est la formule de cette molécule ?",v:{mol:"C3H8"},a:"C₃H₈ : le propane",x:"3 carbones, 8 hydrogènes : comptez bien !",t:35},
+  {m:2,q:"Combien d'atomes en tout dans une molécule de formule C₂H₆O ?",a:"9 atomes",x:"2 + 6 + 1 = 9.",t:30},
+  {m:2,q:"Combien d'atomes d'hydrogène dans « 3 H₂O » ?",a:"6 atomes d'hydrogène",x:"3 molécules × 2 atomes d'hydrogène.",t:30},
+
+  {m:4,q:"Le dioxygène est le combustible de toutes les combustions.",a:"FAUX",x:"Le dioxygène est le comburant. Le combustible, c'est ce qui brûle : bois, gaz, cire…",t:20},
+  {m:4,q:"Pour éteindre un feu, il suffit de supprimer un seul côté du triangle du feu.",a:"VRAI",x:"Combustible, comburant ou chaleur : il en faut trois.",t:20},
+  {m:4,q:"Pendant une combustion, des atomes disparaissent.",a:"FAUX",x:"Les atomes sont conservés : ils se réarrangent en nouvelles molécules.",t:20},
+  {m:4,q:"L'eau de chaux se trouble en présence d'eau.",a:"FAUX",x:"Elle se trouble en présence de dioxyde de carbone. L'eau se teste au sulfate de cuivre anhydre.",t:20},
+  {m:4,q:"La combustion complète du méthane produit du dioxyde de carbone et de l'eau.",a:"VRAI",x:"CH₄ + 2 O₂ → CO₂ + 2 H₂O",t:20},
+  {m:4,q:"Le monoxyde de carbone se reconnaît à son odeur.",a:"FAUX",x:"Il est incolore et inodore : c'est pour ça qu'il est si dangereux. D'où les détecteurs.",t:20},
+  {m:4,q:"Une bougie sous un bocal s'éteint parce qu'il n'y a plus assez de dioxygène.",a:"VRAI",x:"Le dioxygène est un réactif : il est consommé.",t:20},
+  {m:4,q:"Quand une bûche brûle, sa matière disparaît.",a:"FAUX",x:"Elle part dans l'air sous forme de dioxyde de carbone et de vapeur d'eau.",t:20},
+
+  {m:5,q:"Quel côté du triangle du feu manque ?",v:{draw:"triangleTrou"},a:"Le comburant : le dioxygène",x:"Sans dioxygène, pas de combustion.",t:25},
+  {m:5,q:"On a ajouté de l'eau de chaux et agité. Quel gaz a été mis en évidence ?",v:{draw:"tubeTrouble"},a:"Le dioxyde de carbone (CO₂)",x:"L'eau de chaux se trouble.",t:25},
+  {m:5,q:"On a touché de la buée avec cette poudre blanche, qui est devenue bleue. Quel est le nom de la poudre ? Qu'a-t-on mis en évidence ?",v:{draw:"coupelleBleue"},a:"Sulfate de cuivre anhydre : la buée est de l'eau",x:"Blanc → bleu en présence d'eau.",t:30},
+  {m:5,q:"Un fusain incandescent brille très fort dans un flacon de dioxygène. Écrivez le bilan de cette combustion.",v:{draw:"fusain"},a:"carbone + dioxygène → dioxyde de carbone",x:"C + O₂ → CO₂",t:35},
+  {m:5,q:"★ Flamme jaune, coupelle noircie : que se passe-t-il ? Quel gaz dangereux se forme ?",v:{draw:"flammeJaune"},a:"Combustion incomplète : monoxyde de carbone (CO)",x:"Pas assez de dioxygène : il se forme aussi de la suie (carbone).",pts:2,t:35},
+  {m:5,q:"★ Le méthane CH₄ ne contient pas d'oxygène. D'où viennent les atomes d'oxygène de l'eau formée par sa combustion ?",v:{mol:"CH4"},a:"Du dioxygène de l'air (O₂)",x:"Les atomes se réarrangent : ceux du dioxygène finissent dans CO₂ et H₂O.",pts:2,t:35},
+
+  {m:6,eq:[["C",""],["O₂",""],"→",["CO₂",""]],q:"Ajustez l'équation (écrivez 1 si rien à ajouter).",a:"C + O₂ → CO₂",x:"Piège : elle est déjà ajustée ! 1 C et 2 O de chaque côté.",t:40},
+  {m:6,eq:[["CH₄",""],["O₂","?"],"→",["CO₂",""],["H₂O","?"]],q:"Ajustez la combustion du méthane.",a:"CH₄ + 2 O₂ → CO₂ + 2 H₂O",x:"On ajuste C, puis H, puis O en dernier.",t:60},
+  {m:6,eq:[["H₂","?"],["O₂",""],"→",["H₂O","?"]],q:"Ajustez la combustion du dihydrogène (le carburant des fusées).",a:"2 H₂ + O₂ → 2 H₂O",x:"2 O à gauche, donc 2 H₂O, donc 4 H : 2 H₂.",t:60},
+  {m:6,eq:[["CO","?"],["O₂",""],"→",["CO₂","?"]],q:"Ajustez la combustion du monoxyde de carbone.",a:"2 CO + O₂ → 2 CO₂",x:"4 O de chaque côté.",t:60},
+  {m:6,eq:[["C₃H₈",""],["O₂","?"],"→",["CO₂","?"],["H₂O","?"]],q:"★ Ajustez la combustion du propane.",a:"C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O",x:"C : 3 CO₂. H : 4 H₂O. O : 6 + 4 = 10, donc 5 O₂.",t:90},
+
+  {m:7,final:true,q:"16 g de méthane brûlent avec 64 g de dioxygène. Il se forme 44 g de dioxyde de carbone. Quelle masse d'eau se forme ?",v:{draw:"buche"},a:"36 g d'eau",x:"La masse se conserve : 16 + 64 = 80 g, et 80 − 44 = 36 g.",t:60}
+];
+const PICTO = [
+  {tour:1,cards:[["A","H2O","l'eau","H₂O"],["B","CO2","le dioxyde de carbone","CO₂"],["C","NH3","l'ammoniac","NH₃"],["D","CH4","le méthane","CH₄"]]},
+  {tour:2,cards:[["E","O2","le dioxygène","O₂"],["F","HCl","le chlorure d'hydrogène","HCl"],["G","CO","le monoxyde de carbone","CO"],["H","N2","le diazote","N₂"]]},
+  {tour:3,cards:[["I","H2O2","l'eau oxygénée","H₂O₂"],["J","C2H6","l'éthane","C₂H₆"],["K","C3H8","le propane","C₃H₈"],["L","ETHANOL","l'éthanol","C₂H₆O"]]}
+];
+
+/* ================= Élèves (demi-groupes) ================= */
+const GROUPS = {
+  "4BG1": ["Sara B.","Samy","Maryam","Yasmine","Adam E.H.","Kenza G.","Othmane","Lylia","Adam E.K.","Silya","Habib","Sarah A."],
+  "4BG2": ["Khaoula","Ali","Lilia","Lyne","Kamil","Aya","Kenza E.","Eric","Hiba","Réda","Wissame","Sami"],
+  "4FG1": ["Rayan","Alia","Salim","Sami P.","Sophia","Souleyman","Sarah","Ghali","Naïla","Youssef B.","Walid","Assiya","Youssef E.A."],
+  "4FG2": ["Nayla","Ilyas","Dania","Nelya","Ziad","Alma","Jed","Anna","Lina","Neil","Louise"]
+};
+/* ================= Équipes et scores ================= */
+const DEF_TEAMS = [
+  {name:"Équipe Carbone",sym:"C",col:"#3b4046",ink:"#f2ede1",ring:"#a3aab1"},
+  {name:"Équipe Oxygène",sym:"O",col:"#d8453b",ink:"#ffffff",ring:"#f2a99f"},
+  {name:"Équipe Azote",sym:"N",col:"#3d6fd1",ink:"#ffffff",ring:"#b3c9f4"},
+  {name:"Équipe Hydrogène",sym:"H",col:"#ecebe6",ink:"#16261f",ring:"#8a8c8f"}
+];
+let state = {teams: DEF_TEAMS.map(t=>({name:t.name,score:0})), i:0, bets:[0,0,0,0], group:"4BG1", absent:[], extra:{}, members:[[],[],[],[]], pool:null, next:[0,0,0,0], rot:0, assign:{}};
+try { const s = JSON.parse(localStorage.getItem("defiMatiere4e2")||"null"); if (s && s.teams && s.teams.length===4) state = Object.assign(state, s); } catch(e) {}
+function save(){ try{ localStorage.setItem("defiMatiere4e2", JSON.stringify(state)); }catch(e){} }
+
+/* ================= Séquence des écrans ================= */
+const SCREENS = [{type:"title"},{type:"rules"},{type:"wheel"}];
+MANCHES.forEach(M=>{
+  if (M.n===1) SCREENS.push({type:"part",part:1});
+  if (M.n===4) SCREENS.push({type:"part",part:2});
+  SCREENS.push({type:"manche",M});
+  if (M.n===3) PICTO.forEach(p=>SCREENS.push({type:"picto",p}));
+  else if (M.n===7) { SCREENS.push({type:"bet"}); QS.filter(q=>q.m===7).forEach(q=>SCREENS.push({type:"q",q,M})); }
+  else QS.filter(q=>q.m===M.n).forEach((q,k,arr)=>SCREENS.push({type:"q",q,M,k:k+1,of:arr.length}));
+  if (M.n===3 || M.n===6) SCREENS.push({type:"mid"});
+});
+SCREENS.push({type:"podium"});
+
+/* ================= Rendu ================= */
+const $ = id => document.getElementById(id);
+const scr = $("screen"), board = $("board");
+let timerRAF = null, audioCtx = null;
+
+function beep(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.18,0.36].forEach((d,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=i===2?880:660;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(0.0001,audioCtx.currentTime+d);g.gain.exponentialRampToValueAtTime(0.25,audioCtx.currentTime+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+d+0.16);o.start(audioCtx.currentTime+d);o.stop(audioCtx.currentTime+d+0.18);});
+  }catch(e){}
+}
+
+function renderBoard(){
+  board.innerHTML = state.teams.map((t,i)=>`
+    <div class="team">
+      <div class="dot" style="background:${DEF_TEAMS[i].col};color:${DEF_TEAMS[i].ink};box-shadow:0 0 0 3px ${DEF_TEAMS[i].ring}">${DEF_TEAMS[i].sym}</div>
+      <div class="nm">${esc(t.name)}</div>
+      <div class="sc" id="sc${i}">${t.score}</div>
+      <div class="btns"><button class="sb" data-t="${i}" data-d="1" aria-label="Ajouter 1 point">+1</button><button class="sb" data-t="${i}" data-d="2" aria-label="Ajouter 2 points">+2</button><button class="sb" data-t="${i}" data-d="3" aria-label="Ajouter 3 points">+3</button><button class="sb" data-t="${i}" data-d="-1" aria-label="Retirer 1 point">−1</button></div>
+    </div>`).join("") + `
+    <div id="nav"><div class="row"><button class="nb" id="prev" aria-label="Écran précédent">◀</button><button class="nb" id="next" aria-label="Écran suivant">▶</button></div><div id="pos"></div></div>`;
+  board.querySelectorAll(".sb").forEach(b=>b.addEventListener("click",()=>{
+    const i=+b.dataset.t; state.teams[i].score += +b.dataset.d; save();
+    const el=$("sc"+i); el.textContent=state.teams[i].score; el.classList.add("bump"); setTimeout(()=>el.classList.remove("bump"),200);
+  }));
+  $("prev").addEventListener("click",()=>go(state.i-1));
+  $("next").addEventListener("click",()=>go(state.i+1));
+  $("pos").textContent = (state.i+1)+" / "+SCREENS.length;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function roster(){ return (GROUPS[state.group]||[]).concat(state.extra[state.group]||[]); }
+function present(){ return roster().filter(n=>state.absent.indexOf(n)<0); }
+function nextMember(t){
+  const m=state.members[t]; if(!m||!m.length) return "";
+  const name=m[state.next[t]%m.length]; state.next[t]=(state.next[t]+1)%m.length; return name;
+}
+function teamTag(t){ return `<span style="display:inline-flex;align-items:center;gap:12px;"><span style="width:44px;height:44px;display:inline-block;">${ballSVG(DEF_TEAMS[t].sym)}</span>${esc(state.teams[t].name)}</span>`; }
+// attribution stable d'une question (équipe + élève), mémorisée par écran
+function assignFor(idx, mode){
+  if(!state.assign[idx]){
+    if(mode==="turn"){ const t=state.rot%4; state.rot++; state.assign[idx]={t, who:nextMember(t), steal:[]}; }
+    else if(mode==="picto"){ state.assign[idx]={who:[0,1,2,3].map(t=>nextMember(t))}; }
+    else state.assign[idx]={};
+    save();
+  }
+  return state.assign[idx];
+}
+function turnHTML(A){
+  const who = A.who ? `<span style="color:#e8c468;">${esc(A.who)}</span> répond` : "L'équipe répond";
+  const st = (A.steal||[]).map(x=>`<div style="font-size:28px;color:#d97a63;">Vol : ${teamTag(x.t)} · <b style="color:#e8c468;">${esc(x.who||"un élève")}</b></div>`).join("");
+  return `<div id="turn" style="position:absolute;right:90px;top:44px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:620px;">
+    <div style="font-size:26px;color:#c9c2b0;">Question pour</div>
+    <div style="font-family:Kalam,cursive;font-size:40px;">${teamTag(A.t)}</div>
+    <div style="font-family:Kalam,cursive;font-size:58px;line-height:1;">${who}</div>
+    <div style="display:flex;gap:10px;margin-top:6px;"><button class="sb" id="other" style="padding:0 14px;">↷ Autre élève</button><button class="sb" id="steal" style="padding:0 14px;border-color:#d97a63;">Vol !</button></div>${st}</div>`;
+}
+function allHTML(A){
+  return `<div style="position:absolute;right:90px;top:44px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:620px;">
+    <div style="font-family:Kalam,cursive;font-size:40px;color:#6bbfab;">Toutes les équipes !</div>
+    <div style="font-size:26px;color:#c9c2b0;text-align:right;">Au signal 3, 2, 1 : 👍 VRAI · 👎 FAUX</div>
+    <button class="sb" id="justif" style="padding:0 14px;margin-top:6px;">Qui justifie ?</button>
+    <div id="justName" style="font-family:Kalam,cursive;font-size:52px;color:#e8c468;">${A.just?esc(A.just):""}</div></div>`;
+}
+function timerHTML(t){
+  return `<div style="display:flex;align-items:center;gap:20px;"><div class="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(242,237,225,.15)" stroke-width="8"/><circle id="tarc" cx="50" cy="50" r="44" fill="none" stroke="#6bbfab" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="tv" id="tval">${t}</div></div><button class="btn g" id="tgo">▶ Chrono</button></div>`;
+}
+function bindTimer(t){
+  const b=$("tgo"); if(!b) return;
+  b.addEventListener("click",()=>{
+    cancelAnimationFrame(timerRAF);
+    try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+    const start=performance.now(); b.textContent="↺ Relancer";
+    (function tick(now){
+      const left=Math.max(0,t-(now-start)/1000), arc=$("tarc"), tv=$("tval"); if(!arc) return;
+      tv.textContent=Math.ceil(left); arc.setAttribute("stroke-dashoffset",276.5*(1-left/t));
+      arc.setAttribute("stroke", left<=5?"#d97a63":left<=t/3?"#e8c468":"#6bbfab");
+      if(left>0) timerRAF=requestAnimationFrame(tick);
+      else { tv.textContent="⏰"; beep(); const s=$("stopmsg"); if(s) s.style.visibility="visible"; }
+    })(start);
+  });
+}
+function visualHTML(v){
+  if(!v) return "";
+  if(v.ball) return `<div class="molpop" style="width:300px;height:300px;">${ballSVG(v.ball)}</div>`;
+  if(v.mol) return `<div class="molpop" style="width:${v.mol==="C3H8"||v.mol==="C2H6"?720:560}px;height:380px;">${molSVG(v.mol)}</div>`;
+  if(v.draw) return `<div class="molpop" style="height:420px;display:flex;justify-content:center;">${DRAW[v.draw]()}</div>`;
+  return "";
+}
+function eqHTML(eq){
+  let first=true;
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;font-size:72px;font-weight:600;">`+eq.map(s=>{
+    if(s==="→"){first=true;return `<span>→</span>`;}
+    const pre = first?"":`<span>+</span>`; first=false;
+    return pre+`<span style="display:inline-flex;align-items:baseline;gap:10px;"><span style="display:inline-block;min-width:80px;height:96px;border-bottom:5px dashed #e8c468;text-align:center;font-family:Kalam,cursive;color:#e8c468;">${s[1]==="?"?"…":s[1]===""?"…":s[1]}</span>${s[0]}</span>`;
+  }).join("")+`</div>`;
+}
+
+function render(){
+  cancelAnimationFrame(timerRAF);
+  const S = SCREENS[state.i];
+  let h = "";
+  if (S.type==="title"){
+    h = `<div style="flex:1;display:flex;align-items:center;gap:70px;">
+      <div style="flex:1;display:flex;flex-direction:column;gap:30px;">
+        <div style="display:inline-flex;align-self:flex-start;font-family:Kalam,cursive;font-size:32px;color:#16261f;background:#6bbfab;border-radius:999px;padding:8px 28px;">Physique-chimie · 4ème</div>
+        <h1 style="font-size:132px;">Le Grand Défi<br>de la Matière</h1>
+        <p style="font-size:38px;color:#c9c2b0;margin:0;">Atomes, molécules et combustions : 4 équipes, 7 manches, 1 vainqueur.</p>
+      </div>
+      <div style="width:620px;height:620px;position:relative;">
+        <div style="position:absolute;left:40px;top:20px;width:300px;height:220px;animation:pop .6s ease;">${molSVG("CO2")}</div>
+        <div style="position:absolute;left:330px;top:170px;width:260px;height:260px;animation:pop .8s ease;">${molSVG("CH4")}</div>
+        <div style="position:absolute;left:60px;top:330px;width:250px;height:200px;animation:pop 1s ease;">${molSVG("H2O")}</div>
+        <div style="position:absolute;left:300px;top:430px;width:220px;height:170px;animation:pop 1.2s ease;">${molSVG("O2")}</div>
+      </div></div>`;
+  }
+  else if (S.type==="rules"){
+    const L=["4 équipes de 3 ou 4 élèves, tirées au sort avec la roue.","Les questions tournent d'une équipe à l'autre. À chaque question, l'écran désigne l'élève qui répond : tout le monde passera !","L'équipe se concerte à voix basse, puis seul l'élève désigné donne la réponse à voix haute.","Mauvaise réponse ? L'équipe suivante peut voler la question.","Une équipe qui souffle ou crie une réponse quand ce n'est pas son tour perd 1 point."];
+    h = `<div class="kick">Avant de commencer</div><h2 style="font-size:84px;margin-bottom:36px;">Les règles du jeu</h2>
+      <div style="display:flex;flex-direction:column;gap:22px;">`+L.map((l,i)=>`<div style="display:grid;grid-template-columns:72px 1fr;gap:22px;align-items:center;animation:pop ${0.3+i*0.12}s ease;"><span style="width:64px;height:64px;border-radius:50%;background:#6bbfab;color:#16261f;font-family:Kalam,cursive;font-size:38px;display:flex;align-items:center;justify-content:center;">${i+1}</span><span style="font-size:38px;line-height:1.3;">${l}</span></div>`).join("")+`</div>`;
+  }
+  else if (S.type==="wheel"){
+    const grp=Object.keys(GROUPS).map(g=>`<button class="sb tab" data-g="${g}" style="padding:0 18px;height:50px;font-size:24px;${g===state.group?"background:#e8c468;color:#16261f;border-color:#e8c468;":""}">${g}</button>`).join("");
+    const assigned=[].concat(...state.members);
+    const chips=roster().map(n=>{const ab=state.absent.indexOf(n)>=0, dr=assigned.indexOf(n)>=0;
+      return `<button class="sb chip" data-n="${esc(n)}" style="padding:0 12px;height:40px;font-size:20px;font-weight:500;${ab?"text-decoration:line-through;opacity:.45;border-style:dashed;":dr?"opacity:.45;":""}">${esc(n)}</button>`;}).join("");
+    h = `<div style="display:flex;align-items:center;gap:24px;"><div><div class="kick">Avant de commencer</div><h2 style="font-size:72px;">La roue des équipes</h2></div><div style="margin-left:auto;display:flex;gap:10px;">${grp}</div></div>
+      <div style="flex:1;display:grid;grid-template-columns:560px minmax(0,1fr);gap:40px;margin-top:16px;min-height:0;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+          <div style="position:relative;width:470px;height:470px;"><div style="position:absolute;left:50%;top:-8px;transform:translateX(-50%);border-left:22px solid transparent;border-right:22px solid transparent;border-top:34px solid #f2ede1;z-index:2;"></div><canvas id="wheel" width="1080" height="1080" style="width:470px;height:470px;" aria-label="Roue des prénoms"></canvas></div>
+          <div id="wres" style="font-family:Kalam,cursive;font-size:40px;min-height:52px;text-align:center;"></div>
+          <div style="display:flex;gap:12px;"><button class="btn" id="spin" style="white-space:nowrap;font-size:26px;">Tourner la roue</button><button class="btn g" id="spinAll" style="white-space:nowrap;font-size:24px;">Tout répartir</button><button class="btn g" id="wreset" aria-label="Recommencer le tirage" style="font-size:24px;">↺</button></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;min-height:0;">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">`+state.teams.map((t,i)=>`
+            <div class="panel" style="padding:14px 18px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:12px;"><div style="width:50px;height:50px;flex:none;">${ballSVG(DEF_TEAMS[i].sym)}</div><input class="inp" id="tn${i}" aria-label="Nom de l'équipe ${i+1}" value="${esc(t.name)}" style="font-size:28px;padding:4px 12px;"></div>
+              <div style="font-size:28px;min-height:76px;line-height:1.3;">${state.members[i].map(esc).join(" · ")||'<span style="color:#7d877d;">…</span>'}</div>
+            </div>`).join("")+`</div>
+          <div style="font-size:22px;color:#c9c2b0;">Élèves du groupe (touche un prénom pour le marquer absent, avant le tirage) :</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">${chips}</div>
+          <div style="display:flex;gap:10px;align-items:center;"><input class="inp" id="addName" placeholder="Ajouter un élève…" style="font-size:24px;padding:6px 12px;max-width:340px;"><button class="sb" id="addBtn" style="padding:0 16px;">Ajouter</button><button class="btn g" id="reset" style="margin-left:auto;font-size:22px;padding:10px 18px;">↺ Scores à zéro</button></div>
+        </div></div>`;
+  }
+  else if (S.type==="part"){
+    h = `<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;text-align:center;">
+      <div class="kick" style="font-size:44px;">Partie ${S.part}</div>
+      <h1 style="font-size:150px;">${S.part===1?"Atomes et molécules":"Les combustions"}</h1>
+      <div style="height:300px;width:${S.part===1?700:300}px;">${S.part===1?molSVG("C3H8"):`<svg viewBox="0 0 300 300" style="height:100%" aria-hidden="true">${flame(150,290,270,170,0)}</svg>`}</div></div>`;
+  }
+  else if (S.type==="manche"){
+    const M=S.M;
+    h = `<div class="kick">Partie ${M.part} · Manche ${M.n}${M.n===7?"":" / 6"}</div>
+      <h2 style="font-size:110px;">${M.title}</h2>
+      <div style="font-family:Kalam,cursive;font-size:44px;color:#c9c2b0;margin:6px 0 34px;">${M.sub} · environ ${M.dur}</div>
+      <div class="panel" style="display:flex;flex-direction:column;gap:20px;">`+M.rules.map(r=>`<div style="font-size:38px;line-height:1.35;display:flex;gap:20px;"><span style="color:#e8c468;">●</span><span>${r}</span></div>`).join("")+`</div>`;
+  }
+  else if (S.type==="q"){
+    const q=S.q, M=S.M, pts=q.pts||(M.n===6?3:1);
+    const A = assignFor(state.i, M.mode==="turn"?"turn":"all");
+    h = (M.mode==="turn"?turnHTML(A):M.mode==="final"?`<div style="position:absolute;right:90px;top:44px;font-family:Kalam,cursive;font-size:40px;color:#6bbfab;text-align:right;">Toutes les équipes !<br><span style="font-family:'Space Grotesk';font-size:26px;color:#c9c2b0;">Réponse sur un papier plié</span></div>`:allHTML(A)) + `<div class="kick">Manche ${M.n} · ${M.title}${S.k?` · question ${S.k} / ${S.of}`:""}</div>
+      <h2 style="font-size:${q.q.length>90?54:64}px;max-width:1080px;margin:14px 0 18px;text-wrap:balance;">${q.q}</h2>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;">${q.eq?eqHTML(q.eq):(q.hideV?"":visualHTML(q.v))}</div>
+      <div style="display:flex;align-items:center;gap:30px;">
+        ${timerHTML(q.t||30)}
+        <span id="stopmsg" style="visibility:hidden;font-family:Kalam,cursive;font-size:48px;color:#d97a63;">Temps écoulé !</span>
+        <span style="margin-left:auto;font-size:26px;color:#c9c2b0;">${q.final?"Gain ou perte : la mise":`${pts} pt${pts===1?"":"s"}${M.mode==="turn"?" · vol : 1 pt":" par équipe"}`}</span>
+        <button class="btn" id="reveal">Voir la réponse</button>
+      </div>
+      <div id="ansbox" style="position:absolute;left:90px;right:90px;bottom:16px;"></div>`;
+  }
+  else if (S.type==="picto"){
+    const p=S.p;
+    const A = assignFor(state.i, "picto");
+    h = `<div class="kick">Manche 3 · Pictionary moléculaire · tour ${p.tour} / 3</div>
+      <h2 style="font-size:72px;margin:10px 0 14px;">Constructeurs, piochez une carte !</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:16px;">${A.who.map((w,t)=>`<div style="font-size:28px;">${teamTag(t)}<div style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;">${esc(w||"un élève")}</div></div>`).join("")}</div>
+      <div style="font-size:28px;color:#c9c2b0;margin-bottom:14px;">Cartes du tour ${p.tour} : ${p.cards.map(c=>c[0]).join(", ")}. Seul le modèle parle : ni mot, ni mime, ni lettre.</div>
+      <div id="pictoGrid" style="flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;min-height:0;">`+p.cards.map(c=>`
+        <div class="panel" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;overflow:hidden;">
+          <div style="font-family:Kalam,cursive;font-size:40px;color:#6bbfab;">Carte ${c[0]}</div>
+          <div class="pc" style="font-family:Kalam,cursive;font-size:96px;color:rgba(242,237,225,.2);">?</div>
+        </div>`).join("")+`</div>
+      <div style="display:flex;align-items:center;gap:30px;margin-top:20px;">${timerHTML(90)}<span id="stopmsg" style="visibility:hidden;font-family:Kalam,cursive;font-size:48px;color:#d97a63;">Modèles posés !</span><span style="margin-left:auto;font-size:26px;color:#c9c2b0;">Nom + formule : 2 pts</span><button class="btn" id="reveal">Révéler les cartes</button></div>`;
+  }
+  else if (S.type==="mid" || S.type==="podium"){
+    const order = state.teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.score-a.t.score);
+    const fin = S.type==="podium";
+    h = `<div class="kick">${fin?"Fin du jeu":"Pause classement"}</div><h2 style="font-size:96px;margin-bottom:30px;">${fin?"Le podium":"Où en sommes-nous ?"}</h2>
+      <div style="flex:1;display:flex;align-items:flex-end;justify-content:center;gap:40px;padding-bottom:10px;">`+
+      [1,0,2,3].map(r=>{const o=order[r]; if(!o) return ""; const hgt=[420,320,240,170][r];
+        return `<div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:330px;animation:pop ${0.4+r*0.2}s ease;">
+          <div style="width:${r===0?170:130}px;height:${r===0?170:130}px;">${ballSVG(DEF_TEAMS[o.i].sym)}</div>
+          <div style="font-family:Kalam,cursive;font-size:38px;text-align:center;">${esc(o.t.name)}</div>
+          <div style="width:100%;height:${hgt}px;background:${r===0?"rgba(232,196,104,.35)":"rgba(242,237,225,.1)"};border:2px solid ${r===0?"#e8c468":"rgba(242,237,225,.25)"};border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="font-family:Kalam,cursive;font-size:90px;color:#e8c468;">${r+1}${r===0?"er":"e"}</div><div style="font-size:32px;">${o.t.score} pts</div></div></div>`;}).join("")+`</div>`;
+  }
+  else if (S.type==="bet"){
+    h = `<div class="kick">Manche 7 · Finale</div><h2 style="font-size:92px;margin-bottom:12px;">Faites vos mises !</h2>
+      <div style="font-size:36px;color:#c9c2b0;margin-bottom:34px;">Thème de la question : <strong style="color:#f2ede1;">la conservation de la masse dans une combustion</strong>. Chaque équipe mise de 0 à 5 points.</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;">`+state.teams.map((t,i)=>`
+        <div class="panel" style="display:flex;align-items:center;gap:24px;">
+          <div style="width:110px;height:110px;flex:none;">${ballSVG(DEF_TEAMS[i].sym)}</div>
+          <div style="flex:1;font-family:Kalam,cursive;font-size:40px;">${esc(t.name)}</div>
+          <div class="bet"><button class="sb" style="width:64px;height:64px;font-size:34px;" data-b="${i}" data-d="-1" aria-label="Diminuer la mise">−</button><span class="v" id="bv${i}">${state.bets[i]}</span><button class="sb" style="width:64px;height:64px;font-size:34px;" data-b="${i}" data-d="1" aria-label="Augmenter la mise">+</button></div>
+        </div>`).join("")+`</div>
+      <div style="font-size:30px;color:#c9c2b0;margin-top:30px;">Après la réponse, utilisez les boutons « Gagné » / « Perdu » de l'écran suivant.</div>`;
+  }
+  scr.innerHTML = h;
+
+  // liaisons
+  if (S.type==="wheel"){ bindWheel(); }
+  if (S.type==="bet"){
+    scr.querySelectorAll("[data-b]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.b;state.bets[i]=Math.max(0,Math.min(5,state.bets[i]+ +b.dataset.d));save();$("bv"+i).textContent=state.bets[i];}));
+  }
+  if (S.type==="q"){
+    bindTimer(S.q.t||30);
+    const A = state.assign[state.i];
+    if ($("other")) $("other").addEventListener("click",()=>{ A.who=nextMember(A.t); save(); render(); });
+    if ($("steal")) $("steal").addEventListener("click",()=>{ const k=(A.steal||[]).length+1; if(k>3) return; const t=(A.t+k)%4; A.steal=(A.steal||[]).concat([{t,who:nextMember(t)}]); save(); render(); });
+    if ($("justif")) $("justif").addEventListener("click",()=>{ const all=[].concat(...state.members); if(!all.length) return; A.just=all[Math.floor(Math.random()*all.length)]; save(); $("justName").textContent=A.just; });
+    $("reveal").addEventListener("click",()=>{
+      const q=S.q;
+      let extra="";
+      if(q.final) extra=`<div style="display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;">`+state.teams.map((t,i)=>`<span style="display:flex;gap:8px;align-items:center;font-size:24px;"><b style="font-family:Kalam,cursive;font-size:28px;">${esc(t.name)} (${state.bets[i]})</b><button class="sb" style="padding:0 12px;" data-w="${i}" data-s="1">Gagné</button><button class="sb" style="padding:0 12px;" data-w="${i}" data-s="-1">Perdu</button></span>`).join("")+`</div>`;
+      $("ansbox").innerHTML=`<div class="ans"><span class="big">${q.a}</span><span class="ex">${q.x}</span>${extra}</div>`;
+      $("ansbox").querySelectorAll("[data-w]").forEach(b=>b.addEventListener("click",()=>{
+        const i=+b.dataset.w; state.teams[i].score += (+b.dataset.s)*state.bets[i]; save(); renderBoard();
+        b.parentNode.querySelectorAll("button").forEach(x=>x.disabled=true); b.style.borderColor="#e8c468";
+      }));
+      $("reveal").style.visibility="hidden";
+    });
+  }
+  if (S.type==="picto"){
+    bindTimer(90);
+    $("reveal").addEventListener("click",()=>{
+      scr.querySelectorAll(".pc").forEach((el,k)=>{const c=S.p.cards[k];el.outerHTML=`<div class="molpop" style="width:100%;height:140px;">${molSVG(c[1])}</div><div style="font-family:Kalam,cursive;font-size:48px;color:#e8c468;line-height:1;">${c[3]}</div><div style="font-size:24px;text-align:center;">${c[2]}</div>`;});
+      $("reveal").style.visibility="hidden";
+    });
+  }
+  renderBoard();
+}
+
+let spinning=false, wheelRot=0;
+function wheelNames(){ const assigned=[].concat(...state.members); return present().filter(n=>assigned.indexOf(n)<0); }
+function drawWheel(){
+  const cv=$("wheel"); if(!cv) return; const ctx=cv.getContext("2d"), W=cv.width, c=W/2, R=c-16, names=wheelNames();
+  ctx.clearRect(0,0,W,W);
+  const COLS=["#3b4046","#d8453b","#3d6fd1","#c9c2b0","#3fa34d","#e8c468","#6bbfab","#d97a63"];
+  if(!names.length){ ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.fillStyle="rgba(242,237,225,.1)";ctx.fill();ctx.fillStyle="#f2ede1";ctx.font="700 60px Kalam, cursive";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("Équipes prêtes !",c,c);return; }
+  const seg=2*Math.PI/names.length;
+  names.forEach((n,i)=>{ const a0=wheelRot+i*seg; ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,R,a0,a0+seg);ctx.closePath();ctx.fillStyle=COLS[i%COLS.length];ctx.fill();ctx.strokeStyle="#16261f";ctx.lineWidth=5;ctx.stroke();
+    ctx.save();ctx.translate(c,c);ctx.rotate(a0+seg/2);ctx.textAlign="right";ctx.textBaseline="middle";ctx.font=`700 ${names.length>10?46:56}px 'Space Grotesk', sans-serif`;ctx.fillStyle=(i%COLS.length===3||i%COLS.length===5)?"#16261f":"#ffffff";ctx.fillText(n,R-34,0);ctx.restore(); });
+  ctx.beginPath();ctx.arc(c,c,70,0,7);ctx.fillStyle="#16261f";ctx.fill();ctx.strokeStyle="#f2ede1";ctx.lineWidth=6;ctx.stroke();
+}
+function nextTeam(){ let best=0; for(let t=1;t<4;t++) if(state.members[t].length<state.members[best].length) best=t; return best; }
+function place(name){ const t=nextTeam(); state.members[t].push(name); state.next[t]=0; save(); return t; }
+function bindWheel(){
+  drawWheel();
+  scr.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{ if(spinning) return; state.group=b.dataset.g; state.members=[[],[],[],[]]; state.absent=[]; state.assign={}; state.rot=0; save(); render(); }));
+  scr.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{ if(spinning) return; const n=b.dataset.n; if([].concat(...state.members).indexOf(n)>=0) return; const k=state.absent.indexOf(n); if(k>=0) state.absent.splice(k,1); else state.absent.push(n); save(); render(); }));
+  state.teams.forEach((t,i)=>$("tn"+i).addEventListener("input",e=>{state.teams[i].name=e.target.value;save();renderBoard();}));
+  $("reset").addEventListener("click",()=>{state.teams.forEach(t=>t.score=0);state.bets=[0,0,0,0];state.assign={};state.rot=0;save();renderBoard();$("reset").textContent="Scores remis à zéro";});
+  $("wreset").addEventListener("click",()=>{ if(spinning) return; state.members=[[],[],[],[]]; state.assign={}; state.rot=0; save(); render(); });
+  $("addBtn").addEventListener("click",()=>{ const v=$("addName").value.trim(); if(!v) return; (state.extra[state.group]=state.extra[state.group]||[]).push(v); save(); render(); });
+  $("spinAll").addEventListener("click",()=>{ if(spinning) return; const ns=wheelNames(); for(let i=ns.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ns[i],ns[j]]=[ns[j],ns[i]];} ns.forEach(place); render(); });
+  $("spin").addEventListener("click",()=>{
+    const names=wheelNames(); if(spinning||!names.length) return;
+    const pick=Math.floor(Math.random()*names.length), seg=2*Math.PI/names.length;
+    const target=-Math.PI/2-(pick+0.5)*seg+(Math.random()-0.5)*seg*0.6;
+    let delta=((target-wheelRot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+5*2*Math.PI;
+    const start=wheelRot, t0=performance.now(), dur=3800; spinning=true; $("wres").textContent="";
+    (function f(t){ const k=Math.min(1,(t-t0)/dur); wheelRot=start+delta*(1-Math.pow(1-k,4)); drawWheel();
+      if(k<1) requestAnimationFrame(f); else { spinning=false; const n=names[pick], tm=place(n); wheelRot=0; render(); $("wres").innerHTML=`${esc(n)} → <span style="color:#e8c468;">${esc(state.teams[tm].name)}</span>`; } })(t0);
+  });
+}
+function go(i){ state.i=Math.max(0,Math.min(SCREENS.length-1,i)); save(); render(); }
+
+function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080); $("stage").style.transform=`scale(${s})`; }
+addEventListener("resize",fit); fit();
+addEventListener("keydown",e=>{
+  if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(state.i+1);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(state.i-1);}
+  else if(e.key==="f"||e.key==="F"){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }catch(err){} }
+});
+if (state.i >= SCREENS.length) state.i = 0;
+render();
+}
+</script>
+</body>
+</html>

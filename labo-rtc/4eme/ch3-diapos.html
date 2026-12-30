@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les combustions · 4ème</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: tableau de classe, direct. IDEA: un tableau noir à la craie. PICTURE: les diapos elles-mêmes.
+   COLOUR and TYPE: vert ardoise, craie, jaune/turquoise/corail ; Kalam + Space Grotesk. LAYOUT: scène 16:9 mise à l'échelle. */
+html,body{margin:0;padding:0;background:#0d1512;height:100%;overflow:hidden;}
+*{box-sizing:border-box;}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;box-shadow:0 10px 60px rgba(0,0,0,.5);}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;}
+#stage>section.on{visibility:visible;}
+[data-reveal]{transition:opacity .32s ease,transform .32s ease;}
+.hide [data-reveal]:not(.shown){opacity:0;transform:translateY(10px);}
+input[type=range]{accent-color:#e8c468;}
+button:disabled{cursor:default;}
+button:focus-visible{outline:3px solid #6bbfab;outline-offset:2px;}
+@keyframes cbFlicker{from{transform:scale(1,1);}to{transform:scale(0.96,1.05);}}
+#bar{position:fixed;right:14px;bottom:12px;display:flex;align-items:center;gap:8px;font:14px "Space Grotesk",sans-serif;color:#c9c2b0;background:rgba(13,21,18,.82);border:1px solid rgba(242,237,225,.15);border-radius:12px;padding:6px 8px;opacity:.35;transition:opacity .2s;z-index:10;}
+#bar:hover,#bar:focus-within{opacity:1;}
+#bar button{font:inherit;color:#f2ede1;background:transparent;border:1px solid rgba(242,237,225,.2);border-radius:8px;min-width:44px;height:36px;cursor:pointer;}
+#count{min-width:64px;text-align:center;}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage" class="hide">
+<section data-label="Titre" data-screen-label="01" data-speaker-notes="Annoncer le fil : d&#x27;où vient le feu, ce qu&#x27;il consomme, ce qu&#x27;il produit, et pourquoi il peut être dangereux." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:90px 110px;display:flex;align-items:center;gap:60px;">
+
+  <div style="flex:1;display:flex;flex-direction:column;gap:34px;">
+    <div style="display:inline-flex;align-self:flex-start;font-family:Kalam,cursive;font-size:30px;color:#16261f;background:#6bbfab;border-radius:999px;padding:8px 28px;letter-spacing:0.04em;">Physique-chimie · 4ème</div>
+    <div style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;">Chapitre 3</div>
+    <h1 style="font-family:Kalam,cursive;font-weight:700;font-size:120px;line-height:1.02;margin:0;">Les combustions</h1>
+    <div style="width:220px;height:4px;background:rgba(242,237,225,0.28);"></div>
+    <p style="font-size:34px;color:#c9c2b0;margin:0;max-width:820px;text-wrap:pretty;">Ce qu'un feu consomme, ce qu'il fabrique, et pourquoi il faut s'en méfier.</p>
+  </div>
+  <div style="position:relative;width:720px;height:820px;flex:none;">
+    <svg viewBox="0 0 720 820" style="position:absolute;inset:0;width:720px;height:820px;" aria-hidden="true">
+      <rect x="170" y="640" width="380" height="70" rx="34" fill="#5b4632" transform="rotate(-12 360 675)"/>
+      <rect x="170" y="640" width="380" height="70" rx="34" fill="#6d5440" transform="rotate(12 360 675)"/>
+      <circle cx="210" cy="640" r="26" fill="#8a6a4e" transform="rotate(-12 360 675)"/>
+      <g id="deckTitleFlame"></g>
+    </svg>
+    <div data-mol="CO2" style="position:absolute;left:470px;top:60px;width:200px;height:90px;transform:rotate(-15deg);opacity:0.9;"></div>
+    <div data-mol="H2O" style="position:absolute;left:90px;top:120px;width:150px;height:115px;transform:rotate(20deg);opacity:0.85;"></div>
+    <div data-mol="CO2" style="position:absolute;left:150px;top:300px;width:150px;height:68px;transform:rotate(25deg);opacity:0.7;"></div>
+    <div data-mol="H2O" style="position:absolute;left:540px;top:250px;width:120px;height:92px;transform:rotate(-30deg);opacity:0.75;"></div>
+  </div>
+<div style="position:absolute;left:110px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Accroche · vote" data-screen-label="02" data-speaker-notes="Vote à main levée, un clic par voix. Ne pas trancher : on garde la question et on y répond en fin de chapitre (diapo « Retour à la bûche »)." style="background:#1d3229;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;justify-content:center;gap:34px;">
+
+  <div style="display:flex;align-items:center;gap:24px;">
+    <div style="display:inline-flex;font-family:Kalam,cursive;font-size:28px;color:#16261f;background:#e8c468;border-radius:999px;padding:8px 26px;letter-spacing:0.04em;">On vote !</div>
+    <button id="deckVtReset" style="font-family:'Space Grotesk',sans-serif;font-size:24px;background:transparent;border:2px solid rgba(242,237,225,0.2);color:#c9c2b0;padding:8px 20px;border-radius:10px;cursor:pointer;">↺ Remettre à zéro</button>
+  </div>
+  <h2 style="font-family:Kalam,cursive;font-size:68px;font-weight:700;margin:0;line-height:1.1;">Une bûche de 2 kg brûle dans la cheminée. Il ne reste que quelques dizaines de grammes de cendres. Où est passé le reste ?</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;">
+    <button id="deckVt0" style="font-family:'Space Grotesk',sans-serif;text-align:left;background:rgba(0,0,0,0.22);border:2px dashed rgba(242,237,225,0.25);border-radius:16px;padding:24px 28px;color:#f2ede1;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+      <span style="font-size:32px;font-weight:600;line-height:1.25;">Elle disparaît</span>
+      <span style="display:flex;align-items:center;gap:14px;"><span style="flex:1;height:12px;background:rgba(242,237,225,0.1);border-radius:6px;overflow:hidden;"><span id="deckVtB0" style="display:block;height:100%;width:0;background:#e8c468;transition:width .25s;"></span></span><span id="deckVtC0" style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;min-width:40px;text-align:right;">0</span></span>
+    </button>
+    <button id="deckVt1" style="font-family:'Space Grotesk',sans-serif;text-align:left;background:rgba(0,0,0,0.22);border:2px dashed rgba(242,237,225,0.25);border-radius:16px;padding:24px 28px;color:#f2ede1;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+      <span style="font-size:32px;font-weight:600;line-height:1.25;">Elle se transforme en chaleur et en lumière</span>
+      <span style="display:flex;align-items:center;gap:14px;"><span style="flex:1;height:12px;background:rgba(242,237,225,0.1);border-radius:6px;overflow:hidden;"><span id="deckVtB1" style="display:block;height:100%;width:0;background:#e8c468;transition:width .25s;"></span></span><span id="deckVtC1" style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;min-width:40px;text-align:right;">0</span></span>
+    </button>
+    <button id="deckVt2" style="font-family:'Space Grotesk',sans-serif;text-align:left;background:rgba(0,0,0,0.22);border:2px dashed rgba(242,237,225,0.25);border-radius:16px;padding:24px 28px;color:#f2ede1;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+      <span style="font-size:32px;font-weight:600;line-height:1.25;">Elle reste dans les cendres</span>
+      <span style="display:flex;align-items:center;gap:14px;"><span style="flex:1;height:12px;background:rgba(242,237,225,0.1);border-radius:6px;overflow:hidden;"><span id="deckVtB2" style="display:block;height:100%;width:0;background:#e8c468;transition:width .25s;"></span></span><span id="deckVtC2" style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;min-width:40px;text-align:right;">0</span></span>
+    </button>
+    <button id="deckVt3" style="font-family:'Space Grotesk',sans-serif;text-align:left;background:rgba(0,0,0,0.22);border:2px dashed rgba(242,237,225,0.25);border-radius:16px;padding:24px 28px;color:#f2ede1;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+      <span style="font-size:32px;font-weight:600;line-height:1.25;">Elle part dans l'air sous forme de gaz</span>
+      <span style="display:flex;align-items:center;gap:14px;"><span style="flex:1;height:12px;background:rgba(242,237,225,0.1);border-radius:6px;overflow:hidden;"><span id="deckVtB3" style="display:block;height:100%;width:0;background:#e8c468;transition:width .25s;"></span></span><span id="deckVtC3" style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;min-width:40px;text-align:right;">0</span></span>
+    </button>
+  </div>
+  <p data-reveal="1" style="font-size:34px;line-height:1.45;margin:0;color:#c9c2b0;">On garde la question : la réponse arrive à la fin du chapitre.</p>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Qu&#x27;est-ce qu&#x27;une combustion ?" data-screen-label="03" data-speaker-notes="Définition à compléter. Faire citer des combustibles du quotidien avant de dévoiler la ligne d&#x27;exemples." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:30px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">1. La combustion</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Qu'est-ce qu'une combustion ?</h2>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;">
+    <div style="border:2px solid rgba(232,196,104,0.45);background:rgba(232,196,104,0.07);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#e8c468;letter-spacing:0.06em;margin-bottom:12px;">📘 DÉFINITION</span><span style="font-size:35px;line-height:1.5;">Une combustion est une <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">transformation chimique</strong></span> au cours de laquelle un <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">combustible</strong></span> réagit avec un <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">comburant</strong></span>, le plus souvent le <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="4" style="display:inline-block;color:#e8c468;">dioxygène</strong></span> de l'air.</span></div>
+    <div data-reveal="5" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;">
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:64px;">🪵</div><div style="font-size:28px;">bois</div></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:64px;">🕯️</div><div style="font-size:28px;">cire</div></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:64px;">⛽</div><div style="font-size:28px;">essence</div></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:64px;">🔥</div><div style="font-size:28px;">gaz (butane, méthane)</div></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:64px;">⚫</div><div style="font-size:28px;">charbon (carbone)</div></div>
+    </div>
+    <div style="font-size:34px;line-height:1.45;">Une combustion libère de l'énergie sous forme de <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="6" style="display:inline-block;color:#e8c468;">chaleur</strong></span> et de <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="7" style="display:inline-block;color:#e8c468;">lumière</strong></span>.</div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Anim · triangle du feu" data-screen-label="04" data-speaker-notes="Cliquer sur les boutons pour retirer un élément : la flamme disparaît dès qu&#x27;il en manque un. Puis dévoiler la phrase à recopier." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:56px 92px 80px;display:flex;flex-direction:column;gap:18px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">1. La combustion</div>
+  <h2 style="font-family:Kalam,cursive;font-size:64px;font-weight:700;margin:0;line-height:1.1;">Le triangle du feu</h2>
+  <div style="flex:1;display:grid;grid-template-columns:780px minmax(0,1fr);gap:56px;align-items:center;min-height:0;">
+    <svg id="deckFtSvg" viewBox="0 0 800 700" style="width:780px;height:auto;max-height:690px;"></svg>
+    <div style="display:flex;flex-direction:column;gap:22px;">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
+        <button id="deckFt0" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;"></button><button id="deckFt1" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;"></button><button id="deckFt2" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;"></button>
+      </div>
+      <div id="deckFtReadout" style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;font-size:32px;min-height:96px;"></div>
+      <div style="border:2px solid rgba(107,191,171,0.4);background:rgba(107,191,171,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#6bbfab;letter-spacing:0.06em;margin-bottom:12px;">📌 À RETENIR</span><span style="font-size:32px;line-height:1.5;">Pour qu'une combustion ait lieu, il faut réunir <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">trois</strong></span> éléments : un combustible, un comburant et une source de <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">chaleur</strong></span>. Pour éteindre un feu, il suffit d'en <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">supprimer un seul</strong></span>.</span></div>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Anim · comment l&#x27;éteindre ?" data-screen-label="05" data-speaker-notes="Quiz éclair à l&#x27;oral. L&#x27;extincteur à CO₂ et la couverture « étouffent » : on retire le comburant. L&#x27;eau refroidit : on retire la chaleur." style="background:#16261f;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:56px 92px 80px;display:flex;flex-direction:column;gap:20px;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;flex-direction:column;gap:10px;"><div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">1. La combustion</div><h2 style="font-family:Kalam,cursive;font-size:64px;font-weight:700;margin:0;line-height:1.1;">Comment éteindre ce feu ?</h2></div>
+    <div style="font-family:Kalam,cursive;font-size:44px;color:#e8c468;">Score : <span id="deckExScore">0 / 0</span></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;">
+    <div style="display:flex;align-items:center;gap:40px;border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;padding:34px 40px;">
+      <span id="deckExEmoji" style="font-size:120px;line-height:1;"></span>
+      <span id="deckExText" style="font-size:42px;line-height:1.35;text-wrap:pretty;"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;">
+      <button id="deckEx0" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;font-size:36px;text-align:center;">Le combustible</button>
+      <button id="deckEx1" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;font-size:36px;text-align:center;">Le comburant</button>
+      <button id="deckEx2" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;font-size:36px;text-align:center;">La chaleur</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:24px;">
+      <div id="deckExReadout" style="flex:1;font-size:32px;min-height:90px;"></div>
+      <button id="deckExNext" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:#e8c468;border:none;color:#16261f;padding:14px 24px;border-radius:10px;cursor:pointer;font-weight:600;text-align:left;">Situation suivante ▶</button>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Anim · bougie sous un bocal" data-screen-label="06" data-speaker-notes="Faire prédire avant de poser le bocal. Comparer petit et grand bocal : plus de dioxygène disponible, la flamme tient plus longtemps. La flamme s&#x27;éteint vers 16 % de dioxygène : il en reste, mais pas assez." style="background:#16261f;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:56px 92px 80px;display:flex;flex-direction:column;gap:18px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">1. La combustion</div>
+  <h2 style="font-family:Kalam,cursive;font-size:64px;font-weight:700;margin:0;line-height:1.1;">Une bougie sous un bocal</h2>
+  <div style="flex:1;display:grid;grid-template-columns:640px 120px minmax(0,1fr);gap:40px;align-items:center;min-height:0;">
+    <svg id="deckCjSvg" viewBox="0 0 700 600" style="width:640px;height:auto;"></svg>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <span style="font-size:24px;color:#c9c2b0;text-align:center;">dioxygène</span>
+      <div style="width:64px;height:380px;border:3px solid rgba(242,237,225,0.4);border-radius:14px;display:flex;align-items:flex-end;overflow:hidden;"><div id="deckCjGauge" style="width:100%;height:100%;"></div></div>
+      <span id="deckCjGaugeVal" style="font-family:Kalam,cursive;font-size:34px;color:#e8c468;">21 %</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;gap:14px;"><button id="deckCjS0" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;flex:1;">Petit bocal</button><button id="deckCjS1" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;flex:1;">Grand bocal</button></div>
+      <button id="deckCjPut" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:#e8c468;border:none;color:#16261f;padding:14px 24px;border-radius:10px;cursor:pointer;font-weight:600;text-align:left;">▶ Poser le bocal</button>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:26px;color:#c9c2b0;">Temps écoulé</span><span id="deckCjChrono" style="font-family:Kalam,cursive;font-size:40px;color:#e8c468;">–</span></div>
+      <div id="deckCjReadout" style="font-size:30px;line-height:1.4;min-height:84px;"></div>
+      <div style="border:2px solid rgba(107,191,171,0.4);background:rgba(107,191,171,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#6bbfab;letter-spacing:0.06em;margin-bottom:12px;">📌 À RETENIR</span><span style="font-size:30px;line-height:1.5;">Sous le bocal, la flamme s'éteint quand il n'y a plus assez de <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">dioxygène</strong></span> : le dioxygène est <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">consommé</strong></span> pendant la combustion. C'est un <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">réactif</strong></span>.</span></div>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Anim · combustion du carbone" data-screen-label="07" data-speaker-notes="Expérience faite au bureau si possible, sinon animation. Faire décrire chaque étape. Le fusain est du carbone presque pur." style="background:#16261f;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:44px 70px 80px;display:flex;flex-direction:column;gap:10px;">
+
+  <div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;"><div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">2. La combustion du carbone</div><h2 style="font-family:Kalam,cursive;font-size:56px;font-weight:700;margin:0;line-height:1.1;">Le fusain dans le dioxygène</h2></div>
+  <div style="flex:1;display:flex;align-items:center;gap:40px;min-height:0;">
+    <svg id="deckCxSvg" viewBox="0 0 900 520" style="width:1150px;height:auto;flex:none;"></svg>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px;">
+      <button id="deckCxNext" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:#e8c468;border:none;color:#16261f;padding:14px 24px;border-radius:10px;cursor:pointer;font-weight:600;text-align:left;"></button>
+      <button id="deckCxReset" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:transparent;border:2px solid rgba(242,237,225,0.2);color:#c9c2b0;padding:12px 24px;border-radius:10px;cursor:pointer;text-align:left;">↺ Recommencer</button>
+    </div>
+  </div>
+  <div id="deckCxStep" style="font-size:34px;min-height:96px;line-height:1.4;"></div>
+<div style="position:absolute;left:70px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Le test de l&#x27;eau de chaux" data-screen-label="08" data-speaker-notes="Le test est à connaître par cœur. Tableau observations / interprétations à compléter ligne par ligne." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:26px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">2. La combustion du carbone</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Identifier le dioxyde de carbone</h2>
+  <div style="border:2px solid rgba(232,196,104,0.45);background:rgba(232,196,104,0.07);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#e8c468;letter-spacing:0.06em;margin-bottom:12px;">📘 DÉFINITION</span><span style="font-size:34px;line-height:1.5;"><span style="white-space:nowrap;">L'<span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">eau de chaux</strong></span></span> se <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">trouble</strong></span> (devient blanchâtre) en présence de <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">dioxyde de carbone</strong></span>.</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(242,237,225,0.2);border-radius:14px;overflow:hidden;font-size:31px;">
+    <div style="padding:14px 22px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:26px;">J'observe…</div>
+    <div style="padding:14px 22px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:26px;">J'en déduis…</div>
+    <div style="padding:14px 22px;border-top:1px solid rgba(242,237,225,0.14);">Le fusain brille et <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="4" style="display:inline-block;color:#e8c468;">diminue</strong></span>.</div>
+    <div style="padding:14px 22px;border-top:1px solid rgba(242,237,225,0.14);">Le <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="5" style="display:inline-block;color:#e8c468;">carbone</strong></span> est consommé : c'est un réactif.</div>
+    <div style="padding:14px 22px;border-top:1px solid rgba(242,237,225,0.14);">La combustion finit par s'arrêter.</div>
+    <div style="padding:14px 22px;border-top:1px solid rgba(242,237,225,0.14);">Le <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="6" style="display:inline-block;color:#e8c468;">dioxygène</strong></span> est consommé : c'est aussi un réactif.</div>
+    <div style="padding:14px 22px;border-top:1px solid rgba(242,237,225,0.14);">L'eau de chaux se trouble.</div>
+    <div style="padding:14px 22px;border-top:1px solid rgba(242,237,225,0.14);">Il s'est formé du <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="7" style="display:inline-block;color:#e8c468;">dioxyde de carbone</strong></span> : c'est le produit.</div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Bilan : combustion du carbone" data-screen-label="09" data-speaker-notes="Bilan en mots, puis équation. Compter les atomes avec la classe : rien ne se perd (lien avec le chapitre 2)." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:30px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">2. La combustion du carbone</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Le bilan et l'équation</h2>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <span style="font-size:28px;color:#c9c2b0;">Réactifs → produit</span>
+    <span style="font-size:46px;font-weight:600;"><span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">carbone</strong></span> + <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">dioxygène</strong></span> → <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">dioxyde de carbone</strong></span></span>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:40px;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div data-mol="C" style="width:110px;height:110px;"></div><span style="font-size:56px;font-weight:600;color:#e8c468;">C</span></div>
+    <span style="font-size:72px;">+</span>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div data-mol="O2" style="width:220px;height:110px;"></div><span style="font-size:56px;font-weight:600;color:#e8c468;">O₂</span></div>
+    <span style="font-size:72px;">→</span>
+    <div data-reveal="4" style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div data-mol="CO2" style="width:300px;height:110px;"></div><span style="font-size:56px;font-weight:600;color:#e8c468;">CO₂</span></div>
+  </div>
+  <div style="border:2px solid rgba(107,191,171,0.4);background:rgba(107,191,171,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#6bbfab;letter-spacing:0.06em;margin-bottom:12px;">📌 À RETENIR</span><span style="font-size:33px;line-height:1.5;">Équation : <strong style="color:#e8c468;">C + O₂ → CO₂</strong>. Il y a <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="5" style="display:inline-block;color:#e8c468;">1</strong></span> atome de carbone et <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="6" style="display:inline-block;color:#e8c468;">2</strong></span> atomes d'oxygène de chaque côté.</span></div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Anim · combustion du butane" data-screen-label="10" data-speaker-notes="Faire l&#x27;expérience avec un briquet et un verre bien froid. Le méthane (gaz de ville) n&#x27;est pas utilisé au collège, mais il donne les mêmes produits." style="background:#16261f;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:44px 70px 80px;display:flex;flex-direction:column;gap:10px;">
+
+  <div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;"><div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">3. La combustion des hydrocarbures</div><h2 style="font-family:Kalam,cursive;font-size:56px;font-weight:700;margin:0;line-height:1.1;">La flamme du briquet</h2></div>
+  <div style="flex:1;display:flex;align-items:center;gap:40px;min-height:0;">
+    <svg id="deckBuSvg" viewBox="0 0 900 520" style="width:1150px;height:auto;flex:none;"></svg>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px;">
+      <button id="deckBuNext" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:#e8c468;border:none;color:#16261f;padding:14px 24px;border-radius:10px;cursor:pointer;font-weight:600;text-align:left;"></button>
+      <button id="deckBuReset" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:transparent;border:2px solid rgba(242,237,225,0.2);color:#c9c2b0;padding:12px 24px;border-radius:10px;cursor:pointer;text-align:left;">↺ Recommencer</button>
+    </div>
+  </div>
+  <div id="deckBuStep" style="font-size:34px;min-height:96px;line-height:1.4;"></div>
+<div style="position:absolute;left:70px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Deux tests à connaître" data-screen-label="11" data-speaker-notes="Tableau récapitulatif à apprendre. Insister : on teste l&#x27;eau avec le sulfate de cuivre anhydre, le dioxyde de carbone avec l&#x27;eau de chaux." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:28px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">3. La combustion des hydrocarbures</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Deux tests à connaître</h2>
+  <div style="border:2px solid rgba(232,196,104,0.45);background:rgba(232,196,104,0.07);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#e8c468;letter-spacing:0.06em;margin-bottom:12px;">📘 DÉFINITION</span><span style="font-size:34px;line-height:1.5;">Le <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">sulfate de cuivre anhydre</strong></span> passe du <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">blanc</strong></span> au <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">bleu</strong></span> en présence <span style="white-space:nowrap;">d'<span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="4" style="display:inline-block;color:#e8c468;">eau</strong></span></span>.</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1.2fr 1.4fr;border:1px solid rgba(242,237,225,0.2);border-radius:14px;overflow:hidden;font-size:32px;">
+    <div style="padding:16px 24px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:26px;">Espèce recherchée</div>
+    <div style="padding:16px 24px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:26px;">Réactif test</div>
+    <div style="padding:16px 24px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:26px;">Résultat si elle est présente</div>
+    <div style="padding:16px 24px;border-top:1px solid rgba(242,237,225,0.14);">eau</div>
+    <div style="padding:16px 24px;border-top:1px solid rgba(242,237,225,0.14);"><span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="5" style="display:inline-block;color:#e8c468;">sulfate de cuivre anhydre</strong></span></div>
+    <div style="padding:16px 24px;border-top:1px solid rgba(242,237,225,0.14);"><span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="6" style="display:inline-block;color:#e8c468;">la poudre blanche devient bleue</strong></span></div>
+    <div style="padding:16px 24px;border-top:1px solid rgba(242,237,225,0.14);">dioxyde de carbone</div>
+    <div style="padding:16px 24px;border-top:1px solid rgba(242,237,225,0.14);"><span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="7" style="display:inline-block;color:#e8c468;">eau de chaux</strong></span></div>
+    <div style="padding:16px 24px;border-top:1px solid rgba(242,237,225,0.14);"><span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="8" style="display:inline-block;color:#e8c468;">elle se trouble</strong></span></div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Bilan : les hydrocarbures" data-screen-label="12" data-speaker-notes="Faire le lien avec le chapitre 2 : la combustion du méthane donnait déjà CO₂ et H₂O. Une molécule de butane : 4 C et 10 H." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:30px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">3. La combustion des hydrocarbures</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Le bilan pour les hydrocarbures</h2>
+  <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:50px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:30px;">
+      <div style="font-size:34px;line-height:1.5;">Le butane, le méthane ou le propane sont des <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">hydrocarbures</strong></span> : leurs molécules ne contiennent que des atomes de <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">carbone</strong></span> et <span style="white-space:nowrap;">d'<span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">hydrogène</strong></span></span>.</div>
+      <div style="border:2px solid rgba(107,191,171,0.4);background:rgba(107,191,171,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#6bbfab;letter-spacing:0.06em;margin-bottom:12px;">📌 À RETENIR</span><span style="font-size:33px;line-height:1.5;">La combustion complète d'un hydrocarbure produit du <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="4" style="display:inline-block;color:#e8c468;">dioxyde de carbone</strong></span> et de <span style="white-space:nowrap;">l'<span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="5" style="display:inline-block;color:#e8c468;">eau</strong></span></span>.</span></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span style="font-size:28px;color:#c9c2b0;">Bilan de la combustion du butane</span><span style="font-size:42px;font-weight:600;">butane + <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="6" style="display:inline-block;color:#e8c468;">dioxygène</strong></span> → <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="7" style="display:inline-block;color:#e8c468;">dioxyde de carbone</strong></span> + <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="8" style="display:inline-block;color:#e8c468;">eau</strong></span></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+      <div data-mol="C4H10" style="width:600px;height:300px;"></div>
+      <span style="font-family:Kalam,cursive;font-size:44px;">le butane <span style="color:#e8c468;">C₄H₁₀</span></span>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Ajuster une équation" data-screen-label="13" data-speaker-notes="Méthode CHO sur le méthane (équation déjà vue au chapitre 2). Une étape par clic. Insister : on ne touche jamais aux petits chiffres des formules." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:30px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">3. La combustion des hydrocarbures</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Ajuster une équation : la méthode C, H, O</h2>
+  <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:26px;">
+      <div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center;">
+        <span style="width:64px;height:64px;border-radius:50%;background:#6bbfab;color:#16261f;font-family:Kalam,cursive;font-size:38px;display:flex;align-items:center;justify-content:center;">1</span>
+        <span style="font-size:32px;line-height:1.35;"><strong>On écrit les formules</strong><br><span style="color:#c9c2b0;">CH₄ + O₂ → CO₂ + H₂O</span></span>
+      </div>
+      <div data-reveal="1" style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center;">
+        <span style="width:64px;height:64px;border-radius:50%;background:#6bbfab;color:#16261f;font-family:Kalam,cursive;font-size:38px;display:flex;align-items:center;justify-content:center;">2</span>
+        <span style="font-size:32px;line-height:1.35;"><strong>On ajuste le carbone C</strong><br><span style="color:#c9c2b0;">1 C à gauche, 1 C à droite : rien à changer.</span></span>
+      </div>
+      <div data-reveal="2" style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center;">
+        <span style="width:64px;height:64px;border-radius:50%;background:#6bbfab;color:#16261f;font-family:Kalam,cursive;font-size:38px;display:flex;align-items:center;justify-content:center;">3</span>
+        <span style="font-size:32px;line-height:1.35;"><strong>On ajuste l'hydrogène H</strong><br><span style="color:#c9c2b0;">4 H à gauche : il faut 2 H₂O à droite.</span></span>
+      </div>
+      <div data-reveal="3" style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:center;">
+        <span style="width:64px;height:64px;border-radius:50%;background:#6bbfab;color:#16261f;font-family:Kalam,cursive;font-size:38px;display:flex;align-items:center;justify-content:center;">4</span>
+        <span style="font-size:32px;line-height:1.35;"><strong>On ajuste l'oxygène O en dernier</strong><br><span style="color:#c9c2b0;">à droite : 2 + 2 = 4 O, donc 2 O₂ à gauche.</span></span>
+      </div>
+      <div data-reveal="4" style="font-size:50px;font-weight:600;color:#e8c468;padding-top:10px;">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:26px;">
+      <div style="border:2px solid rgba(107,191,171,0.4);background:rgba(107,191,171,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#6bbfab;letter-spacing:0.06em;margin-bottom:12px;">📌 À RETENIR</span><span style="font-size:31px;line-height:1.5;">Dans une équation ajustée, il y a le même nombre d'atomes de chaque sorte du côté des <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="5" style="display:inline-block;color:#e8c468;">réactifs</strong></span> et du côté des <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="6" style="display:inline-block;color:#e8c468;">produits</strong></span>. On ajuste en plaçant des nombres <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="7" style="display:inline-block;color:#e8c468;">devant</strong></span> les formules, jamais dans les formules.</span></div>
+      <div style="border:2px solid rgba(217,122,99,0.5);background:rgba(217,122,99,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#d97a63;letter-spacing:0.06em;margin-bottom:12px;">⚠️ ATTENTION</span><span style="font-size:31px;line-height:1.5;">Écrire <strong style="color:#e8c468;">2 H₂O</strong> (2 molécules d'eau), jamais <strong style="color:#d97a63;">H₄O</strong> : changer une formule, c'est changer de molécule !</span></div>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Anim · atelier d&#x27;ajustement" data-screen-label="14" data-speaker-notes="Faire venir des élèves au tableau. Le butane est un défi : il faut 2 C₄H₁₀ (coefficients 2, 13, 8, 10)." style="background:#16261f;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:44px 70px 80px;display:flex;flex-direction:column;gap:14px;">
+
+  <div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;"><div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">3. La combustion des hydrocarbures</div><h2 style="font-family:Kalam,cursive;font-size:56px;font-weight:700;margin:0;line-height:1.1;">Atelier : à toi d'ajuster !</h2></div>
+  <div style="display:flex;gap:16px;">
+    <button id="deckBlT0" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;">méthane</button><button id="deckBlT1" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;">propane</button><button id="deckBlT2" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;">éthanol</button><button id="deckBlT3" style="font-family:'Space Grotesk',sans-serif;font-size:30px;background:transparent;border:2px dashed rgba(242,237,225,0.22);color:#c9c2b0;padding:16px 22px;border-radius:12px;cursor:pointer;text-align:left;">butane (défi)</button>
+    <button id="deckBlReset" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:transparent;border:2px solid rgba(242,237,225,0.2);color:#c9c2b0;padding:12px 24px;border-radius:10px;cursor:pointer;text-align:left;margin-left:auto;">↺ Tout remettre à 1</button>
+  </div>
+  <div id="deckBlEq" style="display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;padding:24px 0;"></div>
+  <div style="flex:1;display:grid;grid-template-columns:720px minmax(0,1fr);gap:46px;align-items:start;">
+    <div id="deckBlTable" style="display:grid;grid-template-columns:1.1fr 1fr 1fr 0.6fr;border:1px solid rgba(242,237,225,0.2);border-radius:14px;overflow:hidden;font-size:32px;"></div>
+    <div id="deckBlReadout" style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;font-size:32px;line-height:1.45;"></div>
+  </div>
+<div style="position:absolute;left:70px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Anim · combustion incomplète" data-screen-label="15" data-speaker-notes="Fermer progressivement la virole : la flamme jaunit et la coupelle froide se couvre de suie. Faire le parallèle avec une bougie qui noircit une assiette." style="background:#16261f;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:44px 70px 80px;display:flex;flex-direction:column;gap:10px;">
+
+  <div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;"><div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">4. Combustion incomplète et dangers</div><h2 style="font-family:Kalam,cursive;font-size:56px;font-weight:700;margin:0;line-height:1.1;">Quand l'air manque</h2></div>
+  <div style="flex:1;display:grid;grid-template-columns:640px minmax(0,1fr);gap:50px;align-items:center;min-height:0;">
+    <svg id="deckBnSvg" viewBox="0 0 700 600" style="width:640px;height:auto;"></svg>
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;">
+        <span style="font-size:28px;color:#c9c2b0;">Virole du bec Bunsen : arrivée d'air</span>
+        <input id="deckBnRange" type="range" min="0" max="100" value="100" style="width:100%;height:40px;">
+        <div style="display:flex;justify-content:space-between;font-size:24px;color:#c9c2b0;"><span>fermée (peu d'air)</span><span>ouverte (beaucoup d'air)</span></div>
+      </div>
+      <div id="deckBnReadout" style="font-size:32px;line-height:1.4;min-height:96px;"></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;"><span style="display:block;font-size:26px;color:#c9c2b0;margin-bottom:10px;">Produits formés</span><div id="deckBnProds" style="display:flex;flex-direction:column;gap:8px;"></div></div>
+      <button id="deckBnClean" style="font-family:'Space Grotesk',sans-serif;font-size:28px;background:transparent;border:2px solid rgba(242,237,225,0.2);color:#c9c2b0;padding:12px 24px;border-radius:10px;cursor:pointer;text-align:left;align-self:flex-start;">↺ Nettoyer la coupelle</button>
+    </div>
+  </div>
+<div style="position:absolute;left:70px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Le monoxyde de carbone" data-screen-label="16" data-speaker-notes="Trace écrite. Rappel du chapitre 2 : CO (une molécule) n&#x27;est pas Co (le cobalt). Intoxication : maux de tête, nausées, vertiges, puis perte de connaissance." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:24px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">4. Combustion incomplète et dangers</div>
+  <h2 style="font-family:Kalam,cursive;font-size:64px;font-weight:700;margin:0;line-height:1.1;">Combustion incomplète et monoxyde de carbone</h2>
+  <div style="border:2px solid rgba(232,196,104,0.45);background:rgba(232,196,104,0.07);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#e8c468;letter-spacing:0.06em;margin-bottom:12px;">📘 DÉFINITION</span><span style="font-size:33px;line-height:1.5;">Quand le dioxygène manque, la combustion est <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">incomplète</strong></span> : la flamme est <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">jaune</strong></span>, et il se forme aussi du <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">carbone</strong></span> (la suie noire) et du <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="4" style="display:inline-block;color:#e8c468;">monoxyde de carbone</strong></span> de formule <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="5" style="display:inline-block;color:#e8c468;">CO</strong></span>.</span></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;">
+    <div style="border:2px solid rgba(217,122,99,0.5);background:rgba(217,122,99,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#d97a63;letter-spacing:0.06em;margin-bottom:12px;">⚠️ ATTENTION</span><span style="font-size:31px;line-height:1.5;">Le monoxyde de carbone est un gaz <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="6" style="display:inline-block;color:#e8c468;">incolore</strong></span>, <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="7" style="display:inline-block;color:#e8c468;">inodore</strong></span> et très <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="8" style="display:inline-block;color:#e8c468;">toxique</strong></span>.<br><span style="font-size:28px;color:#c9c2b0;">Il prend la place du dioxygène dans le sang : maux de tête, nausées, malaise, et il peut tuer.</span></span></div>
+    <div style="border:2px solid rgba(107,191,171,0.4);background:rgba(107,191,171,0.08);border-radius:16px;padding:28px 36px;">
+      <span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#6bbfab;letter-spacing:0.06em;margin-bottom:12px;">🛡️ SE PROTÉGER</span>
+      <span style="font-size:31px;line-height:1.5;">Pour s'en protéger : <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="9" style="display:inline-block;color:#e8c468;">aérer</strong></span> les pièces, faire <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="10" style="display:inline-block;color:#e8c468;">entretenir</strong></span> les appareils à combustion et installer un <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="11" style="display:inline-block;color:#e8c468;">détecteur</strong></span> de monoxyde de carbone.</span>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Énergie et environnement" data-screen-label="17" data-speaker-notes="Ouverture rapide, sans entrer dans le détail du climat. Faire citer des usages : chauffage, cuisson, voitures, centrales électriques." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:30px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">4. Combustion incomplète et dangers</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Les combustions : utiles, mais…</h2>
+  <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;">
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:72px;">🏠</div><div style="font-size:30px;">se chauffer</div></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:72px;">🍲</div><div style="font-size:30px;">cuisiner</div></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:72px;">🚗</div><div style="font-size:30px;">faire rouler un moteur</div></div>
+      <div style="border:1px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.25);border-radius:14px;padding:20px 24px;text-align:center;"><div style="font-size:72px;">🏭</div><div style="font-size:30px;">produire de l'électricité</div></div>
+    </div>
+    <div style="border:2px solid rgba(217,122,99,0.5);background:rgba(217,122,99,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#d97a63;letter-spacing:0.06em;margin-bottom:12px;">⚠️ ATTENTION</span><span style="font-size:34px;line-height:1.5;">Les combustions de bois, de gaz, d'essence ou de charbon produisent beaucoup de <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">dioxyde de carbone</strong></span>, un gaz à <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">effet de serre</strong></span> qui participe au <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">réchauffement climatique</strong></span>.</span></div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Entraînement" data-screen-label="18" data-speaker-notes="Laisser chercher 3 à 4 minutes sur la fiche, puis correction : une réponse par clic." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:30px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">Je m'entraîne</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Le réchaud à alcool 🍲</h2>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;">
+    <div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;">
+      <span style="width:56px;height:56px;border-radius:50%;border:3px solid #6bbfab;color:#6bbfab;font-family:Kalam,cursive;font-size:34px;display:flex;align-items:center;justify-content:center;">1</span>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:32px;line-height:1.35;">Le réchaud à alcool brûle de l'éthanol. Quels sont les réactifs ?</span><span data-reveal="1" style="font-size:30px;color:#e8c468;">→ L'éthanol (combustible) et le dioxygène de l'air (comburant).</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;">
+      <span style="width:56px;height:56px;border-radius:50%;border:3px solid #6bbfab;color:#6bbfab;font-family:Kalam,cursive;font-size:34px;display:flex;align-items:center;justify-content:center;">2</span>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:32px;line-height:1.35;">On retourne un verre froid au-dessus de la flamme : il se couvre de buée. Comment prouver que c'est de l'eau ?</span><span data-reveal="2" style="font-size:30px;color:#e8c468;">→ Avec du sulfate de cuivre anhydre : il devient bleu.</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;">
+      <span style="width:56px;height:56px;border-radius:50%;border:3px solid #6bbfab;color:#6bbfab;font-family:Kalam,cursive;font-size:34px;display:flex;align-items:center;justify-content:center;">3</span>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:32px;line-height:1.35;">Comment montrer qu'il se forme aussi du dioxyde de carbone ?</span><span data-reveal="3" style="font-size:30px;color:#e8c468;">→ On verse de l'eau de chaux dans le verre : elle se trouble.</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;">
+      <span style="width:56px;height:56px;border-radius:50%;border:3px solid #6bbfab;color:#6bbfab;font-family:Kalam,cursive;font-size:34px;display:flex;align-items:center;justify-content:center;">4</span>
+      <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:32px;line-height:1.35;">Écris le bilan de cette combustion.</span><span data-reveal="4" style="font-size:30px;color:#e8c468;">→ éthanol + dioxygène → dioxyde de carbone + eau</span></div>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Retour à la bûche" data-screen-label="19" data-speaker-notes="Revenir sur le vote du début. Si on pouvait peser aussi les gaz formés, on trouverait la masse de la bûche + celle du dioxygène consommé." style="background:#16261f;background-image:linear-gradient(rgba(242,237,225,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,225,0.09) 1px,transparent 1px);background-size:96px 96px,96px 96px;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;gap:30px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">Pour conclure</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0;line-height:1.1;">Retour à la bûche</h2>
+  <div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:50px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:30px;">
+      <div style="border:2px solid rgba(107,191,171,0.4);background:rgba(107,191,171,0.08);border-radius:16px;padding:28px 36px;"><span style="display:block;font-family:Kalam,cursive;font-size:26px;color:#6bbfab;letter-spacing:0.06em;margin-bottom:12px;">📌 À RETENIR</span><span style="font-size:34px;line-height:1.5;">La matière de la bûche n'a pas disparu : ses atomes se retrouvent surtout dans <span style="white-space:nowrap;">l'<span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="1" style="display:inline-block;color:#e8c468;">air</strong></span></span>, dans le <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="2" style="display:inline-block;color:#e8c468;">dioxyde de carbone</strong></span> et la <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="3" style="display:inline-block;color:#e8c468;">vapeur d'eau</strong></span>. La masse totale est <span style="display:inline-block;border-bottom:3px dashed rgba(232,196,104,0.55);"><strong data-reveal="4" style="display:inline-block;color:#e8c468;">conservée</strong></span>.</span></div>
+      <div data-reveal="5" style="font-size:32px;line-height:1.45;color:#c9c2b0;">bois + dioxygène → dioxyde de carbone + eau + cendres<br>La bonne réponse du vote : <strong style="color:#f2ede1;">elle part dans l'air sous forme de gaz.</strong></div>
+    </div>
+    <div style="position:relative;width:560px;height:560px;">
+      <div data-mol="CO2" style="position:absolute;left:40px;top:40px;width:220px;height:100px;transform:rotate(-12deg);"></div>
+      <div data-mol="H2O" style="position:absolute;left:330px;top:80px;width:170px;height:130px;transform:rotate(18deg);"></div>
+      <div data-mol="CO2" style="position:absolute;left:250px;top:250px;width:200px;height:90px;transform:rotate(20deg);opacity:0.85;"></div>
+      <div data-mol="H2O" style="position:absolute;left:60px;top:280px;width:150px;height:115px;transform:rotate(-25deg);opacity:0.85;"></div>
+      <div style="position:absolute;left:140px;top:470px;width:280px;height:40px;border-radius:50%;background:rgba(190,190,180,0.35);"></div>
+    </div>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+<section data-label="Je sais" data-screen-label="20" data-speaker-notes="Auto-évaluation : toucher une ligne pour la cocher quand la classe estime la maîtriser." style="background:#1d3229;color:#f2ede1;font-family:'Space Grotesk',sans-serif;padding:70px 92px 90px;display:flex;flex-direction:column;justify-content:center;gap:20px;">
+
+  <div style="font-family:Kalam,cursive;font-size:30px;color:#6bbfab;">Fin du chapitre 3</div>
+  <h2 style="font-family:Kalam,cursive;font-size:72px;font-weight:700;margin:0 0 10px;line-height:1.1;">✅ Je sais</h2>
+  <div data-check="1" style="display:flex;align-items:center;gap:28px;border:2px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.2);border-radius:16px;padding:20px 30px;cursor:pointer;">
+    <span data-box="1" style="width:52px;height:52px;flex:none;border:3px solid #6bbfab;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;"></span>
+    <span style="font-size:32px;line-height:1.35;">une combustion est une transformation chimique entre un combustible et un comburant, le dioxygène ;</span>
+  </div>
+  <div data-check="1" style="display:flex;align-items:center;gap:28px;border:2px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.2);border-radius:16px;padding:20px 30px;cursor:pointer;">
+    <span data-box="1" style="width:52px;height:52px;flex:none;border:3px solid #6bbfab;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;"></span>
+    <span style="font-size:32px;line-height:1.35;">je connais le triangle du feu et je sais comment éteindre un feu ;</span>
+  </div>
+  <div data-check="1" style="display:flex;align-items:center;gap:28px;border:2px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.2);border-radius:16px;padding:20px 30px;cursor:pointer;">
+    <span data-box="1" style="width:52px;height:52px;flex:none;border:3px solid #6bbfab;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;"></span>
+    <span style="font-size:32px;line-height:1.35;">je connais les tests de l'eau de chaux et du sulfate de cuivre anhydre ;</span>
+  </div>
+  <div data-check="1" style="display:flex;align-items:center;gap:28px;border:2px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.2);border-radius:16px;padding:20px 30px;cursor:pointer;">
+    <span data-box="1" style="width:52px;height:52px;flex:none;border:3px solid #6bbfab;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;"></span>
+    <span style="font-size:32px;line-height:1.35;">j'écris le bilan et l'équation ajustée d'une combustion ;</span>
+  </div>
+  <div data-check="1" style="display:flex;align-items:center;gap:28px;border:2px solid rgba(242,237,225,0.16);background:rgba(0,0,0,0.2);border-radius:16px;padding:20px 30px;cursor:pointer;">
+    <span data-box="1" style="width:52px;height:52px;flex:none;border:3px solid #6bbfab;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;"></span>
+    <span style="font-size:32px;line-height:1.35;">je connais les dangers d'une combustion incomplète (monoxyde de carbone).</span>
+  </div>
+<div style="position:absolute;left:92px;bottom:22px;font-size:24px;color:#8f9a8f;letter-spacing:0.04em;">Physique-Chimie | 4ème</div>
+</section>
+</div></div>
+<div id="bar" role="toolbar" aria-label="Navigation">
+  <button id="bPrev" aria-label="Diapo précédente">◀</button>
+  <span id="count"></span>
+  <button id="bNext" aria-label="Étape suivante">▶</button>
+  <button id="bTrous" aria-label="Afficher ou masquer les trous" title="Trous : dévoilés au clic ou tous visibles">Trous</button>
+  <button id="bFull" aria-label="Plein écran">⛶</button>
+</div>
+<script>/* Utilitaires repris du chapitre 2 (modèles moléculaires CPK, vote, liste « Je sais »). */
+var CPK = {
+  H:  { hi: "#ffffff", base: "#ecebe6", lo: "#a9a8a2", stroke: "#8a8c8f", r: 0.32 },
+  C:  { hi: "#7a828a", base: "#3b4046", lo: "#15181b", stroke: "#a3aab1", r: 0.46 },
+  O:  { hi: "#f59a90", base: "#d8453b", lo: "#86201a", stroke: "#f2a99f", r: 0.44 },
+  N:  { hi: "#9dbcf5", base: "#3d6fd1", lo: "#1b3a80", stroke: "#b3c9f4", r: 0.45 }
+};
+var MOLS = {
+  H2O: { atoms: [["O", 0, 0], ["H", -1.11, 0.85], ["H", 1.11, 0.85]], bonds: [[0, 1, 1], [0, 2, 1]] },
+  O2:  { atoms: [["O", -0.78, 0], ["O", 0.78, 0]], bonds: [[0, 1, 2]] },
+  CO2: { atoms: [["O", -1.55, 0], ["C", 0, 0], ["O", 1.55, 0]], bonds: [[0, 1, 2], [1, 2, 2]] },
+  CO:  { atoms: [["C", -0.8, 0], ["O", 0.8, 0]], bonds: [[0, 1, 3]] },
+  CH4: { atoms: [["C", 0, 0], ["H", 0, -1.4], ["H", -1.28, 0.55], ["H", 1.28, 0.55], ["H", 0.35, 1.15, 1]], bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]] }
+};
+var __molUid = 0;
+var SUB = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+function toSub(n) { return String(n).split("").map(function (c) { return SUB[c] || c; }).join(""); }
+function $id(id) { return document.getElementById(id); }
+function gradDef(uid, e) {
+  var c = CPK[e];
+  return '<radialGradient id="' + uid + e + '" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="' + c.hi + '"/><stop offset="0.45" stop-color="' + c.base + '"/><stop offset="1" stop-color="' + c.lo + '"/></radialGradient>';
+}
+function atomSVG(uid, e, x, y, k, op) {
+  var c = CPK[e];
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + c.r * k + '" fill="url(#' + uid + e + ')" stroke="' + c.stroke + '" stroke-width="' + 0.035 * k + '"' + (op != null ? ' opacity="' + op + '"' : '') + '/>';
+}
+function bondSVG(x1, y1, x2, y2, order, k, op) {
+  var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  var offs = order === 3 ? [-0.15, 0, 0.15] : order === 2 ? [-0.11, 0.11] : [0];
+  var w = (order === 1 ? 0.17 : order === 2 ? 0.12 : 0.09) * k;
+  var s = '<g' + (op != null ? ' opacity="' + op + '"' : '') + '>';
+  offs.forEach(function (o) {
+    o *= k;
+    var ax = x1 + nx * o, ay = y1 + ny * o, bx = x2 + nx * o, by = y2 + ny * o;
+    s += '<line x1="' + ax + '" y1="' + ay + '" x2="' + bx + '" y2="' + by + '" stroke="#7f858b" stroke-width="' + w + '" stroke-linecap="round"/>';
+    s += '<line x1="' + ax + '" y1="' + (ay - w * 0.18) + '" x2="' + bx + '" y2="' + (by - w * 0.18) + '" stroke="#c4c9ce" stroke-width="' + w * 0.32 + '" stroke-linecap="round"/>';
+  });
+  return s + '</g>';
+}
+function molSVG(key, opts) {
+  opts = opts || {};
+  var m = typeof key === "string" ? MOLS[key] : key;
+  if (!m) return "";
+  var uid = "mg" + (++__molUid), pad = opts.pad != null ? opts.pad : 0.2;
+  var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9, used = {};
+  m.atoms.forEach(function (a) {
+    var r = CPK[a[0]].r; used[a[0]] = 1;
+    minX = Math.min(minX, a[1] - r); maxX = Math.max(maxX, a[1] + r);
+    minY = Math.min(minY, a[2] - r); maxY = Math.max(maxY, a[2] + r);
+  });
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (minX - pad) + ' ' + (minY - pad) + ' ' + (maxX - minX + 2 * pad) + ' ' + (maxY - minY + 2 * pad) + '" style="width:100%;height:100%;display:block;overflow:visible;" preserveAspectRatio="xMidYMid meet"><defs>';
+  Object.keys(used).forEach(function (e) { s += gradDef(uid, e); });
+  s += '</defs>';
+  m.bonds.forEach(function (b) { var p = m.atoms[b[0]], q = m.atoms[b[1]]; s += bondSVG(p[1], p[2], q[1], q[2], b[2], 1); });
+  m.atoms.map(function (a, i) { return [a, i]; })
+    .sort(function (u, v) { return (u[0][3] || 0) - (v[0][3] || 0) || u[1] - v[1]; })
+    .forEach(function (u) { s += atomSVG(uid, u[0][0], u[0][1], u[0][2], 1); });
+  return s + '</svg>';
+}
+function ballSVG(e) { return molSVG({ atoms: [[e, 0, 0]], bonds: [] }, { pad: 0.06 }); }
+function renderMolecules(root) {
+  root = root || document;
+  root.querySelectorAll("[data-mol]").forEach(function (el) {
+    if (el.getAttribute("data-mol-done")) return;
+    el.innerHTML = molSVG(el.getAttribute("data-mol")); el.setAttribute("data-mol-done", "1");
+  });
+  root.querySelectorAll("[data-ball]").forEach(function (el) {
+    if (el.getAttribute("data-mol-done")) return;
+    el.innerHTML = ballSVG(el.getAttribute("data-ball")); el.setAttribute("data-mol-done", "1");
+  });
+}
+function styleBtn(b, state) {
+  var S = {
+    idle: ["transparent", "2px dashed rgba(242,237,225,0.22)", "#c9c2b0"],
+    on:   ["rgba(232,196,104,0.12)", "2px solid #e8c468", "#e8c468"],
+    ok:   ["rgba(107,191,171,0.18)", "2px solid #6bbfab", "#f2ede1"],
+    bad:  ["rgba(217,122,99,0.16)", "2px solid #d97a63", "#f2ede1"]
+  }[state];
+  b.style.background = S[0]; b.style.border = S[1]; b.style.color = S[2];
+}
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function initVote(cfg) {
+  var counts = cfg.btnIds.map(function () { return 0; });
+  function draw() {
+    var max = Math.max.apply(null, [1].concat(counts));
+    counts.forEach(function (c, i) { $id(cfg.countIds[i]).textContent = c; $id(cfg.barIds[i]).style.width = (c / max * 100) + "%"; });
+  }
+  cfg.btnIds.forEach(function (id, i) { $id(id).addEventListener("click", function () { counts[i]++; draw(); }); });
+  $id(cfg.resetId).addEventListener("click", function () { counts = counts.map(function () { return 0; }); draw(); });
+  draw();
+}
+function initChecklist(root) {
+  (root || document).querySelectorAll("[data-check]").forEach(function (row) {
+    var box = row.querySelector("[data-box]");
+    row.addEventListener("click", function () {
+      var on = row.getAttribute("data-on") !== "1";
+      row.setAttribute("data-on", on ? "1" : "0");
+      box.textContent = on ? "✓" : ""; box.style.background = on ? "#6bbfab" : "transparent"; box.style.color = "#16261f";
+      row.style.borderColor = on ? "rgba(107,191,171,0.6)" : "rgba(242,237,225,0.16)";
+    });
+  });
+}
+</script>
+<script>/* Animations du chapitre 3 · 4ème · « Les combustions »
+   S'appuie sur animations-ch2-4eme.js (CPK, MOLS, molSVG, ballSVG, bondSVG, atomSVG,
+   gradDef, styleBtn, shuffle, toSub, $id, initVote, initChecklist, renderMolecules). */
+
+/* ---------- Molécules supplémentaires ---------- */
+(function () {
+  if (typeof MOLS === "undefined") return;
+  MOLS.C = { atoms: [["C", 0, 0]], bonds: [] };
+  MOLS.C4H10 = {
+    atoms: [["C", -2.1, 0.4], ["C", -0.7, -0.4], ["C", 0.7, 0.4], ["C", 2.1, -0.4],
+            ["H", -3.4, -0.1], ["H", -2.3, 1.75], ["H", -2.6, -0.85],
+            ["H", -1.2, -1.65], ["H", -0.2, -1.65],
+            ["H", 0.2, 1.65], ["H", 1.2, 1.65],
+            ["H", 3.4, 0.1], ["H", 2.3, -1.75], ["H", 2.6, 0.85]],
+    bonds: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 4, 1], [0, 5, 1], [0, 6, 1], [1, 7, 1], [1, 8, 1],
+            [2, 9, 1], [2, 10, 1], [3, 11, 1], [3, 12, 1], [3, 13, 1]]
+  };
+})();
+
+function cbEase(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+function cbLerp(a, b, t) { return a + (b - a) * t; }
+function cbMix(c1, c2, t) {
+  var a = c1.match(/\w\w/g).map(function (h) { return parseInt(h, 16); });
+  var b = c2.match(/\w\w/g).map(function (h) { return parseInt(h, 16); });
+  return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(",") + ")";
+}
+
+/* Flamme générique : cx, base (y du bas), h hauteur, w largeur, air (0 = jaune éclairante, 1 = bleue). */
+function cbFlame(cx, base, h, w, air, op) {
+  if (h <= 2) return "";
+  air = air == null ? 0 : air;
+  var outer = cbMix("f2a33a", "4f86e8", air), inner = cbMix("ffe680", "a9d4ff", air);
+  var tip = base - h;
+  var s = '<g' + (op != null ? ' opacity="' + op + '"' : '') + ' style="transform-box:fill-box;transform-origin:50% 100%;animation:cbFlicker .16s ease-in-out infinite alternate;">';
+  s += '<path d="M' + cx + ' ' + tip + ' C ' + (cx + w * 0.55) + ' ' + (base - h * 0.55) + ', ' + (cx + w * 0.6) + ' ' + (base - h * 0.08) + ', ' + cx + ' ' + base +
+       ' C ' + (cx - w * 0.6) + ' ' + (base - h * 0.08) + ', ' + (cx - w * 0.55) + ' ' + (base - h * 0.55) + ', ' + cx + ' ' + tip + ' Z" fill="' + outer + '" opacity="' + (0.75 + 0.2 * (1 - air)) + '"/>';
+  var ih = h * (air > 0.5 ? 0.45 : 0.6), iw = w * 0.5;
+  s += '<path d="M' + cx + ' ' + (base - ih) + ' C ' + (cx + iw * 0.55) + ' ' + (base - ih * 0.5) + ', ' + (cx + iw * 0.6) + ' ' + (base - ih * 0.05) + ', ' + cx + ' ' + base +
+       ' C ' + (cx - iw * 0.6) + ' ' + (base - ih * 0.05) + ', ' + (cx - iw * 0.55) + ' ' + (base - ih * 0.5) + ', ' + cx + ' ' + (base - ih) + ' Z" fill="' + inner + '"/>';
+  return s + '</g>';
+}
+
+/* ---------- Le triangle du feu ---------- */
+function initFireTriangle(cfg) {
+  var svg = $id(cfg.svgId), readout = $id(cfg.readoutId);
+  var on = [true, true, true];
+  var NAMES = ["Combustible", "Comburant", "Chaleur"];
+  var SUBS = ["bois, gaz, cire…", "le dioxygène de l'air", "flamme, étincelle…"];
+  var btns = cfg.btnIds.map($id);
+  function side(x1, y1, x2, y2, i) {
+    var c = on[i] ? "#e8c468" : "rgba(242,237,225,0.22)";
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="22" stroke-linecap="round"' + (on[i] ? '' : ' stroke-dasharray="4 34"') + '/>';
+  }
+  function draw() {
+    var all = on[0] && on[1] && on[2];
+    var s = '';
+    s += side(400, 50, 70, 600, 0) + side(400, 50, 730, 600, 1) + side(70, 600, 730, 600, 2);
+    s += '<g font-family="Kalam,cursive" text-anchor="middle">';
+    s += '<text x="150" y="290" font-size="40" fill="' + (on[0] ? "#f2ede1" : "#7d877d") + '" transform="rotate(-59 150 290)">' + NAMES[0] + '</text>';
+    s += '<text x="650" y="290" font-size="40" fill="' + (on[1] ? "#f2ede1" : "#7d877d") + '" transform="rotate(59 650 290)">' + NAMES[1] + '</text>';
+    s += '<text x="400" y="668" font-size="40" fill="' + (on[2] ? "#f2ede1" : "#7d877d") + '">' + NAMES[2] + '</text>';
+    s += '</g>';
+    if (all) {
+      s += cbFlame(400, 520, 300, 170, 0);
+    } else {
+      s += '<g stroke="rgba(242,237,225,0.45)" stroke-width="6" fill="none" stroke-linecap="round">' +
+           '<path d="M380 510 C 350 470, 410 440, 380 400 C 350 360, 410 330, 385 290"/>' +
+           '<path d="M420 515 C 450 480, 395 450, 425 410 C 455 375, 400 350, 428 315"/></g>' +
+           '<rect x="330" y="510" width="140" height="22" rx="8" fill="#5b4632"/>';
+    }
+    svg.innerHTML = s;
+    btns.forEach(function (b, i) {
+      styleBtn(b, on[i] ? "on" : "idle");
+      b.innerHTML = (on[i] ? "✔ " : "✖ ") + NAMES[i] + '<br><span style="font-size:24px;opacity:.8;">' + SUBS[i] + '</span>';
+    });
+    if (all) readout.innerHTML = '<strong style="color:#e8c468;">Le feu brûle</strong> : les trois éléments sont réunis.';
+    else {
+      var miss = NAMES.filter(function (_, i) { return !on[i]; }).map(function (n) { return n.toLowerCase(); }).join(" et ");
+      readout.innerHTML = '<strong style="color:#d97a63;">Pas de feu</strong> : il manque ' + miss + '.';
+    }
+  }
+  btns.forEach(function (b, i) { b.addEventListener("click", function () { on[i] = !on[i]; draw(); }); });
+  draw();
+}
+
+/* ---------- Quiz : comment éteindre ce feu ? ---------- */
+function initExtinguishQuiz(cfg) {
+  var emoji = $id(cfg.emojiId), txt = $id(cfg.textId), readout = $id(cfg.readoutId), score = $id(cfg.scoreId), nextBtn = $id(cfg.nextId);
+  var keys = ["combustible", "comburant", "chaleur"];
+  var btns = cfg.btnIds.map($id);
+  var Q = [
+    { e: "🍳", t: "De l'huile prend feu dans une poêle : on pose un couvercle dessus.", a: 1, why: "Le couvercle empêche l'air d'arriver : plus de dioxygène." },
+    { e: "🚒", t: "Les pompiers arrosent un feu de bois avec de l'eau.", a: 2, why: "L'eau refroidit le bois : on supprime la chaleur." },
+    { e: "🔥", t: "On ferme le robinet de gaz de la cuisinière.", a: 0, why: "Le gaz n'arrive plus : on supprime le combustible." },
+    { e: "🌲", t: "On coupe des arbres pour créer une tranchée pare-feu en forêt.", a: 0, why: "Le feu ne trouve plus rien à brûler : on supprime le combustible." },
+    { e: "🧯", t: "On jette une couverture anti-feu sur un petit feu de poubelle.", a: 1, why: "La couverture étouffe le feu : plus de dioxygène." },
+    { e: "🕯️", t: "On pose un éteignoir (petit cône) sur la mèche d'une bougie.", a: 1, why: "L'éteignoir enferme la flamme, qui consomme le dioxygène restant puis s'éteint." }
+  ];
+  var order = shuffle(Q), qi = -1, ok = 0, tot = 0, answered = false, cur;
+  function ask() {
+    qi = (qi + 1) % order.length; if (qi === 0 && tot) order = shuffle(Q);
+    cur = order[qi]; answered = false;
+    emoji.textContent = cur.e; txt.textContent = cur.t;
+    btns.forEach(function (b) { styleBtn(b, "idle"); });
+    readout.innerHTML = "Quel côté du triangle du feu supprime-t-on ?";
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      if (answered) return;
+      answered = true; tot++;
+      if (i === cur.a) { ok++; styleBtn(b, "ok"); readout.innerHTML = '<strong style="color:#6bbfab;">✅ Oui !</strong> ' + cur.why; }
+      else { styleBtn(b, "bad"); styleBtn(btns[cur.a], "ok"); readout.innerHTML = '<strong style="color:#d97a63;">Non.</strong> On supprime le <strong style="color:#e8c468;">' + keys[cur.a] + '</strong>. ' + cur.why; }
+      score.textContent = ok + " / " + tot;
+    });
+  });
+  nextBtn.addEventListener("click", ask);
+  score.textContent = "0 / 0";
+  ask();
+}
+
+/* ---------- Bougie sous un bocal ---------- */
+function initCandleJar(cfg) {
+  var svg = $id(cfg.svgId), gauge = $id(cfg.gaugeId), gaugeVal = $id(cfg.gaugeValId), chrono = $id(cfg.chronoId), readout = $id(cfg.readoutId);
+  var putBtn = $id(cfg.putId), sizeBtns = cfg.sizeIds.map($id);
+  var SIZES = [{ nom: "petit bocal", w: 230, h: 300, dur: 8, speed: 1 }, { nom: "grand bocal", w: 330, h: 420, dur: 30, speed: 2.5 }];
+  var si = 0, covered = false, o2 = 21, simT = 0, raf = null, last = null, jarY = 640, jarTarget = 640;
+  function draw(now) {
+    var S = SIZES[si];
+    var s = '<rect x="0" y="560" width="700" height="40" fill="#3a2c20"/>';
+    s += '<rect x="315" y="420" width="70" height="140" rx="6" fill="#efe8d6" stroke="#c9c2b0" stroke-width="3"/>';
+    s += '<line x1="350" y1="420" x2="350" y2="400" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round"/>';
+    var lit = o2 > 16;
+    var f = covered ? Math.max(0, Math.min(1, (o2 - 16) / 5)) : 1;
+    if (lit) s += cbFlame(350, 404, 40 + 80 * f, 26 + 26 * f, 0);
+    else s += '<g stroke="rgba(242,237,225,0.5)" stroke-width="5" fill="none" stroke-linecap="round"><path d="M350 398 C 330 370, 370 350, 345 320 C 325 295, 360 280, 350 255"/></g>';
+    var jx = 350 - S.w / 2, jTop = 560 - S.h - jarY;
+    s += '<g opacity="0.9"><rect x="' + jx + '" y="' + jTop + '" width="' + S.w + '" height="' + S.h + '" rx="26" fill="rgba(170,215,240,0.10)" stroke="rgba(190,225,245,0.75)" stroke-width="6"/>' +
+         '<rect x="' + (jx + 22) + '" y="' + (jTop + 30) + '" width="16" height="' + (S.h * 0.55) + '" rx="8" fill="rgba(255,255,255,0.18)"/></g>';
+    svg.innerHTML = s;
+    var pct = Math.max(0, (o2 - 0) / 21);
+    gauge.style.height = (pct * 100) + "%";
+    gauge.style.background = o2 > 17 ? "#6bbfab" : o2 > 16 ? "#e8c468" : "#d97a63";
+    gaugeVal.textContent = o2.toFixed(1).replace(".", ",") + " %";
+    chrono.textContent = covered ? Math.round(simT) + " s" : "–";
+  }
+  function loop(now) {
+    if (last === null) last = now;
+    var dt = (now - last) / 1000; last = now;
+    var S = SIZES[si];
+    jarY += (jarTarget - jarY) * Math.min(1, dt * 8);
+    if (covered && Math.abs(jarY - jarTarget) < 2) {
+      simT += dt * S.speed;
+      o2 = Math.max(15.6, 21 - 5.4 * Math.min(1, simT / S.dur));
+      if (o2 <= 16 && !readout.dataset.done) {
+        readout.dataset.done = "1";
+        readout.innerHTML = '<strong style="color:#d97a63;">La flamme s\'éteint</strong> au bout d\'environ ' + S.dur + ' s : il reste trop peu de dioxygène dans le ' + S.nom + '.';
+      }
+    }
+    draw(now);
+    raf = requestAnimationFrame(loop);
+  }
+  function reset() {
+    covered = false; o2 = 21; simT = 0; jarTarget = 640; readout.dataset.done = "";
+    putBtn.textContent = "▶ Poser le bocal";
+    readout.innerHTML = "La bougie brûle à l'air libre. Choisissez un bocal puis posez-le sur la bougie.";
+  }
+  putBtn.addEventListener("click", function () {
+    if (!covered) { covered = true; jarTarget = 0; putBtn.textContent = "↺ Retirer le bocal"; readout.innerHTML = "Le bocal est posé : surveillez la flamme et la jauge de dioxygène…"; }
+    else reset();
+  });
+  sizeBtns.forEach(function (b, i) {
+    b.addEventListener("click", function () { si = i; sizeBtns.forEach(function (x, j) { styleBtn(x, j === si ? "on" : "idle"); }); reset(); });
+  });
+  sizeBtns.forEach(function (x, j) { styleBtn(x, j === si ? "on" : "idle"); });
+  reset();
+  raf = requestAnimationFrame(loop);
+}
+
+/* ---------- Combustion du carbone dans le dioxygène ---------- */
+function initCarbonExp(cfg) {
+  var svg = $id(cfg.svgId), stepEl = $id(cfg.stepId), nextBtn = $id(cfg.nextId), resetBtn = $id(cfg.resetId);
+  var TXT = [
+    "① On chauffe un morceau de fusain (du carbone) jusqu'à ce qu'il rougisse.",
+    "② On le plonge dans un flacon rempli de dioxygène : il brille très fort et diminue.",
+    "③ La combustion s'arrête. On retire le fusain et on verse de l'eau de chaux.",
+    "④ On agite : l'eau de chaux se trouble. Un gaz s'est formé : le dioxyde de carbone."
+  ];
+  var BTN = ["▶ Plonger dans le dioxygène", "▶ Retirer, verser l'eau de chaux", "▶ Agiter le flacon", ""];
+  var st = 0, from = 0, t = 1, start = null, burn = 0, raf = null;
+  var POS = [[230, 330], [620, 330], [620, -200], [620, -200]];
+  function render(now) {
+    var e = cbEase(t);
+    var p0 = POS[from], p1 = POS[st];
+    var x = cbLerp(p0[0], p1[0], e), tipY = cbLerp(p0[1], p1[1], e);
+    var len = 210 * (1 - 0.3 * burn);
+    var s = '<rect x="0" y="480" width="900" height="40" fill="#3a2c20"/>';
+    // flacon
+    s += '<path d="M560 160 L560 120 L680 120 L680 160 Q 760 175 760 240 L760 450 Q 760 478 732 478 L508 478 Q 480 478 480 450 L480 240 Q 480 175 560 160 Z" fill="rgba(170,215,240,0.08)" stroke="rgba(190,225,245,0.75)" stroke-width="5"/>';
+    s += '<text x="620" y="455" text-anchor="middle" font-family="Kalam,cursive" font-size="34" fill="rgba(190,225,245,0.8)">' + (st < 2 ? "dioxygène" : "") + '</text>';
+    if (st >= 2) {
+      var cloud = st === 3 ? Math.min(1, (from === 3 ? 1 : e)) : 0;
+      s += '<path d="M483 420 L757 420 L757 450 Q 757 475 732 475 L508 475 Q 483 475 483 450 Z" fill="' + cbMix("9cc8e6", "efeee8", cloud) + '" opacity="' + (0.45 + 0.45 * cloud) + '"/>';
+      s += '<text x="620" y="400" text-anchor="middle" font-family="Kalam,cursive" font-size="30" fill="#f2ede1" opacity="' + (st >= 2 ? 1 : 0) + '">eau de chaux</text>';
+    }
+    // briquet
+    s += '<rect x="200" y="400" width="60" height="80" rx="10" fill="#d97a63" opacity="' + (st === 0 ? 1 : 0.25) + '"/>';
+    if (st === 0 && from === 0) s += cbFlame(230, 400, 70, 34, 0.15);
+    // fusain + pince
+    if (tipY > -100) {
+      var glow = st === 1 ? 1 : st === 0 ? 0.55 : 0;
+      s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + (tipY - len + 30) + '" stroke="#9aa3a8" stroke-width="8"/>';
+      s += '<rect x="' + (x - 14) + '" y="' + (tipY - len) + '" width="28" height="' + len + '" rx="8" fill="#1b1d1f" stroke="#55595d" stroke-width="2"/>';
+      if (glow) {
+        var r = 26 + (st === 1 ? 10 * Math.sin(now / 90) : 0);
+        s += '<circle cx="' + x + '" cy="' + (tipY - 8) + '" r="' + (r * 1.8) + '" fill="' + (st === 1 ? "#fff3c2" : "#ff7a3d") + '" opacity="' + (0.25 * glow) + '"/>';
+        s += '<circle cx="' + x + '" cy="' + (tipY - 8) + '" r="' + r * 0.8 + '" fill="' + (st === 1 ? "#fff8dc" : "#ff6a2a") + '" opacity="' + (0.85 * glow) + '"/>';
+        if (st === 1) for (var k = 0; k < 6; k++) {
+          var a = now / 300 + k, d = 40 + 20 * Math.sin(now / 130 + k * 2);
+          s += '<circle cx="' + (x + Math.cos(a) * d) + '" cy="' + (tipY - 8 + Math.sin(a) * d) + '" r="4" fill="#ffd36b"/>';
+        }
+      }
+    }
+    svg.innerHTML = s;
+  }
+  function loop(now) {
+    if (start === null) start = now;
+    t = Math.min(1, (now - start) / 1000);
+    if (st === 1 && t >= 1) burn = Math.min(1, burn + 0.004);
+    if (t >= 1 && from !== st) from = st;
+    render(now);
+    raf = requestAnimationFrame(loop);
+  }
+  function go(n) {
+    from = st; st = n; t = 0; start = null;
+    stepEl.innerHTML = TXT[n];
+    nextBtn.style.visibility = n === 3 ? "hidden" : "visible";
+    nextBtn.textContent = BTN[n];
+  }
+  nextBtn.addEventListener("click", function () { if (st < 3) go(st + 1); });
+  resetBtn.addEventListener("click", function () { burn = 0; st = 0; from = 0; t = 1; stepEl.innerHTML = TXT[0]; nextBtn.textContent = BTN[0]; nextBtn.style.visibility = "visible"; });
+  stepEl.innerHTML = TXT[0]; nextBtn.textContent = BTN[0];
+  raf = requestAnimationFrame(loop);
+}
+
+/* ---------- Combustion du butane : buée et tests ---------- */
+function initButaneExp(cfg) {
+  var svg = $id(cfg.svgId), stepEl = $id(cfg.stepId), nextBtn = $id(cfg.nextId), resetBtn = $id(cfg.resetId);
+  var TXT = [
+    "① Un briquet contient du butane. On allume la flamme.",
+    "② On tient un verre froid et sec retourné au-dessus de la flamme : de la buée apparaît sur les parois.",
+    "③ On touche la buée avec du sulfate de cuivre anhydre : la poudre blanche devient bleue. C'est de l'eau !",
+    "④ On verse de l'eau de chaux dans le verre et on agite : elle se trouble. Du dioxyde de carbone s'est formé !"
+  ];
+  var BTN = ["▶ Approcher le verre", "▶ Tester la buée", "▶ Tester le gaz", ""];
+  var st = 0, t = 1, start = null, fog = 0;
+  function render(now) {
+    var e = cbEase(t);
+    var s = '<rect x="0" y="480" width="900" height="40" fill="#3a2c20"/>';
+    // briquet
+    s += '<rect x="170" y="370" width="70" height="110" rx="12" fill="#6bbfab"/><rect x="180" y="352" width="50" height="22" rx="4" fill="#9aa3a8"/>';
+    s += cbFlame(205, 352, 95, 40, 0.1);
+    // verre retourné
+    var gx = 205, gy = st === 0 ? -40 : (st === 1 ? cbLerp(-40, 70, e) : 70);
+    s += '<path d="M' + (gx - 85) + ' ' + (gy + 170) + ' L' + (gx - 72) + ' ' + gy + ' L' + (gx + 72) + ' ' + gy + ' L' + (gx + 85) + ' ' + (gy + 170) + '" fill="rgba(170,215,240,0.08)" stroke="rgba(190,225,245,0.8)" stroke-width="5" stroke-linejoin="round"/>';
+    if (fog > 0) {
+      for (var k = 0; k < 26; k++) {
+        var fx = gx - 66 + ((k * 37) % 132), fy = gy + 14 + ((k * 53) % 130);
+        s += '<circle cx="' + fx + '" cy="' + fy + '" r="' + (3 + (k % 3)) + '" fill="rgba(235,245,255,0.85)" opacity="' + Math.min(1, fog * 1.5 - (k % 5) * 0.12) + '"/>';
+      }
+    }
+    // coupelle sulfate de cuivre
+    var blue = st >= 2 ? (st === 2 ? e : 1) : 0;
+    s += '<g opacity="' + (st >= 2 ? 1 : 0.35) + '"><path d="M430 440 Q 510 490 590 440 Z" fill="#d9d6cc"/>' +
+         '<ellipse cx="510" cy="440" rx="62" ry="12" fill="' + cbMix("f4f2ec", "2f7fd6", blue) + '"/>' +
+         '<text x="510" y="515" text-anchor="middle" font-family="Kalam,cursive" font-size="26" fill="#c9c2b0">sulfate de cuivre anhydre</text></g>';
+    // tube eau de chaux
+    var cloud = st === 3 ? e : 0;
+    s += '<g opacity="' + (st >= 3 ? 1 : 0.35) + '"><path d="M720 250 L720 440 Q 720 470 750 470 Q 780 470 780 440 L780 250" fill="none" stroke="rgba(190,225,245,0.8)" stroke-width="5"/>' +
+         '<path d="M723 360 L777 360 L777 440 Q 777 467 750 467 Q 723 467 723 440 Z" fill="' + cbMix("9cc8e6", "efeee8", cloud) + '" opacity="' + (0.5 + 0.4 * cloud) + '"/>' +
+         '<text x="750" y="515" text-anchor="middle" font-family="Kalam,cursive" font-size="26" fill="#c9c2b0">eau de chaux</text></g>';
+    svg.innerHTML = s;
+  }
+  function loop(now) {
+    if (start === null) start = now;
+    t = Math.min(1, (now - start) / 1000);
+    if (st >= 1 && t >= 1) fog = Math.min(1, fog + 0.01);
+    render(now);
+    requestAnimationFrame(loop);
+  }
+  function go(n) { st = n; t = 0; start = null; stepEl.innerHTML = TXT[n]; nextBtn.textContent = BTN[n]; nextBtn.style.visibility = n === 3 ? "hidden" : "visible"; }
+  nextBtn.addEventListener("click", function () { if (st < 3) go(st + 1); });
+  resetBtn.addEventListener("click", function () { fog = 0; st = 0; t = 1; stepEl.innerHTML = TXT[0]; nextBtn.textContent = BTN[0]; nextBtn.style.visibility = "visible"; });
+  stepEl.innerHTML = TXT[0]; nextBtn.textContent = BTN[0];
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Atelier : ajuster une équation de combustion ---------- */
+function initBalancer(cfg) {
+  var eqBox = $id(cfg.eqId), table = $id(cfg.tableId), readout = $id(cfg.readoutId);
+  var tBtns = cfg.targetIds.map($id);
+  var EQ = [
+    { nom: "méthane", sp: [["CH₄", { C: 1, H: 4 }], ["O₂", { O: 2 }]], pr: [["CO₂", { C: 1, O: 2 }], ["H₂O", { H: 2, O: 1 }]] },
+    { nom: "propane", sp: [["C₃H₈", { C: 3, H: 8 }], ["O₂", { O: 2 }]], pr: [["CO₂", { C: 1, O: 2 }], ["H₂O", { H: 2, O: 1 }]] },
+    { nom: "éthanol", sp: [["C₂H₆O", { C: 2, H: 6, O: 1 }], ["O₂", { O: 2 }]], pr: [["CO₂", { C: 1, O: 2 }], ["H₂O", { H: 2, O: 1 }]] },
+    { nom: "butane (défi)", sp: [["C₄H₁₀", { C: 4, H: 10 }], ["O₂", { O: 2 }]], pr: [["CO₂", { C: 1, O: 2 }], ["H₂O", { H: 2, O: 1 }]] }
+  ];
+  var ei = 0, k = [1, 1, 1, 1];
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function count(list, coefs) {
+    var c = { C: 0, H: 0, O: 0 };
+    list.forEach(function (m, i) { Object.keys(m[1]).forEach(function (e) { c[e] += m[1][e] * coefs[i]; }); });
+    return c;
+  }
+  function stepper(i, label) {
+    return '<span style="display:inline-flex;align-items:center;gap:6px;">' +
+      '<span style="display:inline-flex;flex-direction:column;gap:4px;">' +
+      '<button data-k="' + i + '" data-d="1" style="font-family:\'Space Grotesk\',sans-serif;font-size:22px;width:48px;height:40px;border-radius:8px;border:2px solid rgba(242,237,225,0.25);background:rgba(0,0,0,0.25);color:#f2ede1;cursor:pointer;">+</button>' +
+      '<button data-k="' + i + '" data-d="-1" style="font-family:\'Space Grotesk\',sans-serif;font-size:22px;width:48px;height:40px;border-radius:8px;border:2px solid rgba(242,237,225,0.25);background:rgba(0,0,0,0.25);color:#f2ede1;cursor:pointer;">−</button></span>' +
+      '<span style="font-family:Kalam,cursive;font-size:64px;color:' + (k[i] === 1 ? "rgba(232,196,104,0.35)" : "#e8c468") + ';min-width:56px;text-align:center;">' + k[i] + '</span>' +
+      '<span style="font-size:56px;font-weight:600;">' + label + '</span></span>';
+  }
+  function draw() {
+    var E = EQ[ei];
+    tBtns.forEach(function (b, i) { styleBtn(b, i === ei ? "on" : "idle"); });
+    eqBox.innerHTML = stepper(0, E.sp[0][0]) + '<span style="font-size:56px;">+</span>' + stepper(1, E.sp[1][0]) +
+      '<span style="font-size:56px;">→</span>' + stepper(2, E.pr[0][0]) + '<span style="font-size:56px;">+</span>' + stepper(3, E.pr[1][0]);
+    eqBox.querySelectorAll("button[data-k]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = +b.getAttribute("data-k"); k[i] = Math.max(1, Math.min(15, k[i] + +b.getAttribute("data-d"))); draw();
+      });
+    });
+    var L = count(E.sp, [k[0], k[1]]), R = count(E.pr, [k[2], k[3]]), allOk = true;
+    var rows = ["C", "H", "O"].map(function (e) {
+      var ok = L[e] === R[e]; if (!ok) allOk = false;
+      var col = ok ? "#6bbfab" : "#d97a63";
+      return '<div style="padding:12px 20px;border-top:1px solid rgba(242,237,225,0.14);display:flex;align-items:center;gap:12px;"><span data-ball="' + e + '" style="width:40px;height:40px;"></span>' + e + '</div>' +
+        '<div style="padding:12px 20px;border-top:1px solid rgba(242,237,225,0.14);text-align:center;font-family:Kalam,cursive;font-size:44px;color:' + col + ';">' + L[e] + '</div>' +
+        '<div style="padding:12px 20px;border-top:1px solid rgba(242,237,225,0.14);text-align:center;font-family:Kalam,cursive;font-size:44px;color:' + col + ';">' + R[e] + '</div>' +
+        '<div style="padding:12px 20px;border-top:1px solid rgba(242,237,225,0.14);text-align:center;font-size:36px;">' + (ok ? "✅" : "❌") + '</div>';
+    }).join("");
+    table.innerHTML = '<div style="padding:12px 20px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:24px;">Atome</div><div style="padding:12px 20px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:24px;text-align:center;">Réactifs</div><div style="padding:12px 20px;background:rgba(0,0,0,0.3);color:#c9c2b0;font-size:24px;text-align:center;">Produits</div><div style="padding:12px 20px;background:rgba(0,0,0,0.3);"></div>' + rows;
+    renderMolecules(table);
+    var g = k.reduce(function (a, b) { return gcd(a, b); });
+    if (allOk && g > 1) readout.innerHTML = '<strong style="color:#e8c468;">Presque !</strong> L\'équation est ajustée, mais tous les nombres sont divisibles par ' + g + ' : prenez les plus petits possibles.';
+    else if (allOk) readout.innerHTML = '<strong style="color:#6bbfab;">✅ Équation ajustée !</strong> Combustion complète du ' + E.nom.replace(" (défi)", "") + ' : autant d\'atomes de chaque sorte des deux côtés.';
+    else readout.innerHTML = "Méthode : on ajuste d'abord les <strong style=\"color:#e8c468;\">C</strong>, puis les <strong style=\"color:#e8c468;\">H</strong>, et les <strong style=\"color:#e8c468;\">O</strong> en dernier.";
+  }
+  tBtns.forEach(function (b, i) { b.addEventListener("click", function () { ei = i; k = [1, 1, 1, 1]; draw(); }); });
+  $id(cfg.resetId).addEventListener("click", function () { k = [1, 1, 1, 1]; draw(); });
+  draw();
+}
+
+/* ---------- Bec Bunsen : virole et combustion incomplète ---------- */
+function initBunsen(cfg) {
+  var svg = $id(cfg.svgId), range = $id(cfg.rangeId), readout = $id(cfg.readoutId), prods = $id(cfg.prodsId);
+  var soot = 0, last = null;
+  function draw(now) {
+    var a = +range.value / 100;
+    var s = '<rect x="0" y="560" width="700" height="40" fill="#3a2c20"/>';
+    s += '<rect x="300" y="300" width="56" height="230" rx="6" fill="#9aa3a8"/><rect x="292" y="430" width="72" height="44" rx="6" fill="#6f777c"/>';
+    s += '<circle cx="312" cy="452" r="10" fill="#16261f" opacity="' + (0.15 + 0.85 * a) + '"/><circle cx="344" cy="452" r="10" fill="#16261f" opacity="' + (0.15 + 0.85 * a) + '"/>';
+    s += '<path d="M260 530 L400 530 L420 560 L240 560 Z" fill="#6f777c"/>';
+    var h = cbLerp(205, 140, a), w = cbLerp(100, 66, a);
+    s += cbFlame(328, 300, h, w, a);
+    // coupelle froide au-dessus
+    s += '<path d="M218 92 Q 328 150 438 92 Z" fill="#e9e6de" stroke="#c9c2b0" stroke-width="3"/>';
+    s += '<ellipse cx="328" cy="104" rx="' + (30 + 60 * soot) + '" ry="' + (6 + 10 * soot) + '" fill="#111" opacity="' + Math.min(0.95, soot) + '"/>';
+    svg.innerHTML = s;
+  }
+  function loop(now) {
+    if (last === null) last = now;
+    var dt = (now - last) / 1000; last = now;
+    var a = +range.value / 100;
+    if (a < 0.5) soot = Math.min(1, soot + dt * 0.25 * (1 - a * 2));
+    draw(now);
+    requestAnimationFrame(loop);
+  }
+  function text() {
+    var a = +range.value / 100;
+    var li = function (t, warn) { return '<div style="display:flex;align-items:center;gap:14px;font-size:30px;' + (warn ? 'color:#d97a63;' : '') + '"><span style="font-size:26px;">' + (warn ? "⚠️" : "•") + '</span>' + t + '</div>'; };
+    if (a >= 0.5) {
+      readout.innerHTML = '<strong style="color:#6bbfab;">Combustion complète</strong> : beaucoup d\'air, flamme bleue et très chaude.';
+      prods.innerHTML = li("dioxyde de carbone CO₂") + li("eau H₂O");
+    } else {
+      readout.innerHTML = '<strong style="color:#d97a63;">Combustion incomplète</strong> : pas assez d\'air, flamme jaune et éclairante, moins chaude.';
+      prods.innerHTML = li("dioxyde de carbone CO₂") + li("eau H₂O") + li("carbone C : la suie noire") + li("monoxyde de carbone CO : toxique !", true);
+    }
+  }
+  range.addEventListener("input", text);
+  $id(cfg.cleanId).addEventListener("click", function () { soot = 0; });
+  text();
+  requestAnimationFrame(loop);
+}
+</script>
+<script>
+{
+  const stage = document.getElementById("stage");
+  const slides = Array.from(stage.querySelectorAll(":scope > section"));
+  let cur = 0;
+  function fit() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = "scale(" + s + ")";
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((el, k) => el.classList.toggle("on", k === cur));
+    document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+    try { history.replaceState(null, "", "#d" + (cur + 1)); } catch (e) {}
+  }
+  function items() { return Array.from(slides[cur].querySelectorAll("[data-reveal]")); }
+  function next() {
+    if (stage.classList.contains("hide")) {
+      const pend = items().filter(el => !el.classList.contains("shown"));
+      if (pend.length) {
+        const g = Math.min(...pend.map(el => +el.dataset.reveal));
+        pend.filter(el => +el.dataset.reveal === g).forEach(el => el.classList.add("shown"));
+        return;
+      }
+    }
+    show(cur + 1);
+  }
+  function prev() {
+    if (stage.classList.contains("hide")) {
+      const on = items().filter(el => el.classList.contains("shown"));
+      if (on.length) {
+        const g = Math.max(...on.map(el => +el.dataset.reveal));
+        on.filter(el => +el.dataset.reveal === g).forEach(el => el.classList.remove("shown"));
+        return;
+      }
+    }
+    show(cur - 1);
+  }
+  window.addEventListener("keydown", e => {
+    const t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (["ArrowRight", "PageDown", " ", "ArrowDown"].includes(e.key)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "PageUp", "ArrowUp"].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") toggleFull();
+  });
+  function toggleFull() {
+    try {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    } catch (e) {}
+  }
+  document.getElementById("bPrev").addEventListener("click", prev);
+  document.getElementById("bNext").addEventListener("click", next);
+  document.getElementById("bFull").addEventListener("click", toggleFull);
+  document.getElementById("bTrous").addEventListener("click", () => stage.classList.toggle("hide"));
+  window.addEventListener("resize", fit);
+  fit();
+  const m = /^#d(\d+)$/.exec(location.hash);
+  show(m ? +m[1] - 1 : 0);
+  try {
+
+    
+    
+    renderMolecules(document);
+    const tf = document.getElementById("deckTitleFlame");
+    if (tf) tf.innerHTML = cbFlame(360, 650, 420, 230, 0);
+    initVote({ btnIds: ["deckVt0", "deckVt1", "deckVt2", "deckVt3"], countIds: ["deckVtC0", "deckVtC1", "deckVtC2", "deckVtC3"], barIds: ["deckVtB0", "deckVtB1", "deckVtB2", "deckVtB3"], resetId: "deckVtReset" });
+    initFireTriangle({ svgId: "deckFtSvg", readoutId: "deckFtReadout", btnIds: ["deckFt0", "deckFt1", "deckFt2"] });
+    initExtinguishQuiz({ emojiId: "deckExEmoji", textId: "deckExText", readoutId: "deckExReadout", scoreId: "deckExScore", nextId: "deckExNext", btnIds: ["deckEx0", "deckEx1", "deckEx2"] });
+    initCandleJar({ svgId: "deckCjSvg", gaugeId: "deckCjGauge", gaugeValId: "deckCjGaugeVal", chronoId: "deckCjChrono", readoutId: "deckCjReadout", putId: "deckCjPut", sizeIds: ["deckCjS0", "deckCjS1"] });
+    initCarbonExp({ svgId: "deckCxSvg", stepId: "deckCxStep", nextId: "deckCxNext", resetId: "deckCxReset" });
+    initButaneExp({ svgId: "deckBuSvg", stepId: "deckBuStep", nextId: "deckBuNext", resetId: "deckBuReset" });
+    initBalancer({ eqId: "deckBlEq", tableId: "deckBlTable", readoutId: "deckBlReadout", targetIds: ["deckBlT0", "deckBlT1", "deckBlT2", "deckBlT3"], resetId: "deckBlReset" });
+    initBunsen({ svgId: "deckBnSvg", rangeId: "deckBnRange", readoutId: "deckBnReadout", prodsId: "deckBnProds", cleanId: "deckBnClean" });
+    initChecklist(document);
+  } catch (e) { console.error(e); }
+}
+</script>
+</body>
+</html>
