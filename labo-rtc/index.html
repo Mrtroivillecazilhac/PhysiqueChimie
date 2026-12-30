@@ -17,6 +17,14 @@ header{text-align:center;padding:34px 0 6px}
 h1{font:700 clamp(2rem,4.6vw,2.9rem)/1.08 var(--disp);margin:0 0 8px}
 header p{margin:0;color:var(--dim)}
 h2{font:700 1.4rem/1.2 var(--disp);color:var(--yellow);margin:28px 0 12px}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0;border-bottom:1.5px solid var(--line)}
+.onglets button{font:700 1.2rem/1.2 var(--disp);color:var(--dim);background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-1.5px;padding:10px 16px;min-height:46px;cursor:pointer}
+.onglets button:hover{color:var(--chalk)}
+.onglets button[aria-selected=true]{color:var(--yellow);border-color:var(--yellow)}
+.onglets button:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+[role=tabpanel]{padding-top:16px}
+[role=tabpanel] h2:first-child{margin-top:4px}
+[hidden]{display:none!important}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:12px}
 a{--c:var(--teal);display:flex;align-items:center;gap:14px;min-height:74px;padding:9px 16px 9px 9px;border-radius:14px;background:var(--board-2);border:1.5px solid var(--line);color:var(--chalk);text-decoration:none;transition:border-color .2s,transform .2s;animation:pose .4s calc(var(--i)*30ms) both cubic-bezier(.2,.9,.3,1.2)}
 a.C{--c:var(--coral)}a.O{--c:var(--yellow)}a.M{--c:var(--teal);--c2:var(--coral)}
@@ -38,15 +46,38 @@ a span span{color:var(--dim);font-size:.88rem}
 const S = "../";
 const ch = [["M","Introduction : la précision en physique-chimie"],["C","Corps purs et mélanges"],["C","Solutions aqueuses"],["P","Description des mouvements"],["P","Modéliser une action mécanique sur un système"],["P","Principe d'inertie"],["C","De l'atome à l'élément chimique"],["C","Vers des entités plus stables"],["P","Émission et perception d'un son"],["P","Spectres d'émission"],["C","La quantité de matière"],["C","La transformation chimique"],["C","Transformation physique"],["P","Réfraction et réflexion de la lumière"],["P","Lentilles minces convergentes"],["C","Transformation nucléaire"],["P","Lois de l'électricité"]];
 const nom = {P:"Physique", C:"Chimie", M:"Physique et chimie"};
-const R = [
-  ["Outils", [
-    ["🗓️","O","Mes progressions","Calendrier de l'année, chapitres, TP et évaluations","progressions.html"],
-    ["🗺️","O","Notions du BO","De la 2nde à la Terminale, par thème","notions-bo.html"],
-    ["🎮","O","Quiz en direct","Mode professeur",S+"quiz-prof.html"]]],
-  ["Slides de 2nde", ch.map(([c,t],i) => [i+1,c,t,"Chapitre "+(i+1)+" · "+nom[c],S+"slides/ch"+(i+1)+"-2nde.html"])]
+const outils = [
+  ["🗓️","O","Mes progressions","Calendrier de l'année, chapitres, TP et évaluations","progressions.html"],
+  ["🗺️","O","Notions du BO","De la 2nde à la Terminale, par thème","notions-bo.html"],
+  ["🎮","O","Quiz en direct","Mode professeur",S+"quiz-prof.html"]];
+/* Un onglet : [ancre, nom, liste de groupes [titre du groupe, ressources]]. */
+const onglets = [
+  ["slides-2nde", "Slides de 2nde", [["", ch.map(([c,t],i) => [i+1,c,t,"Chapitre "+(i+1)+" · "+nom[c],S+"slides/ch"+(i+1)+"-2nde.html"])]]],
+  ["docs-4eme", "Documents de 4ème", [
+    ["Chapitre 4 : Les mouvements", [
+      ["🖥️","P","Diapos du cours","20 diapos · touche N : notes du prof","4eme/ch4-diapos.html"],
+      ["✏️","P","Fiche à trous","PDF, 3 pages · à imprimer à 100 %","4eme/ch4-fiche-a-trous.pdf"],
+      ["✅","P","Fiche complétée","PDF, 3 pages · corrigé","4eme/ch4-fiche-corrige.pdf"],
+      ["📝","P","Série d'exercices","PDF, 2 pages · 6 exercices","4eme/ch4-serie.pdf"],
+      ["✅","P","Corrigé de la série","PDF, 3 pages","4eme/ch4-serie-corrige.pdf"]]]]]
 ];
 let k = 0;
-document.getElementById("m").innerHTML = R.map(([g,l]) => `<h2>${g}</h2><div class="grille">${l.map(([p,c,t,d,u]) => `<a class="${c}" style="--i:${k++}" href="${u}" target="_blank" rel="noopener"><i aria-hidden="true">${p}</i><span><b>${t}</b><span>${d}</span></span></a>`).join("")}</div>`).join("");
+const grille = l => `<div class="grille">${l.map(([p,c,t,d,u]) => `<a class="${c}" style="--i:${k++}" href="${u}" target="_blank" rel="noopener"><i aria-hidden="true">${p}</i><span><b>${t}</b><span>${d}</span></span></a>`).join("")}</div>`;
+document.getElementById("m").innerHTML = `<h2>Outils</h2>${grille(outils)}<div class="onglets" role="tablist" aria-label="Ressources par niveau">${onglets.map(([id,n]) => `<button type="button" role="tab" id="t-${id}" aria-controls="p-${id}">${n}</button>`).join("")}</div>`
+  + onglets.map(([id,,g]) => { k = 0; return `<section role="tabpanel" id="p-${id}" aria-labelledby="t-${id}">${g.map(([h,l]) => (h ? `<h2>${h}</h2>` : "") + grille(l)).join("")}</section>`; }).join("");
+const tabs = [...document.querySelectorAll("[role=tab]")];
+const ouvrir = (id, ecrire) => {
+  if (!onglets.some(o => o[0] === id)) id = onglets[0][0];
+  tabs.forEach(b => { const a = b.id === "t-"+id; b.setAttribute("aria-selected", a); b.tabIndex = a ? 0 : -1; });
+  onglets.forEach(([o]) => { document.getElementById("p-"+o).hidden = o !== id; });
+  if (ecrire) history.replaceState(null, "", "#"+id);
+};
+tabs.forEach((b, i) => {
+  b.onclick = () => ouvrir(b.id.slice(2), true);
+  b.onkeydown = e => { const d = {ArrowRight:1, ArrowLeft:-1}[e.key]; if (d) { const n = tabs[(i+d+tabs.length)%tabs.length]; n.focus(); n.click(); } };
+});
+addEventListener("hashchange", () => ouvrir(location.hash.slice(1)));
+ouvrir(location.hash.slice(1));
 }
 </script>
 </body>
