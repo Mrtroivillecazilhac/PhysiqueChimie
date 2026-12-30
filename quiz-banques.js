@@ -18,29 +18,29 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre1-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 1. Constitution de la matière",
+  "titre": "Chapitre 1. Composition de l'air et masse volumique",
   "questions": [
    {
-    "prompt": "Dans quel état la matière est-elle compressible ?",
-    "explanation": "Seul le gaz est compressible : ses particules, très éloignées les unes des autres, peuvent se rapprocher.",
+    "prompt": "Lavoisier part de 0,8 L d'air et constate que 0,14 L de gaz a disparu. Quel pourcentage de dioxygène trouve-t-il ?",
+    "explanation": "On divise le volume de dioxygène par le volume d'air, puis on multiplie par 100. La valeur admise aujourd'hui est 21 % : l'écart vient des incertitudes de mesure.",
     "options": [
      {
-      "text": "Le gaz",
+      "text": "0,14 / 0,8 × 100 = 17,5 %",
       "correct": true
      },
      {
-      "text": "Le liquide",
+      "text": "0,8 / 0,14 × 100 = 571 %",
       "correct": false
      },
      {
-      "text": "Le solide",
+      "text": "0,8 − 0,14 = 66 %",
       "correct": false
      }
     ]
    },
    {
     "prompt": "L'air que nous respirons est-il un corps pur ou un mélange ?",
-    "explanation": "L'air contient plusieurs espèces chimiques différentes (diazote, dioxygène...) : c'est un mélange.",
+    "explanation": "L'air contient plusieurs gaz différents : c'est un mélange. Un corps pur ne pourrait pas être séparé en plusieurs constituants.",
     "options": [
      {
       "text": "Un mélange (diazote, dioxygène, autres gaz)",
@@ -57,41 +57,26 @@ const QUIZ_BANQUES = [
     ]
    },
    {
-    "prompt": "Lorsque la glace fond, la masse de l'eau diminue.",
-    "explanation": "Faux : la masse est conservée lors d'un changement d'état (le nombre de particules ne change pas). C'est le volume qui peut varier.",
-    "vf": true,
+    "prompt": "Un objet a une masse de 54 g. Dans l'éprouvette, l'eau monte de 30 mL à 50 mL. Quelle est sa masse volumique ?",
+    "explanation": "Le volume de l'objet est 50 − 30 = 20 mL, donc ρ = m / V = 54 / 20 = 2,7 g/mL : c'est de l'aluminium.",
     "options": [
      {
-      "text": "Vrai",
-      "correct": false
-     },
-     {
-      "text": "Faux",
-      "correct": true
-     }
-    ]
-   },
-   {
-    "prompt": "Lors de la fusion d'un corps pur, que fait la température ?",
-    "explanation": "Pendant tout le changement d'état d'un corps pur, la température reste constante : c'est un palier sur la courbe.",
-    "options": [
-     {
-      "text": "Elle reste constante (palier)",
+      "text": "54 / 20 = 2,7 g/mL",
       "correct": true
      },
      {
-      "text": "Elle augmente sans s'arrêter",
+      "text": "54 / 50 = 1,08 g/mL",
       "correct": false
      },
      {
-      "text": "Elle diminue puis augmente",
+      "text": "20 / 54 = 0,37 g/mL",
       "correct": false
      }
     ]
    },
    {
     "prompt": "Un morceau de bois (ρ ≈ 0,60 kg/L) coule dans l'eau.",
-    "explanation": "Faux : la masse volumique du bois (0,60 kg/L) est inférieure à celle de l'eau (1,00 kg/L) : le bois flotte.",
+    "explanation": "Faux : la masse volumique du bois (0,60 kg/L) est inférieure à celle de l'eau (1,00 kg/L), donc le bois flotte.",
     "vf": true,
     "options": [
      {
@@ -101,6 +86,24 @@ const QUIZ_BANQUES = [
      {
       "text": "Faux",
       "correct": true
+     }
+    ]
+   },
+   {
+    "prompt": "Avec trois fois plus d'eau, que devient la solubilité du sel ?",
+    "explanation": "La masse maximale de sel dissous est trois fois plus grande, mais la solubilité (la masse maximale pour 1 L) ne change pas.",
+    "options": [
+     {
+      "text": "Elle reste la même : 360 g/L",
+      "correct": true
+     },
+     {
+      "text": "Elle est trois fois plus grande",
+      "correct": false
+     },
+     {
+      "text": "Elle est trois fois plus petite",
+      "correct": false
      }
     ]
    }
@@ -109,73 +112,58 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre2-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 2. Transformations chimiques",
+  "titre": "Chapitre 2. Atomes et molécules",
   "questions": [
    {
-    "prompt": "Un glaçon qui fond dans un verre d'eau : de quel type de transformation s'agit-il ?",
-    "explanation": "L'eau reste de l'eau (H₂O), qu'elle soit solide ou liquide : c'est une transformation physique, pas chimique.",
+    "prompt": "Dans une molécule, combien de liaisons forme toujours un atome de carbone ?",
+    "explanation": "Le carbone forme 4 liaisons, l'azote 3, l'oxygène 2 et l'hydrogène 1.",
     "options": [
      {
-      "text": "Une transformation physique (l'espèce chimique H₂O reste la même)",
+      "text": "4",
       "correct": true
      },
      {
-      "text": "Une transformation chimique (une nouvelle espèce apparaît)",
+      "text": "2",
       "correct": false
      },
      {
-      "text": "Ni l'un ni l'autre",
+      "text": "1",
       "correct": false
      }
     ]
    },
    {
-    "prompt": "Lors d'une transformation chimique, la masse des produits formés est toujours égale à la masse des réactifs consommés.",
-    "explanation": "Vrai : c'est la conservation de la masse lors d'une transformation chimique.",
-    "vf": true,
+    "prompt": "Le propane a pour formule C₃H₈. Que contient une molécule de propane ?",
+    "explanation": "L'indice, en bas à droite d'un symbole, donne le nombre d'atomes : 3 pour C et 8 pour H.",
     "options": [
      {
-      "text": "Vrai",
+      "text": "3 atomes de carbone et 8 atomes d'hydrogène",
       "correct": true
      },
      {
-      "text": "Faux",
+      "text": "8 atomes de carbone et 3 atomes d'hydrogène",
+      "correct": false
+     },
+     {
+      "text": "1 atome de carbone et 8 atomes d'hydrogène",
       "correct": false
      }
     ]
    },
    {
-    "prompt": "Quelle est la formule chimique de l'eau ?",
-    "explanation": "L'eau est constituée de molécules formées de 2 atomes d'hydrogène et 1 atome d'oxygène : H₂O.",
+    "prompt": "Tom écrit H₂ + O₂ → H₂O. Pourquoi cette équation ne peut-elle pas être juste ?",
+    "explanation": "Les atomes sont conservés : il faut 2 molécules d'eau. L'équation juste est 2 H₂ + O₂ → 2 H₂O.",
     "options": [
      {
-      "text": "H₂O",
+      "text": "Il y a 2 atomes d'oxygène avant et un seul après",
       "correct": true
      },
      {
-      "text": "O₂H",
+      "text": "Il y a 2 atomes d'hydrogène avant et un seul après",
       "correct": false
      },
      {
-      "text": "H₂O₂",
-      "correct": false
-     }
-    ]
-   },
-   {
-    "prompt": "Dans l'équation C + O₂ → CO₂, que représente C + O₂ ?",
-    "explanation": "Les réactifs (à gauche de la flèche) sont les espèces chimiques qui disparaissent ; les produits (à droite) sont celles qui apparaissent.",
-    "options": [
-     {
-      "text": "Les réactifs",
-      "correct": true
-     },
-     {
-      "text": "Les produits",
-      "correct": false
-     },
-     {
-      "text": "Le catalyseur",
+      "text": "L'eau ne contient pas d'oxygène",
       "correct": false
      }
     ]
@@ -185,73 +173,127 @@ const QUIZ_BANQUES = [
  {
   "id": "chapitre3-4eme",
   "niveau": "4ème",
-  "titre": "Chapitre 3. Organisation de la matière dans l'Univers",
+  "titre": "Chapitre 3. Les combustions",
   "questions": [
    {
-    "prompt": "Quelle est la durée de la période de révolution de la Terre autour du Soleil ?",
-    "explanation": "La Terre met 1 an pour faire le tour du Soleil (révolution) ; elle tourne sur elle-même en 24h (rotation).",
+    "prompt": "Un extincteur à dioxyde de carbone projette un gaz qui chasse l'air autour du feu. Que supprime-t-on ?",
+    "explanation": "En chassant l'air, on chasse le dioxygène : c'est le comburant. La combustion ne peut plus avoir lieu.",
     "options": [
      {
-      "text": "1 an",
+      "text": "Le comburant",
       "correct": true
      },
      {
-      "text": "24 heures",
+      "text": "Le combustible",
       "correct": false
      },
      {
-      "text": "1 mois",
+      "text": "La source de chaleur",
       "correct": false
      }
     ]
    },
    {
-    "prompt": "Pourquoi voit-on toujours la même face de la Lune depuis la Terre ?",
-    "explanation": "La Lune tourne bien sur elle-même, mais à la même vitesse qu'elle tourne autour de la Terre : elle nous montre donc toujours la même face.",
+    "prompt": "Pourquoi la bougie brûle-t-elle plus longtemps sous un grand bocal ?",
+    "explanation": "Le dioxygène est un réactif : il est consommé par la combustion. S'il y en a plus au départ, la bougie brûle plus longtemps.",
     "options": [
      {
-      "text": "Parce que sa période de rotation est égale à sa période de révolution",
+      "text": "Le grand bocal contient plus de dioxygène",
       "correct": true
      },
      {
-      "text": "Parce que la Lune ne tourne pas sur elle-même",
+      "text": "La bougie est plus grande",
       "correct": false
      },
      {
-      "text": "Parce que la Terre ne tourne pas",
+      "text": "Le grand bocal garde mieux la chaleur",
       "correct": false
      }
     ]
    },
    {
-    "prompt": "Le Soleil est une étoile parmi tant d'autres dans la Voie lactée.",
-    "explanation": "Vrai : la Voie lactée regroupe un très grand nombre d'étoiles, dont le Soleil.",
+    "prompt": "Que montre l'eau de chaux qui se trouble ?",
+    "explanation": "L'eau de chaux est le réactif test du dioxyde de carbone : c'est le produit de la combustion du carbone.",
+    "options": [
+     {
+      "text": "Qu'il s'est formé du dioxyde de carbone",
+      "correct": true
+     },
+     {
+      "text": "Qu'il reste du dioxygène",
+      "correct": false
+     },
+     {
+      "text": "Qu'il s'est formé de l'eau",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Quel réactif test permet de montrer la présence d'eau ?",
+    "explanation": "Le sulfate de cuivre anhydre passe du blanc au bleu en présence d'eau. L'eau de chaux sert à identifier le dioxyde de carbone.",
+    "options": [
+     {
+      "text": "Le sulfate de cuivre anhydre, qui devient bleu",
+      "correct": true
+     },
+     {
+      "text": "L'eau de chaux, qui se trouble",
+      "correct": false
+     },
+     {
+      "text": "Une bougie, qui se rallume",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Quelle écriture est correcte pour deux molécules d'eau ?",
+    "explanation": "On place un nombre devant la formule, sans jamais modifier la formule : changer une formule, c'est changer de molécule.",
+    "options": [
+     {
+      "text": "2 H₂O",
+      "correct": true
+     },
+     {
+      "text": "H₄O₂",
+      "correct": false
+     },
+     {
+      "text": "H₄O",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "prompt": "Une flamme bleue produit de la suie noire et du monoxyde de carbone.",
+    "explanation": "Faux : une flamme bleue correspond à une combustion complète. La suie et le monoxyde de carbone se forment quand le dioxygène manque, avec une flamme jaune.",
     "vf": true,
     "options": [
      {
       "text": "Vrai",
-      "correct": true
+      "correct": false
      },
      {
       "text": "Faux",
-      "correct": false
+      "correct": true
      }
     ]
    },
    {
-    "prompt": "Quelle unité est la mieux adaptée pour exprimer la distance entre deux galaxies ?",
-    "explanation": "L'année-lumière est adaptée aux très grandes distances, comme celles entre étoiles ou entre galaxies.",
+    "prompt": "La masse d'une bougie diminue quand elle brûle. Où est passée la matière ?",
+    "explanation": "Les atomes de la cire se retrouvent dans les gaz formés, qui s'échappent. La masse totale est conservée.",
     "options": [
      {
-      "text": "L'année-lumière",
+      "text": "Dans l'air, sous forme de dioxyde de carbone et de vapeur d'eau",
       "correct": true
      },
      {
-      "text": "Le kilomètre",
+      "text": "Elle a disparu",
       "correct": false
      },
      {
-      "text": "L'unité astronomique",
+      "text": "Elle est devenue de la lumière",
       "correct": false
      }
     ]

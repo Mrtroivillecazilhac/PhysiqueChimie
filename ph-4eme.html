@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acides et bases : le pH (4ème)</title>
+<link rel="stylesheet" href="styles.css?v=scenes2">
+<script src="animations-common.js"></script>
+<script src="animations-ch16.js?v=1"></script>
+<script src="animations-scenes-4eme.js?v=2"></script>
+<script src="animations-reserve-4eme.js?v=1"></script>
+<script src="modules-common.js"></script>
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html">Accueil</a>
+  <a href="4eme.html">4ème</a>
+  <a href="2nde.html">2nde</a>
+  <a href="1ere.html">1ère spé PC</a>
+  <a href="terminale.html">Terminale ES</a>
+</nav>
+
+<header class="page-head">
+  <div class="badge-inline chimie">Chimie</div>
+  <h1>Acides et bases : le pH</h1>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progression du chapitre</span>
+    <span id="progressLabel_ph-4eme">0 / 0 activités réussies</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill_ph-4eme"></div>
+  </div>
+</div>
+
+<p class="mode-aide">Choisis ton mode : Cours pour apprendre, Entraînement pour t'exercer.</p>
+<div class="mode-tabs">
+  <button class="mode-tab" data-panel="panelCours">📖 Cours</button>
+  <button class="mode-tab" data-panel="panelEntrainement">✏️ Entraînement</button>
+</div>
+
+<main>
+
+<!-- ================================================================ -->
+<!-- MODE_COURS                                                        -->
+<!-- ================================================================ -->
+<div class="mode-panel" id="panelCours">
+
+  <section>
+    <h2>Les propriétés acidobasiques</h2>
+    <div class="definition-box">
+      <span class="box-label">📘 Définition</span>
+      Le <strong>pH</strong> évalue l'acidité ou la basicité d'une solution. Sa valeur est comprise entre 0 et 14. Il se mesure avec un <strong>pH-mètre</strong> ou s'estime avec un <strong>papier indicateur</strong>.
+    </div>
+    <div class="recall-box">
+      <span class="box-label">📌 À retenir</span>
+      À 25 °C : pH &lt; 7 → solution acide. pH = 7 → solution neutre. pH &gt; 7 → solution basique.
+    </div>
+
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle le pH : observe la couleur et la nature de la solution changer.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="phSvgCours"></svg>
+      </div>
+      <div class="anim-controls">
+        <label>pH</label>
+        <input type="range" id="phRangeCours" min="0" max="14" value="7" step="0.5">
+        <div class="anim-readout" id="phReadoutCours"></div>
+      </div>
+    </div>
+    <!--schema:ph2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 94" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="50" y="24" width="42.9" height="24" rx="0" fill="#d9695f" stroke="none" stroke-width="0"/><rect x="92.9" y="24" width="42.9" height="24" rx="0" fill="#df7f60" stroke="none" stroke-width="0"/><rect x="135.7" y="24" width="42.9" height="24" rx="0" fill="#e79a66" stroke="none" stroke-width="0"/><rect x="178.6" y="24" width="42.9" height="24" rx="0" fill="#eeb673" stroke="none" stroke-width="0"/><rect x="221.4" y="24" width="42.9" height="24" rx="0" fill="#f3d084" stroke="none" stroke-width="0"/><rect x="264.3" y="24" width="42.9" height="24" rx="0" fill="#e6da93" stroke="none" stroke-width="0"/><rect x="307.1" y="24" width="42.9" height="24" rx="0" fill="#c5d899" stroke="none" stroke-width="0"/><rect x="350" y="24" width="42.9" height="24" rx="0" fill="#8cc598" stroke="none" stroke-width="0"/><rect x="392.9" y="24" width="42.9" height="24" rx="0" fill="#7dbfab" stroke="none" stroke-width="0"/><rect x="435.7" y="24" width="42.9" height="24" rx="0" fill="#7bb3c4" stroke="none" stroke-width="0"/><rect x="478.6" y="24" width="42.9" height="24" rx="0" fill="#7fa3cc" stroke="none" stroke-width="0"/><rect x="521.4" y="24" width="42.9" height="24" rx="0" fill="#8b96cb" stroke="none" stroke-width="0"/><rect x="564.3" y="24" width="42.9" height="24" rx="0" fill="#958bc6" stroke="none" stroke-width="0"/><rect x="607.1" y="24" width="42.9" height="24" rx="0" fill="#9e80be" stroke="none" stroke-width="0"/><rect x="50" y="24" width="600" height="24" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.4"/><line x1="50" y1="48" x2="50" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="50" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>0</tspan></text><line x1="92.9" y1="48" x2="92.9" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="92.9" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>1</tspan></text><line x1="135.7" y1="48" x2="135.7" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="135.7" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>2</tspan></text><line x1="178.6" y1="48" x2="178.6" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="178.6" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>3</tspan></text><line x1="221.4" y1="48" x2="221.4" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="221.4" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>4</tspan></text><line x1="264.3" y1="48" x2="264.3" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="264.3" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>5</tspan></text><line x1="307.1" y1="48" x2="307.1" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="307.1" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>6</tspan></text><line x1="350" y1="48" x2="350" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="350" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>7</tspan></text><line x1="392.9" y1="48" x2="392.9" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="392.9" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>8</tspan></text><line x1="435.7" y1="48" x2="435.7" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="435.7" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>9</tspan></text><line x1="478.6" y1="48" x2="478.6" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="478.6" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>10</tspan></text><line x1="521.4" y1="48" x2="521.4" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="521.4" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>11</tspan></text><line x1="564.3" y1="48" x2="564.3" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="564.3" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>12</tspan></text><line x1="607.1" y1="48" x2="607.1" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="607.1" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>13</tspan></text><line x1="650" y1="48" x2="650" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="650" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>14</tspan></text><text xml:space="preserve" x="200" y="15" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>solution acide : pH &lt; 7</tspan></text><text xml:space="preserve" x="500" y="15" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>solution basique : pH &gt; 7</tspan></text><line x1="350" y1="6" x2="350" y2="18.1" stroke="#1e1e1e" stroke-width="1.6"/><polygon points="350,23 352.9,16.6 347.1,16.6" fill="#1e1e1e"/><text xml:space="preserve" x="350" y="88" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>neutre</tspan></text><text xml:space="preserve" x="161.4" y="88" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>← de plus en plus acide</tspan></text><text xml:space="preserve" x="538.6" y="88" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>de plus en plus basique →</tspan></text></svg></div><!--/schema-->
+  </section>
+
+</div>
+
+<div class="mode-panel" id="panelEntrainement">
+
+  <section>
+    <h2>Les propriétés acidobasiques</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle le pH : observe la couleur et la nature de la solution changer.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="phSvg"></svg>
+      </div>
+      <div class="anim-controls">
+        <label>pH</label>
+        <input type="range" id="phRange" min="0" max="14" value="7" step="0.5">
+        <div class="anim-readout" id="phReadout"></div>
+      </div>
+    </div>
+    <div class="activity-block"><div id="actPhScale"></div></div>
+  </section>
+
+</div>
+
+</main>
+
+<footer>Acides et bases : le pH (4ème).</footer>
+
+<script>
+initPhScale({ svgId: "phSvgCours", phRangeId: "phRangeCours", readoutId: "phReadoutCours" });
+initPhScale({ svgId: "phSvg", phRangeId: "phRange", readoutId: "phReadout" });
+
+initEstimation({
+  containerId: "actPhScale", chapterId: "ph-4eme", activityId: "est-ph-scale",
+  prompt: "Une solution a un pH de 3. Est-elle acide, neutre ou basique ? (réponds par le pH à partir duquel une solution devient neutre)",
+  answer: 7, tolerance: 0, unit: "",
+  explanation: "Une solution de pH égal à 7 est neutre ; en dessous (comme pH = 3), elle est acide."
+});
+
+initModeTabs("ph-4eme");
+initProgressBar("ph-4eme", 1);
+</script>
+</body>
+</html>

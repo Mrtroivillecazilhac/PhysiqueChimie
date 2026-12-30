@@ -53,7 +53,7 @@ const S4 = (() => {
       (r > 9 ? oval((x - r * 0.32).toFixed(1), (y - r * 0.5).toFixed(1), r * 0.3, r * 0.17, "#fff", `opacity="0.45" transform="rotate(-20 ${x} ${y})"`) : "") +
       (lettre ? T(x, y + r * 0.36, lettre, { s: r * 0.95, c: c === "#ffffff" ? C.encre : "#fff", w: 700 }) : "");
   };
-  const COUL = { O: "#d4492f", H: "#ffffff", N: "#4b91c3", C: "#3d4b52" };
+  const COUL = { O: "#d4492f", H: "#ffffff", N: "#4b91c3", C: "#3d4b52", Cl: "#4f9d69" };
   const atome = (x, y, r, el, lettre = true) => boule(x, y, r, COUL[el], lettre ? el : "");
 
   /* ---------- décors ---------- */

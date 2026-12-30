@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 1. Constitution de la matière (4ème)</title>
+<title>Chapitre 1. Composition de l'air et masse volumique (4ème)</title>
 <link rel="stylesheet" href="styles.css?v=scenes2">
 <script src="animations-common.js"></script>
 <script src="animations-ch16.js?v=1"></script>
-<script src="animations-scenes-4eme.js?v=1"></script>
-<script src="animations-ch1-4eme.js?v=scenes2"></script>
+<script src="animations-scenes-4eme.js?v=2"></script>
+<script src="animations-ch1-4eme.js?v=classe1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -23,7 +23,7 @@
 
 <header class="page-head">
   <div class="badge-inline chimie">Chimie</div>
-  <h1><span class="ch-num">Chapitre 1</span> Constitution de la matière</h1>
+  <h1><span class="ch-num">Chapitre 1</span> Composition de l'air et masse volumique</h1>
 </header>
 
 <nav class="ressources seul" aria-label="Ressources du chapitre">
@@ -36,10 +36,10 @@
 <div class="progress-wrap">
   <div class="progress-label">
     <span>Progression du chapitre</span>
-    <span id="progressLabel_ch1-4eme">0 / 0 activités réussies</span>
+    <span id="progressLabel_ch1-air-4eme">0 / 0 activités réussies</span>
   </div>
   <div class="progress-bar-track">
-    <div class="progress-bar-fill" id="progressFill_ch1-4eme"></div>
+    <div class="progress-bar-fill" id="progressFill_ch1-air-4eme"></div>
   </div>
 </div>
 
@@ -61,121 +61,38 @@
     <div class="objectifs-box">
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
-        <li>Décrire les états de la matière aux échelles macroscopique et microscopique</li>
-        <li>Distinguer corps pur et mélange, et comprendre les changements d'état</li>
-        <li>Savoir calculer une masse volumique et une solubilité</li>
+        <li>Connaître la composition de l'air et savoir que c'est un mélange</li>
+        <li>Mesurer et calculer une masse volumique, l'utiliser pour identifier un matériau</li>
+        <li>Définir et calculer une solubilité</li>
+        <li>Rédiger la réponse à une question de calcul</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2>a. Les états de la matière</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      La matière existe sous trois états : <strong>solide</strong>, <strong>liquide</strong> et <strong>gaz</strong>. Ils se distinguent par la disposition et le mouvement de leurs particules.
-    </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Choisis un état, puis pousse le piston de la seringue : observe si tu peux comprimer la matière !</p>
+    <h2>a. La composition de l'air</h2>
+    <p class="course-text">En 1776, Antoine Laurent de <strong>Lavoisier</strong> chauffe du mercure pendant 12 jours sous une cloche fermée contenant 0,8 L d'air.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Suis les étapes de l'expérience et observe le volume de gaz sous la cloche.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="smSvgCours"></svg>
+        <svg id="lvSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="smSolideCours">Solide</button>
-          <button class="toggle-btn" id="smLiquideCours">Liquide</button>
-          <button class="toggle-btn" id="smGazCours">Gaz</button>
+          <button class="toggle-btn" id="lv1Cours">1. Au départ</button>
+          <button class="toggle-btn" id="lv2Cours">2. Chauffer 12 jours</button>
+          <button class="toggle-btn" id="lv3Cours">3. Tester le gaz restant</button>
+          <button class="toggle-btn" id="lv4Cours">4. Chauffer l'oxyde</button>
         </div>
-        <label>Pousse le piston</label>
-        <input type="range" id="smPistonCours" min="0" max="100" value="0" step="2">
-        <div class="anim-readout" id="smReadoutCours"></div>
+        <div class="anim-readout" id="lvReadoutCours"></div>
       </div>
     </div>
-    <!--schema:sm1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 116" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="88" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Solide</tspan></text><rect x="34" y="26" width="108" height="46" rx="3" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><rect x="142" y="43" width="10" height="12" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.4"/><rect x="152" y="40" width="6" height="18" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><circle cx="46" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="46" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="46" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="46" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="46" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="55.4" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="55.4" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="55.4" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="55.4" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="55.4" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="64.8" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="64.8" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="64.8" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="64.8" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="64.8" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="74.2" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="74.2" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="74.2" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="74.2" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="74.2" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="83.6" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="83.6" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="83.6" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="83.6" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="83.6" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="93" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="93" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="93" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="93" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="93" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="102.4" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="102.4" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="102.4" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="102.4" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="102.4" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="111.8" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="111.8" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="111.8" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="111.8" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="111.8" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="121.2" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="121.2" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="121.2" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="121.2" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="121.2" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="130.6" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="130.6" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="130.6" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="130.6" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="130.6" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="140" cy="32" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="140" cy="41.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="140" cy="50.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="140" cy="59.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="140" cy="68.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><rect x="34" y="27" width="6" height="44" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><rect x="12" y="45" width="22" height="8" rx="0" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><rect x="7" y="34" width="6" height="30" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><text xml:space="preserve" x="88" y="92" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>fixes, très proches</tspan></text><text xml:space="preserve" x="88" y="108" font-size="12" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>incompressible</tspan></text><text xml:space="preserve" x="264" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Liquide</tspan></text><rect x="210" y="26" width="108" height="46" rx="3" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><rect x="318" y="43" width="10" height="12" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.4"/><rect x="328" y="40" width="6" height="18" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><circle cx="242.9" cy="50.5" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="255" cy="52.5" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="278.6" cy="34.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="222.2" cy="60.5" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="244.9" cy="40" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="312.6" cy="48" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="298" cy="48.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="279.4" cy="61.5" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="269.1" cy="57.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="261.9" cy="63.8" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="301.9" cy="35.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="233.5" cy="39.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="267.7" cy="45.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="299.8" cy="65.7" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="286.7" cy="39.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="258.8" cy="37.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="249.9" cy="64.6" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="280.2" cy="52.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="223" cy="34.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="289.6" cy="60.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="304.1" cy="55.6" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="277.3" cy="43.6" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="236.8" cy="58.9" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="292.4" cy="32.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="228.9" cy="49.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="221.6" cy="43.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="312.8" cy="63.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="311.1" cy="33.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="269.4" cy="34.5" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="288.9" cy="49.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="229.7" cy="65.8" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="240.1" cy="32.2" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="250.7" cy="32.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><rect x="210" y="27" width="6" height="44" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><rect x="188" y="45" width="22" height="8" rx="0" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><rect x="183" y="34" width="6" height="30" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><text xml:space="preserve" x="264" y="92" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>mobiles, proches</tspan></text><text xml:space="preserve" x="264" y="108" font-size="12" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>incompressible</tspan></text><text xml:space="preserve" x="440" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Gaz</tspan></text><rect x="386" y="26" width="108" height="46" rx="3" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><rect x="494" y="43" width="10" height="12" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.4"/><rect x="504" y="40" width="6" height="18" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><circle cx="454.1" cy="56.7" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="400.6" cy="47.9" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="482.9" cy="53.8" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="440.2" cy="40.9" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="423.2" cy="62.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="466.9" cy="38.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="485.8" cy="33.7" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="415.4" cy="34.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><rect x="386" y="27" width="6" height="44" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><rect x="364" y="45" width="22" height="8" rx="0" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><rect x="359" y="34" width="6" height="30" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><text xml:space="preserve" x="440" y="92" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>très mobiles, éloignées</tspan></text><text xml:space="preserve" x="440" y="108" font-size="12" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>compressible</tspan></text><text xml:space="preserve" x="616" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Gaz comprimé</tspan></text><rect x="562" y="26" width="108" height="46" rx="3" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><rect x="670" y="43" width="10" height="12" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.4"/><rect x="680" y="40" width="6" height="18" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><circle cx="656.6" cy="59.9" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="645.5" cy="40.9" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="628" cy="54.5" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="644.9" cy="57.8" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="654.3" cy="46.1" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="631.4" cy="38.7" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="635.6" cy="61.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="653.1" cy="32.4" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="663.3" cy="40.3" r="4.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><rect x="616" y="27" width="6" height="44" rx="0" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1"/><rect x="540" y="45" width="76" height="8" rx="0" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><rect x="535" y="34" width="6" height="30" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><text xml:space="preserve" x="616" y="92" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>mêmes particules</tspan></text><text xml:space="preserve" x="616" y="108" font-size="12" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>volume plus petit</tspan></text></svg></div><!--/schema-->
-  </section>
-
-  <section>
-    <h2>b. Les corps purs et les mélanges</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      Un <strong>corps pur</strong> est constitué d'une seule espèce chimique. Un <strong>mélange</strong> est constitué de plusieurs espèces chimiques différentes.
-    </div>
+    <!--schema:lv1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 160" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="120" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Au début</tspan></text><rect x="130" y="92" width="110" height="30" rx="2" fill="#bdbdbd" stroke="#1e1e1e" stroke-width="1.4"/><rect x="158" y="96" width="54" height="26" rx="0" fill="#bdbdbd" stroke="none" stroke-width="0"/><path d="M158 116 L158 40 Q158 24 185 24 Q212 24 212 40 L212 116" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linejoin="round"/><line x1="158" y1="96" x2="212" y2="96" stroke="#1e1e1e" stroke-width="1"/><circle cx="190.2" cy="74.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="197.4" cy="84.9" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="165.2" cy="59.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="203.6" cy="69" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="201.8" cy="40.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="183.7" cy="47.3" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="186.8" cy="65" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="164.6" cy="45.7" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="175.7" cy="83.5" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="189.9" cy="40.8" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="164.1" cy="81.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="172.8" cy="45.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="205.3" cy="81.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="201.5" cy="50.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="170.1" cy="37.5" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="176.7" cy="66.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="164.1" cy="70.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="198.4" cy="60" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="172.3" cy="74.8" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="178.5" cy="53.2" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="167.8" cy="52.4" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="189.7" cy="83.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="179.2" cy="76.4" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="192" cy="56.7" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="179.7" cy="35.9" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="195.9" cy="34" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="183" cy="64.2" r="2.6" fill="#ffffff" stroke="#b8412c" stroke-width="1.3"/><circle cx="202.8" cy="59.1" r="2.6" fill="#ffffff" stroke="#b8412c" stroke-width="1.3"/><circle cx="171.8" cy="61.6" r="2.6" fill="#ffffff" stroke="#b8412c" stroke-width="1.3"/><circle cx="190.5" cy="76.8" r="2.6" fill="#ffffff" stroke="#b8412c" stroke-width="1.3"/><circle cx="168" cy="50.4" r="2.6" fill="#ffffff" stroke="#b8412c" stroke-width="1.3"/><circle cx="167.8" cy="77.7" r="2.6" fill="#ffffff" stroke="#b8412c" stroke-width="1.3"/><circle cx="193.1" cy="36.3" r="2.6" fill="#ffffff" stroke="#b8412c" stroke-width="1.3"/><path d="M24 62 Q22 90 48 90 Q74 90 73 62 Z" fill="#bdbdbd" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M62 40 Q48 30 34 38 Q20 48 24 66 Q28 90 48 90 Q70 90 73 66 Q75 54 84 54 L104 60 Q116 64 116 80 L116 108 Q116 114 124 114 L176 114 Q181 114 181 108 L181 60 L188 60 L188 112 Q188 121 178 121 L122 121 Q109 121 109 110 L109 82 Q109 69 101 66 L84 61" fill="none" stroke="#1e1e1e" stroke-width="1.5" stroke-linejoin="round"/><path d="M48 118 C38.1 118 41.4 107 48 96 C54.6 107 57.9 118 48 118 Z" fill="#fbe3cd" stroke="#b85c12" stroke-width="1.4" stroke-linejoin="round"/><rect x="32" y="118" width="32" height="6" rx="1" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><text xml:space="preserve" x="48" y="140" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>mercure chauffé</tspan></text><text xml:space="preserve" x="185" y="140" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>cloche : 0,8 L d'air</tspan></text><line x1="262" y1="70" x2="312.4" y2="70" stroke="#1e1e1e" stroke-width="2"/><polygon points="318,70 310.7,66.7 310.7,73.3" fill="#1e1e1e"/><text xml:space="preserve" x="290" y="60" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>12 jours</tspan></text><text xml:space="preserve" x="440" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Après 12 jours</tspan></text><rect x="452" y="92" width="110" height="30" rx="2" fill="#bdbdbd" stroke="#1e1e1e" stroke-width="1.4"/><rect x="480" y="84" width="54" height="38" rx="0" fill="#bdbdbd" stroke="none" stroke-width="0"/><path d="M480 116 L480 40 Q480 24 507 24 Q534 24 534 40 L534 116" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linejoin="round"/><line x1="480" y1="84" x2="534" y2="84" stroke="#1e1e1e" stroke-width="1"/><circle cx="512.2" cy="65.2" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="519.4" cy="73.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="487.2" cy="53.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="525.6" cy="61.3" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="523.8" cy="38.8" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="505.7" cy="44.4" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="508.8" cy="58.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="486.6" cy="43.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="497.7" cy="72.5" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="511.9" cy="39.3" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="486.1" cy="70.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="494.8" cy="43.1" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="527.3" cy="70.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="523.5" cy="46.5" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="498.7" cy="59.3" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="486.1" cy="62.5" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="520.4" cy="54.2" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="486.4" cy="36" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="494.3" cy="65.7" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="511.7" cy="72.6" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="505.1" cy="51.7" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="505.4" cy="68.3" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="494.1" cy="35.5" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="497.7" cy="51.2" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="501.7" cy="35.5" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><circle cx="511.6" cy="48.7" r="2.4" fill="#2f5f99" stroke="#2f5f99" stroke-width="0.5"/><path d="M346 62 Q344 90 370 90 Q396 90 395 62 Z" fill="#bdbdbd" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M346 62 L395 62 L395 67 L346 67 Z" fill="#d9695f" stroke="#b8412c" stroke-width="0.8" stroke-linejoin="round"/><path d="M384 40 Q370 30 356 38 Q342 48 346 66 Q350 90 370 90 Q392 90 395 66 Q397 54 406 54 L426 60 Q438 64 438 80 L438 108 Q438 114 446 114 L498 114 Q503 114 503 108 L503 60 L510 60 L510 112 Q510 121 500 121 L444 121 Q431 121 431 110 L431 82 Q431 69 423 66 L406 61" fill="none" stroke="#1e1e1e" stroke-width="1.5" stroke-linejoin="round"/><path d="M370 118 C360.1 118 363.4 107 370 96 C376.6 107 379.9 118 370 118 Z" fill="#fbe3cd" stroke="#b85c12" stroke-width="1.4" stroke-linejoin="round"/><rect x="354" y="118" width="32" height="6" rx="1" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.1"/><text xml:space="preserve" x="370" y="140" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>couche rouge : oxyde</tspan></text><text xml:space="preserve" x="370" y="155" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>de mercure</tspan></text><text xml:space="preserve" x="512" y="140" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>volume diminué de 0,14 L</tspan></text><text xml:space="preserve" x="582" y="46" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>gaz restant :</tspan></text><text xml:space="preserve" x="582" y="62" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>éteint la flamme</tspan></text><text xml:space="preserve" x="582" y="82" font-size="13" text-anchor="start" fill="#1e1e1e" font-weight="bold"><tspan>« azote »</tspan></text></svg></div><!--/schema-->
+    <p class="course-text">L'oxyde rouge, chauffé à son tour, libère un gaz qui ravive la flamme : « l'oxygène ». Le volume revient alors à 0,8 L.</p>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      À l'échelle microscopique, les particules d'un corps pur sont toutes identiques ; celles d'un mélange sont différentes. On ne distingue plus les constituants d'un mélange à l'œil nu, mais on peut les identifier par des tests caractéristiques.
+      L'air est un <strong>mélange</strong> de gaz, et non un corps pur. Il contient environ <strong>78 % de diazote</strong> (4/5), <strong>21 % de dioxygène</strong> (1/5) et 1 % d'autres gaz. Le dioxygène est le gaz utilisé pour la respiration et les combustions.
     </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Glisse chaque forme dans le bon récipient pour séparer le mélange en deux corps purs.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="pmSvgCours"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="pmPureCours">🔀 Nouveau mélange</button>
-          <button class="toggle-btn" id="pmMixCours">↺ Réinitialiser</button>
-        </div>
-        <div class="anim-readout" id="pmReadoutCours"></div>
-      </div>
-    </div>
-    <!--schema:pm1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 118" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="16" y="18" width="178" height="70" rx="8" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><path d="M64 70.1 L70 81.1 L58 81.1 L64 70.1" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="48.9" cy="63.2" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><path d="M42.8 34.4 L48.8 45.4 L36.8 45.4 L42.8 34.4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="179.9" cy="38.5" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><path d="M126.3 45 L132.3 56 L120.3 56 L126.3 45" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="98" cy="52.7" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><path d="M91.1 67.1 L97.1 78.1 L85.1 78.1 L91.1 67.1" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="86.9" cy="33.7" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><path d="M165.2 51.1 L171.2 62.1 L159.2 62.1 L165.2 51.1" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="135.3" cy="75.5" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><path d="M63 34.2 L69 45.2 L57 45.2 L63 34.2" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><circle cx="144.6" cy="45.1" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="105" y="107" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>mélange : particules différentes</tspan></text><line x1="204" y1="53" x2="246.4" y2="53" stroke="#1e1e1e" stroke-width="2"/><polygon points="252,53 244.7,49.7 244.7,56.3" fill="#1e1e1e"/><text xml:space="preserve" x="228" y="44" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>on trie</tspan></text><rect x="262" y="18" width="178" height="70" rx="8" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="313.8" cy="54.9" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="368.9" cy="34.8" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="281.9" cy="67.2" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="421.4" cy="51.8" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="370.2" cy="68.5" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="343.1" cy="71.3" r="5.5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="351" y="107" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>corps pur : toutes identiques</tspan></text><rect x="496" y="18" width="178" height="70" rx="8" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><path d="M579.7 41.7 L585.7 52.7 L573.7 52.7 L579.7 41.7" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><path d="M533.7 62.4 L539.7 73.4 L527.7 73.4 L533.7 62.4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><path d="M641.6 29.4 L647.6 40.4 L635.6 40.4 L641.6 29.4" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><path d="M613.9 45 L619.9 56 L607.9 56 L613.9 45" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><path d="M547.8 30.7 L553.8 41.7 L541.8 41.7 L547.8 30.7" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><path d="M596.2 63.6 L602.2 74.6 L590.2 74.6 L596.2 63.6" fill="#b85c12" stroke="#1e1e1e" stroke-width="1.1" stroke-linejoin="round"/><text xml:space="preserve" x="585" y="107" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>autre corps pur</tspan></text><text xml:space="preserve" x="468" y="58" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>et</tspan></text></svg></div><!--/schema-->
-  </section>
-
-  <section>
-    <h2>c. Les changements d'état : masse et volume</h2>
-    <div class="recall-box">
-      <span class="box-label">📌 À retenir</span>
-      Lors d'un changement d'état, la <strong>masse est conservée</strong> (le nombre de particules ne change pas), mais le <strong>volume peut varier</strong> (la distance entre les particules peut changer).
-    </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Fais avancer la fusion : observe la masse (fixe) et le volume (qui change).</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="cvSvgCours"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Avancement de la fusion</label>
-        <input type="range" id="cvProgressCours" min="0" max="100" value="0" step="5">
-        <div class="anim-readout" id="cvReadoutCours"></div>
-      </div>
-    </div>
-    <!--schema:cv1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 156" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="85" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Glace (solide)</tspan></text><rect x="44" y="32" width="82" height="69" rx="5" fill="#f3f8fc" stroke="#2f5f99" stroke-width="1.5"/><path d="M62 42 l12 10 l-5 9 M102 44 l-8 9" fill="none" stroke="#777777" stroke-width="1.1" stroke-linejoin="round"/><path d="M36 22 L40 26 L40 102 L130 102 L130 26 L134 22" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><line x1="30" y1="32" x2="140" y2="32" stroke="#b8412c" stroke-width="1.1" stroke-dasharray="4 3"/><rect x="37" y="103" width="96" height="5" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.2"/><path d="M46.599999999999994 108 L123.4 108 L130.12 133 L39.88 133 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><rect x="55" y="112" width="60" height="17" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="85" y="125" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>82,3 g</tspan></text><text xml:space="preserve" x="85" y="150" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">V</tspan><tspan> = 90 mL</tspan></text><line x1="124" y1="84" x2="194.3" y2="30.3" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><line x1="124" y1="84" x2="194.3" y2="101.7" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><circle cx="218" cy="66" r="43" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="189" cy="44" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="203.5" cy="44" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="218" cy="44" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="232.5" cy="44" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="247" cy="44" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="194" cy="59" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="208.5" cy="59" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="223" cy="59" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="237.5" cy="59" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="252" cy="59" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="189" cy="74" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="203.5" cy="74" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="218" cy="74" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="232.5" cy="74" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="247" cy="74" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="194" cy="89" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="208.5" cy="89" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="223" cy="89" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="237.5" cy="89" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="465" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Eau (liquide)</tspan></text><rect x="421" y="38" width="88" height="64" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><line x1="420" y1="38" x2="510" y2="38" stroke="#2f5f99" stroke-width="1.4"/><path d="M416 22 L420 26 L420 102 L510 102 L510 26 L514 22" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><line x1="410" y1="32" x2="520" y2="32" stroke="#b8412c" stroke-width="1.1" stroke-dasharray="4 3"/><rect x="417" y="103" width="96" height="5" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.2"/><path d="M426.6 108 L503.4 108 L510.12 133 L419.88 133 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><rect x="435" y="112" width="60" height="17" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="465" y="125" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>82,3 g</tspan></text><text xml:space="preserve" x="465" y="150" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">V</tspan><tspan> = 82 mL</tspan></text><line x1="504" y1="84" x2="574.4" y2="30.3" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><line x1="504" y1="84" x2="574.4" y2="101.7" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><circle cx="598" cy="66" r="43" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="573" cy="55.2" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="583.9" cy="53.1" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="598.8" cy="54.6" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="611.5" cy="53.6" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="624.4" cy="54.3" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="576.6" cy="66.2" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="589.3" cy="66.7" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="603" cy="68.2" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="616.6" cy="67.1" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="628.5" cy="66.4" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="570.8" cy="78.7" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="584.9" cy="79.4" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="597.7" cy="80.8" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="611.1" cy="80" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="623.5" cy="78.7" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="576" cy="91.9" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="589.5" cy="94" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="602.9" cy="92" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="616.5" cy="93.5" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="0.9"/><line x1="286" y1="66" x2="386.4" y2="66" stroke="#1e1e1e" stroke-width="2"/><polygon points="392,66 384.7,62.7 384.7,69.3" fill="#1e1e1e"/><text xml:space="preserve" x="339" y="57" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>fusion</tspan></text><text xml:space="preserve" x="339" y="82" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>même masse</tspan></text><text xml:space="preserve" x="339" y="98" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>même nombre</tspan></text><text xml:space="preserve" x="339" y="113" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>de particules</tspan></text></svg></div><!--/schema-->
-  </section>
-
-  <section>
-    <h2>d. Les changements d'état et la température</h2>
-    <div class="recall-box">
-      <span class="box-label">📌 À retenir</span>
-      Lors du changement d'état d'un <strong>corps pur</strong>, la température reste <strong>constante</strong> (palier). Ce n'est pas le cas lors du changement d'état d'un <strong>mélange</strong>.
-    </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Maintiens le bouton 🔥 appuyé pour chauffer : observe le thermomètre et la courbe se tracer en temps réel.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="ctSvgCours"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="ctPureCours">Corps pur</button>
-          <button class="toggle-btn" id="ctMixCours">Mélange</button>
-        </div>
-        <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
-          <button class="scene4-go" id="ctHeatBtnCours">🔥 Maintenir pour chauffer</button>
-          <button id="ctResetBtnCours" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
-        </div>
-        <div class="anim-readout" id="ctReadoutCours"></div>
-      </div>
-    </div>
-    <!--schema:ct1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 148" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><line x1="40" y1="126" x2="40" y2="20.9" stroke="#1e1e1e" stroke-width="1.4"/><polygon points="40,16 37.1,22.4 42.9,22.4" fill="#1e1e1e"/><line x1="40" y1="126" x2="293.1" y2="126" stroke="#1e1e1e" stroke-width="1.4"/><polygon points="298,126 291.6,123.1 291.6,128.9" fill="#1e1e1e"/><text xml:space="preserve" x="46" y="14" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">T</tspan><tspan> (°C)</tspan></text><text xml:space="preserve" x="298" y="142" font-size="12" text-anchor="end" fill="#1e1e1e"><tspan>durée de chauffage</tspan></text><text xml:space="preserve" x="190" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Corps pur</tspan></text><line x1="37" y1="102" x2="43" y2="102" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="33" y="106" font-size="11.5" text-anchor="end" fill="#1e1e1e"><tspan>0</tspan></text><line x1="37" y1="72" x2="43" y2="72" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="33" y="76" font-size="11.5" text-anchor="end" fill="#1e1e1e"><tspan>20</tspan></text><line x1="37" y1="42" x2="43" y2="42" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="33" y="46" font-size="11.5" text-anchor="end" fill="#1e1e1e"><tspan>40</tspan></text><path d="M40 117 L98 102 L190 102 L272 42" fill="none" stroke="#2f5f99" stroke-width="2.6" stroke-linejoin="round"/><line x1="40" y1="102" x2="98" y2="102" stroke="#777777" stroke-width="1" stroke-dasharray="3 3"/><text xml:space="preserve" x="146" y="92" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>palier : fusion</tspan></text><text xml:space="preserve" x="92" y="121" font-size="11.5" text-anchor="middle" fill="#1e1e1e"><tspan>solide</tspan></text><text xml:space="preserve" x="262" y="92" font-size="11.5" text-anchor="middle" fill="#1e1e1e"><tspan>liquide</tspan></text><line x1="400" y1="126" x2="400" y2="20.9" stroke="#1e1e1e" stroke-width="1.4"/><polygon points="400,16 397.1,22.4 402.9,22.4" fill="#1e1e1e"/><line x1="400" y1="126" x2="653.1" y2="126" stroke="#1e1e1e" stroke-width="1.4"/><polygon points="658,126 651.6,123.1 651.6,128.9" fill="#1e1e1e"/><text xml:space="preserve" x="406" y="14" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">T</tspan><tspan> (°C)</tspan></text><text xml:space="preserve" x="658" y="142" font-size="12" text-anchor="end" fill="#1e1e1e"><tspan>durée de chauffage</tspan></text><text xml:space="preserve" x="550" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Mélange</tspan></text><line x1="397" y1="102" x2="403" y2="102" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="393" y="106" font-size="11.5" text-anchor="end" fill="#1e1e1e"><tspan>0</tspan></text><line x1="397" y1="72" x2="403" y2="72" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="393" y="76" font-size="11.5" text-anchor="end" fill="#1e1e1e"><tspan>20</tspan></text><line x1="397" y1="42" x2="403" y2="42" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="393" y="46" font-size="11.5" text-anchor="end" fill="#1e1e1e"><tspan>40</tspan></text><path d="M400 117 L458 112 L550 96 L632 42" fill="none" stroke="#2f5f99" stroke-width="2.6" stroke-linejoin="round"/><text xml:space="preserve" x="490" y="88" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>pas de palier</tspan></text><text xml:space="preserve" x="440" y="124" font-size="11.5" text-anchor="middle" fill="#1e1e1e"><tspan>solide</tspan></text><text xml:space="preserve" x="618" y="92" font-size="11.5" text-anchor="middle" fill="#1e1e1e"><tspan>liquide</tspan></text></svg></div><!--/schema-->
-  </section>
-
-  <section>
-    <h2>e. La composition de l'air</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      L'air est un <strong>mélange</strong> : environ 78 % de diazote, 21 % de dioxygène, et 1 % d'autres gaz. Seul le dioxygène est indispensable à la respiration.
-    </div>
-
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Clique sur chaque gaz pour afficher sa proportion.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
@@ -191,20 +108,67 @@
       </div>
     </div>
     <!--schema:ac1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 94" data-brut="1" data-print-width="0.97" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><circle cx="20" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="34" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="48" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="62" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="76" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="90" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="104" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="118" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="132" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="146" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="160" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="174" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="188" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="202" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="216" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="230" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="244" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="258" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="272" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="286" cy="14" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="20" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="34" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="48" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="62" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="76" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="90" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="104" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="118" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="132" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="146" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="160" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="174" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="188" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="202" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="216" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="230" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="244" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="258" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="272" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="286" cy="28" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="20" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="34" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="48" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="62" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="76" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="90" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="104" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="118" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="132" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="146" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="160" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="174" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="188" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="202" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="216" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="230" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="244" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="258" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="272" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="286" cy="42" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="20" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="34" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="48" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="62" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="76" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="90" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="104" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="118" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="132" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="146" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="160" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="174" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="188" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="202" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="216" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="230" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="244" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="258" cy="56" r="5" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="272" cy="56" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="286" cy="56" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="20" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="34" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="48" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="62" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="76" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="90" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="104" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="118" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="132" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="146" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="160" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="174" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="188" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="202" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="216" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="230" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="244" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="258" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="272" cy="70" r="5" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><rect x="281" y="65" width="10" height="10" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><text xml:space="preserve" x="153" y="90" font-size="12" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>100 molécules d'air (un point par molécule)</tspan></text><circle cx="326" cy="16" r="6" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="340" y="20" font-size="13" text-anchor="start" fill="#1e1e1e"><tspan>diazote N</tspan><tspan dy="3.1" font-size="9.4">2</tspan><tspan dy="-3.1"> : 78 %</tspan></text><circle cx="326" cy="40" r="6" fill="#f2a08e" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="340" y="44" font-size="13" text-anchor="start" fill="#1e1e1e"><tspan>dioxygène O</tspan><tspan dy="3.1" font-size="9.4">2</tspan><tspan dy="-3.1"> : 21 %, indispensable à la respiration</tspan></text><rect x="320" y="58" width="12" height="12" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><text xml:space="preserve" x="340" y="68" font-size="13" text-anchor="start" fill="#1e1e1e"><tspan>autres gaz : 1 %</tspan></text></svg></div><!--/schema-->
+    <div class="method-box">
+      <span class="box-label">✏️ Exemple</span>
+      Pourcentage de dioxygène mesuré par Lavoisier : <span class="frac"><span class="num">0,14</span><span class="den">0,8</span></span> × 100 = 17,5 %. L'écart avec 21 % vient des incertitudes de mesure de l'époque.
+    </div>
+    <h3 style="margin:22px 0 10px;">Corps pur ou mélange ?</h3>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Glisse chaque forme dans le bon récipient pour séparer le mélange en deux corps purs.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="pmSvgCours"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="pmPureCours">🔀 Nouveau mélange</button>
+          <button class="toggle-btn" id="pmMixCours">↺ Réinitialiser</button>
+        </div>
+        <div class="anim-readout" id="pmReadoutCours"></div>
+      </div>
+    </div>
   </section>
 
   <section>
-    <h2>f. La masse volumique</h2>
+    <h2>b. La masse volumique</h2>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      La <strong>masse volumique</strong> ρ d'une matière de masse m et de volume V s'exprime par ρ = m/V. Elle est caractéristique d'une matière.
+      La <strong>masse volumique</strong> ρ d'un matériau est le rapport entre la masse <em>m</em> d'un échantillon et son volume <em>V</em>.
     </div>
-    <div class="formula">ρ = <span class="frac"><span class="num">m</span><span class="den">V</span></span><div style="font-size:0.72em; color:var(--chalk-dim); margin-top:6px;">avec m en kg, V en L et ρ en kg/L</div></div>
+    <div class="formula">ρ = <span class="frac"><span class="num">m</span><span class="den">V</span></span><div style="font-size:0.72em; color:var(--chalk-dim); margin-top:6px; white-space:normal; line-height:1.4;">avec m en g, V en mL et ρ en g/mL (ou m en kg, V en L et ρ en kg/L : la valeur est la même)</div></div>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      Un corps de masse volumique inférieure à celle de l'eau (1,00 kg/L) flotte sur l'eau. Un corps de masse volumique supérieure coule dans l'eau.
+      La masse volumique ne dépend ni de la taille ni de la forme de l'échantillon : c'est une <strong>propriété caractéristique</strong>, elle permet d'<strong>identifier</strong> un matériau.
     </div>
-
+    <div style="overflow-x:auto; margin:14px 0; width:0; min-width:100%;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
+        <tr style="border-bottom:1px solid var(--line);"><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">Matériau</th><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">or</th><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">argent</th><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">fer</th><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">aluminium</th><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">eau</th></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:9px 8px;">ρ (g/mL)</td><td style="padding:9px 8px;">19,3</td><td style="padding:9px 8px;">10,5</td><td style="padding:9px 8px;">7,9</td><td style="padding:9px 8px;">2,7</td><td style="padding:9px 8px;">1,0</td></tr>
+      </table>
+    </div>
+    <h3 style="margin:22px 0 10px;">Mesurer la masse volumique d'un solide</h3>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Suis-je vraiment en or ? Pèse l'objet, immerge-le, calcule sa masse volumique et identifie le matériau.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mvSvgCours"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="scene4-go" id="mvPeserCours">⚖️ Peser</button>
+          <button class="scene4-go" id="mvPlongerCours">💧 Immerger</button>
+          <button id="mvSuivantCours" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">🎲 Autre objet</button>
+        </div>
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="mvOrCours">or</button>
+          <button class="toggle-btn" id="mvArgentCours">argent</button>
+          <button class="toggle-btn" id="mvFerCours">fer</button>
+          <button class="toggle-btn" id="mvAluCours">aluminium</button>
+        </div>
+        <div class="anim-readout" id="mvReadoutCours"></div>
+      </div>
+    </div>
+    <!--schema:mv1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 150" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="56" y="48" width="24" height="30" rx="2" fill="#bdbdbd" stroke="#1e1e1e" stroke-width="1.4"/><rect x="16" y="79" width="104" height="5" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.2"/><path d="M26.4 84 L109.6 84 L116.88 109 L19.120000000000005 109 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><rect x="38" y="88" width="60" height="17" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="68" y="101" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>39,5 g</tspan></text><text xml:space="preserve" x="68" y="142" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>1. peser l'objet : </tspan><tspan font-style="italic">m</tspan></text><rect x="211" y="76" width="38" height="48" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><path d="M206 14 L210 18 L210 124 L250 124 L250 14" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><line x1="198" y1="124" x2="262" y2="124" stroke="#1e1e1e" stroke-width="3"/><line x1="210" y1="76" x2="250" y2="76" stroke="#2f5f99" stroke-width="1.6"/><line x1="250" y1="112" x2="240" y2="112" stroke="#1e1e1e" stroke-width="0.9"/><line x1="250" y1="100" x2="235" y2="100" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="256" y="104" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>10</tspan></text><line x1="250" y1="88" x2="240" y2="88" stroke="#1e1e1e" stroke-width="0.9"/><line x1="250" y1="76" x2="235" y2="76" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="256" y="80" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>20</tspan></text><line x1="250" y1="64" x2="240" y2="64" stroke="#1e1e1e" stroke-width="0.9"/><line x1="250" y1="52" x2="235" y2="52" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="256" y="56" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>30</tspan></text><line x1="250" y1="40" x2="240" y2="40" stroke="#1e1e1e" stroke-width="0.9"/><line x1="250" y1="28" x2="235" y2="28" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="256" y="32" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>40</tspan></text><text xml:space="preserve" x="238" y="142" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>2. lire </tspan><tspan font-style="italic">V</tspan><tspan dy="3" font-size="9">eau</tspan><tspan dy="-3"> = 20 mL</tspan></text><line x1="292" y1="72" x2="332.4" y2="72" stroke="#1e1e1e" stroke-width="2"/><polygon points="338,72 330.7,68.7 330.7,75.3" fill="#1e1e1e"/><text xml:space="preserve" x="315" y="62" font-size="12" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>immerger</tspan></text><rect x="367" y="64" width="38" height="60" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><path d="M362 14 L366 18 L366 124 L406 124 L406 14" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><line x1="354" y1="124" x2="418" y2="124" stroke="#1e1e1e" stroke-width="3"/><line x1="366" y1="64" x2="406" y2="64" stroke="#2f5f99" stroke-width="1.6"/><line x1="406" y1="112" x2="396" y2="112" stroke="#1e1e1e" stroke-width="0.9"/><line x1="406" y1="100" x2="391" y2="100" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="412" y="104" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>10</tspan></text><line x1="406" y1="88" x2="396" y2="88" stroke="#1e1e1e" stroke-width="0.9"/><line x1="406" y1="76" x2="391" y2="76" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="412" y="80" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>20</tspan></text><line x1="406" y1="64" x2="396" y2="64" stroke="#1e1e1e" stroke-width="0.9"/><line x1="406" y1="52" x2="391" y2="52" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="412" y="56" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>30</tspan></text><line x1="406" y1="40" x2="396" y2="40" stroke="#1e1e1e" stroke-width="0.9"/><line x1="406" y1="28" x2="391" y2="28" stroke="#1e1e1e" stroke-width="0.9"/><text xml:space="preserve" x="412" y="32" font-size="11" text-anchor="start" fill="#1e1e1e"><tspan>40</tspan></text><rect x="374" y="97" width="24" height="26" rx="2" fill="#bdbdbd" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="396" y="142" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>3. lire </tspan><tspan font-style="italic">V</tspan><tspan dy="3" font-size="9">eau + objet</tspan><tspan dy="-3"> = 25 mL</tspan></text><text xml:space="preserve" x="500" y="46" font-size="13.5" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">V</tspan><tspan dy="3.2" font-size="9.7">objet</tspan><tspan dy="-3.2"> = 25 − 20 = 5 mL</tspan></text><text xml:space="preserve" x="500" y="72" font-size="13.5" text-anchor="start" fill="#b85c12" font-weight="bold"><tspan font-style="italic">ρ</tspan><tspan> = 39,5 / 5 = 7,9 g/mL</tspan></text><text xml:space="preserve" x="500" y="96" font-size="13" text-anchor="start" fill="#1e1e1e" font-weight="bold"><tspan>l'objet est en fer</tspan></text></svg></div><!--/schema-->
+    <h3 style="margin:22px 0 10px;">Flotte ou coule ?</h3>
+    <p class="course-text">Un objet flotte sur l'eau si sa masse volumique est inférieure à celle de l'eau (1,0 g/mL). Il coule si elle est supérieure.</p>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Mode libre : choisis une matière et règle la masse. Mode défi : calcule ρ = m/V d'un objet mystère, compare-le à 1,00 kg/L, puis prédis s'il flotte ou coule.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
@@ -237,32 +201,57 @@
   </section>
 
   <section>
-    <h2>g. La solubilité</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      La <strong>solubilité</strong> s d'une espèce chimique est la masse maximale m<sub>max</sub> que l'on peut dissoudre dans un litre de mélange. Lorsque cette limite est atteinte, la solution est dite <strong>saturée</strong>.
+    <h2>c. La solubilité</h2>
+    <p class="course-text">Le sel se <strong>dissout</strong> dans l'eau : il est <strong>soluble</strong>. L'eau est le <strong>solvant</strong>, le sel est le <strong>soluté</strong>, et le mélange obtenu est une <strong>solution</strong>.</p>
+    <div class="recall-box">
+      <span class="box-label">📌 À retenir</span>
+      Pour un solvant donné (ici l'eau) et à une température donnée, la masse de soluté que l'on peut dissoudre est <strong>limitée</strong>. Au-delà, la solution est <strong>saturée</strong> : le soluté en excès reste visible au fond du récipient. La masse maximale de soluté dissous est <strong>proportionnelle</strong> au volume de solvant.
     </div>
-    <div class="formula">s = <span class="frac"><span class="num">m<sub>max</sub></span><span class="den">V</span></span><div style="font-size:0.72em; color:var(--chalk-dim); margin-top:6px;">avec m<sub>max</sub> en g, V en L et s en g/L</div></div>
-    <div class="warning-box">
-      <span class="box-label">⚠️ Attention</span>
-      La solubilité dépend de la température.
-    </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Défi : dose précisément avec la cuillère pour atteindre exactement 360 g/L, sans dépasser !</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Choisis un volume d'eau, puis ajoute du sel jusqu'à ce qu'un dépôt reste visible au fond.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="slSvgCours"></svg>
+        <svg id="lsSvgCours"></svg>
       </div>
       <div class="anim-controls">
-        <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
-          <button class="scene4-go" id="slAddSmallCours">🥄 + 10 g</button>
-          <button class="scene4-go" id="slAddBigCours">🥄🥄 + 50 g</button>
-          <button id="slResetCours" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ls25Cours">25 mL d'eau</button>
+          <button class="toggle-btn" id="ls50Cours">50 mL</button>
+          <button class="toggle-btn" id="ls75Cours">75 mL</button>
         </div>
-        <div class="anim-readout" id="slReadoutCours"></div>
+        <div class="toggle-row scene4-choix">
+          <button class="scene4-go" id="lsPetitCours">🥄 + 1 g</button>
+          <button class="scene4-go" id="lsGrandCours">🥄 + 3 g</button>
+          <button id="lsResetCours" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
+        </div>
+        <div class="anim-readout" id="lsReadoutCours"></div>
       </div>
     </div>
-    <!--schema:sl1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 134" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="41" y="34.7" width="98" height="59.3" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><line x1="40" y1="34.7" x2="140" y2="34.7" stroke="#1e1e1e" stroke-width="1"/><path d="M36 18 L40 22 L40 94 L140 94 L140 22 L144 18" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="50.9" cy="53" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="108" cy="50.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="121" cy="55.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="48" cy="63.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="61.4" cy="44.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="70.9" cy="64.2" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="63.6" cy="81.5" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="72.8" cy="74.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="77.2" cy="48.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="84.4" cy="74.2" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="58.2" cy="65.6" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="117.5" cy="48.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="114.6" cy="78.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="96.9" cy="74.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="114.4" cy="87.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="87.1" cy="87.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="71.9" cy="82.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="56.1" cy="75.5" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="124.1" cy="68.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="131.2" cy="77.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><text xml:space="preserve" x="90" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">m</tspan><tspan> = 200 g</tspan></text><text xml:space="preserve" x="90" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>tout est dissous</tspan></text><text xml:space="preserve" x="90" y="127" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>non saturée</tspan></text><rect x="221" y="34.7" width="98" height="59.3" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><line x1="220" y1="34.7" x2="320" y2="34.7" stroke="#1e1e1e" stroke-width="1"/><path d="M216 18 L220 22 L220 94 L320 94 L320 22 L324 18" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="306.1" cy="57.5" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="305.8" cy="47.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="244.8" cy="50.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="297.7" cy="46.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="237.2" cy="78" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="266.2" cy="67.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="298" cy="60.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="268.4" cy="87.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="240" cy="60.1" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="244.1" cy="82.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="291.9" cy="72.6" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="264" cy="57.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="280.6" cy="50.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="273.8" cy="59" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="255.4" cy="51" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="263.4" cy="49.1" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="283.9" cy="82.1" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="269.1" cy="78.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="277.8" cy="76.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="229.6" cy="62.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="275.5" cy="66.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="260.1" cy="72.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="312.7" cy="69.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="292.9" cy="52.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="258.5" cy="82.2" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="272.2" cy="48" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="232.5" cy="52.6" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="251.7" cy="84.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="249.8" cy="66.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="299.2" cy="76" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="284.6" cy="68.2" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="256.8" cy="62.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="248" cy="73.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="229.6" cy="71.6" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="283.5" cy="58.5" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="237.9" cy="86.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="228.2" cy="78.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="241.4" cy="69.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><text xml:space="preserve" x="270" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">m</tspan><tspan> = 360 g</tspan></text><text xml:space="preserve" x="270" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>masse maximale dissoute</tspan></text><text xml:space="preserve" x="270" y="127" font-size="12.5" text-anchor="middle" fill="#2f7a5d" font-weight="bold"><tspan>saturée</tspan></text><rect x="401" y="34.7" width="98" height="59.3" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><line x1="400" y1="34.7" x2="500" y2="34.7" stroke="#1e1e1e" stroke-width="1"/><path d="M396 18 L400 22 L400 94 L500 94 L500 22 L504 18" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="433.5" cy="54.2" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="476.9" cy="66.6" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="487.5" cy="78" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="454.1" cy="81.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="410.8" cy="54" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="473.5" cy="44.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="487.3" cy="52.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="486.4" cy="67.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="481.5" cy="83.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="461.8" cy="46.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="415.2" cy="80" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="441.7" cy="79.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="443.3" cy="55.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="466.5" cy="71" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="430.8" cy="73.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="421.4" cy="65.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="427.3" cy="50.1" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="444.8" cy="70.8" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="454" cy="58.5" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="433.5" cy="63" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="469.3" cy="60" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="409.3" cy="74.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="417.4" cy="46.4" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="474.6" cy="52.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="456.8" cy="73.1" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="411.7" cy="67.6" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="461.2" cy="62.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="426" cy="58.1" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="474.9" cy="81.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="423.2" cy="78.7" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="416.5" cy="73" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="490.6" cy="59" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="453.8" cy="44.3" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="483.5" cy="45" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="457.3" cy="52" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="429" cy="82.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="479.7" cy="59.9" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="476.8" cy="74.6" r="2.4" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><path d="M422 93 Q442 80 452 83 Q468 82 480 93 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="450" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan font-style="italic">m</tspan><tspan> = 400 g</tspan></text><text xml:space="preserve" x="450" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>40 g ne se dissolvent plus</tspan></text><text xml:space="preserve" x="450" y="127" font-size="12.5" text-anchor="middle" fill="#b8412c" font-weight="bold"><tspan>saturée, avec un dépôt</tspan></text><text xml:space="preserve" x="536" y="48" font-size="12.5" text-anchor="start" fill="#1e1e1e" font-style="italic"><tspan>dans 1 L d'eau</tspan></text><text xml:space="preserve" x="536" y="70" font-size="14" text-anchor="start" fill="#1e1e1e"><tspan font-style="italic">s</tspan><tspan> = 360 / 1</tspan></text><text xml:space="preserve" x="536" y="90" font-size="14" text-anchor="start" fill="#b85c12" font-weight="bold"><tspan font-style="italic">s</tspan><tspan> = 360 g/L</tspan></text></svg></div><!--/schema-->
+    <!--schema:ls1--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 138" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="41" y="76" width="88" height="19" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><line x1="40" y1="76" x2="130" y2="76" stroke="#2f5f99" stroke-width="1.2"/><path d="M36 22 L40 26 L40 96 L130 96 L130 26 L134 22" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="63.7" cy="86.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="55.9" cy="84.6" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="123.9" cy="80.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="96.1" cy="82.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="81.3" cy="83" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="47.6" cy="81.1" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="75.6" cy="79.9" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="116.3" cy="83.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><path d="M70 95 Q84 89 100 95 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="85" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>25 mL d'eau</tspan></text><text xml:space="preserve" x="85" y="114" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>9 g de sel dissous</tspan></text><text xml:space="preserve" x="85" y="131" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>9 / 0,025 = 360 g/L</tspan></text><rect x="231" y="56" width="88" height="39" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><line x1="230" y1="56" x2="320" y2="56" stroke="#2f5f99" stroke-width="1.2"/><path d="M226 22 L230 26 L230 96 L320 96 L320 26 L324 22" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="264.2" cy="72.5" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="267.9" cy="77.4" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="256.2" cy="76.8" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="236.8" cy="67.5" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="262.1" cy="63" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="294" cy="67.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="297.6" cy="85.8" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="255.8" cy="84" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="299" cy="77.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="284.9" cy="67.3" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="253.5" cy="67.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="286.2" cy="85.6" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="312" cy="82.3" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="241.1" cy="78.6" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="292.8" cy="59.4" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="307.7" cy="72.3" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><path d="M260 95 Q274 89 290 95 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="275" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>50 mL d'eau</tspan></text><text xml:space="preserve" x="275" y="114" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>18 g de sel dissous</tspan></text><text xml:space="preserve" x="275" y="131" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>18 / 0,050 = 360 g/L</tspan></text><rect x="421" y="36" width="88" height="59" rx="0" fill="#d6e4f4" stroke="none" stroke-width="0"/><line x1="420" y1="36" x2="510" y2="36" stroke="#2f5f99" stroke-width="1.2"/><path d="M416 22 L420 26 L420 96 L510 96 L510 26 L514 22" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><circle cx="481.6" cy="79.3" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="440.2" cy="86.9" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="441.1" cy="71.2" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="433.2" cy="75.4" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="460.4" cy="80.6" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="503.1" cy="44.5" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="466.3" cy="85" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="483.7" cy="60.3" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="449.8" cy="84.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="491.8" cy="46.6" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="451.5" cy="53.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="468.3" cy="56.6" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="495.7" cy="83.4" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="431.4" cy="43.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="489.9" cy="86.6" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="433.3" cy="62.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="438" cy="45.9" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="463.4" cy="71.2" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="476.6" cy="57.8" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="445.5" cy="47.9" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="455" cy="41.8" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="461.2" cy="54" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="428.9" cy="86.5" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><circle cx="468" cy="66.7" r="2.3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="0.5"/><path d="M450 95 Q464 89 480 95 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/><text xml:space="preserve" x="465" y="14" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>75 mL d'eau</tspan></text><text xml:space="preserve" x="465" y="114" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>27 g de sel dissous</tspan></text><text xml:space="preserve" x="465" y="131" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>27 / 0,075 = 360 g/L</tspan></text><text xml:space="preserve" x="620" y="44" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>petit dépôt visible :</tspan></text><text xml:space="preserve" x="620" y="61" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>solution saturée</tspan></text><text xml:space="preserve" x="620" y="88" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>la masse dissoute est</tspan></text><text xml:space="preserve" x="620" y="105" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>proportionnelle au volume</tspan></text></svg></div><!--/schema-->
+    <div class="definition-box">
+      <span class="box-label">📘 Définition</span>
+      La <strong>solubilité</strong> <em>s</em> d'un soluté est la masse maximale de ce soluté que l'on peut dissoudre dans <strong>1 L</strong> de solvant.
+    </div>
+    <div class="formula">s = <span class="frac"><span class="num">m<sub>max</sub></span><span class="den">V</span></span><div style="font-size:0.72em; color:var(--chalk-dim); margin-top:6px; white-space:normal; line-height:1.4;">avec m<sub>max</sub> en g, V en L et s en g/L ; donc m<sub>max</sub> = s × V et V = m<sub>max</sub> / s</div></div>
+    <p class="course-text">La solubilité du sel de table dans l'eau est d'environ 360 g/L à température ambiante.</p>
+    <div class="warning-box">
+      <span class="box-label">⚠️ Attention</span>
+      Avec trois fois plus d'eau, on dissout trois fois plus de sel, mais la <strong>solubilité reste la même</strong>. Pense à convertir les mL en L : 250 mL = 0,250 L.
+    </div>
+  </section>
+
+  <section>
+    <h2>d. Méthode : répondre à une question de calcul</h2>
+    <p class="course-text">Quelle masse maximale de sel peut-on dissoudre dans 250 mL d'eau ?</p>
+    <div style="overflow-x:auto; margin:14px 0; width:0; min-width:100%;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
+        <tr style="border-bottom:1px solid var(--line);"><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">Étape</th><th style="text-align:left; padding:9px 8px; color:var(--teal); font-family:var(--font-display);">Exemple</th></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:9px 8px;"><strong>1. On cherche</strong></td><td style="padding:9px 8px;">On cherche la masse maximale de sel m<sub>max</sub>.</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:9px 8px;"><strong>2. On sait que</strong></td><td style="padding:9px 8px;">s = 360 g/L ; V = 250 mL = 0,250 L</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:9px 8px;"><strong>3. Formule</strong></td><td style="padding:9px 8px;">m<sub>max</sub> = s × V</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:9px 8px;"><strong>4. Calcul</strong></td><td style="padding:9px 8px;">m<sub>max</sub> = 360 × 0,250 = 90 g</td></tr>
+        <tr style="border-bottom:1px solid var(--line);"><td style="padding:9px 8px;"><strong>5. Phrase réponse</strong></td><td style="padding:9px 8px;">On peut dissoudre au maximum 90 g de sel dans 250 mL d'eau.</td></tr>
+      </table>
+    </div>
   </section>
 
 </div>
@@ -276,45 +265,30 @@
     <h2>Cours à trous</h2>
     <div class="course-text" id="courseText">
 
-      <h3>a. Les états de la matière</h3>
+      <h3>a. La composition de l'air</h3>
       <p>
-        Dans un solide, les particules sont <input class="blank" data-answer="fixes" size="10"> les unes par rapport aux autres. Dans un liquide et un gaz, elles peuvent se <input class="blank" data-answer="déplacer|deplacer" size="12">.
-      </p>
-      <p>
-        Un solide et un liquide ont un volume <input class="blank" data-answer="propre" size="10">. Un gaz n'a pas de volume propre : il est <input class="blank" data-answer="compressible" size="16">.
+        L'air est un <input class="blank" data-answer="mélange|melange" size="11"> de gaz. Il contient environ <input class="blank" data-answer="78" size="6"> % de diazote et <input class="blank" data-answer="21" size="6"> % de <input class="blank" data-answer="dioxygène|dioxygene" size="13">, le gaz utilisé pour la respiration et les combustions.
       </p>
 
-      <h3>b. Corps purs et mélanges</h3>
+      <h3>b. La masse volumique</h3>
       <p>
-        Un <input class="blank" data-answer="corps pur" size="12"> est constitué d'une seule espèce chimique. Un <input class="blank" data-answer="mélange|melange" size="12"> est constitué de plusieurs espèces différentes.
+        La masse volumique d'un matériau est le rapport entre la <input class="blank" data-answer="masse" size="9"> d'un échantillon et son <input class="blank" data-answer="volume" size="10">. Elle permet d'<input class="blank" data-answer="identifier" size="14"> un matériau.
+      </p>
+      <p>
+        Pour mesurer le volume d'un solide, on l'immerge dans une <input class="blank" data-answer="éprouvette|eprouvette" size="14"> graduée.
       </p>
 
-      <h3>c. Changements d'état : masse et volume</h3>
+      <h3>c. La solubilité</h3>
       <p>
-        Lors d'un changement d'état, la <input class="blank" data-answer="masse" size="10"> est conservée, mais le <input class="blank" data-answer="volume" size="10"> peut varier.
+        Le sel est le <input class="blank" data-answer="soluté|solute" size="10">, l'eau est le <input class="blank" data-answer="solvant" size="11">, et le mélange obtenu est une <input class="blank" data-answer="solution" size="12">.
+      </p>
+      <p>
+        Quand le sel ne se dissout plus, la solution est <input class="blank" data-answer="saturée|saturee" size="11">. La masse maximale de sel dissous est <input class="blank" data-answer="proportionnelle" size="19"> au volume d'eau.
+      </p>
+      <p>
+        La solubilité s'exprime en <input class="blank" data-answer="g/L" size="7">. Pour le sel dans l'eau, elle vaut environ <input class="blank" data-answer="360" size="7"> g/L.
       </p>
 
-      <h3>d. Changements d'état et température</h3>
-      <p>
-        Lors du changement d'état d'un corps pur, la température reste <input class="blank" data-answer="constante" size="14"> (un palier apparaît sur la courbe). Ce n'est pas le cas pour un <input class="blank" data-answer="mélange|melange" size="12">.
-      </p>
-
-      <h3>e. La composition de l'air</h3>
-      <p>
-        L'air contient environ <input class="blank" data-answer="78" size="6">% de diazote et <input class="blank" data-answer="21" size="6">% de dioxygène. Seul le <input class="blank" data-answer="dioxygène|dioxygene" size="14"> est indispensable à la respiration.
-      </p>
-
-      <h3>f. La masse volumique</h3>
-      <div class="formula">ρ = <span class="frac"><span class="num">m</span><span class="den">V</span></span></div>
-      <p>
-        Un corps de masse volumique inférieure à celle de l'eau <input class="blank" data-answer="flotte" size="10"> sur l'eau. Un corps de masse volumique supérieure <input class="blank" data-answer="coule" size="10"> dans l'eau.
-      </p>
-
-      <h3>g. La solubilité</h3>
-      <div class="formula">s = <span class="frac"><span class="num">m<sub>max</sub></span><span class="den">V</span></span></div>
-      <p>
-        Quand la limite de dissolution est atteinte, on dit que la solution est <input class="blank" data-answer="saturée|saturee" size="14">. La solubilité dépend de la <input class="blank" data-answer="température|temperature" size="16">.
-      </p>
 
     </div>
 
@@ -323,80 +297,23 @@
   </section>
 
   <section>
-    <h2>Les états de la matière</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis un état, puis pousse le piston de la seringue : observe si tu peux comprimer la matière !</p>
+    <h2>L'expérience de Lavoisier</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Suis les étapes de l'expérience et observe le volume de gaz sous la cloche.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="smSvg"></svg>
+        <svg id="lvSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="smSolide">Solide</button>
-          <button class="toggle-btn" id="smLiquide">Liquide</button>
-          <button class="toggle-btn" id="smGaz">Gaz</button>
+          <button class="toggle-btn" id="lv1">1. Au départ</button>
+          <button class="toggle-btn" id="lv2">2. Chauffer 12 jours</button>
+          <button class="toggle-btn" id="lv3">3. Tester le gaz restant</button>
+          <button class="toggle-btn" id="lv4">4. Chauffer l'oxyde</button>
         </div>
-        <label>Pousse le piston</label>
-        <input type="range" id="smPiston" min="0" max="100" value="0" step="2">
-        <div class="anim-readout" id="smReadout"></div>
+        <div class="anim-readout" id="lvReadout"></div>
       </div>
     </div>
-    <div class="activity-block"><div id="actStatesOfMatter"></div></div>
-  </section>
-
-  <section>
-    <h2>Corps purs et mélanges</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Glisse chaque forme dans le bon récipient pour séparer le mélange en deux corps purs.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="pmSvg"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="pmPure">🔀 Nouveau mélange</button>
-          <button class="toggle-btn" id="pmMix">↺ Réinitialiser</button>
-        </div>
-        <div class="anim-readout" id="pmReadout"></div>
-      </div>
-    </div>
-    <div class="activity-block"><div id="actPureOrMixture"></div></div>
-  </section>
-
-  <section>
-    <h2>Changements d'état : masse et volume</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Fais avancer la fusion : observe la masse (fixe) et le volume (qui change).</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="cvSvg"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>Avancement de la fusion</label>
-        <input type="range" id="cvProgress" min="0" max="100" value="0" step="5">
-        <div class="anim-readout" id="cvReadout"></div>
-      </div>
-    </div>
-    <div class="activity-block"><div id="actStateChangeMassVolume"></div></div>
-  </section>
-
-  <section>
-    <h2>Changements d'état et température</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Maintiens le bouton 🔥 appuyé pour chauffer : observe le thermomètre et la courbe se tracer en temps réel.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="ctSvg"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="ctPure">Corps pur</button>
-          <button class="toggle-btn" id="ctMix">Mélange</button>
-        </div>
-        <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
-          <button class="scene4-go" id="ctHeatBtn">🔥 Maintenir pour chauffer</button>
-          <button id="ctResetBtn" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
-        </div>
-        <div class="anim-readout" id="ctReadout"></div>
-      </div>
-    </div>
-    <div class="activity-block"><div id="actStateChangeTemperature"></div></div>
+    <div class="activity-block"><div id="actLv"></div></div>
   </section>
 
   <section>
@@ -415,11 +332,54 @@
         <div class="anim-readout" id="acReadout"></div>
       </div>
     </div>
-    <div class="activity-block"><div id="actAirComposition"></div></div>
+    <div class="activity-block"><div id="actAc"></div></div>
   </section>
 
   <section>
-    <h2>La masse volumique</h2>
+    <h2>Corps pur ou mélange ?</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Glisse chaque forme dans le bon récipient pour séparer le mélange en deux corps purs.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="pmSvg"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="pmPure">🔀 Nouveau mélange</button>
+          <button class="toggle-btn" id="pmMix">↺ Réinitialiser</button>
+        </div>
+        <div class="anim-readout" id="pmReadout"></div>
+      </div>
+    </div>
+    <div class="activity-block"><div id="actPm"></div></div>
+  </section>
+
+  <section>
+    <h2>Mesurer la masse volumique d'un solide</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Suis-je vraiment en or ? Pèse l'objet, immerge-le, calcule sa masse volumique et identifie le matériau.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="mvSvg"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="scene4-go" id="mvPeser">⚖️ Peser</button>
+          <button class="scene4-go" id="mvPlonger">💧 Immerger</button>
+          <button id="mvSuivant" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">🎲 Autre objet</button>
+        </div>
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="mvOr">or</button>
+          <button class="toggle-btn" id="mvArgent">argent</button>
+          <button class="toggle-btn" id="mvFer">fer</button>
+          <button class="toggle-btn" id="mvAlu">aluminium</button>
+        </div>
+        <div class="anim-readout" id="mvReadout"></div>
+      </div>
+    </div>
+    <div class="activity-block"><div id="actMv"></div></div>
+  </section>
+
+  <section>
+    <h2>Flotte ou coule ?</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Mode libre : choisis une matière et règle la masse. Mode défi : calcule ρ = m/V d'un objet mystère, compare-le à 1,00 kg/L, puis prédis s'il flotte ou coule.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
@@ -448,26 +408,31 @@
         <div class="anim-readout" id="vmReadout"></div>
       </div>
     </div>
-    <div class="activity-block"><div id="actVolumicMass"></div></div>
+    <div class="activity-block"><div id="actVm"></div></div>
   </section>
 
   <section>
-    <h2>La solubilité</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Défi : dose précisément avec la cuillère pour atteindre exactement 360 g/L, sans dépasser !</p>
+    <h2>La limite du sel</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis un volume d'eau, puis ajoute du sel jusqu'à ce qu'un dépôt reste visible au fond.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="slSvg"></svg>
+        <svg id="lsSvg"></svg>
       </div>
       <div class="anim-controls">
-        <div class="actions" style="justify-content:flex-start; margin-bottom:10px;">
-          <button class="scene4-go" id="slAddSmall">🥄 + 10 g</button>
-          <button class="scene4-go" id="slAddBig">🥄🥄 + 50 g</button>
-          <button id="slReset" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="ls25">25 mL d'eau</button>
+          <button class="toggle-btn" id="ls50">50 mL</button>
+          <button class="toggle-btn" id="ls75">75 mL</button>
         </div>
-        <div class="anim-readout" id="slReadout"></div>
+        <div class="toggle-row scene4-choix">
+          <button class="scene4-go" id="lsPetit">🥄 + 1 g</button>
+          <button class="scene4-go" id="lsGrand">🥄 + 3 g</button>
+          <button id="lsReset" style="background:transparent; border:1px solid var(--line); color:var(--chalk-dim);">↺ Recommencer</button>
+        </div>
+        <div class="anim-readout" id="lsReadout"></div>
       </div>
     </div>
-    <div class="activity-block"><div id="actSolubility"></div></div>
+    <div class="activity-block"><div id="actLs"></div></div>
   </section>
 
 </div>
@@ -487,12 +452,13 @@
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">États de la matière</td><td style="padding:10px 8px; color:var(--chalk-dim);">solide : forme et volume propres • liquide : volume propre seulement • gaz : ni l'un ni l'autre, compressible</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Corps pur / mélange</td><td style="padding:10px 8px; color:var(--chalk-dim);">particules identiques (corps pur) ou différentes (mélange)</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Changement d'état</td><td style="padding:10px 8px; color:var(--chalk-dim);">masse conservée, volume peut varier ; température constante pour un corps pur</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Composition de l'air</td><td style="padding:10px 8px; color:var(--chalk-dim);">78 % N₂, 21 % O₂, 1 % autres — seul O₂ utile à la respiration</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Masse volumique</td><td style="padding:10px 8px; color:var(--chalk-dim);">ρ = m/V (kg/L) ; ρ &lt; 1,00 → flotte ; ρ &gt; 1,00 → coule</td></tr>
-          <tr><td style="padding:10px 8px;">Solubilité</td><td style="padding:10px 8px; color:var(--chalk-dim);">s = m<sub>max</sub>/V (g/L) ; dépend de la température</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Composition de l'air</td><td style="padding:10px 8px; color:var(--chalk-dim);">mélange : 78 % de diazote, 21 % de dioxygène, 1 % autres gaz</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Masse volumique</td><td style="padding:10px 8px; color:var(--chalk-dim);">ρ = m/V, en g/mL ou en kg/L ; permet d'identifier un matériau</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Mesurer un volume</td><td style="padding:10px 8px; color:var(--chalk-dim);">V objet = V (eau + objet) − V (eau)</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Flotte ou coule</td><td style="padding:10px 8px; color:var(--chalk-dim);">ρ &lt; 1,0 g/mL : flotte sur l'eau • ρ &gt; 1,0 g/mL : coule</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Solution</td><td style="padding:10px 8px; color:var(--chalk-dim);">solvant (eau) + soluté (sel) ; saturée quand un dépôt reste visible</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Solubilité</td><td style="padding:10px 8px; color:var(--chalk-dim);">s = m<sub>max</sub>/V, en g/L ; sel dans l'eau : 360 g/L</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Rédiger un calcul</td><td style="padding:10px 8px; color:var(--chalk-dim);">on cherche • on sait que • formule • calcul • phrase réponse</td></tr>
         </tbody>
       </table>
     </div>
@@ -501,7 +467,7 @@
 
 </main>
 
-<footer>Chapitre 1. Constitution de la matière (4ème).</footer>
+<footer>Chapitre 1. Composition de l'air et masse volumique (4ème).</footer>
 
 <script>
 /* ---------- Correction du texte à trous (mode entraînement) ---------- */
@@ -529,92 +495,87 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
     }
   });
   document.getElementById("scoreLine").textContent = `${correct} / ${blanks.length} bonnes réponses`;
-  if (correct === blanks.length) ProgressStore.record("ch1-4eme", "trous-complet", true);
+  if (correct === blanks.length) ProgressStore.record("ch1-air-4eme", "trous-complet", true);
 });
 
 /* ---------- Animations — instance "Cours" (exploration libre) ---------- */
-initSyringeCompressibility({ svgId: "smSvgCours", readoutId: "smReadoutCours", buttonIds: ["smSolideCours", "smLiquideCours", "smGazCours"], rangeId: "smPistonCours" });
-initSortingGame({ svgId: "pmSvgCours", readoutId: "pmReadoutCours", shuffleBtnId: "pmPureCours", resetBtnId: "pmMixCours" });
-initStateChangeMassVolume({ svgId: "cvSvgCours", progressRangeId: "cvProgressCours", readoutId: "cvReadoutCours" });
-initHeatingCurve({ svgId: "ctSvgCours", readoutId: "ctReadoutCours", btnPureId: "ctPureCours", btnMixId: "ctMixCours", heatBtnId: "ctHeatBtnCours", resetBtnId: "ctResetBtnCours" });
+initLavoisier({ svgId: "lvSvgCours", readoutId: "lvReadoutCours", buttonIds: ["lv1Cours", "lv2Cours", "lv3Cours", "lv4Cours"] });
 initAirComposition({ svgId: "acSvgCours", readoutId: "acReadoutCours", buttonIds: ["acN2Cours", "acO2Cours", "acAutresCours"] });
-initVolumicMass({ svgId: "vmSvgCours", mRangeId: "vmMCours", readoutId: "vmReadoutCours", buttonIds: ["vmBoisCours", "vmHuileCours", "vmAluCours", "vmFerCours"], modeLibreBtnId: "vmModeLibreCours", modeDefiBtnId: "vmModeDefiCours", sliderWrapId: "vmSliderWrapCours", materialButtonsWrapId: "vmMaterialButtonsWrapCours", defiControlsWrapId: "vmDefiControlsWrapCours", predictFloatBtnId: "vmPredictFloatCours", predictSinkBtnId: "vmPredictSinkCours", newChallengeBtnId: "vmNewChallengeCours" });
-initSolubility({ svgId: "slSvgCours", readoutId: "slReadoutCours", addSmallBtnId: "slAddSmallCours", addBigBtnId: "slAddBigCours", resetBtnId: "slResetCours" });
+initSortingGame({ svgId: "pmSvgCours", readoutId: "pmReadoutCours", shuffleBtnId: "pmPureCours", resetBtnId: "pmMixCours" });
+initMesureRho({ svgId: "mvSvgCours", readoutId: "mvReadoutCours", peserId: "mvPeserCours", plongerId: "mvPlongerCours", suivantId: "mvSuivantCours", reponseIds: ["mvOrCours", "mvArgentCours", "mvFerCours", "mvAluCours"] });
+initVolumicMass({ svgId: "vmSvgCours", readoutId: "vmReadoutCours", mRangeId: "vmMCours", buttonIds: ["vmBoisCours", "vmHuileCours", "vmAluCours", "vmFerCours"], modeLibreBtnId: "vmModeLibreCours", modeDefiBtnId: "vmModeDefiCours", sliderWrapId: "vmSliderWrapCours", materialButtonsWrapId: "vmMaterialButtonsWrapCours", defiControlsWrapId: "vmDefiControlsWrapCours", predictFloatBtnId: "vmPredictFloatCours", predictSinkBtnId: "vmPredictSinkCours", newChallengeBtnId: "vmNewChallengeCours" });
+initLimiteSel({ svgId: "lsSvgCours", readoutId: "lsReadoutCours", volumeIds: ["ls25Cours", "ls50Cours", "ls75Cours"], petitId: "lsPetitCours", grandId: "lsGrandCours", resetId: "lsResetCours" });
 
 /* ---------- Animations — instance "Entraînement" (avec activité) ---------- */
-initSyringeCompressibility({ svgId: "smSvg", readoutId: "smReadout", buttonIds: ["smSolide", "smLiquide", "smGaz"], rangeId: "smPiston" });
-initSortingGame({ svgId: "pmSvg", readoutId: "pmReadout", shuffleBtnId: "pmPure", resetBtnId: "pmMix" });
-initStateChangeMassVolume({ svgId: "cvSvg", progressRangeId: "cvProgress", readoutId: "cvReadout" });
-initHeatingCurve({ svgId: "ctSvg", readoutId: "ctReadout", btnPureId: "ctPure", btnMixId: "ctMix", heatBtnId: "ctHeatBtn", resetBtnId: "ctResetBtn" });
+initLavoisier({ svgId: "lvSvg", readoutId: "lvReadout", buttonIds: ["lv1", "lv2", "lv3", "lv4"] });
 initAirComposition({ svgId: "acSvg", readoutId: "acReadout", buttonIds: ["acN2", "acO2", "acAutres"] });
-initVolumicMass({ svgId: "vmSvg", mRangeId: "vmM", readoutId: "vmReadout", buttonIds: ["vmBois", "vmHuile", "vmAlu", "vmFer"], modeLibreBtnId: "vmModeLibre", modeDefiBtnId: "vmModeDefi", sliderWrapId: "vmSliderWrap", materialButtonsWrapId: "vmMaterialButtonsWrap", defiControlsWrapId: "vmDefiControlsWrap", predictFloatBtnId: "vmPredictFloat", predictSinkBtnId: "vmPredictSink", newChallengeBtnId: "vmNewChallenge" });
-initSolubility({ svgId: "slSvg", readoutId: "slReadout", addSmallBtnId: "slAddSmall", addBigBtnId: "slAddBig", resetBtnId: "slReset" });
+initSortingGame({ svgId: "pmSvg", readoutId: "pmReadout", shuffleBtnId: "pmPure", resetBtnId: "pmMix" });
+initMesureRho({ svgId: "mvSvg", readoutId: "mvReadout", peserId: "mvPeser", plongerId: "mvPlonger", suivantId: "mvSuivant", reponseIds: ["mvOr", "mvArgent", "mvFer", "mvAlu"] });
+initVolumicMass({ svgId: "vmSvg", readoutId: "vmReadout", mRangeId: "vmM", buttonIds: ["vmBois", "vmHuile", "vmAlu", "vmFer"], modeLibreBtnId: "vmModeLibre", modeDefiBtnId: "vmModeDefi", sliderWrapId: "vmSliderWrap", materialButtonsWrapId: "vmMaterialButtonsWrap", defiControlsWrapId: "vmDefiControlsWrap", predictFloatBtnId: "vmPredictFloat", predictSinkBtnId: "vmPredictSink", newChallengeBtnId: "vmNewChallenge" });
+initLimiteSel({ svgId: "lsSvg", readoutId: "lsReadout", volumeIds: ["ls25", "ls50", "ls75"], petitId: "lsPetit", grandId: "lsGrand", resetId: "lsReset" });
 
 /* ---------- Activités liées à chaque animation ---------- */
 initQCM({
-  containerId: "actStatesOfMatter", chapterId: "ch1-4eme", activityId: "qcm-states-of-matter",
-  prompt: "Dans quel état la matière est-elle compressible ?",
+  containerId: "actLv", chapterId: "ch1-air-4eme", activityId: "qcm-lavoisier",
+  prompt: "Lavoisier part de 0,8 L d'air et constate que 0,14 L de gaz a disparu. Quel pourcentage de dioxygène trouve-t-il ?",
   options: [
-    { text: "Le gaz", correct: true },
-    { text: "Le liquide", correct: false },
-    { text: "Le solide", correct: false }
+    { text: "0,14 / 0,8 × 100 = 17,5 %", correct: true },
+    { text: "0,8 / 0,14 × 100 = 571 %", correct: false },
+    { text: "0,8 − 0,14 = 66 %", correct: false }
   ],
-  explanation: "Seul le gaz est compressible : ses particules, très éloignées les unes des autres, peuvent se rapprocher."
+  explanation: "On divise le volume de dioxygène par le volume d'air, puis on multiplie par 100. La valeur admise aujourd'hui est 21 % : l'écart vient des incertitudes de mesure."
+});
+
+initEstimation({
+  containerId: "actAc", chapterId: "ch1-air-4eme", activityId: "est-air-composition",
+  prompt: "Quel est le pourcentage de dioxygène dans l'air (en %) ?",
+  answer: 21, tolerance: 1, unit: "%",
+  explanation: "L'air contient environ 21 % de dioxygène, 78 % de diazote et 1 % d'autres gaz."
 });
 
 initQCM({
-  containerId: "actPureOrMixture", chapterId: "ch1-4eme", activityId: "qcm-pure-or-mixture",
+  containerId: "actPm", chapterId: "ch1-air-4eme", activityId: "qcm-pure-or-mixture",
   prompt: "L'air que nous respirons est-il un corps pur ou un mélange ?",
   options: [
     { text: "Un mélange (diazote, dioxygène, autres gaz)", correct: true },
     { text: "Un corps pur", correct: false },
     { text: "Ni l'un ni l'autre", correct: false }
   ],
-  explanation: "L'air contient plusieurs espèces chimiques différentes (diazote, dioxygène...) : c'est un mélange."
-});
-
-initVraiFaux({
-  containerId: "actStateChangeMassVolume", chapterId: "ch1-4eme", activityId: "vf-state-change-mass-volume",
-  prompt: "Lorsque la glace fond, la masse de l'eau diminue.",
-  correct: false,
-  explanation: "Faux : la masse est conservée lors d'un changement d'état (le nombre de particules ne change pas). C'est le volume qui peut varier."
+  explanation: "L'air contient plusieurs gaz différents : c'est un mélange. Un corps pur ne pourrait pas être séparé en plusieurs constituants."
 });
 
 initQCM({
-  containerId: "actStateChangeTemperature", chapterId: "ch1-4eme", activityId: "qcm-state-change-temperature",
-  prompt: "Lors de la fusion d'un corps pur, que fait la température ?",
+  containerId: "actMv", chapterId: "ch1-air-4eme", activityId: "qcm-mesure-rho",
+  prompt: "Un objet a une masse de 54 g. Dans l'éprouvette, l'eau monte de 30 mL à 50 mL. Quelle est sa masse volumique ?",
   options: [
-    { text: "Elle reste constante (palier)", correct: true },
-    { text: "Elle augmente sans s'arrêter", correct: false },
-    { text: "Elle diminue puis augmente", correct: false }
+    { text: "54 / 20 = 2,7 g/mL", correct: true },
+    { text: "54 / 50 = 1,08 g/mL", correct: false },
+    { text: "20 / 54 = 0,37 g/mL", correct: false }
   ],
-  explanation: "Pendant tout le changement d'état d'un corps pur, la température reste constante : c'est un palier sur la courbe."
-});
-
-initEstimation({
-  containerId: "actAirComposition", chapterId: "ch1-4eme", activityId: "est-air-composition",
-  prompt: "Quel est le pourcentage de dioxygène dans l'air (en %) ?",
-  answer: 21, tolerance: 1, unit: "%",
-  explanation: "L'air contient environ 21 % de dioxygène (78 % de diazote et 1 % d'autres gaz)."
+  explanation: "Le volume de l'objet est 50 − 30 = 20 mL, donc ρ = m / V = 54 / 20 = 2,7 g/mL : c'est de l'aluminium."
 });
 
 initVraiFaux({
-  containerId: "actVolumicMass", chapterId: "ch1-4eme", activityId: "vf-volumic-mass",
+  containerId: "actVm", chapterId: "ch1-air-4eme", activityId: "vf-volumic-mass",
   prompt: "Un morceau de bois (ρ ≈ 0,60 kg/L) coule dans l'eau.",
   correct: false,
-  explanation: "Faux : la masse volumique du bois (0,60 kg/L) est inférieure à celle de l'eau (1,00 kg/L) : le bois flotte."
+  explanation: "Faux : la masse volumique du bois (0,60 kg/L) est inférieure à celle de l'eau (1,00 kg/L), donc le bois flotte."
 });
 
-initEstimation({
-  containerId: "actSolubility", chapterId: "ch1-4eme", activityId: "est-solubility",
-  prompt: "D'après ton expérience avec le bécher juste au-dessus : à partir de quelle masse dissoute (en g/L, pour 1 L d'eau) la solution devient-elle saturée ?",
-  answer: 360, tolerance: 5, unit: "g/L",
-  explanation: "s = m_max/V = 360/1 = 360 g/L : c'est la masse à partir de laquelle un dépôt apparaissait dans le bécher."
+initQCM({
+  containerId: "actLs", chapterId: "ch1-air-4eme", activityId: "qcm-solubilite",
+  prompt: "Avec trois fois plus d'eau, que devient la solubilité du sel ?",
+  options: [
+    { text: "Elle reste la même : 360 g/L", correct: true },
+    { text: "Elle est trois fois plus grande", correct: false },
+    { text: "Elle est trois fois plus petite", correct: false }
+  ],
+  explanation: "La masse maximale de sel dissous est trois fois plus grande, mais la solubilité (la masse maximale pour 1 L) ne change pas."
 });
 
 /* ---------- Onglets + barre de progression ---------- */
-initModeTabs("ch1-4eme");
-initProgressBar("ch1-4eme", 8); // texte à trous complet + 7 activités liées aux animations
+initModeTabs("ch1-air-4eme");
+initProgressBar("ch1-air-4eme", 7); // texte à trous complet + 6 activités liées aux animations
 </script>
 </body>
 </html>

@@ -26,7 +26,7 @@ Les PDF du dossier `imprimables/` sont générés à partir du panneau « Cours 
 
 - `schemas.py` : version fixe des animations, une fonction `fig(chapitre, clé, ancre, svg)` par schéma. `dessin.py` : outils (flèches, vecteurs, béchers, texte avec indices).
 - `schemas_1ere.py` : même chose pour la 1ère spé (réutilise les outils de `schemas.py`).
-- `schemas_4eme.py` : même chose pour la 4ème (un schéma par animation, mêmes situations et mêmes valeurs que `animations-chN-4eme.js` : si l'un change, changer l'autre).
+- `schemas_4eme.py` : même chose pour la 4ème (un schéma par animation, mêmes situations et mêmes valeurs que `animations-chN-4eme.js` : si l'un change, changer l'autre). Chapitres 1 à 3 : contenu réellement fait en classe (2026-2027). Univers et pH sont mis de côté dans `univers-4eme.html` et `ph-4eme.html`, non liés.
 - `python3 schemas.py`, `schemas_1ere.py` ou `schemas_4eme.py` réécrit dans les pages les blocs `<!--schema:clé-->…<!--/schema-->` (classe `print-only`, invisibles à l'écran). Ne pas modifier ces blocs à la main.
 - Ordre : modifier `schemas.py` ou la page, lancer `schemas.py`, puis `build.sh`, puis copier les PDF dans `imprimables/`.
 - `data-print-width="0.6"` sur un svg impose sa largeur ; `data-print-page="1"` sur un `<h2>` commence une nouvelle page.

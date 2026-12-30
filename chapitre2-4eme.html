@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapitre 2. Transformations chimiques (4ème)</title>
+<title>Chapitre 2. Atomes et molécules (4ème)</title>
 <link rel="stylesheet" href="styles.css?v=scenes2">
 <script src="animations-common.js"></script>
 <script src="animations-ch16.js?v=1"></script>
-<script src="animations-scenes-4eme.js?v=1"></script>
-<script src="animations-ch2-4eme.js?v=scenes2"></script>
+<script src="animations-scenes-4eme.js?v=2"></script>
+<script src="animations-ch2-4eme.js?v=classe1"></script>
 <script src="modules-common.js"></script>
 </head>
 <body>
@@ -23,7 +23,7 @@
 
 <header class="page-head">
   <div class="badge-inline chimie">Chimie</div>
-  <h1><span class="ch-num">Chapitre 2</span> Transformations chimiques</h1>
+  <h1><span class="ch-num">Chapitre 2</span> Atomes et molécules</h1>
 </header>
 
 <nav class="ressources seul" aria-label="Ressources du chapitre">
@@ -36,10 +36,10 @@
 <div class="progress-wrap">
   <div class="progress-label">
     <span>Progression du chapitre</span>
-    <span id="progressLabel_ch2-4eme">0 / 0 activités réussies</span>
+    <span id="progressLabel_ch2-atomes-4eme">0 / 0 activités réussies</span>
   </div>
   <div class="progress-bar-track">
-    <div class="progress-bar-fill" id="progressFill_ch2-4eme"></div>
+    <div class="progress-bar-fill" id="progressFill_ch2-atomes-4eme"></div>
   </div>
 </div>
 
@@ -61,44 +61,109 @@
     <div class="objectifs-box">
       <span class="box-label">🎯 Objectifs du chapitre</span>
       <ul>
-        <li>Distinguer transformation chimique et transformation physique</li>
-        <li>Connaître les signes d'une transformation chimique et la conservation de la masse</li>
-        <li>Reconnaître les espèces chimiques (atomes, molécules) et écrire une équation de réaction équilibrée</li>
-        <li>Savoir situer une solution sur l'échelle de pH</li>
+        <li>Savoir que la matière est constituée d'atomes, qui s'assemblent en molécules</li>
+        <li>Connaître le symbole et la couleur de H, C, O et N</li>
+        <li>Passer d'un modèle moléculaire à une formule, et inversement</li>
+        <li>Interpréter une transformation chimique comme une redistribution des atomes</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2>a. Transformation chimique ou transformation physique</h2>
+    <h2>1. Les atomes</h2>
+    <ul class="course-text" style="padding-left:1.3em;">
+      <li>Vers 400 av. J.-C., <strong>Démocrite</strong> : la matière est faite de grains insécables, « atomos ».</li>
+      <li>1808, <strong>Dalton</strong> : chaque élément est fait d'atomes identiques.</li>
+      <li>1811, <strong>Avogadro</strong> : les atomes s'assemblent en molécules.</li>
+    </ul>
     <div class="definition-box">
       <span class="box-label">📘 Définition</span>
-      Une <strong>espèce chimique</strong> est constituée de particules identiques. Au cours d'une <strong>transformation chimique</strong>, des espèces chimiques disparaissent et de nouvelles apparaissent. Au cours d'une <strong>transformation physique</strong>, les espèces chimiques restent les mêmes.
+      L'<strong>atome</strong> est la plus petite particule de matière. Sa taille est d'environ <strong>0,1 nanomètre</strong>, un dix-milliardième de mètre. Il en existe 118 sortes.
     </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les deux types de transformation.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Choisis un atome : observe son symbole, sa couleur et le nombre de liaisons qu'il forme.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="cpSvgCours"></svg>
+        <svg id="atSvgCours"></svg>
       </div>
       <div class="anim-controls">
         <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="cpPhysiqueCours">Transformation physique</button>
-          <button class="toggle-btn" id="cpChimiqueCours">Transformation chimique</button>
+          <button class="toggle-btn" id="atHCours">Hydrogène</button>
+          <button class="toggle-btn" id="atCCours">Carbone</button>
+          <button class="toggle-btn" id="atOCours">Oxygène</button>
+          <button class="toggle-btn" id="atNCours">Azote</button>
+          <button class="toggle-btn" id="atClCours">Chlore</button>
         </div>
-        <div class="anim-readout" id="cpReadoutCours"></div>
+        <div class="anim-readout" id="atReadoutCours"></div>
       </div>
     </div>
-    <!--schema:cp2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 184" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="1" y="1" width="342" height="134" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="172" y="18" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Transformation physique</tspan></text><g transform="translate(4 24)"><rect x="26" y="44" width="40" height="38" rx="5" fill="#f3f8fc" stroke="#2f5f99" stroke-width="1.5"/><path d="M38 52 l9 8 l-4 8" fill="none" stroke="#777777" stroke-width="1.1" stroke-linejoin="round"/><line x1="8" y1="83" x2="84" y2="83" stroke="#1e1e1e" stroke-width="1.6"/><line x1="62" y1="62" x2="113.1" y2="12.5" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><line x1="62" y1="62" x2="113.1" y2="75.5" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><circle cx="134" cy="44" r="38" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="102.7" cy="28.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="114.9" cy="28.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="108.8" cy="24" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="142.2" cy="13.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="130" cy="13.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="136.1" cy="18" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="153.1" cy="34.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="165.3" cy="34.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="159.2" cy="30" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="110.7" cy="45.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="98.5" cy="45.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="104.6" cy="50" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="124.7" cy="48.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="137" cy="48.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="130.8" cy="44" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="165.3" cy="51.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="153.1" cy="51.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="159.2" cy="56" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="113.2" cy="73.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="125.4" cy="73.7" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="119.3" cy="69" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="150.6" cy="67.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="138.4" cy="67.3" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="144.5" cy="72" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><line x1="180" y1="56" x2="196.4" y2="56" stroke="#1e1e1e" stroke-width="2"/><polygon points="202,56 194.7,52.7 194.7,59.3" fill="#1e1e1e"/><path d="M204 82 Q246 66 288 82 Z" fill="#d6e4f4" stroke="#2f5f99" stroke-width="1.4" stroke-linejoin="round"/><line x1="198" y1="83" x2="294" y2="83" stroke="#1e1e1e" stroke-width="1.6"/></g><circle cx="296" cy="56" r="38" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="265.9" cy="54.1" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="278.1" cy="54.1" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="272" cy="49.4" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="291.9" cy="40.1" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="295.1" cy="51.9" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="298" cy="44.7" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="322.8" cy="46.9" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="312.3" cy="53.2" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="320" cy="54.1" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="275.7" cy="70.5" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="266.8" cy="62.1" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="268" cy="69.7" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="294.3" cy="72.6" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="300" cy="61.8" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="293" cy="65" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="313" cy="77.6" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="325" cy="80.2" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="320" cy="74.4" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="277" cy="78.6" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="277.7" cy="90.9" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="282" cy="84.5" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="310.3" cy="80.5" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="298.7" cy="84.4" r="4.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="306" cy="86.8" r="6" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="90" y="127" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>glace : de l'eau</tspan></text><text xml:space="preserve" x="262" y="127" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>eau liquide : de l'eau</tspan></text><text xml:space="preserve" x="172" y="154" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>Mêmes molécules avant et après :</tspan></text><text xml:space="preserve" x="172" y="171" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>aucune nouvelle espèce chimique</tspan></text><g transform="translate(355 0)"><rect x="1" y="1" width="342" height="134" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="172" y="18" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Transformation chimique</tspan></text><g transform="translate(4 24)"><path d="M20 82 l4 -16 l16 -9 l18 4 l14 9 l2 12 Z" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><path d="M34 60 C22.3 60 26.2 47 34 34 C41.8 47 45.7 60 34 60 Z" fill="#fbe3cd" stroke="#b85c12" stroke-width="1.4" stroke-linejoin="round"/><path d="M58 58 C48.1 58 51.4 47 58 36 C64.6 47 67.9 58 58 58 Z" fill="#fbe3cd" stroke="#b85c12" stroke-width="1.4" stroke-linejoin="round"/><path d="M46 58 C28.9 58 34.6 39 46 20 C57.4 39 63.1 58 46 58 Z" fill="#fbe3cd" stroke="#b85c12" stroke-width="1.4" stroke-linejoin="round"/><line x1="62" y1="62" x2="113.1" y2="12.5" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><line x1="62" y1="62" x2="113.1" y2="75.5" stroke="#777777" stroke-width="1" stroke-dasharray="4 3"/><circle cx="134" cy="44" r="38" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="112.8" cy="21.1" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="123.2" cy="26.9" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="150.4" cy="22.3" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="153.6" cy="33.7" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="122" cy="54" r="7" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="138" cy="56" r="7" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="152.2" cy="58.8" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="163.8" cy="61.2" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><line x1="180" y1="56" x2="196.4" y2="56" stroke="#1e1e1e" stroke-width="2"/><polygon points="202,56 194.7,52.7 194.7,59.3" fill="#1e1e1e"/><path d="M227.0 82 l2.0 -8.0 l8.0 -4.5 l9.0 2.0 l7.0 4.5 l1.0 6.0 Z" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/></g><circle cx="296" cy="56" r="38" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.6"/><circle cx="279.6" cy="32.3" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="300.4" cy="43.7" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="290" cy="38" r="7" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="291" cy="76.6" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="313" cy="67.4" r="7" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><circle cx="302" cy="72" r="7" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="90" y="127" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>carbone + dioxygène</tspan></text><text xml:space="preserve" x="262" y="127" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>dioxyde de carbone</tspan></text><text xml:space="preserve" x="172" y="154" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>Atomes associés autrement :</tspan></text><text xml:space="preserve" x="172" y="171" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>une nouvelle espèce chimique apparaît</tspan></text></g></svg></div><!--/schema-->
+    <!--schema:at2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 134" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><line x1="70" y1="44" x2="102" y2="44" stroke="#1e1e1e" stroke-width="3"/><circle cx="70" cy="44" r="18" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="70" y="50" font-size="17" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><text xml:space="preserve" x="70" y="94" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>hydrogène</tspan></text><text xml:space="preserve" x="70" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>blanc</tspan></text><text xml:space="preserve" x="70" y="128" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>1 liaison</tspan></text><line x1="210" y1="44" x2="184.4" y2="63.2" stroke="#1e1e1e" stroke-width="3"/><line x1="210" y1="44" x2="235.6" y2="63.2" stroke="#1e1e1e" stroke-width="3"/><circle cx="210" cy="44" r="18" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="210" y="50" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><text xml:space="preserve" x="210" y="94" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>oxygène</tspan></text><text xml:space="preserve" x="210" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>rouge</tspan></text><text xml:space="preserve" x="210" y="128" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>2 liaisons</tspan></text><line x1="350" y1="44" x2="322.2" y2="60" stroke="#1e1e1e" stroke-width="3"/><line x1="350" y1="44" x2="377.8" y2="60" stroke="#1e1e1e" stroke-width="3"/><line x1="350" y1="44" x2="350" y2="12" stroke="#1e1e1e" stroke-width="3"/><circle cx="350" cy="44" r="18" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="350" y="50" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>N</tspan></text><text xml:space="preserve" x="350" y="94" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>azote</tspan></text><text xml:space="preserve" x="350" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>bleu</tspan></text><text xml:space="preserve" x="350" y="128" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>3 liaisons</tspan></text><line x1="490" y1="44" x2="490" y2="76" stroke="#1e1e1e" stroke-width="3"/><line x1="490" y1="44" x2="490" y2="12" stroke="#1e1e1e" stroke-width="3"/><line x1="490" y1="44" x2="522" y2="44" stroke="#1e1e1e" stroke-width="3"/><line x1="490" y1="44" x2="458" y2="44" stroke="#1e1e1e" stroke-width="3"/><circle cx="490" cy="44" r="18" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="490" y="50" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><text xml:space="preserve" x="490" y="94" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>carbone</tspan></text><text xml:space="preserve" x="490" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>noir</tspan></text><text xml:space="preserve" x="490" y="128" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>4 liaisons</tspan></text><line x1="630" y1="44" x2="662" y2="44" stroke="#1e1e1e" stroke-width="3"/><circle cx="630" cy="44" r="18" fill="#7fbf8f" stroke="#1e1e1e" stroke-width="1.4"/><text xml:space="preserve" x="630" y="50" font-size="17" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>Cl</tspan></text><text xml:space="preserve" x="630" y="94" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>chlore</tspan></text><text xml:space="preserve" x="630" y="111" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>vert</tspan></text><text xml:space="preserve" x="630" y="128" font-size="12.5" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>1 liaison</tspan></text></svg></div><!--/schema-->
+    <div class="recall-box">
+      <span class="box-label">📌 À retenir</span>
+      Un symbole s'écrit avec une lettre <strong>majuscule</strong>, parfois suivie d'une <strong>minuscule</strong>. Chaque atome forme toujours le même nombre de liaisons. Les boules colorées sont un <strong>modèle</strong> : les vrais atomes ne sont ni des billes, ni colorés.
+    </div>
   </section>
 
   <section>
-    <h2>b. Les signes d'une transformation chimique et la conservation de la masse</h2>
+    <h2>2. Les molécules</h2>
+    <div class="definition-box">
+      <span class="box-label">📘 Définition</span>
+      Une <strong>molécule</strong> est un assemblage d'atomes reliés entre eux par des <strong>liaisons chimiques</strong>.
+    </div>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les molécules : retrouve le lien entre le modèle et la formule.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="moSvgCours"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="moO2Cours">Dioxygène</button>
+          <button class="toggle-btn" id="moH2OCours">Eau</button>
+          <button class="toggle-btn" id="moCO2Cours">Dioxyde de carbone</button>
+          <button class="toggle-btn" id="moCH4Cours">Méthane</button>
+          <button class="toggle-btn" id="moN2Cours">Diazote</button>
+          <button class="toggle-btn" id="moNH3Cours">Ammoniac</button>
+        </div>
+        <div class="anim-readout" id="moReadoutCours"></div>
+      </div>
+    </div>
+    <!--schema:mo2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 148" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><line x1="60" y1="42.6" x2="100" y2="42.6" stroke="#1e1e1e" stroke-width="2.2"/><line x1="60" y1="49.4" x2="100" y2="49.4" stroke="#1e1e1e" stroke-width="2.2"/><circle cx="60" cy="46" r="14" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="60" y="50.6" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="100" cy="46" r="14" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="100" y="50.6" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><text xml:space="preserve" x="80" y="108" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>O</tspan><tspan dy="4.3" font-size="13">2</tspan></text><text xml:space="preserve" x="80" y="127" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>dioxygène</tspan></text><text xml:space="preserve" x="80" y="143" font-size="12" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>l'air qu'on respire</tspan></text><line x1="235" y1="38" x2="208" y2="60" stroke="#1e1e1e" stroke-width="3"/><line x1="235" y1="38" x2="262" y2="60" stroke="#1e1e1e" stroke-width="3"/><circle cx="235" cy="38" r="14" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="235" y="42.6" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="208" cy="60" r="11" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="208" y="64.6" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="262" cy="60" r="11" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="262" y="64.6" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><text xml:space="preserve" x="235" y="108" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan><tspan dy="4.3" font-size="13">2</tspan><tspan dy="-4.3">O</tspan></text><text xml:space="preserve" x="235" y="127" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>eau</tspan></text><text xml:space="preserve" x="235" y="143" font-size="12" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>le verre d'eau</tspan></text><line x1="420" y1="49.4" x2="380" y2="49.4" stroke="#1e1e1e" stroke-width="2.2"/><line x1="420" y1="42.6" x2="380" y2="42.6" stroke="#1e1e1e" stroke-width="2.2"/><line x1="420" y1="42.6" x2="460" y2="42.6" stroke="#1e1e1e" stroke-width="2.2"/><line x1="420" y1="49.4" x2="460" y2="49.4" stroke="#1e1e1e" stroke-width="2.2"/><circle cx="420" cy="46" r="14" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="420" y="50.6" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><circle cx="380" cy="46" r="14" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="380" y="50.6" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="460" cy="46" r="14" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="460" y="50.6" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><text xml:space="preserve" x="420" y="108" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>CO</tspan><tspan dy="4.3" font-size="13">2</tspan></text><text xml:space="preserve" x="420" y="127" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>dioxyde de carbone</tspan></text><text xml:space="preserve" x="420" y="143" font-size="12" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>les bulles d'un soda</tspan></text><line x1="610" y1="46" x2="610" y2="13" stroke="#1e1e1e" stroke-width="3"/><line x1="610" y1="46" x2="610" y2="79" stroke="#1e1e1e" stroke-width="3"/><line x1="610" y1="46" x2="577" y2="46" stroke="#1e1e1e" stroke-width="3"/><line x1="610" y1="46" x2="643" y2="46" stroke="#1e1e1e" stroke-width="3"/><circle cx="610" cy="46" r="14" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="610" y="50.6" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><circle cx="610" cy="13" r="11" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="610" y="17.6" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="610" cy="79" r="11" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="610" y="83.6" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="577" cy="46" r="11" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="577" y="50.6" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="643" cy="46" r="11" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="643" y="50.6" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><text xml:space="preserve" x="610" y="108" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>CH</tspan><tspan dy="4.3" font-size="13">4</tspan></text><text xml:space="preserve" x="610" y="127" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>méthane</tspan></text><text xml:space="preserve" x="610" y="143" font-size="12" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>la gazinière</tspan></text></svg></div><!--/schema-->
+    <p class="course-text">Dans O₂ et CO₂, les atomes sont reliés par des <strong>doubles liaisons</strong> : l'oxygène forme ainsi ses 2 liaisons. La molécule d'eau a une forme <strong>coudée</strong>.</p>
+    <h3 style="margin:22px 0 10px;">Lire une formule chimique</h3>
+    <p class="course-text">Le <strong>symbole</strong> indique la sorte d'atome. L'<strong>indice</strong> (petit chiffre en bas à droite) indique le nombre d'atomes. Sans indice, il y a un seul atome : H₂O contient 2 atomes d'hydrogène et 1 atome d'oxygène.</p>
+    <!--schema:li2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 100" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="110" y="62" font-size="52" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan><tspan dy="12.5" font-size="37.4">2</tspan><tspan dy="-12.5">O</tspan></text><path d="M110 78 L110 90 L176 90" fill="none" stroke="#b85c12" stroke-width="1.4" stroke-linejoin="round"/><text xml:space="preserve" x="182" y="94" font-size="13" text-anchor="start" fill="#b85c12"><tspan>indice 2 : deux atomes d'hydrogène</tspan></text><line x1="150" y1="30" x2="176" y2="22" stroke="#2f5f99" stroke-width="1.4"/><text xml:space="preserve" x="182" y="26" font-size="13" text-anchor="start" fill="#2f5f99"><tspan>pas d'indice après O : un seul atome d'oxygène</tspan></text><line x1="560" y1="39.2" x2="530.3" y2="63.4" stroke="#1e1e1e" stroke-width="3"/><line x1="560" y1="39.2" x2="589.7" y2="63.4" stroke="#1e1e1e" stroke-width="3"/><circle cx="560" cy="39.2" r="15.4" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="560" y="44.3" font-size="14.3" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="530.3" cy="63.4" r="12.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="530.3" y="68.5" font-size="14.3" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="589.7" cy="63.4" r="12.1" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="589.7" y="68.5" font-size="14.3" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text></svg></div><!--/schema-->
+    <div class="warning-box">
+      <span class="box-label">⚠️ Attention</span>
+      <strong>CO</strong> est une molécule : 1 carbone et 1 oxygène. <strong>Co</strong> est un seul atome : le cobalt. L'éthanol et le méthoxyméthane ont la même formule C₂H₆O, mais un agencement différent : ce sont deux molécules différentes.
+    </div>
+  </section>
+
+  <section>
+    <h2>3. La transformation chimique</h2>
+    <p class="course-text">Dans une gazinière, le méthane brûle avec le dioxygène de l'air. Il se forme du dioxyde de carbone et de l'eau.</p>
+    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Observe les atomes se séparer puis se réarranger. Compte-les de chaque côté.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="reSvgCours"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="reMethaneCours">Combustion du méthane</button>
+          <button class="toggle-btn" id="reSimpleCours">C + O₂ → CO₂</button>
+        </div>
+        <div class="anim-readout" id="reReadoutCours"></div>
+      </div>
+    </div>
+    <!--schema:re2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 176" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="1" y="18" width="196" height="118" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="99" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>1. Les réactifs</tspan></text><line x1="50" y1="76" x2="50" y2="52.2" stroke="#1e1e1e" stroke-width="3"/><line x1="50" y1="76" x2="50" y2="99.8" stroke="#1e1e1e" stroke-width="3"/><line x1="50" y1="76" x2="26.2" y2="76" stroke="#1e1e1e" stroke-width="3"/><line x1="50" y1="76" x2="73.8" y2="76" stroke="#1e1e1e" stroke-width="3"/><circle cx="50" cy="76" r="10.1" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="50" y="79.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><circle cx="50" cy="52.2" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="50" y="55.6" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="50" cy="99.8" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="50" y="103.1" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="26.2" cy="76" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="26.2" y="79.3" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="73.8" cy="76" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="73.8" y="79.3" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><line x1="127.6" y1="51.6" x2="156.4" y2="51.6" stroke="#1e1e1e" stroke-width="2.2"/><line x1="127.6" y1="56.4" x2="156.4" y2="56.4" stroke="#1e1e1e" stroke-width="2.2"/><circle cx="127.6" cy="54" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="127.6" y="57.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="156.4" cy="54" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="156.4" y="57.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><line x1="127.6" y1="97.6" x2="156.4" y2="97.6" stroke="#1e1e1e" stroke-width="2.2"/><line x1="127.6" y1="102.4" x2="156.4" y2="102.4" stroke="#1e1e1e" stroke-width="2.2"/><circle cx="127.6" cy="100" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="127.6" y="103.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="156.4" cy="100" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="156.4" y="103.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><line x1="203" y1="77" x2="235.4" y2="77" stroke="#1e1e1e" stroke-width="2"/><polygon points="241,77 233.7,73.7 233.7,80.3" fill="#1e1e1e"/><rect x="247" y="18" width="176" height="118" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="335" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>2. Les atomes séparés</tspan></text><circle cx="284" cy="48" r="10.1" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="284" y="51.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><circle cx="324" cy="42" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="324" y="45.3" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="358" cy="58" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="358" y="61.3" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="282" cy="86" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="282" y="89.3" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="356" cy="102" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="356" y="105.3" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="320" cy="74" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="320" y="77.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="388" cy="80" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="388" y="83.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="318" cy="112" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="318" y="115.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="284" cy="120" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="284" y="123.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><line x1="429" y1="77" x2="461.4" y2="77" stroke="#1e1e1e" stroke-width="2"/><polygon points="467,77 459.7,73.7 459.7,80.3" fill="#1e1e1e"/><rect x="473" y="18" width="226" height="118" rx="7" fill="#ffffff" stroke="#777777" stroke-width="1.1"/><text xml:space="preserve" x="586" y="12" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>3. Les produits</tspan></text><line x1="534" y1="79.4" x2="505.2" y2="79.4" stroke="#1e1e1e" stroke-width="2.2"/><line x1="534" y1="74.6" x2="505.2" y2="74.6" stroke="#1e1e1e" stroke-width="2.2"/><line x1="534" y1="74.6" x2="562.8" y2="74.6" stroke="#1e1e1e" stroke-width="2.2"/><line x1="534" y1="79.4" x2="562.8" y2="79.4" stroke="#1e1e1e" stroke-width="2.2"/><circle cx="534" cy="77" r="10.1" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="534" y="80.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><circle cx="505.2" cy="77" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="505.2" y="80.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="562.8" cy="77" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="562.8" y="80.3" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><line x1="640" y1="46.2" x2="620.6" y2="62.1" stroke="#1e1e1e" stroke-width="3"/><line x1="640" y1="46.2" x2="659.4" y2="62.1" stroke="#1e1e1e" stroke-width="3"/><circle cx="640" cy="46.2" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="640" y="49.6" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="620.6" cy="62.1" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="620.6" y="65.4" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="659.4" cy="62.1" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="659.4" y="65.4" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><line x1="640" y1="98.2" x2="620.6" y2="114.1" stroke="#1e1e1e" stroke-width="3"/><line x1="640" y1="98.2" x2="659.4" y2="114.1" stroke="#1e1e1e" stroke-width="3"/><circle cx="640" cy="98.2" r="10.1" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="640" y="101.6" font-size="9.36" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="620.6" cy="114.1" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="620.6" y="117.4" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="659.4" cy="114.1" r="7.9" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="659.4" y="117.4" font-size="9.36" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><text xml:space="preserve" x="99" y="155" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>1 méthane + 2 dioxygène</tspan></text><text xml:space="preserve" x="335" y="155" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>les liaisons se cassent</tspan></text><text xml:space="preserve" x="586" y="155" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>1 dioxyde de carbone + 2 eau</tspan></text><text xml:space="preserve" x="350" y="173" font-size="13" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>les mêmes atomes du début à la fin : 1 C, 4 H et 4 O</tspan></text></svg></div><!--/schema-->
+    <p class="course-text">Bilan : méthane + dioxygène → dioxyde de carbone + eau</p>
+    <div class="formula">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>
     <div class="recall-box">
       <span class="box-label">📌 À retenir</span>
-      Certains indices signalent une transformation chimique : formation d'un gaz, changement de couleur, variation de température ou de pH. Lors d'une transformation chimique, il y a <strong>conservation de la masse</strong> : la masse des produits formés est égale à la masse des réactifs consommés.
+      Au cours d'une transformation chimique, les atomes sont <strong>conservés</strong> : ils sont seulement <strong>réarrangés</strong>. Donc la <strong>masse totale se conserve</strong>. « Rien ne se perd, rien ne se crée, tout se transforme. » (d'après Lavoisier, 1789)
     </div>
-
+    <div class="method-box">
+      <span class="box-label">✏️ Exemple</span>
+      16 g de méthane réagissent avec 64 g de dioxygène : 80 g de réactifs. Il se forme 44 g de dioxyde de carbone et 36 g d'eau : 80 g de produits.
+    </div>
     <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre avant et pendant la réaction : observe la masse.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
@@ -115,80 +180,6 @@
     <!--schema:mc2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 184" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><text xml:space="preserve" x="170" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>avant</tspan></text><path d="M149 118 L139 140 Q136 147 143 147 L197 147 Q204 147 201 140 L191 118 Z" fill="#d6e4f4" stroke="#2f5f99" stroke-width="1" stroke-linejoin="round"/><path d="M164 78 L164 92 L139 138 Q135 148 143 148 L197 148 Q205 148 201 138 L176 92 L176 78" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><path d="M164 80 Q161 66 172 64 Q187 62 185 73 Q183 79 176 80 Z" fill="#f6d5cd" stroke="#b8412c" stroke-width="1.5" stroke-linejoin="round"/><rect x="118" y="149" width="104" height="5" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.2"/><path d="M128.4 154 L211.6 154 L218.88 179 L121.12 179 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><rect x="140" y="158" width="60" height="17" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="170" y="171" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>232,9 g</tspan></text><text xml:space="preserve" x="470" y="13" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>pendant la réaction</tspan></text><path d="M449 118 L439 140 Q436 147 443 147 L497 147 Q504 147 501 140 L491 118 Z" fill="#d6e4f4" stroke="#2f5f99" stroke-width="1" stroke-linejoin="round"/><path d="M464 78 L464 92 L439 138 Q435 148 443 148 L497 148 Q505 148 501 138 L476 92 L476 78" fill="none" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/><path d="M464 80 L466 72 Q446 60 450 42 Q454 24 470 24 Q486 24 490 42 Q494 60 474 72 L476 80 Z" fill="#f6d5cd" stroke="#b8412c" stroke-width="1.5" stroke-linejoin="round"/><circle cx="457.3" cy="124.1" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="465" cy="125.1" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="449.2" cy="130" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="490.1" cy="138" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="482.7" cy="126.4" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="471.8" cy="127.5" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="456.3" cy="140.5" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="460.9" cy="134.5" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="481.1" cy="139.1" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="488.2" cy="123.7" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="475.1" cy="135.4" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="493.9" cy="125.9" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="448.1" cy="135.9" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><circle cx="465.7" cy="140.9" r="2.4" fill="#ffffff" stroke="#1e1e1e" stroke-width="0.9"/><rect x="418" y="149" width="104" height="5" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1.2"/><path d="M428.4 154 L511.6 154 L518.88 179 L421.12 179 Z" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.3" stroke-linejoin="round"/><rect x="440" y="158" width="60" height="17" rx="2" fill="#e6e6e6" stroke="#1e1e1e" stroke-width="1"/><text xml:space="preserve" x="470" y="171" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>232,9 g</tspan></text><line x1="262" y1="120" x2="372.4" y2="120" stroke="#1e1e1e" stroke-width="2"/><polygon points="378,120 370.7,116.7 370.7,123.3" fill="#1e1e1e"/><text xml:space="preserve" x="320" y="110" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-style="italic"><tspan>réaction</tspan></text><text xml:space="preserve" x="320" y="140" font-size="13" text-anchor="middle" fill="#b85c12" font-weight="bold"><tspan>masse conservée</tspan></text><text xml:space="preserve" x="190" y="66" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan>poudre</tspan></text><text xml:space="preserve" x="212" y="134" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan>eau</tspan></text><text xml:space="preserve" x="500" y="46" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan>gaz formé, retenu par le ballon</tspan></text><text xml:space="preserve" x="512" y="134" font-size="12" text-anchor="start" fill="#1e1e1e"><tspan>bulles de gaz : un signe observable</tspan></text></svg></div><!--/schema-->
   </section>
 
-  <section>
-    <h2>c. Les espèces chimiques</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      Une espèce chimique peut être constituée d'<strong>atomes</strong> ou de <strong>molécules</strong>. Les molécules sont elles-mêmes constituées d'atomes. La <strong>formule chimique</strong> indique la nature et le nombre des atomes de la molécule.
-    </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre les 5 espèces chimiques courantes.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="csSvgCours"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="csO2Cours">Dioxygène</button>
-          <button class="toggle-btn" id="csH2Cours">Dihydrogène</button>
-          <button class="toggle-btn" id="csN2Cours">Diazote</button>
-          <button class="toggle-btn" id="csH2OCours">Eau</button>
-          <button class="toggle-btn" id="csCO2Cours">Dioxyde de carbone</button>
-        </div>
-        <div class="anim-readout" id="csReadoutCours"></div>
-      </div>
-    </div>
-    <!--schema:cs2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 118" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><circle cx="47.5" cy="42" r="17" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="47.5" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="76.5" cy="42" r="17" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="76.5" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><text xml:space="preserve" x="62" y="92" font-size="19" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>O</tspan><tspan dy="4.6" font-size="13.7">2</tspan></text><text xml:space="preserve" x="62" y="112" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>dioxygène</tspan></text><circle cx="171.5" cy="42" r="11.6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="171.5" y="46.2" font-size="12.138000000000002" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="192.5" cy="42" r="11.6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="192.5" y="46.2" font-size="12.138000000000002" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><text xml:space="preserve" x="182" y="92" font-size="19" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan><tspan dy="4.6" font-size="13.7">2</tspan></text><text xml:space="preserve" x="182" y="112" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>dihydrogène</tspan></text><circle cx="287.6" cy="42" r="17" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="287.6" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>N</tspan></text><circle cx="316.4" cy="42" r="17" fill="#2f5f99" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="316.4" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>N</tspan></text><text xml:space="preserve" x="302" y="92" font-size="19" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>N</tspan><tspan dy="4.6" font-size="13.7">2</tspan></text><text xml:space="preserve" x="302" y="112" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>diazote</tspan></text><circle cx="412.7" cy="55.3" r="11.6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="412.7" y="59.4" font-size="12.138000000000002" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="447.3" cy="55.3" r="11.6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="447.3" y="59.4" font-size="12.138000000000002" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="430" cy="42" r="17" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="430" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><text xml:space="preserve" x="430" y="92" font-size="19" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan><tspan dy="4.6" font-size="13.7">2</tspan><tspan dy="-4.6">O</tspan></text><text xml:space="preserve" x="430" y="112" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>eau</tspan></text><circle cx="563.1" cy="42" r="17" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="563.1" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="620.9" cy="42" r="17" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="620.9" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="592" cy="42" r="17" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="592" y="48.1" font-size="17.85" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><text xml:space="preserve" x="592" y="92" font-size="19" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>CO</tspan><tspan dy="4.6" font-size="13.7">2</tspan></text><text xml:space="preserve" x="592" y="112" font-size="12.5" text-anchor="middle" fill="#1e1e1e"><tspan>dioxyde de carbone</tspan></text></svg></div><!--/schema-->
-  </section>
-
-  <section>
-    <h2>d. Les équations de réaction</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      Une transformation chimique s'interprète, au niveau microscopique, comme une <strong>redistribution des atomes</strong>. L'équation d'une réaction chimique traduit la conservation et la redistribution des atomes : on doit avoir le <strong>même nombre d'atomes</strong> de chaque sorte du côté des réactifs et du côté des produits.
-    </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Bascule entre l'exemple simple et l'exemple du méthane.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="reSvgCours"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="reSimpleCours">C + O₂ → CO₂</button>
-          <button class="toggle-btn" id="reMethaneCours">Combustion du méthane</button>
-        </div>
-        <div class="anim-readout" id="reReadoutCours"></div>
-      </div>
-    </div>
-    <!--schema:re2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 190" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><circle cx="60" cy="26" r="12" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="60" y="30.3" font-size="12.600000000000001" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><text xml:space="preserve" x="110" y="31" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><circle cx="149.8" cy="26" r="12" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="149.8" y="30.3" font-size="12.600000000000001" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="170.2" cy="26" r="12" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="170.2" y="30.3" font-size="12.600000000000001" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><line x1="212" y1="26" x2="256.4" y2="26" stroke="#b85c12" stroke-width="2"/><polygon points="262,26 254.7,22.7 254.7,29.3" fill="#b85c12"/><circle cx="309.6" cy="26" r="12" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="309.6" y="30.3" font-size="12.600000000000001" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="350.4" cy="26" r="12" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="350.4" y="30.3" font-size="12.600000000000001" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="330" cy="26" r="12" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="330" y="30.3" font-size="12.600000000000001" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><text xml:space="preserve" x="60" y="62" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>C</tspan></text><text xml:space="preserve" x="110" y="62" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="160" y="62" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>O</tspan><tspan dy="4.3" font-size="13">2</tspan></text><text xml:space="preserve" x="237" y="62" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>→</tspan></text><text xml:space="preserve" x="330" y="62" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>CO</tspan><tspan dy="4.3" font-size="13">2</tspan></text><text xml:space="preserve" x="420" y="30" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>1 atome de carbone de chaque côté</tspan></text><text xml:space="preserve" x="420" y="50" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>2 atomes d'oxygène de chaque côté</tspan></text><line x1="20" y1="80" x2="680" y2="80" stroke="#bdbdbd" stroke-width="1"/><circle cx="47.4" cy="108.7" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="47.4" y="111.3" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="72.7" cy="108.7" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="72.7" y="111.3" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="47.4" cy="127.3" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="47.4" y="130" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="72.7" cy="127.3" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="72.7" y="130" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="60" cy="118" r="11" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="60" y="122" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><text xml:space="preserve" x="110" y="123" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><circle cx="150.7" cy="104" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="150.7" y="108" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="169.3" cy="104" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="169.3" y="108" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="150.7" cy="132" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="150.7" y="136" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="169.3" cy="132" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="169.3" y="136" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><line x1="200" y1="118" x2="234.4" y2="118" stroke="#b85c12" stroke-width="2"/><polygon points="240,118 232.7,114.7 232.7,121.3" fill="#b85c12"/><circle cx="271.3" cy="118" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="271.3" y="122" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="308.7" cy="118" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="308.7" y="122" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="290" cy="118" r="11" fill="#4a4a4a" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="290" y="122" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>C</tspan></text><text xml:space="preserve" x="334" y="123" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><circle cx="366.8" cy="106.6" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="366.8" y="109.3" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="389.2" cy="106.6" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="389.2" y="109.3" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="378" cy="98" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="378" y="102" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><circle cx="366.8" cy="138.6" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="366.8" y="141.3" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="389.2" cy="138.6" r="7.5" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="389.2" y="141.3" font-size="7.854000000000001" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>H</tspan></text><circle cx="378" cy="130" r="11" fill="#b8412c" stroke="#1e1e1e" stroke-width="1.2"/><text xml:space="preserve" x="378" y="134" font-size="11.55" text-anchor="middle" fill="#ffffff" font-weight="bold"><tspan>O</tspan></text><text xml:space="preserve" x="60" y="172" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>CH</tspan><tspan dy="4.3" font-size="13">4</tspan></text><text xml:space="preserve" x="110" y="172" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="160" y="172" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>2 O</tspan><tspan dy="4.3" font-size="13">2</tspan></text><text xml:space="preserve" x="220" y="172" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>→</tspan></text><text xml:space="preserve" x="290" y="172" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>CO</tspan><tspan dy="4.3" font-size="13">2</tspan></text><text xml:space="preserve" x="334" y="172" font-size="18" text-anchor="middle" fill="#1e1e1e"><tspan>+</tspan></text><text xml:space="preserve" x="378" y="172" font-size="18" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>2 H</tspan><tspan dy="4.3" font-size="13">2</tspan><tspan dy="-4.3">O</tspan></text><text xml:space="preserve" x="440" y="108" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>1 atome de carbone de chaque côté</tspan></text><text xml:space="preserve" x="440" y="128" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>4 atomes d'hydrogène de chaque côté</tspan></text><text xml:space="preserve" x="440" y="148" font-size="12.5" text-anchor="start" fill="#1e1e1e"><tspan>4 atomes d'oxygène de chaque côté</tspan></text></svg></div><!--/schema-->
-  </section>
-
-  <section>
-    <h2>e. Les propriétés acidobasiques</h2>
-    <div class="definition-box">
-      <span class="box-label">📘 Définition</span>
-      Le <strong>pH</strong> évalue l'acidité ou la basicité d'une solution. Sa valeur est comprise entre 0 et 14. Il se mesure avec un <strong>pH-mètre</strong> ou s'estime avec un <strong>papier indicateur</strong>.
-    </div>
-    <div class="recall-box">
-      <span class="box-label">📌 À retenir</span>
-      À 25 °C : pH &lt; 7 → solution acide. pH = 7 → solution neutre. pH &gt; 7 → solution basique.
-    </div>
-
-    <p class="course-text" style="color:var(--chalk-dim); font-size:0.95rem;">👉 Règle le pH : observe la couleur et la nature de la solution changer.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="phSvgCours"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>pH</label>
-        <input type="range" id="phRangeCours" min="0" max="14" value="7" step="0.5">
-        <div class="anim-readout" id="phReadoutCours"></div>
-      </div>
-    </div>
-    <!--schema:ph2--><div class="print-only"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 94" data-brut="1" data-print-width="1.00" role="img" aria-label="schéma" font-family="Latin Modern Roman,LMRoman,serif"><rect x="50" y="24" width="42.9" height="24" rx="0" fill="#d9695f" stroke="none" stroke-width="0"/><rect x="92.9" y="24" width="42.9" height="24" rx="0" fill="#df7f60" stroke="none" stroke-width="0"/><rect x="135.7" y="24" width="42.9" height="24" rx="0" fill="#e79a66" stroke="none" stroke-width="0"/><rect x="178.6" y="24" width="42.9" height="24" rx="0" fill="#eeb673" stroke="none" stroke-width="0"/><rect x="221.4" y="24" width="42.9" height="24" rx="0" fill="#f3d084" stroke="none" stroke-width="0"/><rect x="264.3" y="24" width="42.9" height="24" rx="0" fill="#e6da93" stroke="none" stroke-width="0"/><rect x="307.1" y="24" width="42.9" height="24" rx="0" fill="#c5d899" stroke="none" stroke-width="0"/><rect x="350" y="24" width="42.9" height="24" rx="0" fill="#8cc598" stroke="none" stroke-width="0"/><rect x="392.9" y="24" width="42.9" height="24" rx="0" fill="#7dbfab" stroke="none" stroke-width="0"/><rect x="435.7" y="24" width="42.9" height="24" rx="0" fill="#7bb3c4" stroke="none" stroke-width="0"/><rect x="478.6" y="24" width="42.9" height="24" rx="0" fill="#7fa3cc" stroke="none" stroke-width="0"/><rect x="521.4" y="24" width="42.9" height="24" rx="0" fill="#8b96cb" stroke="none" stroke-width="0"/><rect x="564.3" y="24" width="42.9" height="24" rx="0" fill="#958bc6" stroke="none" stroke-width="0"/><rect x="607.1" y="24" width="42.9" height="24" rx="0" fill="#9e80be" stroke="none" stroke-width="0"/><rect x="50" y="24" width="600" height="24" rx="0" fill="none" stroke="#1e1e1e" stroke-width="1.4"/><line x1="50" y1="48" x2="50" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="50" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>0</tspan></text><line x1="92.9" y1="48" x2="92.9" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="92.9" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>1</tspan></text><line x1="135.7" y1="48" x2="135.7" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="135.7" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>2</tspan></text><line x1="178.6" y1="48" x2="178.6" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="178.6" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>3</tspan></text><line x1="221.4" y1="48" x2="221.4" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="221.4" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>4</tspan></text><line x1="264.3" y1="48" x2="264.3" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="264.3" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>5</tspan></text><line x1="307.1" y1="48" x2="307.1" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="307.1" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>6</tspan></text><line x1="350" y1="48" x2="350" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="350" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>7</tspan></text><line x1="392.9" y1="48" x2="392.9" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="392.9" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>8</tspan></text><line x1="435.7" y1="48" x2="435.7" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="435.7" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>9</tspan></text><line x1="478.6" y1="48" x2="478.6" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="478.6" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>10</tspan></text><line x1="521.4" y1="48" x2="521.4" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="521.4" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>11</tspan></text><line x1="564.3" y1="48" x2="564.3" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="564.3" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>12</tspan></text><line x1="607.1" y1="48" x2="607.1" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="607.1" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>13</tspan></text><line x1="650" y1="48" x2="650" y2="54" stroke="#1e1e1e" stroke-width="1.3"/><text xml:space="preserve" x="650" y="68" font-size="13" text-anchor="middle" fill="#1e1e1e"><tspan>14</tspan></text><text xml:space="preserve" x="200" y="15" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>solution acide : pH &lt; 7</tspan></text><text xml:space="preserve" x="500" y="15" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>solution basique : pH &gt; 7</tspan></text><line x1="350" y1="6" x2="350" y2="18.1" stroke="#1e1e1e" stroke-width="1.6"/><polygon points="350,23 352.9,16.6 347.1,16.6" fill="#1e1e1e"/><text xml:space="preserve" x="350" y="88" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-weight="bold"><tspan>neutre</tspan></text><text xml:space="preserve" x="161.4" y="88" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>← de plus en plus acide</tspan></text><text xml:space="preserve" x="538.6" y="88" font-size="12" text-anchor="middle" fill="#1e1e1e"><tspan>de plus en plus basique →</tspan></text></svg></div><!--/schema-->
-  </section>
-
 </div>
 
 <!-- ================================================================ -->
@@ -200,36 +191,30 @@
     <h2>Cours à trous</h2>
     <div class="course-text" id="courseText">
 
-      <h3>a. Transformation chimique ou physique</h3>
+      <h3>1. Les atomes</h3>
       <p>
-        Une espèce chimique est constituée de particules <input class="blank" data-answer="identiques" size="14">.
+        La matière est constituée d'<input class="blank" data-answer="atomes" size="10">. Le symbole de l'oxygène est <input class="blank" data-answer="O" size="6">, celui de l'azote est <input class="blank" data-answer="N" size="6">.
       </p>
       <p>
-        Au cours d'une transformation <input class="blank" data-answer="chimique" size="12">, des espèces chimiques disparaissent et de nouvelles apparaissent. Au cours d'une transformation <input class="blank" data-answer="physique" size="12">, les espèces restent les mêmes.
-      </p>
-
-      <h3>b. Signes et conservation de la masse</h3>
-      <p>
-        Le signe d'une transformation chimique peut être la formation d'un <input class="blank" data-answer="gaz" size="8">, un changement de <input class="blank" data-answer="couleur" size="12">, ou une variation de température ou de pH.
-      </p>
-      <p>
-        Lors d'une transformation chimique, il y a conservation de la <input class="blank" data-answer="masse" size="10"> : la masse des produits formés est égale à la masse des réactifs <input class="blank" data-answer="consommés|consommes" size="14">.
+        Un symbole commence toujours par une lettre <input class="blank" data-answer="majuscule" size="13">. Les boules colorées sont un <input class="blank" data-answer="modèle|modele" size="10">.
       </p>
 
-      <h3>c. Les espèces chimiques</h3>
+      <h3>2. Les molécules</h3>
       <p>
-        Une espèce chimique peut être constituée d'atomes ou de <input class="blank" data-answer="molécules|molecules" size="14">. La <input class="blank" data-answer="formule chimique" size="18"> indique la nature et le nombre des atomes d'une molécule.
+        Une <input class="blank" data-answer="molécule|molecule" size="12"> est un assemblage d'atomes reliés par des <input class="blank" data-answer="liaisons" size="12"> chimiques.
+      </p>
+      <p>
+        Dans une formule, l'<input class="blank" data-answer="indice" size="10"> indique le nombre d'atomes. Une molécule d'eau contient <input class="blank" data-answer="2" size="6"> atomes d'hydrogène et <input class="blank" data-answer="1" size="6"> atome d'oxygène.
       </p>
 
-      <h3>d. Les équations de réaction</h3>
+      <h3>3. La transformation chimique</h3>
       <p>
-        Une transformation chimique s'interprète comme une <input class="blank" data-answer="redistribution" size="18"> des atomes. Dans l'équation d'une réaction, on doit avoir le même <input class="blank" data-answer="nombre" size="10"> d'atomes de chaque sorte des deux côtés.
+        Au cours d'une transformation chimique, les <input class="blank" data-answer="réactifs|reactifs" size="12"> disparaissent et les <input class="blank" data-answer="produits" size="12"> apparaissent.
+      </p>
+      <p>
+        Les atomes sont <input class="blank" data-answer="conservés|conserves" size="13"> : ils sont seulement réarrangés. Donc la <input class="blank" data-answer="masse" size="9"> totale se conserve.
       </p>
 
-      <h3>e. Les propriétés acidobasiques</h3>
-      <p>
-        À 25 °C, une solution de pH inférieur à 7 est <input class="blank" data-answer="acide" size="10">, une solution de pH supérieur à 7 est <input class="blank" data-answer="basique" size="12">, et une solution de pH égal à 7 est <input class="blank" data-answer="neutre" size="10">.
-      </p>
 
     </div>
 
@@ -238,25 +223,68 @@
   </section>
 
   <section>
-    <h2>Transformation chimique ou physique</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les deux types de transformation.</p>
+    <h2>Les atomes</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Choisis un atome : observe son symbole, sa couleur et le nombre de liaisons qu'il forme.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
-        <svg id="cpSvg"></svg>
+        <svg id="atSvg"></svg>
       </div>
       <div class="anim-controls">
         <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="cpPhysique">Transformation physique</button>
-          <button class="toggle-btn" id="cpChimique">Transformation chimique</button>
+          <button class="toggle-btn" id="atH">Hydrogène</button>
+          <button class="toggle-btn" id="atC">Carbone</button>
+          <button class="toggle-btn" id="atO">Oxygène</button>
+          <button class="toggle-btn" id="atN">Azote</button>
+          <button class="toggle-btn" id="atCl">Chlore</button>
         </div>
-        <div class="anim-readout" id="cpReadout"></div>
+        <div class="anim-readout" id="atReadout"></div>
       </div>
     </div>
-    <div class="activity-block"><div id="actChemicalOrPhysical"></div></div>
+    <div class="activity-block"><div id="actAt"></div></div>
   </section>
 
   <section>
-    <h2>Signes et conservation de la masse</h2>
+    <h2>Les molécules</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les molécules : retrouve le lien entre le modèle et la formule.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="moSvg"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="moO2">Dioxygène</button>
+          <button class="toggle-btn" id="moH2O">Eau</button>
+          <button class="toggle-btn" id="moCO2">Dioxyde de carbone</button>
+          <button class="toggle-btn" id="moCH4">Méthane</button>
+          <button class="toggle-btn" id="moN2">Diazote</button>
+          <button class="toggle-btn" id="moNH3">Ammoniac</button>
+        </div>
+        <div class="anim-readout" id="moReadout"></div>
+      </div>
+    </div>
+    <div class="activity-block"><div id="actMo"></div></div>
+  </section>
+
+  <section>
+    <h2>La transformation chimique</h2>
+    <p style="color:var(--chalk-dim); margin-bottom:10px;">Observe les atomes se séparer puis se réarranger. Compte-les de chaque côté.</p>
+    <div class="anim-zone scene4">
+      <div class="anim-wrap">
+        <svg id="reSvg"></svg>
+      </div>
+      <div class="anim-controls">
+        <div class="toggle-row scene4-choix">
+          <button class="toggle-btn" id="reMethane">Combustion du méthane</button>
+          <button class="toggle-btn" id="reSimple">C + O₂ → CO₂</button>
+        </div>
+        <div class="anim-readout" id="reReadout"></div>
+      </div>
+    </div>
+    <div class="activity-block"><div id="actRe"></div></div>
+  </section>
+
+  <section>
+    <h2>La conservation de la masse</h2>
     <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre avant et pendant la réaction : observe la masse.</p>
     <div class="anim-zone scene4">
       <div class="anim-wrap">
@@ -270,62 +298,7 @@
         <div class="anim-readout" id="mcReadout"></div>
       </div>
     </div>
-    <div class="activity-block"><div id="actSignsAndMassConservation"></div></div>
-  </section>
-
-  <section>
-    <h2>Les espèces chimiques</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre les 5 espèces chimiques courantes.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="csSvg"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="csO2">Dioxygène</button>
-          <button class="toggle-btn" id="csH2">Dihydrogène</button>
-          <button class="toggle-btn" id="csN2">Diazote</button>
-          <button class="toggle-btn" id="csH2O">Eau</button>
-          <button class="toggle-btn" id="csCO2">Dioxyde de carbone</button>
-        </div>
-        <div class="anim-readout" id="csReadout"></div>
-      </div>
-    </div>
-    <div class="activity-block"><div id="actChemicalSpecies"></div></div>
-  </section>
-
-  <section>
-    <h2>Les équations de réaction</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Bascule entre l'exemple simple et l'exemple du méthane.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="reSvg"></svg>
-      </div>
-      <div class="anim-controls">
-        <div class="toggle-row scene4-choix">
-          <button class="toggle-btn" id="reSimple">C + O₂ → CO₂</button>
-          <button class="toggle-btn" id="reMethane">Combustion du méthane</button>
-        </div>
-        <div class="anim-readout" id="reReadout"></div>
-      </div>
-    </div>
-    <div class="activity-block"><div id="actReactionEquation"></div></div>
-  </section>
-
-  <section>
-    <h2>Les propriétés acidobasiques</h2>
-    <p style="color:var(--chalk-dim); margin-bottom:10px;">Règle le pH : observe la couleur et la nature de la solution changer.</p>
-    <div class="anim-zone scene4">
-      <div class="anim-wrap">
-        <svg id="phSvg"></svg>
-      </div>
-      <div class="anim-controls">
-        <label>pH</label>
-        <input type="range" id="phRange" min="0" max="14" value="7" step="0.5">
-        <div class="anim-readout" id="phReadout"></div>
-      </div>
-    </div>
-    <div class="activity-block"><div id="actPhScale"></div></div>
+    <div class="activity-block"><div id="actMc"></div></div>
   </section>
 
 </div>
@@ -345,11 +318,13 @@
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Chimique / physique</td><td style="padding:10px 8px; color:var(--chalk-dim);">chimique : nouvelles espèces apparaissent • physique : les espèces restent les mêmes</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Signes & conservation</td><td style="padding:10px 8px; color:var(--chalk-dim);">gaz, couleur, T°, pH ; masse des produits = masse des réactifs</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Espèces chimiques</td><td style="padding:10px 8px; color:var(--chalk-dim);">atomes ou molécules ; formule chimique = nature + nombre d'atomes</td></tr>
-          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Équation de réaction</td><td style="padding:10px 8px; color:var(--chalk-dim);">réactifs → produits ; même nombre d'atomes de chaque sorte des deux côtés</td></tr>
-          <tr><td style="padding:10px 8px;">pH</td><td style="padding:10px 8px; color:var(--chalk-dim);">0 à 14 ; &lt;7 acide, =7 neutre, &gt;7 basique (à 25°C)</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Atome</td><td style="padding:10px 8px; color:var(--chalk-dim);">environ 0,1 nm ; 118 sortes ; un symbole et une couleur dans les modèles</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Symboles et couleurs</td><td style="padding:10px 8px; color:var(--chalk-dim);">H blanc • C noir • O rouge • N bleu • Cl vert</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Nombre de liaisons</td><td style="padding:10px 8px; color:var(--chalk-dim);">H : 1 • O : 2 • N : 3 • C : 4</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Molécule</td><td style="padding:10px 8px; color:var(--chalk-dim);">atomes reliés par des liaisons chimiques</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Formule</td><td style="padding:10px 8px; color:var(--chalk-dim);">l'indice donne le nombre d'atomes : CH₄ = 1 C et 4 H</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Transformation chimique</td><td style="padding:10px 8px; color:var(--chalk-dim);">réactifs → produits ; les atomes se réarrangent, ils sont conservés</td></tr>
+          <tr style="border-bottom:1px solid var(--line);"><td style="padding:10px 8px;">Masse</td><td style="padding:10px 8px; color:var(--chalk-dim);">masse des réactifs = masse des produits</td></tr>
         </tbody>
       </table>
     </div>
@@ -358,7 +333,7 @@
 
 </main>
 
-<footer>Chapitre 2. Transformations chimiques (4ème).</footer>
+<footer>Chapitre 2. Atomes et molécules (4ème).</footer>
 
 <script>
 /* ---------- Correction du texte à trous (mode entraînement) ---------- */
@@ -386,74 +361,65 @@ document.getElementById("checkCourseBtn").addEventListener("click", () => {
     }
   });
   document.getElementById("scoreLine").textContent = `${correct} / ${blanks.length} bonnes réponses`;
-  if (correct === blanks.length) ProgressStore.record("ch2-4eme", "trous-complet", true);
+  if (correct === blanks.length) ProgressStore.record("ch2-atomes-4eme", "trous-complet", true);
 });
 
 /* ---------- Animations — instance "Cours" (exploration libre) ---------- */
-initChemicalOrPhysical({ svgId: "cpSvgCours", readoutId: "cpReadoutCours", btnPhysiqueId: "cpPhysiqueCours", btnChimiqueId: "cpChimiqueCours" });
-initSignsAndMassConservation({ svgId: "mcSvgCours", readoutId: "mcReadoutCours", btnBeforeId: "mcBeforeCours", btnAfterId: "mcAfterCours" });
-initChemicalSpecies({ svgId: "csSvgCours", readoutId: "csReadoutCours", buttonIds: ["csO2Cours", "csH2Cours", "csN2Cours", "csH2OCours", "csCO2Cours"] });
+initAtomes({ svgId: "atSvgCours", readoutId: "atReadoutCours", buttonIds: ["atHCours", "atCCours", "atOCours", "atNCours", "atClCours"] });
+initMolecules({ svgId: "moSvgCours", readoutId: "moReadoutCours", buttonIds: ["moO2Cours", "moH2OCours", "moCO2Cours", "moCH4Cours", "moN2Cours", "moNH3Cours"] });
 initReactionEquation({ svgId: "reSvgCours", readoutId: "reReadoutCours", btnSimpleId: "reSimpleCours", btnMethaneId: "reMethaneCours" });
-initPhScale({ svgId: "phSvgCours", phRangeId: "phRangeCours", readoutId: "phReadoutCours" });
+initSignsAndMassConservation({ svgId: "mcSvgCours", readoutId: "mcReadoutCours", btnBeforeId: "mcBeforeCours", btnAfterId: "mcAfterCours" });
 
 /* ---------- Animations — instance "Entraînement" (avec activité) ---------- */
-initChemicalOrPhysical({ svgId: "cpSvg", readoutId: "cpReadout", btnPhysiqueId: "cpPhysique", btnChimiqueId: "cpChimique" });
-initSignsAndMassConservation({ svgId: "mcSvg", readoutId: "mcReadout", btnBeforeId: "mcBefore", btnAfterId: "mcAfter" });
-initChemicalSpecies({ svgId: "csSvg", readoutId: "csReadout", buttonIds: ["csO2", "csH2", "csN2", "csH2O", "csCO2"] });
+initAtomes({ svgId: "atSvg", readoutId: "atReadout", buttonIds: ["atH", "atC", "atO", "atN", "atCl"] });
+initMolecules({ svgId: "moSvg", readoutId: "moReadout", buttonIds: ["moO2", "moH2O", "moCO2", "moCH4", "moN2", "moNH3"] });
 initReactionEquation({ svgId: "reSvg", readoutId: "reReadout", btnSimpleId: "reSimple", btnMethaneId: "reMethane" });
-initPhScale({ svgId: "phSvg", phRangeId: "phRange", readoutId: "phReadout" });
+initSignsAndMassConservation({ svgId: "mcSvg", readoutId: "mcReadout", btnBeforeId: "mcBefore", btnAfterId: "mcAfter" });
 
 /* ---------- Activités liées à chaque animation ---------- */
 initQCM({
-  containerId: "actChemicalOrPhysical", chapterId: "ch2-4eme", activityId: "qcm-chemical-or-physical",
-  prompt: "Un glaçon qui fond dans un verre d'eau : de quel type de transformation s'agit-il ?",
+  containerId: "actAt", chapterId: "ch2-atomes-4eme", activityId: "qcm-atomes",
+  prompt: "Dans une molécule, combien de liaisons forme toujours un atome de carbone ?",
   options: [
-    { text: "Une transformation physique (l'espèce chimique H₂O reste la même)", correct: true },
-    { text: "Une transformation chimique (une nouvelle espèce apparaît)", correct: false },
-    { text: "Ni l'un ni l'autre", correct: false }
+    { text: "4", correct: true },
+    { text: "2", correct: false },
+    { text: "1", correct: false }
   ],
-  explanation: "L'eau reste de l'eau (H₂O), qu'elle soit solide ou liquide : c'est une transformation physique, pas chimique."
-});
-
-initVraiFaux({
-  containerId: "actSignsAndMassConservation", chapterId: "ch2-4eme", activityId: "vf-signs-mass-conservation",
-  prompt: "Lors d'une transformation chimique, la masse des produits formés est toujours égale à la masse des réactifs consommés.",
-  correct: true,
-  explanation: "Vrai : c'est la conservation de la masse lors d'une transformation chimique."
+  explanation: "Le carbone forme 4 liaisons, l'azote 3, l'oxygène 2 et l'hydrogène 1."
 });
 
 initQCM({
-  containerId: "actChemicalSpecies", chapterId: "ch2-4eme", activityId: "qcm-chemical-species",
-  prompt: "Quelle est la formule chimique de l'eau ?",
+  containerId: "actMo", chapterId: "ch2-atomes-4eme", activityId: "qcm-molecules",
+  prompt: "Le propane a pour formule C₃H₈. Que contient une molécule de propane ?",
   options: [
-    { text: "H₂O", correct: true },
-    { text: "O₂H", correct: false },
-    { text: "H₂O₂", correct: false }
+    { text: "3 atomes de carbone et 8 atomes d'hydrogène", correct: true },
+    { text: "8 atomes de carbone et 3 atomes d'hydrogène", correct: false },
+    { text: "1 atome de carbone et 8 atomes d'hydrogène", correct: false }
   ],
-  explanation: "L'eau est constituée de molécules formées de 2 atomes d'hydrogène et 1 atome d'oxygène : H₂O."
+  explanation: "L'indice, en bas à droite d'un symbole, donne le nombre d'atomes : 3 pour C et 8 pour H."
 });
 
 initQCM({
-  containerId: "actReactionEquation", chapterId: "ch2-4eme", activityId: "qcm-reaction-equation",
-  prompt: "Dans l'équation C + O₂ → CO₂, que représente C + O₂ ?",
+  containerId: "actRe", chapterId: "ch2-atomes-4eme", activityId: "qcm-hydrogene",
+  prompt: "Tom écrit H₂ + O₂ → H₂O. Pourquoi cette équation ne peut-elle pas être juste ?",
   options: [
-    { text: "Les réactifs", correct: true },
-    { text: "Les produits", correct: false },
-    { text: "Le catalyseur", correct: false }
+    { text: "Il y a 2 atomes d'oxygène avant et un seul après", correct: true },
+    { text: "Il y a 2 atomes d'hydrogène avant et un seul après", correct: false },
+    { text: "L'eau ne contient pas d'oxygène", correct: false }
   ],
-  explanation: "Les réactifs (à gauche de la flèche) sont les espèces chimiques qui disparaissent ; les produits (à droite) sont celles qui apparaissent."
+  explanation: "Les atomes sont conservés : il faut 2 molécules d'eau. L'équation juste est 2 H₂ + O₂ → 2 H₂O."
 });
 
 initEstimation({
-  containerId: "actPhScale", chapterId: "ch2-4eme", activityId: "est-ph-scale",
-  prompt: "Une solution a un pH de 3. Est-elle acide, neutre ou basique ? (réponds par le pH à partir duquel une solution devient neutre)",
-  answer: 7, tolerance: 0, unit: "",
-  explanation: "Une solution de pH égal à 7 est neutre ; en dessous (comme pH = 3), elle est acide."
+  containerId: "actMc", chapterId: "ch2-atomes-4eme", activityId: "est-masse-eau",
+  prompt: "On brûle 16 g de méthane avec 64 g de dioxygène. On obtient 44 g de dioxyde de carbone. Quelle masse d'eau obtient-on (en g) ?",
+  answer: 36, tolerance: 0, unit: "g",
+  explanation: "La masse se conserve : 16 + 64 = 80 g de réactifs, donc 80 − 44 = 36 g d'eau."
 });
 
 /* ---------- Onglets + barre de progression ---------- */
-initModeTabs("ch2-4eme");
-initProgressBar("ch2-4eme", 6); // texte à trous complet + 5 activités liées aux animations
+initModeTabs("ch2-atomes-4eme");
+initProgressBar("ch2-atomes-4eme", 5); // texte à trous complet + 4 activités liées aux animations
 </script>
 </body>
 </html>

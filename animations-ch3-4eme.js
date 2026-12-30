@@ -1,226 +1,337 @@
-/* Animations du chapitre 3 — 4ème — "Organisation de la matière dans l'Univers"
-   Une scène par sous-partie (a à e). Outils communs : S4 (animations-scenes-4eme.js).
-   Vues de dessus : on regarde depuis le dessus du pôle Nord, tout tourne dans le sens antihoraire. */
+/* Animations du chapitre 3 — 4ème — "Les combustions"
+   Outils communs : S4 (animations-scenes-4eme.js). */
 
-/* curseur qui avance tout seul tant que l'élève n'y touche pas */
-function ch3Lecture(range, vitesse) {
-  const max = Number(range.max), l = { v: Number(range.value), auto: true };
-  range.addEventListener("input", () => { l.auto = false; l.v = Number(range.value); });
-  l.avance = dt => { if (l.auto && dt > 0) { l.v = (l.v + dt * vitesse) % max; range.value = l.v; } };
-  l.repart = () => { l.auto = true; l.v = 0; range.value = 0; };
-  return l;
-}
-const CH3_CLAIR = "#c9d6e4", CH3_ORBITE = "rgba(255,255,255,0.4)";
-/* petite fenêtre de ciel dans la fiche */
-const ch3Fenetre = (y, x, h, s) => S4.rect(x - 3, y + 4, 206, h, S4.C.nuit, 'rx="7"') + s;
+const ch3Molecule = (x, y, r, type, a = 0) => {
+  const M = { O2: [["O", -0.85, 0], ["O", 0.85, 0]], N2: [["N", -0.85, 0], ["N", 0.85, 0]], CO2: [["O", -1.6, 0], ["O", 1.6, 0], ["C", 0, 0]], CO: [["O", 0.85, 0], ["C", -0.85, 0]], H2O: [["H", -1, 0.8], ["H", 1, 0.8], ["O", 0, 0]], C: [["C", 0, 0]] }[type], c = Math.cos(a), s = Math.sin(a);
+  return M.map(([el, u, v]) => S4.atome(x + (u * c - v * s) * r, y + (u * s + v * c) * r, el === "H" ? r * 0.7 : r, el, false)).join("");
+};
+const ch3Buches = (x, y) => S4.groupe(`translate(${x} ${y})`, S4.ligne(-62, -6, 58, -26, "#7a4f2b", 20) + S4.ligne(62, -6, -58, -26, "#94623a", 20) + S4.rond(-62, -6, 9, "#d9b083") + S4.rond(62, -6, 9, "#d9b083"));
+const ch3Fumee = (x, y, t, n = 4) => Array.from({ length: n }, (_, i) => { const u = (t * 0.28 + i / n) % 1; return S4.rond((x + 14 * Math.sin(u * 5 + i)).toFixed(1), (y - 90 * u).toFixed(1), (6 + 14 * u).toFixed(1), "#8b9aa3", `opacity="${(0.4 * (1 - u)).toFixed(2)}"`); }).join("");
+// verre à pied simple, retourné ou non ; liq : couleur du liquide
+const ch3Verre = (x, y, liq) => (liq ? S4.forme(`M${x - 27} ${y + 38}H${x + 27}L${x + 23} ${y + 78}H${x - 23}Z`, liq) : "") + S4.trait(`M${x - 32} ${y}L${x - 23} ${y + 79}H${x + 23}L${x + 32} ${y}`, S4.C.trait, 3) + S4.ligne(x - 22, y + 12, x - 17, y + 60, "#fff", 4, 'opacity="0.8"');
 
-/* ---------- a. La Terre : rotation et révolution ---------- */
-function initEarthMotion(cfg) {
-  const { C, T, nb } = S4, readout = S4.$(cfg.readoutId), l = ch3Lecture(S4.$(cfg.timeRangeId), 9);
-  let revolution = false;
-  const heure = () => l.v / 100 * 24;
-  const moment = () => { const h = heure(); return h < 5.5 || h > 18.5 ? "il fait nuit" : h < 6.5 ? "le Soleil se lève" : h > 17.5 ? "le Soleil se couche" : "il fait jour"; };
+/* ---------- Le triangle du feu ---------- */
+function initTriangleFeu(cfg) {
+  const { C, T, lisse, borne, rect, forme, trait } = S4, readout = S4.$(cfg.readoutId);
+  let n = 0;
+  const COTES = [["combustible", -61, 372, 124], ["comburant", 61, 488, 124], ["chaleur", 0, 430, 214]];
+  const SUPPR = [null, 1, 2, 0];
   const sc = S4.scene(cfg.svgId, {
-    h: 330, decor: "nuit", pose: 0, titre: "La Terre qui tourne sur elle-même, puis autour du Soleil",
-    dessin({ t, dt }) {
-      l.avance(dt);
-      const u = l.v / 100;
-      let s = "";
-      if (!revolution) {
-        // Soleil très loin à gauche ; le personnage part de minuit (côté opposé au Soleil)
-        const cx = 340, cy = 162, r = 96, a = u * 2 * Math.PI, ox = cx + r * Math.cos(a), oy = cy - r * Math.sin(a);
-        for (let k = 0; k < 6; k++) s += S4.fleche(22, 57 + k * 42, 172, 57 + k * 42, C.jaune, 3);
-        s += T(97, 34, "lumière du Soleil", { c: C.jaune }) + S4.terre(cx, cy, r, u * 360);
-        s += S4.forme(`M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}Z`, "#0b1524", 'opacity="0.6"');
-        s += S4.groupe(`translate(${ox} ${oy}) rotate(${90 - u * 360})`, S4.perso(0, 1, 46, { c: C.or }));
-        s += T(cx - 48, cy + r + 36, "jour", { c: C.jaune }) + T(cx + 48, cy + r + 36, "nuit", { c: CH3_CLAIR });
-        s += S4.trait(`M${cx + 142} ${cy + 50}A150 150 0 0 0 ${cx + 142} ${cy - 40}`, "#fff", 2.5) + S4.fleche(cx + 143, cy - 38, cx + 135, cy - 58, "#fff", 3);
+    h: 306, sol: 246, pose: 5, titre: "Un feu et le triangle du feu : combustible, comburant, chaleur",
+    dessin({ t }) {
+      const X = 150, act = lisse((t - 1) / 1.4), f = n ? borne(1 - (t - 2) / 1.6) : 1;
+      let s = S4.ombre(X, 249, 100, "rgba(207,124,63,0.5)");
+      if (n === 1) { // casserole en feu, puis couvercle
+        if (f > 0.05) s += S4.flamme(X - 26, 176, 62 * f, t) + S4.flamme(X + 24, 176, 70 * f, t + 2) + S4.flamme(X, 178, 92 * f, t + 1);
+        s += rect(X - 66, 172, 132, 62, C.metal2, 'rx="8"') + rect(X - 66, 172, 132, 10, C.metal, 'rx="4"') + rect(X + 64, 186, 74, 12, C.encre, 'rx="6"') + rect(X - 74, 234, 148, 12, C.encre, 'rx="4"');
+        const y = 40 + 122 * act; s += forme(`M${X - 72} ${y + 10}Q${X - 60} ${y - 10} ${X} ${y - 12}Q${X + 60} ${y - 10} ${X + 72} ${y + 10}Z`, C.metal, `stroke="${C.encre}" stroke-width="2"`) + rect(X - 9, y - 24, 18, 12, C.encre, 'rx="5"');
+      } else if (n === 3) { // gazinière et robinet
+        s += rect(X - 60, 222, 120, 24, C.encre, 'rx="5"') + rect(X - 34, 206, 68, 16, C.metal2, 'rx="4"');
+        if (f > 0.05) for (let k = -2; k <= 2; k++) s += S4.flamme(X + k * 16, 206, 58 * f, t + k);
+        s += trait(`M${X - 60} 234H34V120`, C.jaune, 9) + S4.rond(34, 160, 13, C.metal2) + `<g transform="rotate(${90 * act} 34 160)">${S4.ligne(34, 142, 34, 178, C.rouge, 8)}</g>` + T(52, 124, "gaz", { a: "start" });
       } else {
-        const cx = 280, cy = 165, r = 126, a = u * 2 * Math.PI, x = cx + r * Math.cos(a), y = cy - r * Math.sin(a);
-        s += S4.rond(cx, cy, r, "none", `stroke="${CH3_ORBITE}" stroke-width="1.5" stroke-dasharray="4 6"`);
-        if (u > 0.003) s += S4.trait(`M${cx + r} ${cy}A${r} ${r} 0 ${u > 0.5 ? 1 : 0} 0 ${x} ${y}`, C.or, 4);
-        s += S4.ligne(cx, cy, x, y, C.jaune, 1.5, 'stroke-dasharray="4 5"') + S4.soleil(cx, cy, 27, t) + S4.terre(x, y, 16, l.v * 40) + T(cx, cy + 62, "Soleil", { c: C.jaune }) + T(x + (x > cx ? 24 : -24), y + 5, "Terre", { a: x > cx ? "start" : "end" });
+        if (f > 0.05) s += S4.flamme(X - 28, 226, 84 * f, t) + S4.flamme(X + 28, 226, 78 * f, t + 2) + S4.flamme(X, 228, 126 * f, t + 1);
+        s += ch3Buches(X, 246);
+        if (n === 2) { for (let k = 0; k < 26; k++) { const u = (t * 1.3 + k / 26) % 1; if (t > 1 || u < t) s += S4.rond((20 + (X - 20) * u).toFixed(1), (46 + 166 * u * u + (k % 5 - 2) * 5 * u).toFixed(1), 4, "#5fa8d8"); } s += trait("M0 40L22 47", C.rouge, 13); if (f < 0.6) s += ch3Fumee(X, 200, t); }
+      }
+      // triangle
+      const perdu = SUPPR[n], eteint = n && t > 2.8;
+      s += S4.panneau(300, 34, 250, 206, "#ffffff");
+      const cote = [["M430 62L336 196", 0], ["M430 62L524 196", 1], ["M336 196H524", 2]];
+      if (f > 0.05) s += S4.flamme(430, 182, 78 * f, t); else s += T(430, 168, "éteint", { h: 1, s: 22, c: C.doux });
+      cote.forEach(([d, k]) => { const p = k === perdu ? 1 - 0.85 * act : 1; s += trait(d, k === perdu ? C.rouge : C.or, 9, `opacity="${p.toFixed(2)}"`); });
+      s += [["combustible", 372, 122, -55], ["comburant", 488, 122, 55], ["source de chaleur", 430, 224, 0]].map(([m, x, y, r], k) => `<g transform="rotate(${r} ${x} ${y})" opacity="${k === perdu && act > 0.5 ? 0.35 : 1}">${T(x, y, m, { h: 1, s: 17 })}</g>`).join("");
+      return s + T(X, 284, ["un feu de bois", "une casserole en feu", "les pompiers arrosent", "on ferme le robinet"][n]);
+    },
+    fiche() {
+      const noms = ["le combustible", "le comburant", "la source de chaleur"], p = SUPPR[n];
+      return n ? { titre: "Éteindre le feu", l: [{ p: "on supprime" }, { l: noms[p], c: C.rouge }, { sep: 1 }, { p: "il reste" }, ...noms.filter((_, k) => k !== p).map(x => ({ l: x })), { v: "le feu s'éteint" }] }
+        : { titre: "Le triangle du feu", l: [{ p: "combustible" }, { l: "le bois" }, { p: "comburant" }, { l: "le dioxygène de l'air" }, { p: "source de chaleur" }, { l: "une allumette" }, { v: "les trois : ça brûle" }] };
+    }
+  });
+  const TXT = [
+    ["Il faut trois éléments pour qu'un feu brûle", "Un combustible, un comburant (le dioxygène de l'air) et une source de chaleur. Choisis une façon d'éteindre le feu."],
+    ["Le couvercle supprime le comburant", "Le dioxygène de l'air n'arrive plus. Attention : on ne jette jamais d'eau sur de l'huile en feu."],
+    ["L'eau supprime la chaleur", "Le bois est refroidi : il n'est plus assez chaud pour continuer à brûler."],
+    ["Fermer le robinet supprime le combustible", "Il n'y a plus de gaz à brûler : la flamme s'éteint."]
+  ];
+  const maj = () => { S4.texte(readout, ...TXT[n]); sc.relance(); };
+  S4.choix(cfg.buttonIds, k => { n = k; maj(); });
+  maj();
+}
+
+/* ---------- Une bougie sous un bocal ---------- */
+function initBougieBocal(cfg) {
+  const { C, T, borne, lisse, mix, nb, rect, trait } = S4, readout = S4.$(cfg.readoutId);
+  const BOC = [null, { nom: "petit bocal", w: 130, h: 132, d: 8, reel: 4 }, { nom: "grand bocal", w: 220, h: 190, d: 30, reel: 9 }];
+  let n = 0, fini = false;
+  const mol = Array.from({ length: 50 }, (_, i) => ({ x: (i * 0.7549 + 0.21) % 1, y: (i * 0.5698 + 0.11) % 1, o: i % 5 === 1, f: i * 2.1 }));
+  const sc = S4.scene(cfg.svgId, {
+    h: 306, sol: 246, pose: 12, titre: "Une bougie allumée recouverte d'un bocal : la flamme finit par s'éteindre",
+    dessin({ t }) {
+      const X = 280, b = BOC[n], pose = b ? lisse(t / 0.8) : 0, u = b ? borne((t - 0.8) / b.reel) : 0, f = b ? (u < 0.6 ? 1 : borne(1 - (u - 0.6) / 0.4)) : 1;
+      const avant = fini; fini = u >= 1; if (avant !== fini) setTimeout(maj, 0);
+      let s = S4.ombre(X, 249, 60, "rgba(207,124,63,0.5)") + rect(X - 44, 238, 88, 10, C.papier2, 'rx="4"') + rect(X - 15, 178, 30, 62, C.papier, `rx="4" stroke="${C.encre}" stroke-width="2"`) + S4.ligne(X, 178, X, 168, C.encre, 3);
+      if (f > 0.03) s += S4.flamme(X, 172, 46 * f, t); else s += trait(`M${X} 162q-9 -12 0 -24q9 -12 0 -24`, C.doux, 3, `opacity="${(0.7 - 0.3 * Math.sin(t)).toFixed(2)}"`);
+      if (b) {
+        const y0 = 248 - b.h - 130 * (1 - pose), x0 = X - b.w / 2, reste = 10 * (1 - 0.6 * u);
+        if (pose > 0.95) mol.slice(0, n === 1 ? 26 : 50).filter(m => Math.abs(m.x - 0.5) > (n === 1 ? 0.2 : 0.12) || m.y < 0.3).forEach((m, i) => {
+          const part = m.o ? borne(1.6 - u * 1.3 - (i % 5) * 0.16) : 1;
+          s += S4.rond((x0 + 12 + m.x * (b.w - 24) + 3 * Math.sin(t * 1.3 + m.f)).toFixed(1), (y0 + 14 + m.y * (b.h - 32) + 3 * Math.cos(t * 1.1 + m.f)).toFixed(1), 5, m.o ? C.rouge : "#fff", `stroke="${m.o ? C.encre : C.trait}" stroke-width="1.2" opacity="${m.o ? Math.max(0.0, part).toFixed(2) : 0.9}"`);
+        });
+        s += `<path d="M${x0} ${y0 + b.h}V${y0 + 26}Q${x0} ${y0} ${x0 + 26} ${y0}H${x0 + b.w - 26}Q${x0 + b.w} ${y0} ${x0 + b.w} ${y0 + 26}V${y0 + b.h}" fill="rgba(255,255,255,0.22)" stroke="${C.trait}" stroke-width="3.5"/>` + S4.ligne(x0 + 12, y0 + 36, x0 + 12, y0 + b.h - 40, "#fff", 5, 'opacity="0.8"');
+        s += S4.rond(40, 40, 6, C.rouge, `stroke="${C.encre}" stroke-width="1.2"`) + T(54, 45, "dioxygène", { a: "start" }) + S4.rond(40, 66, 6, "#fff", `stroke="${C.trait}" stroke-width="1.2"`) + T(54, 71, "autres gaz", { a: "start" });
+      }
+      return s + T(X, 286, b ? "sous le " + b.nom : "à l'air libre");
+    },
+    fiche() {
+      const b = BOC[n], u = b ? borne((sc_t() - 0.8) / b.reel) : 0;
+      if (!b) return { titre: "Bougie à l'air libre", l: [{ p: "dioxygène dans l'air" }, { r: "21 %" }, { v: "la bougie brûle" }] };
+      return { titre: b.nom[0].toUpperCase() + b.nom.slice(1), l: [{ p: "durée" }, { r: nb(Math.round(b.d * u)) + " s" }, { p: "dioxygène restant" }, { b: 1 - 0.72 * u, c: C.rouge }, u >= 1 ? { v: "la flamme s'éteint", non: 1 } : { v: "la bougie brûle" }] };
+    }
+  });
+  function sc_t() { try { return sc.t; } catch (e) { return 0; } }
+  function maj() {
+    if (!n) S4.texte(readout, "À l'air libre, la bougie continue de brûler", "L'air se renouvelle autour de la flamme. Pose maintenant un bocal.");
+    else if (!fini) S4.texte(readout, "Combien de temps la bougie va-t-elle brûler ?", "Observe les molécules de dioxygène sous le bocal (la durée est accélérée).");
+    else S4.texte(readout, `La flamme s'est éteinte au bout de ${BOC[n].d} s`, "Il n'y a plus assez de dioxygène : il est consommé par la combustion, c'est un réactif. Un bocal plus grand contient plus de dioxygène, la bougie y brûle plus longtemps.");
+  }
+  S4.choix(cfg.buttonIds, k => { n = k; fini = false; sc.relance(); maj(); });
+  maj();
+}
+
+/* ---------- La combustion du carbone : le fusain dans le dioxygène ---------- */
+function initFusain(cfg) {
+  const { C, T, mix, borne, lisse, rect, trait, forme } = S4, readout = S4.$(cfg.readoutId);
+  let n = 0;
+  const mol = Array.from({ length: 12 }, (_, i) => ({ x: 0.1 + (i % 4) * 0.265 + (i > 3 && i < 8 ? 0.04 : -0.02), y: 0.06 + Math.floor(i / 4) * 0.42, f: i * 1.9 })).sort((a, b) => Math.sin(a.f * 7) - Math.sin(b.f * 7));
+  const FL = "M238 48V84Q176 98 176 132V226Q176 246 196 246H364Q384 246 384 226V132Q384 98 322 84V48";
+  const sc = S4.scene(cfg.svgId, {
+    h: 306, sol: 248, pose: 6, titre: "Fusain incandescent plongé dans un flacon de dioxygène, puis test à l'eau de chaux",
+    dessin({ t }) {
+      const X = 280, p = n === 0 ? lisse((t - 1) / 6) : 1, eau = n === 1 ? lisse(t / 1.6) : n === 2 ? 1 : 0, tr = n === 2 ? lisse((t - 0.6) / 2.4) : 0;
+      const sec = n === 2 && t < 3 ? 7 * Math.sin(t * 16) * borne(3 - t) : 0;
+      let g = forme(FL + "Z", LAB.glass);
+      if (eau > 0.02) { const h = 46 * eau; g += forme(`M176 ${246 - h}H384V226Q384 246 364 246H196Q176 246 176 226Z`, "#a9d3ec") + (tr ? forme(`M176 ${246 - h}H384V226Q384 246 364 246H196Q176 246 176 226Z`, "#f4f4ef", `opacity="${tr.toFixed(2)}"`) : ""); }
+      mol.forEach((m, i) => {
+        const x = 196 + m.x * 168 + 4 * Math.sin(t + m.f), y = 112 + m.y * 76 + 4 * Math.cos(t * 1.2 + m.f), a = t * 0.7 + m.f, fait = p * 13 > i + 1;
+        if (n === 0 && Math.abs(x - X) < 24 && y < 190) return;
+        g += ch3Molecule(x, y, 6.5, fait ? "CO2" : "O2", a);
+      });
+      if (n === 0) { const l = mix(44, 26, p), ec = borne(1 - (t - 6.6) / 1); g += S4.ligne(X, 0, X, 128, C.metal2, 5) + (ec > 0.02 ? S4.rond(X, 128 + l, 24 + 3 * Math.sin(t * 11), "#fbd77c", `opacity="${(0.65 * ec).toFixed(2)}"`) : "") + rect(X - 9, 122, 18, l, "#3d4b52", 'rx="4"') + rect(X - 9, 122 + l - 14, 18, 14, ec > 0.02 ? C.or : "#3d4b52", 'rx="4"') + rect(X - 30, 40, 60, 12, C.bois, 'rx="4"'); }
+      else if (n === 1 && t < 1.8) g += S4.ligne(X, 20, X, 200, "#a9d3ec", 9);
+      else g += rect(X - 45, 36, 90, 20, C.bois, 'rx="5"');
+      g += trait(FL, C.trait, 3.5) + S4.ligne(192, 136, 192, 206, "#fff", 5, 'opacity="0.8"');
+      let s = S4.ombre(X, 251, 116, "rgba(207,124,63,0.5)") + `<g transform="rotate(${sec.toFixed(2)} ${X} 200)">${g}</g>`;
+      if (n === 0) s += ch3Molecule(440, 120, 8, "O2") + T(472, 125, "dioxygène", { a: "start", s: 14 });
+      if (p > 0.15) s += ch3Molecule(440, 156, 8, "CO2") + T(472, 153, "dioxyde", { a: "start", s: 14 }) + T(472, 170, "de carbone", { a: "start", s: 14 });
+      return s + T(X, 286, ["le fusain est du carbone", "on verse de l'eau de chaux", tr > 0.7 ? "l'eau de chaux est trouble" : "on bouche et on agite"][n]);
+    },
+    fiche() {
+      return [
+        { titre: "J'observe", l: [{ l: "Le fusain brille et diminue." }, { sep: 1 }, { p: "J'en déduis" }, { l: "Le carbone et le dioxygène sont consommés : ce sont les réactifs.", c: C.brun }] },
+        { titre: "L'eau de chaux", l: [{ p: "C'est un réactif test." }, { l: "Au départ, elle est limpide." }, { sep: 1 }, { p: "Que va-t-il se passer si on agite ?" }] },
+        { titre: "J'observe", l: [{ l: "L'eau de chaux se trouble." }, { sep: 1 }, { p: "J'en déduis" }, { l: "Il s'est formé du dioxyde de carbone : c'est le produit.", c: C.brun }] }
+      ][n];
+    }
+  });
+  const TXT = [
+    ["Le carbone brûle dans le dioxygène", "Le fusain incandescent brille vivement. La combustion s'arrête quand il ne reste plus assez de dioxygène."],
+    ["On cherche à identifier le gaz formé", "Le gaz est incolore : on utilise un réactif test, l'eau de chaux."],
+    ["L'eau de chaux se trouble : il y a du dioxyde de carbone", "Bilan : carbone + dioxygène → dioxyde de carbone."]
+  ];
+  const maj = () => { S4.texte(readout, ...TXT[n]); sc.relance(); };
+  S4.choix(cfg.buttonIds, k => { n = k; maj(); });
+  maj();
+}
+
+/* ---------- La flamme du briquet : deux tests ---------- */
+function initTestsFlamme(cfg) {
+  const { C, T, mix, borne, lisse, rect, trait, forme } = S4, readout = S4.$(cfg.readoutId);
+  let n = 0;
+  const buee = Array.from({ length: 26 }, (_, i) => ({ x: ((i * 0.7549) % 1 - 0.5) * 78, y: ((i * 0.5698 + 0.1) % 1) * 92, r: 2 + i % 3 }));
+  const sc = S4.scene(cfg.svgId, {
+    h: 306, sol: 246, pose: 6, titre: "Verre froid tenu au-dessus de la flamme d'un briquet, test de l'eau et test du dioxyde de carbone",
+    dessin({ t }) {
+      const X = 140, p = n === 0 ? lisse((t - 0.8) / 3) : 1;
+      let s = S4.ombre(X, 249, 44, "rgba(207,124,63,0.5)") + rect(X - 20, 188, 40, 60, C.or, 'rx="7"') + rect(X + 8, 188, 12, 60, "rgba(33,52,61,0.14)", 'rx="6"') + rect(X - 15, 176, 30, 14, C.metal, 'rx="3"') + S4.flamme(X, 176, 40, t);
+      // verre retourné
+      s += forme(`M${X - 38} 22H${X + 38}L${X + 52} 124H${X - 52}Z`, LAB.glass);
+      buee.forEach((b, i) => { const o = borne(p * 30 - i); if (o > 0) s += S4.rond(X + b.x * (0.9 + b.y / 300), 28 + b.y, b.r, "#fff", `stroke="${C.bleu}" stroke-width="1" opacity="${o.toFixed(2)}"`); });
+      s += trait(`M${X - 52} 124L${X - 38} 22H${X + 38}L${X + 52} 124`, C.trait, 3.5) + T(X, 284, p > 0.6 ? "de la buée se dépose" : "un verre froid et sec");
+      // à droite : les produits, ou un test
+      const Y = 392;
+      if (n === 0) {
+        if (p > 0.4) for (let i = 0; i < 7; i++) { const u = (t * 0.16 + i / 7) % 1; s += `<g opacity="${(Math.sin(Math.PI * u)).toFixed(2)}">${ch3Molecule(X - 20 + 44 * Math.sin(i * 2.2 + u * 2), 168 - 60 * u, 5, i % 2 ? "H2O" : "CO2", u * 3 + i)}</g>`; }
+        s += S4.panneau(268, 60, 262, 150, "#ffffff") + T(399, 92, "Quels gaz se forment ?", { h: 1, s: 20 }) + ch3Molecule(306, 134, 11, "H2O") + T(344, 140, "de l'eau ?", { a: "start" }) + ch3Molecule(306, 180, 11, "CO2") + T(344, 186, "du dioxyde de carbone ?", { a: "start" });
+      } else if (n === 1) {
+        const q = lisse((t - 1.4) / 2.4);
+        s += S4.ombre(Y, 249, 84, "rgba(207,124,63,0.5)") + forme(`M${Y - 78} 210H${Y + 78}Q${Y + 60} 246 ${Y + 30} 247H${Y - 30}Q${Y - 60} 246 ${Y - 78} 210Z`, C.papier, `stroke="${C.trait}" stroke-width="2.5"`);
+        s += forme(`M${Y - 54} 211Q${Y - 26} 182 ${Y} 178Q${Y + 30} 184 ${Y + 54} 211Z`, "#ffffff", `stroke="${C.trait}" stroke-width="2"`) + (q > 0.01 ? forme(`M${Y - 54} 211Q${Y - 26} 182 ${Y} 178Q${Y + 30} 184 ${Y + 54} 211Z`, "#3f82cf", `opacity="${q.toFixed(2)}"`) : "");
+        for (let k = 0; k < 3; k++) { const u = t * 0.9 - k * 0.5; if (u > 0.3 && u < 1.3) s += forme(`M${Y} ${40 + 136 * (u - 0.3)}q-8 14 0 18q8 -4 0 -18Z`, "#5fa8d8"); }
+        s += T(Y, 154, q > 0.6 ? "elle devient bleue" : "poudre blanche") + T(Y, 284, "sulfate de cuivre anhydre");
+      } else {
+        const q = lisse((t - 1.2) / 2.4), sec = t < 3 ? 5 * Math.sin(t * 15) * borne(3 - t) : 0;
+        s += S4.ombre(Y, 249, 60, "rgba(207,124,63,0.5)") + `<g transform="rotate(${sec.toFixed(2)} ${Y} 200) translate(${Y} 130) scale(1.45)">` + ch3Verre(0, 0, "#a9d3ec") + (q > 0.01 ? forme("M-27 38H27L23 78H-23Z", "#f4f4ef", `opacity="${q.toFixed(2)}"`) : "") + "</g>";
+        s += T(Y, 104, q > 0.6 ? "elle se trouble" : "limpide") + T(Y, 284, "eau de chaux, versée dans le verre");
       }
       return s;
     },
     fiche() {
-      if (revolution) return { titre: "Révolution", l: [{ p: "autour du Soleil" }, { r: "jour " + nb(l.v * 3.65) }, { b: l.v / 100 }, { sep: 1 }, { kv: ["un tour", "1 an", C.brun] }, { p: "distance Terre-Soleil" }, { f: "150 000 000 km", s: 20 }] };
-      const h = Math.floor(heure()), m = Math.floor((heure() - h) * 60);
-      return { titre: "Rotation", l: [{ p: "sur elle-même" }, { r: `${String(h % 24).padStart(2, "0")} h ${String(m).padStart(2, "0")}` }, { b: l.v / 100 }, { sep: 1 }, { kv: ["un tour", "24 h", C.brun] }, { p: "Pour le personnage" }, { v: moment() }] };
+      return [
+        { titre: "Flamme du briquet", l: [{ p: "combustible" }, { l: "le butane" }, { p: "comburant" }, { l: "le dioxygène de l'air" }, { sep: 1 }, { p: "Il faut identifier les produits." }] },
+        { titre: "Test de l'eau", l: [{ p: "réactif test" }, { l: "sulfate de cuivre anhydre" }, { p: "résultat" }, { l: "du blanc au bleu", c: C.brun }, { v: "présence d'eau" }] },
+        { titre: "Test du CO₂", l: [{ p: "réactif test" }, { l: "eau de chaux" }, { p: "résultat" }, { l: "elle se trouble", c: C.brun }, { v: "présence de dioxyde de carbone" }] }
+      ][n];
+    }
+  });
+  const TXT = [
+    ["De la buée se dépose sur le verre froid", "Le butane du briquet brûle. Pour savoir ce qui se forme, on fait deux tests."],
+    ["La poudre blanche devient bleue : la buée est de l'eau", "Le sulfate de cuivre anhydre passe du blanc au bleu en présence d'eau."],
+    ["L'eau de chaux se trouble : il y a aussi du dioxyde de carbone", "Bilan : butane + dioxygène → dioxyde de carbone + eau."]
+  ];
+  const maj = () => { S4.texte(readout, ...TXT[n]); sc.relance(); };
+  S4.choix(cfg.buttonIds, k => { n = k; maj(); });
+  maj();
+}
+
+/* ---------- Ajuster une équation : la méthode C, H, O ---------- */
+function initAjuster(cfg) {
+  const { C, T, rect } = S4, $ = S4.$, readout = $(cfg.readoutId);
+  const EQ = [
+    { nom: "méthane", f: "CH₄", c: 1, h: 4, o: 0, sol: [1, 2, 1, 2] }, { nom: "propane", f: "C₃H₈", c: 3, h: 8, o: 0, sol: [1, 5, 3, 4] },
+    { nom: "éthanol", f: "C₂H₆O", c: 2, h: 6, o: 1, sol: [1, 3, 2, 3] }, { nom: "butane", f: "C₄H₁₀", c: 4, h: 10, o: 0, sol: [2, 13, 8, 10] }
+  ];
+  const ranges = cfg.rangeIds.map($), labels = cfg.labelIds.map($);
+  let k = 0;
+  const v = () => ranges.map(r => Number(r.value));
+  const compte = () => { const e = EQ[k], [a, b, c, d] = v(); return [["C", a * e.c, c], ["H", a * e.h, 2 * d], ["O", a * e.o + 2 * b, 2 * c + d]]; };
+  // le combustible : une chaîne de carbones entourée d'hydrogènes
+  function combu(x, y, e) {
+    let s = "", w = 12.5, x0 = x - (e.c - 1) * w / 2;
+    for (let i = 0; i < e.c; i++) s += S4.atome(x0 + i * w, y - 8, 4, "H", false) + S4.atome(x0 + i * w, y + 8, 4, "H", false);
+    s += S4.atome(x0 - 9, y, 4, "H", false) + S4.atome(x0 + (e.c - 1) * w + (e.o ? 21 : 9), y, 4, "H", false);
+    if (e.o) s += S4.atome(x0 + (e.c - 1) * w + 11.5, y, 6, "O", false);
+    for (let i = 0; i < e.c; i++) s += S4.atome(x0 + i * w, y, 6, "C", false);
+    return s;
+  }
+  const sc = S4.scene(cfg.svgId, {
+    h: 316, decor: "mur", sol: 300, pause: false, titre: "Équation de combustion à ajuster, avec les molécules et le compte des atomes",
+    dessin() {
+      const e = EQ[k], q = v(), F = [e.f, "O₂", "CO₂", "H₂O"], X = [80, 212, 344, 482];
+      let s = S4.panneau(14, 14, 532, 62, "#ffffff"), pl = S4.panneau(14, 88, 252, 124, "#ffffff") + S4.panneau(294, 88, 252, 124, "#ffffff");
+      F.forEach((f, i) => { s += T(X[i], 55, (q[i] > 1 ? `<tspan fill="${C.brun}">${q[i]}</tspan> ` : "") + f, { h: 1, s: 25 }); });
+      s += T(149, 55, "+", { h: 1, s: 24 }) + T(277, 55, "→", { h: 1, s: 28, c: C.or }) + T(412, 55, "+", { h: 1, s: 24 }) + pl;
+      const col = [[74, 116], [206, 116], [360, 126], [484, 110]], CX = [78, 202, 356, 482];
+      q.forEach((nb, i) => {
+        const pc = i === 0 ? 1 : i === 1 ? 3 : i === 2 ? 3 : 3, dx = i === 0 ? 0 : i === 2 ? 39 : 32, dy = i === 0 ? 34 : 19, n = Math.min(nb, i === 0 ? 3 : 15);
+        for (let j = 0; j < n; j++) { const L = Math.min(pc, n - Math.floor(j / pc) * pc), x = CX[i] + ((j % pc) - (L - 1) / 2) * dx, y = 108 + Math.floor(j / pc) * dy; s += i === 0 ? combu(x, y + 4, e) : ch3Molecule(x, y, i === 1 ? 6 : 5.4, ["", "O2", "CO2", "H2O"][i]); }
+      });
+      // compte des atomes
+      s += S4.panneau(14, 224, 532, 80, C.papier);
+      compte().forEach(([el, g, d], i) => { const x = 106 + i * 174, ok = g === d; s += S4.atome(x - 56, 264, 15, el) + T(x - 16, 272, g, { h: 1, s: 25 }) + T(x + 16, 271, ok ? "=" : "≠", { h: 1, s: 23, c: ok ? C.vert : C.rouge }) + T(x + 48, 272, d, { h: 1, s: 25 }) + T(x + 16, 295, ok ? "conservés" : "à ajuster", { s: 13, c: ok ? C.vert : C.rouge }); });
+      return s;
+    },
+    fiche() {
+      const [c, h, o] = compte().map(([, g, d]) => g === d), e = EQ[k], q = v(), ok = c && h && o, simple = q.join() === e.sol.join();
+      return { titre: "Méthode C, H, O", l: [{ kv: ["1. carbone", c ? "✓" : "…", c ? C.vert : C.rouge] }, { kv: ["2. hydrogène", h ? "✓" : "…", h ? C.vert : C.rouge] }, { kv: ["3. oxygène", o ? "✓" : "…", o ? C.vert : C.rouge] }, { sep: 1 }, ok ? { v: simple ? "équation ajustée" : "prends des nombres plus petits", non: !simple } : { p: "On change les nombres devant les formules, jamais dans les formules." }] };
+    }
+  });
+  function maj() {
+    const e = EQ[k], q = v(), cpt = compte(), faux = cpt.find(([, g, d]) => g !== d), N = { C: "de carbone", H: "d'hydrogène", O: "d'oxygène" };
+    if (!faux && q.join() === e.sol.join()) S4.texte(readout, "✅ Équation ajustée", `${[e.f, "O₂", "CO₂", "H₂O"].map((f, i) => (q[i] > 1 ? q[i] + " " : "") + f).reduce((a, b, i) => a + (i === 2 ? " → " : " + ") + b)}. Il y a autant d'atomes de chaque sorte des deux côtés.`);
+    else if (!faux) S4.texte(readout, "Les atomes sont conservés, mais on peut simplifier", "On utilise les plus petits nombres entiers possibles.");
+    else S4.texte(readout, `Combustion du ${e.nom}`.replace("du é", "de l'é"), `Commence par le carbone, puis l'hydrogène, et termine par l'oxygène. Regarde les atomes ${N[faux[0]]} : ${faux[1]} à gauche, ${faux[2]} à droite.` + (k === 3 ? " Défi : il faut 2 molécules de butane." : ""));
+    labels[0].textContent = `Nombre de ${e.f}`;
+    sc.maj();
+  }
+  ranges.forEach(r => r.addEventListener("input", maj));
+  S4.choix(cfg.buttonIds, i => { k = i; ranges.forEach(r => { r.value = 1; }); maj(); });
+  maj();
+}
+
+/* ---------- Combustion complète ou incomplète : la virole du bec Bunsen ---------- */
+function initVirole(cfg) {
+  const { C, T, mix, borne, rect, forme } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.rangeId);
+  let a = Number(range.value) / 100, suie = 0;
+  const etat = () => (Number(range.value) < 40 ? 0 : Number(range.value) < 70 ? 1 : 2);
+  const sc = S4.scene(cfg.svgId, {
+    h: 316, sol: 262, titre: "Bec Bunsen : la couleur de la flamme dépend de l'arrivée d'air",
+    dessin({ t, dt, e }) {
+      a = e(a, Number(range.value) / 100, 5); const X = 170, bl = borne((a - 0.35) / 0.35);
+      suie = borne(suie + dt * (bl < 0.3 ? 0.14 : 0));
+      const H = 108 + 5 * Math.sin(t * 9) * (1 - bl) + 1.5 * Math.sin(t * 22), w = mix(24, 17, bl), o = (1 - bl) * 7 * Math.sin(t * 6), Y = 176;
+      let s = S4.ombre(X, 265, 60, "rgba(207,124,63,0.5)");
+      const ext = `M${X - 12} ${Y}C${X - w * 1.6} ${Y - 30} ${X - w} ${Y - H * 0.6} ${X + o} ${Y - H}C${X + w} ${Y - H * 0.6} ${X + w * 1.6} ${Y - 30} ${X + 12} ${Y}Z`;
+      const int = `M${X - 8} ${Y}C${X - w * 0.8} ${Y - 20} ${X - w * 0.5} ${Y - H * 0.3} ${X + o * 0.4} ${Y - H * 0.52}C${X + w * 0.5} ${Y - H * 0.3} ${X + w * 0.8} ${Y - 20} ${X + 8} ${Y}Z`;
+      // la flamme jaune s'efface à mesure que la bleue apparaît
+      s += `<g opacity="${(0.85 * Math.min(1, bl * 1.6)).toFixed(2)}">${forme(ext, "#5c9bde") + forme(int, "#bee0fa")}</g><g opacity="${Math.min(1, (1 - bl) * 1.3).toFixed(2)}" transform="translate(0 ${(Y * bl * 0.45).toFixed(1)}) scale(1 ${(1 - bl * 0.45).toFixed(3)})">${forme(ext, "#f2b232") + forme(int, "#fce082")}</g>`;
+      if (bl < 0.5) for (let i = 0; i < 12; i++) { const u = (t * 0.45 + i / 12) % 1; s += S4.rond((X + 22 * Math.sin(i * 2.3 + u * 3)).toFixed(1), (Y - H + 14 - 34 * u).toFixed(1), 2, C.encre, `opacity="${((1 - u) * (1 - 2 * bl)).toFixed(2)}"`); }
+      // coupelle tenue au-dessus de la flamme
+      s += forme(`M${X - 62} 30H${X + 62}Q${X + 44} 52 ${X + 24} 52H${X - 24}Q${X - 44} 52 ${X - 62} 30Z`, C.papier, `stroke="${C.trait}" stroke-width="2"`) + (suie > 0.02 ? S4.oval(X, 49, 40 * suie + 8, 5, C.encre, `opacity="${(0.85 * suie).toFixed(2)}"`) : "") + S4.ligne(X + 60, 34, X + 130, 24, C.metal2, 6);
+      // bec
+      s += rect(X - 12, Y, 24, 74, C.metal2) + rect(X + 4, Y, 8, 74, "rgba(33,52,61,0.16)") + rect(X - 44, 250, 88, 14, C.encre, 'rx="5"') + S4.trait(`M${X - 12} 240H${X - 60}Q${X - 80} 240 ${X - 80} 262`, C.or, 8);
+      s += rect(X - 17, 212, 34, 24, C.metal, `rx="3" stroke="${C.encre}" stroke-width="1.5"`) + S4.oval(X, 224, Math.max(0.5, 8 * a), 7, C.encre);
+      if (a > 0.1) for (const d of [-1, 1]) for (let i = 0; i < 2; i++) { const u = (t * 0.9 + i / 2) % 1; s += S4.fleche(X + d * (70 - 30 * u), 224, X + d * (56 - 30 * u), 224, C.bleu, 2.5 * Math.min(1, a * 2)); }
+      s += T(X, 298, "virole " + ["fermée : peu d'air", "à moitié ouverte", "ouverte : beaucoup d'air"][etat()]);
+      // produits
+      s += S4.panneau(310, 52, 236, 172, "#ffffff") + T(428, 80, "produits formés", { h: 1, s: 19 });
+      const L = [["CO2", "dioxyde de carbone", 1], ["H2O", "eau", 1], ["C", "carbone (suie)", 1 - bl], ["CO", "monoxyde de carbone", 1 - bl]];
+      L.forEach(([m, nom, op], i) => { const y = 108 + i * 30; s += `<g opacity="${Math.max(0.13, op).toFixed(2)}">${ch3Molecule(342, y, 8, m)}${T(370, y + 5, nom, { a: "start", s: 14.5, c: i === 3 ? C.rouge : C.encre })}</g>`; });
+      return s;
+    },
+    fiche() {
+      const k = etat();
+      return k === 2 ? { titre: "Combustion complète", l: [{ p: "flamme" }, { l: "bleue", c: C.bleu }, { p: "dioxygène" }, { l: "en quantité suffisante" }, { v: "pas de suie" }] }
+        : k === 0 ? { titre: "Combustion incomplète", l: [{ p: "flamme" }, { l: "jaune, avec de la suie", c: C.brun }, { p: "dioxygène" }, { l: "il en manque" }, { v: "monoxyde de carbone : très toxique", non: 1 }] }
+        : { titre: "Entre les deux", l: [{ p: "flamme" }, { l: "elle change de couleur" }, { sep: 1 }, { p: "Ouvre ou ferme davantage la virole." }] };
     }
   });
   const maj = () => {
-    if (revolution) S4.texte(readout, "La Terre fait le tour du Soleil en 1 an", "Cette révolution suit une orbite quasi circulaire. Pendant ce temps, la Terre continue de tourner sur elle-même.");
-    else S4.texte(readout, "La Terre tourne sur elle-même en 24 h", "C'est cette rotation qui fait alterner le jour et la nuit : le personnage passe du côté éclairé au côté sombre.");
-    sc.maj();
-  };
-  S4.choix([cfg.btnRotationId, cfg.btnRevolutionId], k => { revolution = k === 1; l.repart(); maj(); });
-  S4.$(cfg.timeRangeId).addEventListener("input", maj);
-  maj();
-}
-
-/* ---------- b. La Lune : révolution, rotation et phases ---------- */
-function initMoonPhases(cfg) {
-  const { C, T } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.angleRangeId), l = ch3Lecture(range, 22);
-  const NOMS = ["Nouvelle lune", "Premier croissant", "Premier quartier", "Gibbeuse croissante", "Pleine lune", "Gibbeuse décroissante", "Dernier quartier", "Dernier croissant"];
-  const MERS = [[-18, -20, 15], [12, -26, 11], [24, -4, 10], [-26, 8, 12], [4, 24, 8], [-6, -2, 7]];
-  // Lune vue depuis la Terre (hémisphère Nord) : le bord de l'ombre est une demi-ellipse
-  function phase(vx, vy, R) {
-    const a = l.v * Math.PI / 180, k = Math.cos(a), bord = Math.sin(a) >= 0 ? 1 : 0, sens = k > 0 ? 1 - bord : bord, id = cfg.svgId + "-lune";
-    return `<clipPath id="${id}"><path d="M${vx} ${vy - R}A${R} ${R} 0 0 ${bord} ${vx} ${vy + R}A${Math.max(0.01, Math.abs(k) * R)} ${R} 0 0 ${sens} ${vx} ${vy - R}Z"/></clipPath>` + S4.rond(vx, vy, R, "#34465e") +
-      `<g clip-path="url(#${id})">` + S4.rond(vx, vy, R, "#f3eedd") + MERS.map(m => S4.rond(vx + m[0] * R / 62, vy + m[1] * R / 62, m[2] * R / 62, "#d3cbb5")).join("") + "</g>" + S4.rond(vx, vy, 4.5, C.rouge);
-  }
-  const nom = () => NOMS[Math.round(l.v / 45) % 8];
-  const sc = S4.scene(cfg.svgId, {
-    h: 330, decor: "nuit", pose: 0, titre: "La Lune vue de dessus sur son orbite autour de la Terre",
-    dessin({ dt }) {
-      l.avance(dt);
-      const a = l.v * Math.PI / 180, cx = 236, cy = 172, r = 122, x = cx + r * Math.cos(a), y = cy - r * Math.sin(a);
-      let s = T(24, 32, "vue de dessus", { a: "start", c: CH3_CLAIR });
-      for (let k = 0; k < 6; k++) s += S4.fleche(544, 67 + k * 42, 424, 67 + k * 42, C.jaune, 3);
-      s += T(484, 44, "lumière du Soleil", { c: C.jaune }) + S4.rond(cx, cy, r, "none", `stroke="${CH3_ORBITE}" stroke-width="1.5" stroke-dasharray="4 6"`);
-      s += S4.ligne(cx, cy, x, y, CH3_ORBITE, 1.2, 'stroke-dasharray="3 6"') + S4.terre(cx, cy, 34) + S4.forme(`M${cx} ${cy - 34}A34 34 0 0 0 ${cx} ${cy + 34}Z`, "#0b1524", 'opacity="0.6"') + T(cx, cy + 58, "Terre");
-      s += S4.rond(x, y, 19, "#4b5d75") + S4.forme(`M${x} ${y - 19}A19 19 0 0 1 ${x} ${y + 19}Z`, "#f3eedd");
-      // point posé sur la Lune, toujours tourné vers la Terre
-      return s + S4.rond(x - 19 * Math.cos(a), y + 19 * Math.sin(a), 5, C.rouge, 'stroke="#fff" stroke-width="1.2"');
-    },
-    fiche() { return { titre: "Vue depuis la Terre", l: [{ h: 150, g: (y, x, cx) => ch3Fenetre(y, x, 140, phase(cx, y + 74, 56)) }, { r: nom(), s: 22 }, { sep: 1 }, { p: "un tour autour de la Terre" }, { l: "environ 1 mois" }] }; }
-  });
-  const maj = () => {
-    S4.texte(readout, "La phase dépend de la position de la Lune", "Le Soleil éclaire toujours une moitié de la Lune ; depuis la Terre, on n'en voit qu'une partie. Le point rouge posé sur la Lune reste face à nous : sa période de rotation est égale à sa période de révolution.");
+    const k = etat();
+    S4.texte(readout, ["Il manque du dioxygène : la combustion est incomplète", "La flamme change de couleur", "Il y a assez de dioxygène : la combustion est complète"][k], ["La flamme est jaune. De la suie noire se dépose sur la coupelle, et il se forme du monoxyde de carbone, un gaz incolore, inodore et très toxique.", "Plus l'air arrive, plus la flamme devient bleue.", "La flamme est bleue. Il ne se forme que du dioxyde de carbone et de l'eau."][k]);
     sc.maj();
   };
   range.addEventListener("input", maj);
+  if (cfg.nettoyerId) S4.$(cfg.nettoyerId).addEventListener("click", () => { suie = 0; sc.maj(); });
   maj();
 }
 
-/* ---------- c. Le Système solaire ---------- */
-function initSolarSystem(cfg) {
-  const { C, T } = S4, $ = S4.$;
-  // r : rayon du grand dessin, p : période en années, i : inclinaison de l'axe
-  const PL = [
-    { nom: "Mercure", c: "#aaa39b", r: 28, p: 0.24, i: 0, v: "la plus petite", txt: "C'est la planète la plus proche du Soleil, et la plus petite." },
-    { nom: "Vénus", c: "#e8c07a", r: 42, p: 0.62, i: 3, v: "la plus chaude", txt: "C'est la planète la plus chaude du Système solaire." },
-    { nom: "La Terre", c: C.ciel, r: 44, p: 1, i: 23, v: "abrite la vie", txt: "C'est la seule planète connue où la vie existe." },
-    { nom: "Mars", c: "#cf6a43", r: 34, p: 1.9, i: 25, v: "la planète rouge", txt: "Sa couleur vient de l'oxyde de fer présent à sa surface." },
-    { nom: "Jupiter", c: "#e0bb90", r: 60, p: 11.9, i: 3, v: "la plus grosse", txt: "C'est la plus grosse planète du Système solaire." },
-    { nom: "Saturne", c: "#ecd39a", r: 38, p: 29.5, i: 27, v: "de grands anneaux", txt: "Ses anneaux sont formés de glace et de roches." },
-    { nom: "Uranus", c: "#a9dbe2", r: 46, p: 84, i: 82, v: "couchée sur son orbite", txt: "Elle tourne sur elle-même presque « couchée » sur son orbite." },
-    { nom: "Neptune", c: "#5d86cf", r: 46, p: 165, i: 28, v: "la plus éloignée", txt: "C'est la planète la plus éloignée du Soleil." }
-  ];
-  const BANDES = { "Jupiter": ["#bd8a60", "#f3e0c4", "#bd8a60"], "Saturne": ["#d1b276", "#f6e7c0", "#d1b276"], "Vénus": ["#d5a962", "#f2d9a5"], "Neptune": ["#4a70b6", "#7fa3e0"], "Uranus": ["#92c9d2"] };
-  const RX = [50, 76, 104, 132, 166, 198, 228, 256];
-  let n = 0, T1 = 0;
-  function globe(p, x, y, r, t) {
-    const id = cfg.svgId + "-globe", anneau = haut => S4.trait(`M${-r * 1.9} 0A${r * 1.9} ${r * 0.42} 0 0 ${haut ? 1 : 0} ${r * 1.9} 0`, "#cbb27c", r * 0.2);
-    let s = p.nom === "Saturne" ? anneau(true) : "";
-    s += `<clipPath id="${id}"><circle r="${r}"/></clipPath>` + S4.rond(0, 0, r, p.c) + `<g clip-path="url(#${id})">`;
-    const b = BANDES[p.nom];
-    if (b) b.forEach((c, k) => { const yb = -r * 0.62 + (k + 0.5) * r * 1.24 / b.length; s += S4.rect(-r, yb - r * 0.1, 2 * r, r * 0.2, c, 'opacity="0.8"'); });
-    // taches qui défilent : elles montrent la rotation
-    const terre = p.nom === "La Terre", jup = p.nom === "Jupiter", tache = terre ? "#8fc07e" : jup ? "#c4573a" : "#00000022";
-    (jup ? [[0, 0.32, 0.24, 0.13]] : terre ? [[0, -0.35, 0.42, 0.26], [0.25, 0.3, 0.26, 0.4], [1.1, -0.1, 0.5, 0.34], [1.5, 0.5, 0.3, 0.16]] : b ? [] : [[0, -0.3, 0.2, 0.18], [0.5, 0.25, 0.28, 0.22], [1.1, -0.1, 0.16, 0.14], [1.5, 0.45, 0.2, 0.16]])
-      .forEach(([u, v, a, h]) => { s += S4.oval((((u + t * 0.22) % 2) * 2 - 2) * r, v * r, a * r, h * r, tache); });
-    s += S4.forme(`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${r * 1.3} ${r * 1.3} 0 0 0 0 ${-r}Z`, "rgba(11,21,36,0.18)") + "</g>";
-    if (p.nom === "Saturne") s += anneau(false);
-    return S4.groupe(`translate(${x} ${y}) rotate(${p.i})`, s);
-  }
+/* ---------- La masse pendant une combustion : bougies et laine de fer (TP) ---------- */
+function initMasseCombustion(cfg) {
+  const { C, T, mix, borne, lisse, nb, rect, trait } = S4, readout = S4.$(cfg.readoutId);
+  // valeurs d'exemple, du même ordre que celles du TP
+  const CAS = [{ m0: 62.4, m1: 60.9 }, { m0: 45, m1: 46.2 }];
+  let k = 0, p = 0;
+  const brins = Array.from({ length: 26 }, (_, i) => { const a = i * 2.4, r = 12 + (i * 7) % 30; return `M${(280 + r * 1.5 * Math.cos(a)).toFixed(1)} ${(158 + r * 0.55 * Math.sin(a)).toFixed(1)}q${(20 * Math.cos(a * 1.7)).toFixed(1)} ${(-16 * Math.sin(a)).toFixed(1)} ${(28 * Math.sin(a * 1.3)).toFixed(1)} ${(9 * Math.cos(a)).toFixed(1)}`; }).join("");
   const sc = S4.scene(cfg.svgId, {
-    h: 330, decor: "nuit", pose: 0, titre: "Les huit planètes en orbite autour du Soleil",
+    h: 316, sol: 262, pose: 9, titre: "Bougies ou laine de fer qui brûlent sur une balance",
     dessin({ t }) {
-      T1 = t;
-      const cx = 280, cy = 158;
-      let s = "", dev = "";
-      PL.forEach((q, k) => {
-        const a = 1.1 + k * 2.2 + t * 0.55 / Math.sqrt(q.p), rx = RX[k], ry = rx * 0.55, x = cx + rx * Math.cos(a), y = cy - ry * Math.sin(a), on = k === n;
-        s += S4.oval(cx, cy, rx, ry, "none", `stroke="${on ? C.or : "#fff"}" stroke-width="${on ? 3 : 1}" opacity="${on ? 1 : 0.28}"`);
-        dev += S4.rond(x, y, on ? 11 : 4 + q.r / 16, q.c, on ? 'stroke="#fff" stroke-width="2.5"' : "") + (on ? T(x, y - 18, q.nom) : "");
-      });
-      return s + S4.soleil(cx, cy, 17, t) + dev + T(280, 319, "distances et tailles non respectées", { s: 14, c: CH3_CLAIR });
+      p = borne((t - 0.8) / 7); const c = CAS[k], m = mix(c.m0, c.m1, p), X = 280;
+      let s = S4.balance(X, 264, nb(m, 2) + " g", 0.62) + rect(X - 74, 188, 148, 9, C.papier, `rx="4" stroke="${C.trait}" stroke-width="1.5"`);
+      if (k === 0) {
+        for (const d of [-34, 34]) { const h = mix(24, 15, p); s += rect(X + d - 22, 166, 44, 22, C.metal, 'rx="3"') + rect(X + d - 19, 188 - h, 38, h - 2, C.papier) + S4.ligne(X + d, 188 - h, X + d, 180 - h, C.encre, 2.5) + (p < 1 ? S4.flamme(X + d, 184 - h, 34, t + d) : ""); }
+        for (let i = 0; i < 12; i++) { const u = (t * 0.2 + i / 12) % 1; if (p > 0.02 && (p < 1 || u > (t - 7.8) * 0.2)) s += `<g opacity="${(Math.sin(Math.PI * u) * borne(9.5 - t + 0.0 * i, 0, 1) || 0).toFixed(2)}">${ch3Molecule(X + (i % 2 ? 1 : -1) * (24 + 92 * u) + 8 * Math.sin(i + u * 5), 132 - 104 * u, 6.5, i % 2 ? "CO2" : "H2O", u * 4 + i)}</g>`; }
+        s += T(76, 60, "vapeur d'eau") + T(484, 60, "dioxyde de carbone");
+      } else {
+        const q = p;
+        s += trait(brins, "#6c7a83", 3) + (q > 0 ? `<clipPath id="${cfg.svgId}-f"><rect x="${X - 90}" y="100" width="${180 * q}" height="100"/></clipPath><g clip-path="url(#${cfg.svgId}-f)">${trait(brins, "#2b2f33", 4.5)}</g>` : "");
+        if (q > 0 && q < 1) for (let i = 0; i < 9; i++) s += S4.rond((X - 78 + 156 * q + 7 * Math.sin(i * 3 + t * 9)).toFixed(1), (140 + i * 4.5).toFixed(1), 2.6, i % 2 ? C.or : C.jaune);
+        for (let i = 0; i < 8; i++) { const u = (t * 0.3 + i / 8) % 1; if (q > 0.02 && q < 1) s += `<g opacity="${(Math.sin(Math.PI * u)).toFixed(2)}">${ch3Molecule(mix(i % 2 ? 70 : 490, X + (i % 2 ? -50 : 50), u), mix(40 + i * 8, 146, u), 6.5, "O2", u * 4 + i)}</g>`; }
+        s += T(76, 32, "dioxygène de l'air") + T(484, 32, "dioxygène de l'air");
+      }
+      return s + T(X, 296, k ? "laine de fer" : "deux bougies");
     },
-    fiche() { const p = PL[n]; return { titre: p.nom, l: [{ h: 146, g: (y, x, cx) => ch3Fenetre(y, x, 136, globe(p, cx, y + 72, p.r, T1)) }, { f: `${n + 1}<tspan font-size="15" dy="-7">${n ? "e" : "re"}</tspan><tspan dy="7"> planète</tspan>` }, { p: "en partant du Soleil" }, { v: p.v }] }; }
+    fiche() {
+      const c = CAS[k], f = p >= 1, d = c.m1 - c.m0;
+      return { titre: k ? "La laine de fer" : "La bougie", l: [{ kv: ["avant", nb(c.m0, 2) + " g"] }, { kv: ["après", f ? nb(c.m1, 2) + " g" : "?"] }, { kv: ["variation", f ? (d > 0 ? "+ " : "− ") + nb(Math.abs(d), 2) + " g" : "?", C.brun] }, { sep: 1 }, { p: "produits" }, { l: k ? "un solide, qui reste sur le support" : "des gaz, qui s'échappent" }, { p: "valeurs d'exemple" }] };
+    }
   });
-  const prec = $(cfg.prevBtnId), suiv = $(cfg.nextBtnId);
-  function maj() {
-    S4.texte($(cfg.explainId), `${PL[n].nom}, ${n === 0 ? "1<sup>re</sup>" : n + 1 + "<sup>e</sup>"} planète en partant du Soleil`, PL[n].txt);
-    $(cfg.stepId).textContent = `${n + 1} / 8`;
-    prec.disabled = n === 0; suiv.disabled = n === 7;
-    sc.maj();
-  }
-  prec.addEventListener("click", () => { if (n > 0) { n--; maj(); } });
-  suiv.addEventListener("click", () => { if (n < 7) { n++; maj(); } });
-  maj();
-}
-
-/* ---------- d. L'Univers : un zoom arrière en trois échelles ---------- */
-function initUniverseScales(cfg) {
-  const { C, T, mix } = S4, readout = S4.$(cfg.readoutId);
-  const INFO = [
-    { titre: "Système solaire", l: [{ p: "autour d'une étoile" }, { l: "le Soleil" }, { sep: 1 }, { p: "planètes, comètes, astéroïdes" }, { p: "âge" }, { r: "4,6 milliards d'années", s: 20 }], t: "Le Système solaire : tout ce qui gravite autour du Soleil", x: "Des planètes, des comètes et des astéroïdes. Il s'est formé il y a environ 4,6 milliards d'années." },
-    { titre: "Voie lactée", l: [{ p: "notre galaxie" }, { l: "des étoiles, du gaz, des poussières" }, { sep: 1 }, { p: "diamètre" }, { r: "100 000 al", s: 26 }, { v: "le Soleil en fait partie" }], t: "Notre galaxie : la Voie lactée", x: "Elle regroupe un très grand nombre d'étoiles, de gaz et de poussières. Le Soleil est l'une de ces étoiles, loin du centre. Diamètre : environ 100 000 années-lumière." },
-    { titre: "Univers", l: [{ l: "un très grand nombre de galaxies" }, { sep: 1 }, { p: "Chaque galaxie contient" }, { l: "un très grand nombre d'étoiles" }], t: "L'Univers : un très grand nombre de galaxies", x: "Chacune contient un très grand nombre d'étoiles. La Voie lactée n'est que l'une d'entre elles." }
-  ];
-  // deux bras spiraux, en coordonnées réduites (rayon 1)
-  const bras = (n, flou) => Array.from({ length: n }, (_, k) => { const u = Math.sqrt((k + 1) / n), a = u * 5.2 + (k % 2) * Math.PI, q = flou * (0.35 + u); return [u * Math.cos(a) + q * (Math.random() - 0.5), u * Math.sin(a) + q * (Math.random() - 0.5)]; });
-  const disque = (n, r0) => Array.from({ length: n }, () => { const r = Math.sqrt(Math.random()) * r0, a = 6.28 * Math.random(); return [r * Math.cos(a), r * Math.sin(a)]; });
-  const ETOILES = bras(760, 0.3).concat(disque(260, 0.95)), COEUR = disque(120, 0.2), mini = [bras(70, 0.3), bras(60, 0.3)], TEINTES = ["#f2ede1", "#9cc3e6", "#f7b477", "#cfe0c0"], GAL = [];
-  for (let k = 0; k < 400 && GAL.length < 34; k++) {
-    const g = { x: 24 + (k * 89.3) % 512, y: 24 + (k * 57.7) % 276, r: 9 + (k * 7) % 14, k: 0.35 + ((k * 31) % 60) / 100, a: (k * 67) % 180, c: TEINTES[k % 4], m: k % 2 };
-    if (GAL.every(h => Math.hypot(g.x - h.x, g.y - h.y) > g.r + h.r + 14) && Math.hypot((g.x - 280) / 1.6, g.y - 180) > 58) GAL.push(g);
-  }
-  const spirale = (pts, r, d, c) => S4.points(pts.map(p => [p[0] * r, p[1] * r]), d, c, 0.9), CX = 280, CY = 165;
-  let but = 0, z = 0;
-  const FOYER = [[CX, CY], [354, 191], [CX, CY]]; // point commun avec l'échelle précédente
-  const COUCHES = [
-    t => S4.soleil(CX, CY, 22, t) + [52, 78, 106, 138].map((r, k) => { const a = k * 1.9 + t * (0.9 - k * 0.18); return S4.rond(CX, CY, r, "none", `stroke="${CH3_ORBITE}" stroke-width="1.4"`) + S4.rond(CX + r * Math.cos(a), CY - r * Math.sin(a), 5 + (k === 3 ? 6 : k), ["#aaa39b", "#e8c07a", C.ciel, "#e0bb90"][k]); }).join(""),
-    t => S4.groupe(`translate(${CX} ${CY}) scale(1 0.72) rotate(${-t * 1.5})`, spirale(ETOILES, 188, 2.6, "#d6e4f2") + spirale(COEUR, 188, 4, "#f7cf8a")) + S4.rond(354, 191, 6, C.jaune, 'stroke="#fff" stroke-width="1.5"') + S4.ligne(360, 196, 424, 252, C.jaune, 1.5) + T(428, 266, "le Soleil", { a: "start", c: C.jaune, s: 17 }),
-    t => GAL.map(g => S4.groupe(`translate(${g.x} ${g.y}) rotate(${g.a}) scale(1 ${g.k}) rotate(${-t * 4})`, spirale(mini[g.m], g.r, 1.7, g.c) + S4.rond(0, 0, g.r * 0.2, g.c))).join("") +
-      S4.groupe(`translate(${CX} ${CY}) scale(1 0.72) rotate(${-t * 4})`, spirale(mini[0], 28, 2.2, "#d6e4f2") + S4.rond(0, 0, 6, "#f7cf8a")) + T(CX, CY + 46, "la Voie lactée", { c: C.jaune, s: 17 })
-  ];
-  const sc = S4.scene(cfg.svgId, {
-    h: 330, decor: "nuit", pose: 0, titre: "Zoom arrière : du Système solaire à la Voie lactée, puis à l'Univers",
-    dessin({ t, e }) {
-      z = e(z, but, 2.6); if (Math.abs(z - but) < 0.004) z = but;
-      return COUCHES.map((f, k) => {
-        const d = z - k; if (Math.abs(d) >= 1) return "";
-        // on arrive en zoomant sur le foyer commun, on repart en rétrécissant vers le foyer suivant
-        const F = d <= 0 ? FOYER[k] : [CX, CY], G = d <= 0 ? FOYER[k] : FOYER[k + 1], q = d <= 0 ? 1 + d : d;
-        return S4.groupe(`translate(${mix(CX, G[0], q)} ${mix(CY, G[1], q)}) scale(${Math.pow(14, -d)}) translate(${-F[0]} ${-F[1]})`, f(t), `opacity="${S4.borne(1.35 - Math.abs(d) * 1.35)}"`);
-      }).join("");
-    },
-    fiche() { return INFO[but]; }
-  });
-  const maj = () => { S4.texte(readout, INFO[but].t, INFO[but].x); sc.maj(); };
-  S4.choix(cfg.buttonIds, k => { but = k; maj(); });
-  maj();
-}
-
-/* ---------- e. Les unités de distance : le trajet de la lumière ---------- */
-function initAstronomicalUnits(cfg) {
-  const { C, T } = S4, readout = S4.$(cfg.readoutId);
-  const EX = [
-    { nom: "Lune", km: "400 000 km", r: "400 000 km", duree: "un peu plus de 1 s", s: 1.3, v: "le kilomètre convient",
-      but: (x, y) => S4.rond(x, y, 17, "#e4decb") + S4.rond(x - 5, y - 4, 4, "#c9c1aa") + S4.rond(x + 6, y + 4, 3, "#c9c1aa"),
-      t: "De la Terre à la Lune, le kilomètre reste pratique", x: "Le nombre est encore facile à lire et à écrire." },
-    { nom: "Soleil", km: "150 000 000 km", r: "1 ua", duree: "environ 8 min", s: 3, v: "l'unité astronomique",
-      but: (x, y, t) => S4.soleil(x, y, 28, t),
-      t: "La distance Terre-Soleil sert d'unité : 1 ua", x: "L'unité astronomique est bien adaptée aux distances dans le Système solaire." },
-    { nom: "étoile", km: "95 000 000 000 000 km", r: "10 al", duree: "10 ans", s: 5, v: "l'année-lumière",
-      but: (x, y) => S4.forme(`M${x} ${y - 26}L${x + 7} ${y - 7}L${x + 26} ${y}L${x + 7} ${y + 7}L${x} ${y + 26}L${x - 7} ${y + 7}L${x - 26} ${y}L${x - 7} ${y - 7}Z`, "#dcecff"),
-      t: "Pour les étoiles, on compte en années-lumière", x: "L'année-lumière est la distance parcourue par la lumière en un an. Cette étoile est à 10 al : on la voit telle qu'elle était il y a 10 ans." }
-  ];
-  let n = 0;
-  const sc = S4.scene(cfg.svgId, {
-    h: 300, decor: "nuit", pose: 1, titre: "Distance entre la Terre et un astre, et durée du trajet de la lumière",
-    dessin({ t }) {
-      const x = EX[n], xt = 74, xb = 484, y = 164, u = (t % (x.s + 1.2)) / x.s, k = Math.min(1, u), a = xb - 38, b = xt + 38, px = a + (b - a) * k;
-      let s = S4.ligne(xt, 74, xt, 108, "#fff", 1.5) + S4.ligne(xb, 74, xb, 108, "#fff", 1.5) + S4.fleche(280, 88, xt + 3, 88, "#fff", 2) + S4.fleche(280, 88, xb - 3, 88, "#fff", 2) + T(280, 74, x.km, { h: 1, s: 24 });
-      s += S4.ligne(a, y, b, y, "#fff", 1.3, 'stroke-dasharray="3 7" opacity="0.5"') + S4.ligne(px, y, Math.min(a, px + 60), y, C.jaune, 5, `opacity="${u > 1 ? S4.borne(1 - (u - 1) * x.s) : 1}"`);
-      return s + S4.terre(xt, y, 31) + x.but(xb, y, t) + T(xt, y + 62, "Terre") + T(xb, y + 62, x.nom) + T(280, y + 32, "la lumière voyage vers la Terre", { c: C.jaune });
-    },
-    fiche() { const x = EX[n]; return { titre: n === 0 ? "Terre-Lune" : n === 1 ? "Terre-Soleil" : "Terre-étoile", l: [{ p: "distance" }, { r: x.r, s: 27 }, { sep: 1 }, { p: "trajet de la lumière" }, { l: x.duree }, { p: "unité adaptée" }, { v: x.v }] }; }
-  });
-  const maj = () => { S4.texte(readout, EX[n].t, EX[n].x); sc.relance(); };
-  S4.choix(cfg.buttonIds, k => { n = k; maj(); });
+  const maj = () => {
+    if (k) S4.texte(readout, "La masse sur la balance augmente", "Le fer se combine au dioxygène de l'air, et le produit reste sur le support. La masse en plus est celle du dioxygène consommé.");
+    else S4.texte(readout, "La masse sur la balance diminue", "Le dioxyde de carbone et la vapeur d'eau s'échappent dans l'air. Si on comptait tous les gaz, consommés et formés, la masse serait la même avant et après.");
+    sc.relance();
+  };
+  S4.choix(cfg.buttonIds, i => { k = i; maj(); });
   maj();
 }

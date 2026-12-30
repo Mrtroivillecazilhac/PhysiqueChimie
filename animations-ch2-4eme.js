@@ -1,66 +1,9 @@
-/* Animations du chapitre 2 — 4ème — "Transformations chimiques"
-   Une scène par sous-partie (a à e). Outils communs : S4 (animations-scenes-4eme.js). */
+/* Animations du chapitre 2 — 4ème — "Atomes et molécules"
+   Atomes, molécules, équations, conservation de la masse. Outils communs : S4 (animations-scenes-4eme.js). */
 
-/* molécule d'eau vue à la loupe */
-function ch2Eau(x, y, rot) {
-  const a = rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-  return [["H", -12, 9], ["H", 12, 9], ["O", 0, 0]].map(([el, dx, dy]) => S4.atome(x + dx * c - dy * s, y + dx * s + dy * c, el === "H" ? 7.5 : 11, el, false)).join("");
-}
 const ch2Pastille = (x, y, el, txt, v) => S4.atome(x + 11, y, 10, el, true) + S4.T(x + 30, y + 5, txt, { a: "start", s: 15 }) + (v ? S4.T(x + 200, y + 6, v, { a: "end", h: 1, s: 19 }) : "");
 
-/* ---------- a. Transformation chimique ou transformation physique ---------- */
-function initChemicalOrPhysical(cfg) {
-  const { C, T, mix, lisse, rect, borne } = S4, readout = S4.$(cfg.readoutId);
-  const CYCLE = 9;
-  let chimique = false, apres = false;
-  const eau = Array.from({ length: 12 }, (_, i) => ({
-    a: [342 + (i % 4) * 47 + (Math.floor(i / 4) % 2) * 20, 80 + Math.floor(i / 4) * 50], r: (i * 77) % 360,
-    b: [[348, 391, 434, 477][i % 4] + [4, -8, 8][Math.floor(i / 4)], 122 + Math.floor(i / 4) * 36 + (i % 2) * 9]
-  }));
-  // 4 C + 4 O2 -> 4 CO2
-  const carbone = Array.from({ length: 4 }, (_, i) => ({ c: [403 + (i % 2) * 24, 116 + Math.floor(i / 2) * 24], o: [[352, 84], [478, 80], [348, 184], [484, 176]][i], f: [[374, 86], [462, 92], [376, 172], [460, 168]][i] }));
-  const sc = S4.scene(cfg.svgId, {
-    h: 300, sol: 246, pose: 4, titre: "Glaçon qui fond ou charbon qui brûle, avec une loupe sur les particules",
-    dessin({ t }) {
-      const u = t % CYCLE, p = lisse((u - 1.5) / 5), op = u > CYCLE - 0.5 ? (CYCLE - u) * 2 : u < 0.4 ? u / 0.4 : 1, X = 132, Y = 232, L = [414, 130, 106];
-      apres = p > 0.75;
-      let g = "", z = "";
-      if (!chimique) {
-        const h = 78 * (1 - p), w = mix(84, 56, p), a = mix(20, 84, p);
-        g += S4.forme(`M${X - a} ${Y}Q${X} ${Y - mix(2, 20, p)} ${X + a} ${Y}Z`, "#8fc3e6");
-        if (h > 2) g += rect(X - w / 2, Y - h, w, h, "#f2fafe", `rx="${Math.min(9, h / 2)}" stroke="${C.trait}" stroke-width="2"`) + rect(X + w * 0.2, Y - h + 1, w * 0.3 - 1, h - 2, "rgba(75,145,195,0.16)", `rx="${Math.min(9, h / 2)}"`);
-        if (h > 40) g += S4.trait(`M${X - 18} ${Y + 14 - h}l14 14l-6 12`, C.pale, 2.5);
-        eau.forEach((m, i) => { const v = mix(1, 6, p); z += ch2Eau(mix(m.a[0], m.b[0], p) + v * Math.sin(t * 1.3 + i * 2), mix(m.a[1], m.b[1], p) + v * Math.cos(t * 1.1 + i), m.r + 40 * p * Math.sin(t * 0.8 + i)); });
-      } else {
-        const k = mix(1, 0.42, p), feu = borne(u < 1.2 ? (u - 0.5) / 0.7 : (7.2 - u) / 0.8);
-        if (feu > 0.05) g += S4.flamme(X - 23, Y - 10, 80 * feu * k, t) + S4.flamme(X + 23, Y - 10, 70 * feu * k, t + 2) + S4.flamme(X, Y - 14, 108 * feu * k, t + 1);
-        g += S4.groupe(`translate(${X} ${Y}) scale(${k})`, S4.forme("M-54 0L-46 -30L-14 -44L20 -38L50 -22L56 0Z", "#3d4b52") + S4.forme("M-46 -30L-14 -44L20 -38L-8 -20Z", "#5a6a73") + S4.forme("M20 -38L50 -22L56 0H-2L-8 -20Z", "#2b373d"));
-        carbone.forEach((m, i) => {
-          const q = lisse(p * 1.9 - i * 0.28), x = mix(m.o[0], m.f[0], q), y = mix(m.o[1], m.f[1], q), w = 2.5 * Math.sin(t * 2 + i), ec = mix(9, 20, lisse(q * 2 - 1)), a = (30 + i * 50 + 25 * Math.sin(t * 0.7 + i)) * Math.PI / 180;
-          for (const sg of [-1, 1]) z += S4.atome(x + sg * ec * Math.cos(a) + w, y + sg * ec * Math.sin(a), 11, "O", false);
-          z += S4.atome(mix(m.c[0], m.f[0], q) + w * q, mix(m.c[1], m.f[1], q), 11, "C", false);
-        });
-      }
-      let s = S4.ombre(X, 249, 100, "rgba(207,124,63,0.5)") + S4.forme(`M${X - 96} 230H${X + 96}Q${X + 84} 248 ${X + 56} 248H${X - 56}Q${X - 84} 248 ${X - 96} 230Z`, C.papier) + S4.forme(`M${X + 40} 230H${X + 96}Q${X + 84} 248 ${X + 56} 248H${X + 20}Z`, C.papier2);
-      s += `<g opacity="${op}">${g}</g>` + S4.visee(X + 34, 196, ...L) + S4.loupe(cfg.svgId + "-l", ...L, `<g opacity="${op}">${z}</g>`);
-      return s + T(X, 283, chimique ? "charbon qui brûle" : "glaçon qui fond") + T(L[0], 283, "les particules à la loupe");
-    },
-    fiche() {
-      return chimique
-        ? { titre: "Espèces présentes", l: [{ p: "au début" }, { l: "carbone" }, { l: "dioxygène" }, { sep: 1 }, { p: "à la fin" }, { l: apres ? "dioxyde de carbone" : "?", c: C.brun }, apres && { v: "nouvelle espèce" }] }
-        : { titre: "Espèces présentes", l: [{ p: "au début" }, { l: "eau (solide)" }, { sep: 1 }, { p: "à la fin" }, { l: apres ? "eau (liquide)" : "?", c: C.brun }, apres && { v: "même espèce" }] };
-    }
-  });
-  const maj = () => {
-    if (chimique) S4.texte(readout, "Transformation chimique : une nouvelle espèce apparaît", "Le carbone et le dioxygène disparaissent, le dioxyde de carbone apparaît. Dans la loupe, les atomes se sont associés autrement.");
-    else S4.texte(readout, "Transformation physique : l'espèce chimique reste la même", "Le glaçon change d'état, mais ce sont toujours les mêmes molécules d'eau. Aucune nouvelle espèce chimique n'apparaît.");
-    sc.relance();
-  };
-  S4.choix([cfg.btnPhysiqueId, cfg.btnChimiqueId], k => { chimique = k === 1; maj(); });
-  maj();
-}
-
-/* ---------- b. Les signes d'une transformation chimique, la conservation de la masse ----------
+/* ---------- Les signes d'une transformation chimique, la conservation de la masse ----------
    Le flacon est fermé par un ballon : le gaz formé reste sur la balance. */
 function initSignsAndMassConservation(cfg) {
   const { C, T, mix, lisse, borne, forme } = S4, readout = S4.$(cfg.readoutId);
@@ -101,25 +44,62 @@ function initSignsAndMassConservation(cfg) {
   maj();
 }
 
-/* ---------- c. Les espèces chimiques : modèles moléculaires qui tournent ---------- */
-function initChemicalSpecies(cfg) {
-  const { C, T } = S4, readout = S4.$(cfg.readoutId);
-  const NOMS = { O: "oxygène", H: "hydrogène", N: "azote", C: "carbone" }, R = { O: 50, N: 50, C: 54, H: 38 };
-  const ESP = [
-    { nom: "Dioxygène", art: "du dioxygène", f: [["O", 2]], at: [["O", -37, 0], ["O", 37, 0]] },
-    { nom: "Dihydrogène", art: "du dihydrogène", f: [["H", 2]], at: [["H", -27, 0], ["H", 27, 0]] },
-    { nom: "Diazote", art: "du diazote", f: [["N", 2]], at: [["N", -35, 0], ["N", 35, 0]] },
-    { nom: "Eau", art: "de l'eau", f: [["H", 2], ["O", 1]], at: [["O", 0, -14], ["H", -51, 26], ["H", 51, 26]] },
-    { nom: "Dioxyde de carbone", art: "du dioxyde de carbone", f: [["C", 1], ["O", 2]], at: [["C", 0, 0], ["O", -66, 0], ["O", 66, 0]] }
+/* ---------- Les atomes : symbole, couleur, nombre de liaisons ---------- */
+function initAtomes(cfg) {
+  const { C, T, ligne } = S4, readout = S4.$(cfg.readoutId);
+  const AT = [
+    { el: "H", nom: "Hydrogène", de: "L'hydrogène", c: "blanc", n: 1, r: 40 }, { el: "C", nom: "Carbone", de: "Le carbone", c: "noir", n: 4, r: 56 }, { el: "O", nom: "Oxygène", de: "L'oxygène", c: "rouge", n: 2, r: 52 },
+    { el: "N", nom: "Azote", de: "L'azote", c: "bleu", n: 3, r: 52 }, { el: "Cl", nom: "Chlore", de: "Le chlore", c: "vert", n: 1, r: 56 }
   ];
-  const formule = (e, tag) => e.f.map(([el, k]) => el + (k > 1 ? (tag ? `<sub>${k}</sub>` : "₂") : "")).join("");
+  const DIR = { 1: [0], 2: [38, 142], 3: [30, 150, 270], 4: [0, 90, 180, 270] };
+  let k = 0;
+  const sc = S4.scene(cfg.svgId, {
+    h: 300, sol: 246, titre: "Un atome et les liaisons qu'il peut former",
+    dessin({ t }) {
+      const a = AT[k], rot = 7 * Math.sin(t * 0.9);
+      let s = S4.ombre(190, 249, 74, "rgba(207,124,63,0.45)") + `<g transform="rotate(${rot.toFixed(2)} 190 132)">` + DIR[a.n].map(d => { const u = d * Math.PI / 180, L = a.r + 38; return ligne(190, 132, 190 + L * Math.cos(u), 132 + L * Math.sin(u), C.encre, 13) + ligne(190, 132, 190 + L * Math.cos(u), 132 + L * Math.sin(u), C.metal, 8); }).join("") + "</g>";
+      s += S4.atome(190, 132, a.r, a.el) + T(190, 282, "un atome " + (/^[HOA]/.test(a.nom) ? "d'" : "de ") + a.nom.toLowerCase());
+      AT.forEach((b, i) => { const x = 372 + (i % 3) * 66 + (i > 2 ? 33 : 0), y = 92 + (i > 2 ? 84 : 0); s += `<g opacity="${i === k ? 1 : 0.45}">` + (i === k ? S4.rond(x, y, 31, "none", `stroke="${C.or}" stroke-width="4"`) : "") + S4.atome(x, y, 23, b.el) + "</g>"; });
+      return s;
+    },
+    fiche() { const a = AT[k]; return { titre: a.nom, l: [{ r: a.el, s: 46, c: C.encre }, { sep: 1 }, { kv: ["symbole", a.el] }, { kv: ["couleur", a.c] }, { kv: ["liaisons", String(a.n), C.brun] }] }; }
+  });
+  const maj = () => {
+    const a = AT[k];
+    S4.texte(readout, `${a.de} forme toujours ${a.n} liaison${a.n > 1 ? "s" : ""}`, a.el === "Cl" ? "Son symbole a deux lettres : une majuscule, puis une minuscule." : `Son symbole est la lettre majuscule ${a.el}. Dans les modèles, on le représente par une boule de couleur ${a.c === "blanc" ? "blanche" : a.c === "noir" ? "noire" : a.c === "bleu" ? "bleue" : a.c} : un vrai atome n'est pas coloré.`);
+    sc.maj();
+  };
+  S4.choix(cfg.buttonIds, i => { k = i; maj(); });
+  maj();
+}
+
+/* ---------- Les molécules : modèles en boules et tiges, comme dans la boîte ---------- */
+function initMolecules(cfg) {
+  const { C, T } = S4, readout = S4.$(cfg.readoutId);
+  const NOMS = { O: "oxygène", H: "hydrogène", N: "azote", C: "carbone" }, R = { O: 32, N: 32, C: 34, H: 24 };
+  // at : élément, x, y, z ; li : liaisons [atome, atome, nombre de tiges]
+  const ESP = [
+    { nom: "Dioxygène", art: "du dioxygène", ou: "l'air qu'on respire", f: [["O", 2]], at: [["O", -48, 0, 0], ["O", 48, 0, 0]], li: [[0, 1, 2]] },
+    { nom: "Eau", art: "de l'eau", ou: "le verre d'eau", f: [["H", 2], ["O", 1]], at: [["O", 0, -22, 0], ["H", -68, 32, 0], ["H", 68, 32, 0]], li: [[0, 1, 1], [0, 2, 1]] },
+    { nom: "Dioxyde de carbone", art: "du dioxyde de carbone", ou: "les bulles d'une boisson gazeuse", f: [["C", 1], ["O", 2]], at: [["C", 0, 0, 0], ["O", -98, 0, 0], ["O", 98, 0, 0]], li: [[0, 1, 2], [0, 2, 2]] },
+    { nom: "Méthane", art: "du méthane", ou: "la flamme de la gazinière", f: [["C", 1], ["H", 4]], at: [["C", 0, 0, 0], ["H", 0, -80, 0], ["H", 75, 27, 0], ["H", -38, 27, 65], ["H", -38, 27, -65]], li: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]] },
+    { nom: "Diazote", art: "du diazote", ou: "l'air (78 %)", f: [["N", 2]], at: [["N", -48, 0, 0], ["N", 48, 0, 0]], li: [[0, 1, 3]] },
+    { nom: "Ammoniac", art: "de l'ammoniac", ou: "certains produits ménagers", f: [["N", 1], ["H", 3]], at: [["N", 0, -20, 0], ["H", 72, 18, 0], ["H", -36, 18, 62], ["H", -36, 18, -62]], li: [[0, 1, 1], [0, 2, 1], [0, 3, 1]] }
+  ];
+  const ind = "₀₁₂₃₄₅₆", formule = (e, tag) => e.f.map(([el, k]) => el + (k > 1 ? (tag ? `<sub>${k}</sub>` : ind[k]) : "")).join("");
   let n = 0;
   const sc = S4.scene(cfg.svgId, {
-    h: 290, sol: 238, titre: "Modèle moléculaire en rotation",
+    h: 296, sol: 244, titre: "Modèle moléculaire en boules et tiges, en rotation",
     dessin({ t }) {
-      const e = ESP[n], a = 0.75 * Math.sin(t * 0.8), incl = 0.12 * Math.sin(t * 0.5);
-      return S4.oval(280, 241, 110, 8, "rgba(207,124,63,0.45)") + e.at.map(([el, x, y]) => ({ el, x: x * Math.cos(a), y: y + x * incl, z: x * Math.sin(a) })).sort((p, q) => p.z - q.z)
-        .map(p => S4.atome(280 + p.x, 118 + p.y, (R[p.el] * (1 + p.z / 700)).toFixed(1), p.el)).join("") + T(280, 274, "modèle moléculaire " + ESP[n].art);
+      const e = ESP[n], a = 0.8 * Math.sin(t * 0.7) + (e.at.length > 3 ? 0.5 : 0), b = 0.16 * Math.sin(t * 0.5);
+      const P = e.at.map(([el, x, y, z]) => { const X = x * Math.cos(a) + z * Math.sin(a), Z = z * Math.cos(a) - x * Math.sin(a); return { el, x: 280 + X, y: 126 + y * Math.cos(b) - Z * Math.sin(b), z: Z * Math.cos(b) + y * Math.sin(b) }; });
+      const objets = P.map(p => ({ z: p.z, s: S4.atome(p.x, p.y, (R[p.el] * (1 + p.z / 600)).toFixed(1), p.el) }));
+      e.li.forEach(([i, j, k]) => {
+        const p = P[i], q = P[j], L = Math.hypot(q.x - p.x, q.y - p.y) || 1, nx = -(q.y - p.y) / L, ny = (q.x - p.x) / L;
+        const ec = k === 1 ? [0] : k === 2 ? [-9, 9] : [-13, 0, 13], w = k === 1 ? 11 : 7;
+        objets.push({ z: Math.min(p.z, q.z) - 1, s: ec.map(d => { const c = [p.x + nx * d, p.y + ny * d, q.x + nx * d, q.y + ny * d].map(v => v.toFixed(1)); return S4.ligne(...c, C.encre, w + 3) + S4.ligne(...c, C.metal, w - 1); }).join("") });
+      });
+      return S4.oval(280, 247, 110, 8, "rgba(207,124,63,0.45)") + objets.sort((p, q) => p.z - q.z).map(o => o.s).join("") + T(280, 280, e.ou);
     },
     fiche() {
       const e = ESP[n];
@@ -128,14 +108,14 @@ function initChemicalSpecies(cfg) {
   });
   const maj = () => {
     const e = ESP[n], l = e.f.map(([el, k]) => `${k} atome${k > 1 ? "s" : ""} ${/^[aoh]/.test(NOMS[el]) ? "d'" : "de "}${NOMS[el]}`).join(" et ");
-    S4.texte(readout, `${e.nom} : ${formule(e, 1)}`, `Une molécule est formée de ${l}. Le petit nombre en bas à droite d'un symbole indique combien il y a d'atomes ; quand il n'y en a qu'un, on n'écrit pas le 1.`);
+    S4.texte(readout, `${e.nom} : ${formule(e, 1)}`, `Une molécule est formée de ${l}. ` + (e.li[0][2] > 1 ? `Les atomes sont reliés par ${e.li[0][2] === 2 ? "une double" : "une triple"} liaison${e.li.length > 1 ? " de chaque côté" : ""}.` : e.nom === "Eau" ? "Elle a une forme coudée." : "Le petit nombre en bas à droite d'un symbole (l'indice) indique le nombre d'atomes."));
     sc.maj();
   };
   S4.choix(cfg.buttonIds, k => { n = k; maj(); });
   maj();
 }
 
-/* ---------- d. Les équations de réaction : les atomes se réorganisent ---------- */
+/* ---------- Les équations de réaction : les atomes se réorganisent ---------- */
 function initReactionEquation(cfg) {
   const { C, T, mix, lisse } = S4, readout = S4.$(cfg.readoutId);
   const CYCLE = 9;
@@ -148,7 +128,7 @@ function initReactionEquation(cfg) {
       at: [["O", 168, 76, 346, 76], ["O", 196, 76, 346, 142], ["O", 168, 140, 480, 74], ["O", 196, 140, 480, 140], ["H", 40, 89, 462, 88], ["H", 96, 89, 498, 88], ["H", 40, 129, 462, 154], ["H", 96, 129, 498, 154], ["C", 68, 109, 346, 109]],
       eq: [["CH₄", 68], ["+", 124], ["2 O₂", 182], ["→", 262], ["CO₂", 346], ["+", 414], ["2 H₂O", 480]], noms: [["méthane", 68], ["dioxygène", 182], ["dioxyde de carbone", 346], ["eau", 480]], compte: [["C", 1], ["H", 4], ["O", 4]] }
   ];
-  let k = 0;
+  let k = 1; // le méthane d'abord, comme en classe
   const sc = S4.scene(cfg.svgId, {
     h: 292, sol: 240, pose: 7.5, titre: "Les atomes des réactifs se réorganisent pour former les produits",
     dessin({ t }) {
@@ -175,44 +155,7 @@ function initReactionEquation(cfg) {
     else S4.texte(readout, "Le même nombre d'atomes de chaque sorte des deux côtés", "Le méthane réagit avec le dioxygène pour donner du dioxyde de carbone et de l'eau. Il faut 2 molécules de dioxygène, et il se forme 2 molécules d'eau.");
     sc.relance();
   };
-  S4.choix([cfg.btnSimpleId, cfg.btnMethaneId], q => { k = q; maj(); });
+  S4.choix([cfg.btnSimpleId, cfg.btnMethaneId], q => { k = q; maj(); }, 1);
   maj();
 }
 
-/* ---------- e. Le pH ---------- */
-function initPhScale(cfg) {
-  const { C, T, rect, nb } = S4, readout = S4.$(cfg.readoutId), range = S4.$(cfg.phRangeId);
-  // couleurs du papier indicateur, de pH 0 à pH 14
-  const TEINTES = [[205, 60, 60], [218, 84, 58], [231, 116, 58], [238, 150, 62], [242, 186, 74], [226, 206, 88], [168, 198, 90], [96, 178, 104], [66, 166, 140], [62, 150, 176], [70, 130, 192], [84, 112, 190], [102, 94, 182], [118, 82, 170], [128, 72, 156]];
-  const teinte = v => { const i = Math.min(13, Math.floor(v)), f = v - i; return `rgb(${TEINTES[i].map((c, j) => Math.round(S4.mix(c, TEINTES[i + 1][j], f))).join()})`; };
-  let ph = Number(range.value);
-  const X = v => 46 + v / 14 * 468;
-  const nature = v => v < 7 ? "acide" : v > 7 ? "basique" : "neutre";
-  const sc = S4.scene(cfg.svgId, {
-    h: 304, sol: 190, pause: false, titre: "pH-mètre plongé dans une solution et échelle de pH de 0 à 14",
-    dessin({ e }) {
-      ph = e(ph, Number(range.value), 8);
-      if (Math.abs(ph - Number(range.value)) < 0.004) ph = Number(range.value);
-      const c = teinte(ph);
-      let s = S4.ombre(190, 193, 84, "rgba(207,124,63,0.5)") + S4.trait("M226 40C226 4 330 4 350 48", C.encre, 4);
-      s += S4.becher(116, 42, 148, 150, 96, c, rect(219, 34, 14, 118, "#dfeaf0", `rx="6" stroke="${C.encre}" stroke-width="2"`) + S4.rond(226, 154, 8, "#fff", `stroke="${C.encre}" stroke-width="2"`));
-      s += S4.ombre(396, 193, 70, "rgba(207,124,63,0.5)") + rect(332, 46, 128, 146, C.or, 'rx="12"') + rect(446, 46, 14, 146, "rgba(33,52,61,0.14)", 'rx="8"') + rect(346, 62, 96, 50, C.encre, 'rx="6"') + T(394, 98, nb(ph, 1), { h: 1, s: 32, c: LAB.or2 }) + T(394, 138, "pH-mètre", { c: "#fff" }) + S4.rond(374, 164, 8, "#fff") + S4.rond(414, 164, 8, "#fff");
-      // échelle
-      s += S4.panneau(18, 222, 524, 74);
-      for (let v = 0; v < 14; v += 0.25) s += rect(X(v), 240, 468 / 56 + 0.6, 22, teinte(v + 0.125));
-      for (let v = 0; v <= 14; v++) s += T(X(v), 283, v, { s: v === 7 ? 17 : 14.5, w: v === 7 ? 700 : 500 });
-      return s + S4.forme(`M${X(ph)} 240l-9 -13h18Z`, C.encre) + rect(X(ph) - 1.5, 238, 3, 26, C.encre);
-    },
-    fiche() {
-      const v = Number(range.value), n = nature(v);
-      return { titre: "Lecture du pH", l: [{ r: "pH = " + nb(v, 1), s: 32, c: C.encre }, { h: 50, g: (y, x, cx) => rect(x - 3, y + 6, 206, 36, teinte(v), `rx="6" stroke="${C.encre}" stroke-width="1.5"`) + T(cx, y + 31, "solution " + n, { h: 1, s: 20, c: v >= 3 && v <= 6.5 ? C.encre : "#fff" }) }, { sep: 1 }, { kv: ["pH &lt; 7", "acide"] }, { kv: ["pH = 7", "neutre"] }, { kv: ["pH &gt; 7", "basique"] }, { p: "à 25 °C" }] };
-    }
-  });
-  const maj = () => {
-    const n = nature(Number(range.value));
-    S4.texte(readout, `La solution est ${n}`, n === "neutre" ? "Le pH est égal à 7. Déplace le curseur de chaque côté." : n === "acide" ? "Le pH est inférieur à 7. Plus il est petit, plus la solution est acide." : "Le pH est supérieur à 7. Plus il est grand, plus la solution est basique.");
-    sc.maj();
-  };
-  range.addEventListener("input", maj);
-  maj();
-}

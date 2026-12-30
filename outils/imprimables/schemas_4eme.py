@@ -39,59 +39,119 @@ def alea(N,x,y,w,h,d,g=1):
     return P
 bille=lambda x,y,r=4.5,f=B: C(x,y,r,f,K,.9)
 
-# ================================================================ 1. Constitution de la matière
-def seringue(x,t,pts,pis,l1,l2):
-    return T(x+80,13,t,13.5,b=1)+Re(x+26,26,108,46,W,K,1.6,3)+Re(x+134,43,10,12,W,K,1.4)+Re(x+144,40,6,18,D,K,1)+''.join(bille(a,b) for a,b in pts)+Re(x+26+pis,27,6,44,D,K,1)+Re(x+4,45,22+pis,8,L,K,1.1)+Re(x-1,34,6,30,L,K,1.1,2)+T(x+80,92,l1,12)+T(x+80,108,l2,12,b=1)
-sol=[(38+i*9.4,32+j*9.1) for i in range(11) for j in range(5)]
-fig(1,'sm','smSvgCours',S(116,seringue(8,'Solide',[(8+a,b) for a,b in sol[:]],0,'fixes, très proches','incompressible'),seringue(184,'Liquide',alea(44,184+37,32,92,34,9.1,3),0,'mobiles, proches','incompressible'),
- seringue(360,'Gaz',alea(9,360+38,33,90,32,19,5),0,'très mobiles, éloignées','compressible'),seringue(536,'Gaz comprimé',alea(9,536+92,32,36,34,10,6),54,'mêmes particules','volume plus petit')))
-tri=lambda x,y: Po([(x,y-6),(x+6,y+5),(x-6,y+5),(x,y-6)],K,1.1,O)
-P=alea(12,30,28,150,50,19,8)
-fig(1,'pm','pmSvgCours',S(118,Re(16,18,178,70,W,K,1.6,8),*[bille(a,b,5.5) if i%2 else tri(a,b) for i,(a,b) in enumerate(P)],T(105,107,'mélange : particules différentes',12.5),A(204,53,252,53),T(228,44,'on trie',11.5,i=1),
- Re(262,18,178,70,W,K,1.6,8),*[bille(a,b,5.5) for a,b in alea(6,280,32,142,42,25,3)],T(351,107,'corps pur : toutes identiques',12.5),Re(496,18,178,70,W,K,1.6,8),*[tri(a,b) for a,b in alea(6,514,32,142,42,25,9)],T(585,107,'autre corps pur',12.5),T(468,58,'et',13)))
-def glace(x,t,h,liq,V_,pts):
-    return T(x+45,12,t,13.5,b=1)+(Re(x+1,102-h,88,h,BF,'none',0)+Ln(x,102-h,x+90,102-h,B,1.4) if liq else Re(x+4,102-h,82,h-1,'#f3f8fc',B,1.5,5)+Pa(f'M{x+22} {112-h} l12 10 l-5 9 M{x+62} {114-h} l-8 9',G,1.1))+Pa(f'M{x-4} 22 L{x} 26 L{x} 102 L{x+90} 102 L{x+90} 26 L{x+94} 22',K,1.6)+Ln(x-10,32,x+100,32,R,1.1,'4 3')+balance(x+45,103,'82,3 g')+T(x+45,150,f'*V* = {V_} mL',13,b=1)+loupe(x+178,66,43,''.join(bille(x+178+a,66+b,5) for a,b in pts),x+84,84)
-reg=[(i*14.5-29+(j%2)*5,j*15-22) for j in range(4) for i in range(5) if math.hypot(i*14.5-29+(j%2)*5,j*15-22)<37]
-random.seed(2); des=[(a*.9+random.uniform(-1.2,1.2),b*.86+7+random.uniform(-1.2,1.2)) for a,b in reg]
-fig(1,'cv','cvSvgCours',S(156,glace(40,'Glace (solide)',70,0,'90',reg),glace(420,'Eau (liquide)',64,1,'82',des),A(286,66,392,66),T(339,57,'fusion',12.5,i=1),T(339,82,'même masse',12.5,b=1),T(339,98,'même nombre',12),T(339,113,'de particules',12)))
-def graT(x,t,pts,ex): return A(x,126,x,16,K,1.4,7)+A(x,126,x+258,126,K,1.4,7)+T(x+6,14,'*T* (°C)',12,'start')+T(x+258,142,'durée de chauffage',12,'end')+T(x+150,14,t,13.5,b=1)+''.join(Ln(x-3,y,x+3,y)+T(x-7,y+4,v,11.5,'end') for v,y in (('0',102),('20',72),('40',42)))+Po([(x+a,b) for a,b in pts],B,2.6)+ex
-fig(1,'ct','ctSvgCours',S(148,graT(40,'Corps pur',[(0,117),(58,102),(150,102),(232,42)],Ln(40,102,98,102,G,1,'3 3')+T(146,92,'palier : fusion',12.5,c=O,b=1)+T(92,121,'solide',11.5)+T(262,92,'liquide',11.5)),
- graT(400,'Mélange',[(0,117),(58,112),(150,96),(232,42)],T(490,88,'pas de palier',12.5,c=O,b=1)+T(440,124,'solide',11.5)+T(618,92,'liquide',11.5))))
+VC='#7fbf8f'
+# ---------- modèles boules et tiges ----------
+CO={'H':(W,K,11),'C':(D,W,14),'O':(R,W,14),'N':(B,W,14),'Cl':(VC,K,14)}
+def boule(x,y,e,k=1): f,c,r=CO[e]; return C(x,y,r*k,f,K,1.3)+T(x,y+4.6*k,e,13*k,c=c,b=1)
+def modele(x,y,atomes,liens,k=1):
+    q=''
+    for a,b,o in liens:
+        (_,x1,y1),(_,x2,y2)=atomes[a],atomes[b]; l=math.hypot(x2-x1,y2-y1); nx,ny=-(y2-y1)/l,(x2-x1)/l
+        for d in ({1:(0,),2:(-3.4,3.4),3:(-5,0,5)}[o]): q+=Ln(x+(x1+nx*d)*k,y+(y1+ny*d)*k,x+(x2+nx*d)*k,y+(y2+ny*d)*k,K,3 if o==1 else 2.2)
+    return q+''.join(boule(x+a*k,y+b*k,e,k) for e,a,b in atomes)
+MO={'H2O':([('O',0,-8),('H',-27,14),('H',27,14)],[(0,1,1),(0,2,1)]),
+    'O2':([('O',-20,0),('O',20,0)],[(0,1,2)]),
+    'CO2':([('C',0,0),('O',-40,0),('O',40,0)],[(0,1,2),(0,2,2)]),
+    'CH4':([('C',0,0),('H',0,-33),('H',0,33),('H',-33,0),('H',33,0)],[(0,i,1) for i in (1,2,3,4)]),
+    'NH3':([('N',0,-8),('H',-31,6),('H',31,6),('H',0,25)],[(0,1,1),(0,2,1),(0,3,1)])}
+m_=lambda n_,x,y,k=1: modele(x,y,*MO[n_],k)
+
+# ================================================================ 1. Composition de l'air et masse volumique
+def cloche(x,niv,ox,gaz):
+    """cornue de mercure reliée à une cloche ; niv = hauteur du mercure dans la cloche"""
+    q=Re(x+126,92,110,30,M,K,1.4,2)                                   # cuve à mercure
+    q+=Re(x+154,122-30-niv+4,54,26+niv,M,'none',0)+Pa(f'M{x+154} 116 L{x+154} 40 Q{x+154} 24 {x+181} 24 Q{x+208} 24 {x+208} 40 L{x+208} 116',K,1.7)+Ln(x+154,96-niv,x+208,96-niv,K,1)
+    q+=''.join(C(a,b,2.4,B,B,.5) for a,b in alea(gaz[0],x+160,34,42,54-niv,7,5))+''.join(C(a,b,2.6,W,R,1.3) for a,b in alea(gaz[1],x+160,34,42,54-niv,11,11))
+    q+=Pa(f'M{x+20} 62 Q{x+18} 90 {x+44} 90 Q{x+70} 90 {x+69} 62 Z','none',0,M)+(Pa(f'M{x+20} 62 L{x+69} 62 L{x+69} 67 L{x+20} 67 Z',R,.8,'#d9695f') if ox else '')
+    q+=Pa(f'M{x+58} 40 Q{x+44} 30 {x+30} 38 Q{x+16} 48 {x+20} 66 Q{x+24} 90 {x+44} 90 Q{x+66} 90 {x+69} 66 Q{x+71} 54 {x+80} 54 L{x+100} 60 Q{x+112} 64 {x+112} 80 L{x+112} 108 Q{x+112} 114 {x+120} 114 L{x+172} 114 Q{x+177} 114 {x+177} 108 L{x+177} 60 L{x+184} 60 L{x+184} 112 Q{x+184} 121 {x+174} 121 L{x+118} 121 Q{x+105} 121 {x+105} 110 L{x+105} 82 Q{x+105} 69 {x+97} 66 L{x+80} 61',K,1.5)
+    return q+flamme(x+44,118,22)+Re(x+28,118,32,6,L,K,1.1,1)
+LAV=S(160,T(120,13,'Au début',13.5,b=1),cloche(4,0,0,(26,7)),T(48,140,'mercure chauffé',12),T(185,140,'cloche : 0,8 L d\'air',12),
+ A(262,70,318,70),T(290,60,'12 jours',12.5,i=1),T(440,13,'Après 12 jours',13.5,b=1),cloche(326,12,1,(26,0)),T(370,140,'couche rouge : oxyde',12),T(370,155,'de mercure',12),T(512,140,'volume diminué de 0,14 L',12),
+ T(582,46,'gaz restant :',12.5,'start'),T(582,62,'éteint la flamme',12.5,'start'),T(582,82,'« azote »',13,'start',b=1))
+def eprouv(x,niv,ob):
+    y0=124; q=Re(x+1,y0-niv,38,niv,BF,'none',0)+Pa(f'M{x-4} 14 L{x} 18 L{x} {y0} L{x+40} {y0} L{x+40} 14',K,1.6)+Ln(x-12,y0,x+52,y0,K,3)+Ln(x,y0-niv,x+40,y0-niv,B,1.6)
+    q+=''.join(Ln(x+40,y0-i*12,x+(30 if i%2 else 25),y0-i*12,K,.9)+(T(x+46,y0-i*12+4,str(i*5),11,'start') if i%2==0 else '') for i in range(1,9))
+    return q+(Re(x+8,y0-27,24,26,M,K,1.4,2) if ob else '')
+MV=S(150,Re(56,48,24,30,M,K,1.4,2),balance(68,79,'39,5 g',104),T(68,142,'1. peser l\'objet : *m*',12.5),eprouv(210,48,0),T(238,142,'2. lire *V*_{eau} = 20 mL',12.5),A(292,72,338,72),T(315,62,'immerger',12,i=1),eprouv(366,60,1),T(396,142,'3. lire *V*_{eau + objet} = 25 mL',12.5),
+ T(500,46,'*V*_{objet} = 25 − 20 = 5 mL',13.5,'start'),T(500,72,'*ρ* = 39,5 / 5 = 7,9 g/mL',13.5,'start',O,1),T(500,96,'l\'objet est en fer',13,'start',b=1))
+def bec(x,v,m,h,N): 
+    return Re(x+1,96-h,88,h-1,BF,'none',0)+Ln(x,96-h,x+90,96-h,B,1.2)+Pa(f'M{x-4} 22 L{x} 26 L{x} 96 L{x+90} 96 L{x+90} 26 L{x+94} 22',K,1.6)+''.join(C(a,b,2.3,K,K,.5) for a,b in alea(N,x+6,99-h,78,h-12,6,N))+Pa(f'M{x+30} 95 Q{x+44} 89 {x+60} 95 Z',K,1,W)+T(x+45,14,f'{v} mL d\'eau',13.5,b=1)+T(x+45,114,f'{m} g de sel dissous',12.5)+T(x+45,131,f'{m} / 0,0{v} = 360 g/L',12.5,c=O,b=1)
+SEL=S(138,bec(40,25,9,20,8),bec(230,50,18,40,16),bec(420,75,27,60,24),T(620,44,'petit dépôt visible :',12.5),T(620,61,'solution saturée',13,b=1),T(620,88,'la masse dissoute est',12.5),T(620,105,'proportionnelle au volume',12.5))
+
 g=''.join((at(20+(i%20)*14,14+(i//20)*14,5,'N',0) if i<78 else C(20+(i%20)*14,14+(i//20)*14,5,'#f2a08e',K,1.2) if i<99 else Re(15+(i%20)*14,9+(i//20)*14,10,10,W,K,1.6)) for i in range(100))
 fig(1,'ac','acSvgCours',S(94,g,T(153,90,'100 molécules d\'air (un point par molécule)',12,i=1),at(326,16,6,'N',0),T(340,20,'diazote N_{2} : 78 %',13,'start'),C(326,40,6,'#f2a08e',K,1.2),T(340,44,'dioxygène O_{2} : 21 %, indispensable à la respiration',13,'start'),Re(320,58,12,12,W,K,1.6),T(340,68,'autres gaz : 1 %',13,'start'),w=680))
 def flot(x,nm,rho,y,h,f,ok,w=26):
     return Pa(f'M{x} 24 L{x} 96 L{x+110} 96 L{x+110} 24',K,1.6)+Re(x+1,44,108,51,BF,'none',0)+Ln(x,44,x+110,44,B,1.3)+Re(x+55-w/2,y,w,h,f,K,1.3,2)+T(x+55,14,nm,13.5,b=1)+T(x+55,113,f'ρ = {rho} kg/L',12.5)+T(x+55,130,'flotte' if ok else 'coule',13,c=V if ok else R,b=1)
 fig(1,'vm','vmSvgCours',S(136,flot(30,'Bois','0,60',34,26,OF,1),flot(200,'Huile','0,92',37,7,J,1,106),flot(370,'Aluminium','2,70',69,26,L,0),flot(540,'Fer','7,87',69,26,M,0),T(85,78,'eau : 1,00',11.5,c=B),T(255,70,'eau',11.5,c=B)))
-def sel(x,m,N,dep,l1,l2,c=K): return Be(x,18,100,76,.78,BF)+''.join(C(a,b,2.4,K,K,.5) for a,b in alea(N,x+7,44,86,40 if dep else 44,7,m))+(Pa(f'M{x+22} 93 Q{x+42} 80 {x+52} 83 Q{x+68} 82 {x+80} 93 Z',K,1,W) if dep else '')+T(x+50,12,f'*m* = {m} g',13.5,b=1)+T(x+50,111,l1,12.5)+T(x+50,127,l2,12.5,c=c,b=1)
-fig(1,'sl','slSvgCours',S(134,sel(40,200,20,0,'tout est dissous','non saturée'),sel(220,360,38,0,'masse maximale dissoute','saturée',V),sel(400,400,38,1,'40 g ne se dissolvent plus','saturée, avec un dépôt',R),T(536,48,'dans 1 L d\'eau',12.5,'start',i=1),T(536,70,'*s* = 360 / 1',14,'start'),T(536,90,'*s* = 360 g/L',14,'start',O,1)))
+fig(1,'lv','lvSvgCours',LAV)
+fig(1,'mv','mvSvgCours',MV)
+fig(1,'ls','lsSvgCours',SEL)
 
-# ================================================================ 2. Transformations chimiques
-lo=[(-24,-20),(2,-26),(24,-14),(-28,6),(-3,0),(24,12),(-14,25),(10,28)]
-def eaux(x,y,d): return ''.join(mol('H2O',x+a*(1 if d else 1.05),y+(b*.78+9 if d else b),6,(i*1.3 if d else (i%2)*pi),0) for i,(a,b) in enumerate(lo))
-gl=Re(26,44,40,38,'#f3f8fc',B,1.5,5)+Pa('M38 52 l9 8 l-4 8',G,1.1)+Ln(8,83,84,83,K,1.6)
-fl=Pa('M204 82 Q246 66 288 82 Z',B,1.4,BF)+Ln(198,83,294,83,K,1.6)
-ch=lambda x,k=1: Pa(f'M{x-26*k} 82 l{4*k} {-16*k} l{16*k} {-9*k} l{18*k} {4*k} l{14*k} {9*k} l{2*k} {12*k} Z',K,1.3,D)
-fig(2,'cp','cpSvgCours',S(184,cadre(1,1,342,134,'Transformation physique'),'<g transform="translate(4 24)">',gl,loupe(134,44,38,eaux(134,44,0),62,62),A(180,56,202,56),fl,'</g>',loupe(296,56,38,eaux(296,56,1)),T(90,127,'glace : de l\'eau',12.5),T(262,127,'eau liquide : de l\'eau',12.5),
- T(172,154,'Mêmes molécules avant et après :',12.5),T(172,171,'aucune nouvelle espèce chimique',13,b=1),
- '<g transform="translate(355 0)">',cadre(1,1,342,134,'Transformation chimique'),'<g transform="translate(4 24)">',ch(46),flamme(34,60,26),flamme(58,58,22),flamme(46,58,38),loupe(134,44,38,mol('O2',118,24,7,.5,0)+mol('O2',152,28,7,1.3,0)+mol('C',122,54,7,0,0)+mol('C',138,56,7,0,0)+mol('O2',158,60,7,.2,0),62,62),A(180,56,202,56),ch(240,.5),'</g>',loupe(296,56,38,mol('CO2',290,38,7,.5,0)+mol('CO2',302,72,7,-.4,0)),T(90,127,'carbone + dioxygène',12.5),T(262,127,'dioxyde de carbone',12.5),
- T(172,154,'Atomes associés autrement :',12.5),T(172,171,'une nouvelle espèce chimique apparaît',13,b=1),'</g>'))
+# ================================================================ 2. Atomes et molécules
+def atl(x,e,nom,coul,n_):
+    f,c,r=CO[e]; L_=[(0,1),(0,-1),(1,0),(-1,0)] if n_==4 else [(-.87,.5),(.87,.5),(0,-1)] if n_==3 else [(-.8,.6),(.8,.6)] if n_==2 else [(1,0)]
+    return ''.join(Ln(x,44,x+a*32,44+b*32,K,3) for a,b in L_)+C(x,44,18,f,K,1.4)+T(x,50,e,17,c=c,b=1)+T(x,94,nom,13.5,b=1)+T(x,111,coul,12.5)+T(x,128,f'{n_} liaison'+('s' if n_>1 else ''),12.5,c=O,b=1)
+ATO=S(134,atl(70,'H','hydrogène','blanc',1),atl(210,'O','oxygène','rouge',2),atl(350,'N','azote','bleu',3),atl(490,'C','carbone','noir',4),atl(630,'Cl','chlore','vert',1))
+def mo_(x,n_,f,nom,ex): return m_(n_,x,46)+T(x,108,f,18,b=1)+T(x,127,nom,13)+T(x,143,ex,12,i=1)
+MOL=S(148,mo_(80,'O2','O_{2}','dioxygène','l\'air qu\'on respire'),mo_(235,'H2O','H_{2}O','eau','le verre d\'eau'),mo_(420,'CO2','CO_{2}','dioxyde de carbone','les bulles d\'un soda'),mo_(610,'CH4','CH_{4}','méthane','la gazinière'))
+LIRE=S(100,T(110,62,'H_{2}O',52,b=1),Po([(110,78),(110,90),(176,90)],O,1.4),T(182,94,'indice 2 : deux atomes d\'hydrogène',13,'start',O),Ln(150,30,176,22,B,1.4),T(182,26,'pas d\'indice après O : un seul atome d\'oxygène',13,'start',B),m_('H2O',560,48,1.1))
+at_=lambda e,x,y: boule(x,y,e,.72)
+VR=[('C',26,30),('H',66,24),('H',100,40),('H',24,68),('H',98,84),('O',62,56),('O',130,62),('O',60,94),('O',26,102)]
+def pan(x,w,t): return Re(x,18,w,118,W,G,1.1,7)+T(x+w/2,12,t,13.5,b=1)
+TRA=S(176,pan(1,196,'1. Les réactifs'),m_('CH4',50,76,.72),m_('O2',142,54,.72),m_('O2',142,100,.72),A(203,77,241,77),
+ pan(247,176,'2. Les atomes séparés'),*[at_(e,258+a,18+b) for e,a,b in VR],A(429,77,467,77),
+ pan(473,226,'3. Les produits'),m_('CO2',534,77,.72),m_('H2O',640,52,.72),m_('H2O',640,104,.72),
+ T(99,155,'1 méthane + 2 dioxygène',12.5),T(335,155,'les liaisons se cassent',12.5),T(586,155,'1 dioxyde de carbone + 2 eau',12.5),T(350,173,'les mêmes atomes du début à la fin : 1 C, 4 H et 4 O',13,c=O,b=1))
 def flacon(x,t,g):
     q=T(x,13,t,13.5,b=1)+Pa(f'M{x-21} 118 L{x-31} 140 Q{x-34} 147 {x-27} 147 L{x+27} 147 Q{x+34} 147 {x+31} 140 L{x+21} 118 Z',B,1,BF)+Pa(f'M{x-6} 78 L{x-6} 92 L{x-31} 138 Q{x-35} 148 {x-27} 148 L{x+27} 148 Q{x+35} 148 {x+31} 138 L{x+6} 92 L{x+6} 78',K,1.6)
     q+=(Pa(f'M{x-6} 80 L{x-4} 72 Q{x-24} 60 {x-20} 42 Q{x-16} 24 {x} 24 Q{x+16} 24 {x+20} 42 Q{x+24} 60 {x+4} 72 L{x+6} 80 Z',R,1.5,RF)+''.join(C(a,b,2.4,W,K,.9) for a,b in alea(14,x-24,122,48,20,6,4)) if g else Pa(f'M{x-6} 80 Q{x-9} 66 {x+2} 64 Q{x+17} 62 {x+15} 73 Q{x+13} 79 {x+6} 80 Z',R,1.5,RF))
     return q+balance(x,149,'232,9 g',104)
 fig(2,'mc','mcSvgCours',S(184,flacon(170,'avant',0),flacon(470,'pendant la réaction',1),A(262,120,378,120),T(320,110,'réaction',12.5,i=1),T(320,140,'masse conservée',13,c=O,b=1),T(190,66,'poudre',12,'start'),T(212,134,'eau',12,'start'),T(500,46,'gaz formé, retenu par le ballon',12,'start'),T(512,134,'bulles de gaz : un signe observable',12,'start')))
-def esp(x,nm,f,m): return mol(m,x,42,17)+T(x,92,f,19,b=1)+T(x,112,nm,12.5)
-fig(2,'cs','csSvgCours',S(118,esp(62,'dioxygène','O_{2}','O2'),esp(182,'dihydrogène','H_{2}','H2'),esp(302,'diazote','N_{2}','N2'),esp(430,'eau','H_{2}O','H2O'),esp(592,'dioxyde de carbone','CO_{2}','CO2')))
-fig(2,'re','reSvgCours',S(190,mol('C',60,26,12),T(110,31,'+',18),mol('O2',160,26,12),A(212,26,262,26,O),mol('CO2',330,26,12),T(60,62,'C',18,b=1),T(110,62,'+',18),T(160,62,'O_{2}',18,b=1),T(237,62,'→',18),T(330,62,'CO_{2}',18,b=1),T(420,30,'1 atome de carbone de chaque côté',12.5,'start'),T(420,50,'2 atomes d\'oxygène de chaque côté',12.5,'start'),Ln(20,80,680,80,M,1),
- mol('CH4',60,118,11),T(110,123,'+',18),mol('O2',160,104,11),mol('O2',160,132,11),A(200,118,240,118,O),mol('CO2',290,118,11),T(334,123,'+',18),mol('H2O',378,98,11),mol('H2O',378,130,11),T(60,172,'CH_{4}',18,b=1),T(110,172,'+',18),T(160,172,'2 O_{2}',18,b=1),T(220,172,'→',18),T(290,172,'CO_{2}',18,b=1),T(334,172,'+',18),T(378,172,'2 H_{2}O',18,b=1),
- T(440,108,'1 atome de carbone de chaque côté',12.5,'start'),T(440,128,'4 atomes d\'hydrogène de chaque côté',12.5,'start'),T(440,148,'4 atomes d\'oxygène de chaque côté',12.5,'start')))
-TE=['#d9695f','#df7f60','#e79a66','#eeb673','#f3d084','#e6da93','#c5d899','#8cc598','#7dbfab','#7bb3c4','#7fa3cc','#8b96cb','#958bc6','#9e80be']
-X=lambda v:50+v*600/14
-fig(2,'ph','phSvgCours',S(94,*[Re(X(v),24,600/14,24,TE[v],'none',0) for v in range(14)],Re(50,24,600,24,'none',K,1.4),*[Ln(X(v),48,X(v),54)+T(X(v),68,str(v),13,b=v==7) for v in range(15)],T(X(3.5),15,'solution acide : pH &lt; 7',13.5,b=1),T(X(10.5),15,'solution basique : pH &gt; 7',13.5,b=1),A(X(7),6,X(7),23,K,1.6,7),T(X(7),88,'neutre',13.5,b=1),T(X(2.6),88,'← de plus en plus acide',12),T(X(11.4),88,'de plus en plus basique →',12)))
+fig(2,'at','atSvgCours',ATO)
+fig(2,'mo','moSvgCours',MOL)
+fig(2,'li','>Le <strong>symbole</strong> indique',LIRE)
+fig(2,'re','reSvgCours',TRA)
 
-# ================================================================ 3. Univers
+# ================================================================ 3. Les combustions
+TRI=S(168,Po([(170,16),(270,146),(70,146),(170,16)],O,3,OF),flamme(156,118,40),flamme(186,118,36),flamme(170,122,60),'<g transform="rotate(-52.4 106 78)">'+T(106,74,'combustible',14,b=1)+'</g><g transform="rotate(52.4 234 78)">'+T(234,74,'comburant',14,b=1)+'</g>',T(170,163,'source de chaleur',14,b=1),
+ T(340,24,'Pour éteindre, on supprime un seul côté :',13.5,'start',b=1),*[T(340,52+i*28,a,13,'start')+A(534,48+i*28,560,48+i*28,K,1.4,7)+T(568,52+i*28,b,13,'start',O,1) for i,(a,b) in enumerate((('couvercle sur une poêle en feu','le comburant'),('eau des pompiers','la chaleur'),('robinet de gaz fermé','le combustible')))],T(340,146,'combustible : bois, cire, essence, gaz, charbon…',12.5,'start',i=1))
+def boug(x,y,h,al): return Re(x-9,y-h,18,h,JF,K,1.4,2)+Ln(x,y-h,x,y-h-6,K,1.6)+(flamme(x,y-h-3,26) if al else Pa(f'M{x} {y-h-8} q-7 -9 0 -16 q7 -8 0 -16',G,1.3))
+def bocal(x,al,ox,N): 
+    fond=[p for p in alea(60,x+7,24,96,86,12,7) if not(x+38<p[0]<x+72 and p[1]>38)]
+    return Pa(f'M{x} 116 L{x} 30 Q{x} 14 {x+16} 14 L{x+94} 14 Q{x+110} 14 {x+110} 30 L{x+110} 116',K,1.7)+''.join(C(a,b,3,'#f2a08e' if i<ox else W,R if i<ox else M,1.1) for i,(a,b) in enumerate(fond[:N]))+Ln(x-14,117,x+124,117,K,2)+boug(x+55,116,34,al)
+BOU=S(142,bocal(90,1,8,24),T(145,136,'la bougie brûle',12.5),A(228,66,296,66),T(262,56,'quelques secondes',11.5,i=1),bocal(320,0,3,24),T(375,136,'la flamme s\'éteint',12.5),C(470,42,3.6,'#f2a08e',R,1.1),T(482,46,'dioxygène',13,'start'),C(470,66,3.6,W,M,1.1),T(482,70,'autres gaz',13,'start'),T(464,98,'le dioxygène est consommé :',13,'start'),T(464,115,'c\'est un réactif',13,'start',b=1))
+def flac(x,liq,t1,t2,fus=0,etat=0):
+    q=Pa(f'M{x} 100 L{x} 112 Q{x} 118 {x+6} 118 L{x+74} 118 Q{x+80} 118 {x+80} 112 L{x+80} 100 Z','none',0,liq) if liq else ''
+    q+=Pa(f'M{x+22} 18 L{x+22} 34 Q{x} 40 {x} 54 L{x} 112 Q{x} 118 {x+6} 118 L{x+74} 118 Q{x+80} 118 {x+80} 112 L{x+80} 54 Q{x+80} 40 {x+58} 34 L{x+58} 18',K,1.7)+(Ln(x,100,x+80,100,B if liq==BF else G,1.1) if liq else '')
+    if fus: q+=Ln(x+40,4,x+40,60,K,1.6)+Re(x+36,58,8,24,D,K,1.2,2)+(soleil(x+40,76,7) if etat else '')
+    else: q+=Re(x+20,10,40,9,OF,K,1.4,2)
+    return q+T(x+40,135,t1,12.5)+T(x+40,151,t2,12.5)
+FUS=S(156,flac(60,'','le fusain incandescent','brille dans le dioxygène',1,1),A(178,72,228,72),flac(262,BF,'on ajoute','de l\'eau de chaux'),A(376,72,426,72),T(401,62,'on agite',12,i=1),flac(462,'#d9d9d9','l\'eau de chaux','se trouble'),T(566,64,'présence de',13,'start'),T(566,81,'dioxyde de carbone',13,'start',b=1))
+FUS=FUS.replace(f'fill="#d9d9d9"','fill="#cfcfcf"')
+def verre(x,y,b_=0,f=''): return (Pa(f'M{x-20} {y+18} L{x+20} {y+18} L{x+18} {y+34} L{x-18} {y+34} Z','none',0,f) if f else '')+(Pa(f'M{x-18} {y} L{x-24} {y+50} M{x+24} {y+50} L{x+18} {y} Z M{x-18} {y} L{x+18} {y}',K,1.7)+''.join(C(x+a,y+b,1.9,BF,B,1) for a,b in ((-14,12),(-6,20),(4,10),(12,18),(-12,28),(10,32),(0,30),(-17,40),(16,42))) if b_ else '')
+def verred(x,y,f): return Re(x-17,y+28,34,20,f,'none',0)+Pa(f'M{x-22} {y} L{x-18} {y+49} L{x+18} {y+49} L{x+22} {y}',K,1.7)+Ln(x-19.5,y+29,x+19.5,y+29,G,1)
+coup=lambda x,y,f: Pa(f'M{x-30} {y} Q{x} {y+22} {x+30} {y} Z',K,1.5,W)+Pa(f'M{x-18} {y} Q{x} {y-14} {x+18} {y} Z',K,1.2,f)
+BRI=S(156,verre(80,8,1),flamme(80,94,30),Re(68,100,24,34,OF,K,1.4,3)+Re(72,94,16,7,M,K,1.2),T(92,151,'verre froid : de la buée se dépose',12.5),
+ T(330,16,'test de l\'eau',13.5,b=1),coup(270,76,W),A(308,72,346,72),T(327,60,'+ buée',12,i=1),coup(384,76,'#7fa3d6'),T(270,112,'poudre blanche',12),T(384,112,'poudre bleue',12,b=1),T(330,136,'sulfate de cuivre anhydre',12.5),
+ T(580,16,'test du dioxyde de carbone',13.5,b=1),verred(522,42,BF),A(556,72,598,72),verred(636,42,'#cfcfcf'),T(522,112,'limpide',12),T(636,112,'trouble',12,b=1),T(580,136,'eau de chaux',12.5))
+FI=lambda x,c: Re(x-7,72,14,52,M,K,1.4)+Re(x-24,124,48,8,L,K,1.4,2)+(Re(x-9,98,18,12,W,K,1.4) if c else Re(x-9,98,18,12,M,K,1.4)+C(x,104,3.6,K))
+def fbl(x): return Pa(f'M{x-7} 72 Q{x-13} 48 {x} 16 Q{x+13} 48 {x+7} 72 Z',B,1.6,BF)+Pa(f'M{x-4} 72 Q{x-6} 58 {x} 44 Q{x+6} 58 {x+4} 72 Z',B,1.3,W)
+def fj(x): return Pa(f'M{x-7} 72 Q{x-20} 50 {x-6} 30 Q{x} 22 {x-2} 10 Q{x+18} 28 {x+12} 48 Q{x+14} 60 {x+7} 72 Z',O,1.6,J)+''.join(C(x+a,b,1.8,K,K,.5) for a,b in ((-4,4),(6,2),(1,-3+4),(10,8),(-9,10)))
+INC=S(158,FI(90,0),fbl(90),T(90,150,'arrivée d\'air ouverte',12.5),T(130,30,'Combustion complète',13.5,'start',b=1),T(130,52,'flamme bleue',13,'start'),T(130,76,'produits :',13,'start'),T(130,94,'dioxyde de carbone',13,'start'),T(130,112,'eau',13,'start'),
+ Ln(330,8,330,150,M,1),FI(420,1),fj(420),T(420,150,'arrivée d\'air fermée',12.5),T(462,30,'Combustion incomplète',13.5,'start',b=1),T(462,52,'flamme jaune, dioxygène en défaut',13,'start'),T(462,76,'il se forme aussi :',13,'start'),T(462,94,'carbone (suie noire)',13,'start'),T(462,112,'monoxyde de carbone CO (toxique)',13,'start',R,1))
+def laine(x,y,f): return ''.join(Pa(f'M{x-26} {y-4+i%4*-4} q{8+i} {-18+i*2} {20} {-4-i%3*3} t{24-i} {6-i%5*2}',f,1.4) for i in range(8))
+MAS=S(170,T(165,13,'La bougie',13.5,b=1),Re(141,48,16,28,JF,K,1.4,2)+Re(173,48,16,28,JF,K,1.4,2)+flamme(149,48,20)+flamme(181,48,20),balance(165,77,'masse −',130),A(130,56,100,30,G,1.4,7),A(200,56,230,30,G,1.4,7),T(62,26,'vapeur d\'eau',12.5),T(276,26,'dioxyde de carbone',12.5),T(165,130,'les produits sont des gaz',12.5),T(165,146,'qui s\'échappent dans l\'air',12.5),
+ Ln(350,8,350,150,M,1),T(535,13,'La laine de fer',13.5,b=1),laine(535,74,D),balance(535,77,'masse +',130),A(460,34,500,54,R,1.6,8),T(430,28,'dioxygène de l\'air',12.5),T(535,130,'le fer se combine au dioxygène',12.5),T(535,146,'et le produit reste sur le support',12.5),T(350,166,'si on compte tous les réactifs et tous les produits, la masse se conserve',13,c=O,b=1))
+fig(3,'tf','tfSvgCours',TRI)
+fig(3,'bb','bbSvgCours',BOU)
+fig(3,'fu','fuSvgCours',FUS)
+fig(3,'br','brSvgCours',BRI)
+fig(3,'vi','viSvgCours',INC)
+fig(3,'ma','maSvgCours',MAS)
+
+# ================================================================ mis de côté : Univers (page univers-4eme.html, non liée)
 cx,cy,r=190,82,46
-fig(3,'em','emSvgCours',S(156,T(150,12,'Rotation : 24 h',13.5,b=1),*[A(22,y,104,y,O,1.6,7) for y in (46,70,94,118)],T(63,34,'lumière du Soleil',12),terre(cx,cy,r),nuit(cx,cy,r),bonhomme(cx-r-.1,cy,0.1),
+fig('univers','em','emSvgCours',S(156,T(150,12,'Rotation : 24 h',13.5,b=1),*[A(22,y,104,y,O,1.6,7) for y in (46,70,94,118)],T(63,34,'lumière du Soleil',12),terre(cx,cy,r),nuit(cx,cy,r),bonhomme(cx-r-.1,cy,0.1),
  ''.join(f'<g transform="translate({n(cx+r*cos(a))} {n(cy+r*sin(a))}) rotate({n(math.degrees(a)+90)})">{bonhomme(0,0,20)}</g>' for a in (pi*.9,-pi*.14)),T(cx-24,144,'jour',13),T(cx+24,144,'nuit',13),Pa(f'M{cx+66} {cy+26} A72 72 0 0 0 {cx+66} {cy-22}',K,1.5)+A(cx+67,cy-20,cx+62,cy-34,K,1.5,8),
  T(520,12,'Révolution : 1 an',13.5,b=1),C(520,88,62,'none',K,1.3,'5 4'),soleil(520,88,15),T(520,126,'Soleil',12),terre(582,88,9),terre(520+62*cos(-2),88+62*sin(-2),9),A(577,62,566,47,K,1.6,8),T(596,92,'Terre',12,'start'),Ln(536,88,572,88,G,1,'3 3'),T(450,92,'150 000 000 km',12,'end'),T(450,108,'du Soleil',12,'end')))
 NO=['nouvelle lune','premier croissant','premier quartier','gibbeuse croissante','pleine lune','gibbeuse décroissante','dernier quartier','dernier croissant']
@@ -108,7 +168,7 @@ q+=''.join(A(322,y,276,y,O,1.6,7) for y in (52,76,100,124,148))+T(300,36,'Soleil
 for k in range(8):
     x,y=392+(k%4)*84,46+(k//4)*88; no=NO[k].split(' ')
     q+=lune(x,y,20,k)+T(x-30,y-16,str(k+1),13,b=1)+T(x,y+34,no[0],12)+T(x,y+48,no[1],12)
-fig(3,'mp','mpSvgCours',S(206,q,T(518,14,'vue depuis la Terre',12.5,i=1),T(150,204,'point rouge : toujours la même face vers la Terre',12),Ln(344,10,344,186,M,1),A(238,82,229,58,K,1.4,7)))
+fig('univers','mp','mpSvgCours',S(206,q,T(518,14,'vue depuis la Terre',12.5,i=1),T(150,204,'point rouge : toujours la même face vers la Terre',12),Ln(344,10,344,186,M,1),A(238,82,229,58,K,1.4,7)))
 PL=[('Mercure',4,D),('Vénus',6,OF),('Terre',6.5,BF),('Mars',5,RF),('Jupiter',15,'#eadfce'),('Saturne',12,JF),('Uranus',9,BF),('Neptune',9,'#b9cde6')]
 q=Pa('M0 40 A60 60 0 0 1 0 130 Z',K,1.3,J)+T(2,150,'Soleil',12.5,'start',b=1)
 for i,(nm,rr,f) in enumerate(PL):
@@ -117,7 +177,7 @@ for i,(nm,rr,f) in enumerate(PL):
     if nm=='Saturne': q+=E(x,y,22,5,'none',K,1.6)
     yt=y-rr-9 if a<0 else y+rr+17; lw=len(nm)*7.4; q+=Re(x-lw/2,yt-10,lw,13,W,'none',0)
     q+=C(x,y,rr,f,K,1.3)+T(x,y-rr-9 if a<0 else y+rr+17,nm,12.5,b=1)
-fig(3,'ss','ssSvgCours',S(182,q,T(350,178,'planètes dans l\'ordre depuis le Soleil ; distances et tailles non respectées',12,i=1)))
+fig('univers','ss','ssSvgCours',S(182,q,T(350,178,'planètes dans l\'ordre depuis le Soleil ; distances et tailles non respectées',12,i=1)))
 random.seed(5)
 def spir(x,y,R_,N,k=.62,rot=0,d=1.1): 
     s=''
@@ -126,12 +186,12 @@ def spir(x,y,R_,N,k=.62,rot=0,d=1.1):
         p=u*R_*cos(a)+random.uniform(-m,m); q_=u*R_*sin(a)*k+random.uniform(-m,m)*k
         s+=C(x+p*cos(rot)-q_*sin(rot),y+p*sin(rot)+q_*cos(rot),d,K,'none',0)
     return s+E(x,y,R_*.14,R_*.14*k,J,K,.6)
-fig(3,'us','usSvgCours',S(158,Re(4,22,196,112,W,G,1.1,7),soleil(102,78,9),*[E(102,78,a,a*.55,'none',G,1) for a in (32,50,70,90)],C(134,78,3.5,D),C(66,59,4,OF),C(150,106,4,BF),C(14,72,6,'#eadfce'),T(102,14,'Système solaire',13.5,b=1),T(102,152,'autour d\'une étoile : le Soleil',12),
+fig('univers','us','usSvgCours',S(158,Re(4,22,196,112,W,G,1.1,7),soleil(102,78,9),*[E(102,78,a,a*.55,'none',G,1) for a in (32,50,70,90)],C(134,78,3.5,D),C(66,59,4,OF),C(150,106,4,BF),C(14,72,6,'#eadfce'),T(102,14,'Système solaire',13.5,b=1),T(102,152,'autour d\'une étoile : le Soleil',12),
  A(206,78,244,78),Re(252,22,196,112,W,G,1.1,7),spir(350,78,78,420,.54),C(385,88,3.5,J,R,1.6),Ln(388,91,404,118,R,1.1),T(406,129,'Soleil',12,c=R),T(350,14,'Notre galaxie : la Voie lactée',13.5,b=1),T(350,152,'100 000 al de diamètre',12),
  A(454,78,492,78),Re(500,22,196,112,W,G,1.1,7),*[spir(x,y,rr,46,.5,a,.7) for x,y,rr,a in ((530,46,15,.4),(580,38,11,2),(632,48,16,.9),(676,40,10,.2),(548,86,12,1.4),(664,86,14,2.4),(530,116,11,.7),(580,118,14,.1),(640,118,12,1.2),(682,116,8,2))],spir(602,80,20,90,.62,0,.8),T(598,14,'Univers',13.5,b=1),T(598,152,'un très grand nombre de galaxies',12)))
 def dist(y,o,nm,val,un,tr): return terre(40,y,12)+o+T(40,y+29,'Terre',12)+T(230,y+29,nm,12)+AA(58,y,206,y,K,1.3,7)+T(132,y-8,val,13,b=1)+T(300,y-3,un,13.5,'start',O,1)+T(300,y+15,tr,12.5,'start')
 et=lambda x,y,s=13: Pa(f'M{x} {y-s} L{x+s*.27} {y-s*.27} L{x+s} {y} L{x+s*.27} {y+s*.27} L{x} {y+s} L{x-s*.27} {y+s*.27} L{x-s} {y} L{x-s*.27} {y-s*.27} Z',K,1.3,J)
-fig(3,'au','auSvgCours',S(186,dist(24,C(230,24,8,L,K,1.3),'Lune','400 000 km','le kilomètre convient','la lumière met un peu plus d\'une seconde'),dist(84,soleil(230,84,11),'Soleil','150 000 000 km','1 unité astronomique (1 ua)','la lumière met environ 8 minutes'),dist(144,et(230,144),'étoile','95 000 milliards de km','10 années-lumière (10 al)','la lumière met 10 ans : on voit l\'étoile telle qu\'elle était il y a 10 ans')))
+fig('univers','au','auSvgCours',S(186,dist(24,C(230,24,8,L,K,1.3),'Lune','400 000 km','le kilomètre convient','la lumière met un peu plus d\'une seconde'),dist(84,soleil(230,84,11),'Soleil','150 000 000 km','1 unité astronomique (1 ua)','la lumière met environ 8 minutes'),dist(144,et(230,144),'étoile','95 000 milliards de km','10 années-lumière (10 al)','la lumière met 10 ans : on voit l\'étoile telle qu\'elle était il y a 10 ans')))
 
 # ================================================================ 4. Mouvements
 def para(x,y,f,l,g=0):
