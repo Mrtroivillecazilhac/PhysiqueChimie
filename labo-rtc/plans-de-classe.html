@@ -29,23 +29,31 @@ p{margin:0;color:var(--dim);max-width:68ch}
 #zone label{display:inline-block;margin-bottom:12px;padding:12px 20px;border-radius:10px;background:var(--yellow);color:var(--board);font-weight:700;cursor:pointer}
 #f{position:absolute;opacity:0;width:1px;height:1px}
 #f:focus-visible+label,a:focus-visible,button:focus-visible{outline:2px solid var(--chalk);outline-offset:-2px}
+#ouvrir{margin-top:26px}
+#ouvrir label{display:block;margin-bottom:8px;font-weight:700}
+#ouvrir div{display:flex;flex-wrap:wrap;gap:10px}
+#code{flex:0 1 340px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--dim);background:var(--board-2);color:var(--chalk);font:inherit}
+#ouvrir button{padding:12px 20px;border:0;border-radius:10px;background:var(--yellow);color:var(--board);font:inherit;font-weight:700;cursor:pointer}
+#err{margin-top:10px;color:var(--yellow)}
 #msg{margin-top:12px;color:var(--yellow)}
 </style>
 </head>
 <body>
 <header><a href="index.html">← Mes ressources prof</a><h1>Mes plans de classe</h1></header>
 <main>
+<form id="ouvrir" hidden><label for="code">Code des plans</label><div><input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required><button>Ouvrir</button></div><p id="err" role="alert"></p></form>
 <div id="liste"></div>
 <section id="zone">
 <input type="file" id="f" accept="application/pdf,.pdf" multiple><label for="f">Ajouter des plans (PDF)</label>
 <p>Choisis plusieurs fichiers d'un coup, ou dépose-les ici. Un plan portant le même nom remplace l'ancien.</p>
-<p>Les plans restent dans ce navigateur : rien n'est envoyé sur le site. À refaire une fois sur chaque appareil.</p>
+<p>Un plan ajouté ou retiré ici ne change que sur cet appareil.</p>
 <p id="msg" role="status"></p>
 </section>
 </main>
 <script>
 {
-/* Dépôt public : aucun nom d'élève ici. Les PDF sont gardés dans le navigateur (IndexedDB). */
+/* Dépôt public : aucun nom d'élève ici. plans-de-classe.bin contient les PDF chiffrés
+   (sel 16 octets, iv 12 octets, AES-256-GCM, clé PBKDF2-SHA256 600 000 tours). Une fois ouverts, ils sont gardés dans le navigateur (IndexedDB). */
 const $ = id => document.getElementById(id);
 const dire = t => { $("msg").textContent = t; };
 const base = new Promise((ok, non) => {
@@ -62,7 +70,7 @@ let urls = [];
 const afficher = async () => {
   const l = (await agir("readonly", s => s.getAll())).sort((a, b) => a.nom.localeCompare(b.nom, "fr", {numeric:true}));
   urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
-  $("liste").replaceChildren();
+  $("liste").replaceChildren(); $("ouvrir").hidden = l.length > 0;
   for (const niv of ["4ème", "2nde", "1ère", "Terminale", "Autres"]) {
     const g = l.filter(p => niveau(p.nom) === niv); if (!g.length) continue;
     const h = document.createElement("h2"), d = document.createElement("div"); h.textContent = niv; d.className = "grille";
@@ -84,6 +92,21 @@ const ajouter = async fs => {
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     dire(l.length > 1 ? l.length + " plans enregistrés." : "Plan enregistré."); await afficher();
   } catch (e) { dire("Ce navigateur n'a pas pu enregistrer les plans (navigation privée ?)."); }
+};
+$("ouvrir").onsubmit = async e => {
+  e.preventDefault(); $("err").textContent = "Ouverture…";
+  let o;
+  try { const r = await fetch("plans-de-classe.bin", {cache:"no-cache"}); if (!r.ok) throw 0; o = new Uint8Array(await r.arrayBuffer()); }
+  catch (x) { $("err").textContent = "Les plans n'ont pas pu être chargés. Vérifie la connexion."; return; }
+  let l;
+  try {
+    const mot = new TextEncoder().encode($("code").value.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    const m = await crypto.subtle.importKey("raw", mot, "PBKDF2", false, ["deriveKey"]);
+    const k = await crypto.subtle.deriveKey({name:"PBKDF2", hash:"SHA-256", salt:o.slice(0,16), iterations:600000}, m, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    l = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:o.slice(16,28)}, k, o.slice(28))));
+  } catch (x) { $("err").textContent = "Ce code n'ouvre pas les plans."; return; }
+  $("err").textContent = ""; $("code").value = "";
+  await ajouter(l.map(p => new File([Uint8Array.from(atob(p.pdf), c => c.charCodeAt(0))], p.fichier)));
 };
 $("f").onchange = async e => { await ajouter(e.target.files); e.target.value = ""; };
 addEventListener("dragover", e => { e.preventDefault(); $("zone").classList.add("sur"); });
