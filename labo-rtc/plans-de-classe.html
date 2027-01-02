@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes plans de classe</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:LMRoman;font-weight:700;font-display:swap;src:url(../fonts/lmroman10-bold.woff2?v=2) format('woff2')}
+:root{--board:#16261f;--board-2:#1d3229;--chalk:#f2ede1;--dim:#c9c2b0;--yellow:#e8c468;--line:rgba(242,237,225,.16);--disp:LMRoman,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--board);color:var(--chalk);font:16px/1.45 'Space Grotesk','Segoe UI',sans-serif;padding:0 20px 60px}
+main,header{max-width:1100px;margin:auto}
+header{padding:26px 0 6px}
+header a{color:var(--dim)}
+h1{font:700 clamp(2rem,4.6vw,2.9rem)/1.08 var(--disp);margin:12px 0 8px}
+h2{font:700 1.4rem/1.2 var(--disp);color:var(--yellow);margin:28px 0 12px}
+p{margin:0;color:var(--dim);max-width:68ch}
+[hidden]{display:none!important}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
+.carte{display:flex;border-radius:14px;background:var(--board-2);border:1.5px solid var(--line);overflow:hidden}
+.carte:hover,.carte:focus-within{border-color:var(--yellow)}
+.carte a{flex:1;padding:18px 16px;color:var(--chalk);text-decoration:none;font:700 1.25rem/1.2 var(--disp);overflow-wrap:anywhere}
+.carte button{flex:none;width:48px;border:0;background:none;color:var(--dim);font-size:1.3rem;cursor:pointer}
+.carte button:hover{color:var(--chalk)}
+#zone{margin-top:30px;padding:22px;border:2px dashed var(--line);border-radius:14px}
+#zone.sur{border-color:var(--yellow)}
+#zone label{display:inline-block;margin-bottom:12px;padding:12px 20px;border-radius:10px;background:var(--yellow);color:var(--board);font-weight:700;cursor:pointer}
+#f{position:absolute;opacity:0;width:1px;height:1px}
+#f:focus-visible+label,a:focus-visible,button:focus-visible{outline:2px solid var(--chalk);outline-offset:-2px}
+#msg{margin-top:12px;color:var(--yellow)}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Mes ressources prof</a><h1>Mes plans de classe</h1></header>
+<main>
+<div id="liste"></div>
+<section id="zone">
+<input type="file" id="f" accept="application/pdf,.pdf" multiple><label for="f">Ajouter des plans (PDF)</label>
+<p>Choisis plusieurs fichiers d'un coup, ou dépose-les ici. Un plan portant le même nom remplace l'ancien.</p>
+<p>Les plans restent dans ce navigateur : rien n'est envoyé sur le site. À refaire une fois sur chaque appareil.</p>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<script>
+{
+/* Dépôt public : aucun nom d'élève ici. Les PDF sont gardés dans le navigateur (IndexedDB). */
+const $ = id => document.getElementById(id);
+const dire = t => { $("msg").textContent = t; };
+const base = new Promise((ok, non) => {
+  const r = indexedDB.open("plans-de-classe", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("plans", {keyPath:"nom"});
+  r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error);
+});
+const agir = async (mode, f) => { const t = (await base).transaction("plans", mode), r = f(t.objectStore("plans"));
+  return new Promise((ok, non) => { t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => non(t.error); }); };
+/* « plan-classe-2C-mercredi.pdf » devient « 2C mercredi » ; les suffixes de téléchargement (_1, (1)) sautent. */
+const nommer = n => n.normalize("NFC").replace(/\.pdf$/i, "").replace(/(\s*\(\d+\)|_\d+)$/, "").replace(/^.*plan[-_ ]?(de[-_ ])?classe[-_ ]*/i, "").replace(/[-_]+/g, " ").trim() || n;
+const niveau = n => /^4/.test(n) ? "4ème" : /^2/.test(n) ? "2nde" : /^1/.test(n) ? "1ère" : /^T/i.test(n) ? "Terminale" : "Autres";
+let urls = [];
+const afficher = async () => {
+  const l = (await agir("readonly", s => s.getAll())).sort((a, b) => a.nom.localeCompare(b.nom, "fr", {numeric:true}));
+  urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  $("liste").replaceChildren();
+  for (const niv of ["4ème", "2nde", "1ère", "Terminale", "Autres"]) {
+    const g = l.filter(p => niveau(p.nom) === niv); if (!g.length) continue;
+    const h = document.createElement("h2"), d = document.createElement("div"); h.textContent = niv; d.className = "grille";
+    for (const p of g) {
+      const c = document.createElement("div"), a = document.createElement("a"), b = document.createElement("button"), u = URL.createObjectURL(new Blob([p.pdf], {type:"application/pdf"}));
+      urls.push(u); c.className = "carte"; a.href = u; a.target = "_blank"; a.textContent = p.nom;
+      b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Retirer le plan " + p.nom);
+      b.onclick = async () => { if (confirm("Retirer le plan " + p.nom + " de cet appareil ?")) { await agir("readwrite", s => s.delete(p.nom)); dire(""); afficher(); } };
+      c.append(a, b); d.append(c);
+    }
+    $("liste").append(h, d);
+  }
+};
+const ajouter = async fs => {
+  const ok = [...fs].filter(f => /\.pdf$/i.test(f.name)); if (!ok.length) return dire("Choisis des fichiers PDF.");
+  try {
+    const l = await Promise.all(ok.map(async f => ({nom:nommer(f.name), pdf:await f.arrayBuffer()})));
+    await agir("readwrite", s => { l.forEach(p => s.put(p)); });
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    dire(l.length > 1 ? l.length + " plans enregistrés." : "Plan enregistré."); await afficher();
+  } catch (e) { dire("Ce navigateur n'a pas pu enregistrer les plans (navigation privée ?)."); }
+};
+$("f").onchange = async e => { await ajouter(e.target.files); e.target.value = ""; };
+addEventListener("dragover", e => { e.preventDefault(); $("zone").classList.add("sur"); });
+addEventListener("dragleave", () => $("zone").classList.remove("sur"));
+addEventListener("drop", e => { e.preventDefault(); $("zone").classList.remove("sur"); ajouter(e.dataTransfer.files); });
+afficher().catch(() => dire("Ce navigateur ne permet pas de garder les plans (navigation privée ?)."));
+}
+</script>
+</body>
+</html>
